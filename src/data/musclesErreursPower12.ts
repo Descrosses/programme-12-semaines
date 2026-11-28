@@ -11,8 +11,9 @@
  *
  * ── Les règles ────────────────────────────────────────────────────────────
  *
- * - Une entrée par planche (`FICHES_POWER12`) : 36 mouvements de séance et
- *   2 tests du combiné qui ont leur propre planche. Les autres tests
+ * - Une entrée par planche (`FICHES_POWER12`) : 38 mouvements de séance et
+ *   2 tests du combiné qui ont leur propre planche (deux entrées écrites
+ *   hors du tableau, en fin de liste). Les autres tests
  *   empruntent le mouvement dont ils prennent la planche
  *   (`MOUVEMENT_DU_TEST`) : un « Back Squat 1RM » est un back squat.
  * - Trois erreurs au plus, une par ligne du tableau.
@@ -377,6 +378,36 @@ export const MUSCLES_ERREURS_POWER12: Readonly<Record<string, InfosFiche>> = {
       'Kipping ou élan',
       'Poitrine qui n’atteint pas la barre',
       'Reps partielles comptées dans le total',
+    ],
+  },
+
+  // ── Hors du tableau MAJK ─────────────────────────────────────────────────
+  // Planches arrivées après la révision 5. Texte écrit le 28 novembre à la
+  // demande de Guillaume (« génère la fiche grâce à tes connaissances »),
+  // d'après l'anatomie de la rotation et de l'inclinaison du tronc et les
+  // consignes du programme (`exercises.ts`) : aucune étude EMG ne porte sur
+  // ces deux mouvements. Les erreurs reprennent ce que leurs consignes
+  // interdisent. À reporter dans le tableau MAJK s'il est rouvert.
+  'landmine-rotation': {
+    principaux: ['Obliques', 'Transverse', 'Fessiers (rotation des hanches)'],
+    secondaires: [
+      'Grand dorsal',
+      'Érecteurs du rachis (stabilisation)',
+      'Épaules et bras (tenue de la barre)',
+    ],
+    erreurs: [
+      'Pieds plantés et bassin bloqué : seul le buste tourne, le bas du dos se tord',
+      'Bras qui plient et tirent la barre au lieu de rester tendus',
+      'Retour subi : la barre retombe au lieu d’être freinée',
+    ],
+  },
+  'barbell-offset-hold': {
+    principaux: ['Obliques', 'Carré des lombes (côté opposé à la charge)'],
+    secondaires: ['Transverse', 'Fessier moyen', 'Avant-bras (préhension)', 'Trapèzes'],
+    erreurs: [
+      'Épaule du côté chargé qui descend, buste qui penche',
+      'Bassin qui part sur le côté ou buste qui tourne vers la charge',
+      'Apnée complète sur toute la durée',
     ],
   },
 };
