@@ -63,6 +63,31 @@ const PLANCHES = [
     'power12-developpe-militaire-haltere-unilateral',
     ['Single arm dumbbell overhead press'],
   ],
+  ['Glute-ham raise', 'power12-glute-ham-raise', ['Glute ham raise', 'GHR']],
+  ['Rollout barre chargée', 'power12-rollout-barre', ['Barbell rollout', 'Rollout à la barre']],
+  [
+    'Planche sur swiss ball en cercles',
+    'power12-planche-swiss-ball',
+    ['Stir the pot', 'Planche sur swiss ball'],
+  ],
+  [
+    'Dead bug haltère tenu bras tendus',
+    'power12-dead-bug-haltere',
+    ['Dead bug haltère', 'Dumbbell dead bug'],
+  ],
+  ['Hollow hold', 'power12-hollow-hold', ['Hollow body hold']],
+  ['Pallof press, un genou au sol', 'power12-pallof-un-genou', ['Half-kneeling Pallof press']],
+  [
+    'Lancer rotatif de médecine-ball contre un mur',
+    'power12-lancer-rotatif-mur',
+    ['Rotational medicine ball throw', 'Lancer rotatif de médecine-ball'],
+  ],
+  ['Reverse crunch sur banc décliné', 'power12-reverse-crunch-decline', ['Decline reverse crunch']],
+  [
+    'Relevé de jambes à la chaise romaine',
+    'power12-chaise-romaine',
+    ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

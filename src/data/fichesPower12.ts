@@ -302,6 +302,71 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
       'One-arm dumbbell shoulder press',
     ],
   },
+  /*
+   * Glute-ham raise (Guillaume, 28 novembre, 3e essai) : DEUX vignettes, le
+   * départ et l'arrivée. Celle du milieu a été retirée : le buste s'y
+   * relevait en pliant les hanches, l'erreur même du mouvement (seuls les
+   * genoux plient, le corps reste droit des genoux à la tête).
+   */
+  {
+    nom: 'Glute-ham raise',
+    fichier: 'power12-glute-ham-raise.webp', // machine GHD, genoux juste derrière le coussin
+    alias: ['Glute ham raise', 'GHR'],
+  },
+  /*
+   * Six planches du tronc (Guillaume, 28 novembre), remplaçants du brouillon
+   * `regles-remplacements.md`. Icônes des chaussettes effacées.
+   * Planche sur swiss ball : les cercles ne se voient pas sur une image
+   * fixe, c'est la consigne qui les portera. Pallof : UN GENOU AU SOL
+   * (genou intérieur, côté poulie), pas à genoux dressé.
+   */
+  {
+    nom: 'Rollout barre chargée',
+    fichier: 'power12-rollout-barre.webp', // à genoux sur un tapis, disques au sol
+    alias: ['Barbell rollout', 'Rollout à la barre'],
+  },
+  {
+    nom: 'Planche sur swiss ball en cercles',
+    fichier: 'power12-planche-swiss-ball.webp',
+    alias: ['Stir the pot', 'Planche sur swiss ball'],
+  },
+  {
+    nom: 'Dead bug haltère tenu bras tendus',
+    fichier: 'power12-dead-bug-haltere.webp',
+    alias: ['Dead bug haltère', 'Dumbbell dead bug'],
+  },
+  {
+    nom: 'Hollow hold',
+    fichier: 'power12-hollow-hold.webp', // 1re vignette = mise en place, allongé
+    alias: ['Hollow body hold'],
+  },
+  {
+    nom: 'Pallof press, un genou au sol',
+    fichier: 'power12-pallof-un-genou.webp',
+    alias: ['Half-kneeling Pallof press'],
+  },
+  {
+    nom: 'Lancer rotatif de médecine-ball contre un mur',
+    fichier: 'power12-lancer-rotatif-mur.webp',
+    alias: ['Rotational medicine ball throw', 'Lancer rotatif de médecine-ball'],
+  },
+  /*
+   * Deux planches du 28 novembre (soir). Reverse crunch : le bassin
+   * s'enroule et décolle du banc en 3e vignette ; les rouleaux de pieds de
+   * la 1re vignette manquent ensuite (accepté, le geste est juste).
+   * REFUSÉE le même jour : Pallof isométrique bras tendus (bras dans l'axe
+   * du câble, buste de profil : plus aucune anti-rotation).
+   */
+  {
+    nom: 'Reverse crunch sur banc décliné',
+    fichier: 'power12-reverse-crunch-decline.webp',
+    alias: ['Decline reverse crunch'],
+  },
+  {
+    nom: 'Relevé de jambes à la chaise romaine',
+    fichier: 'power12-chaise-romaine.webp',
+    alias: ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

@@ -47,7 +47,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Bulgarian Split Squat | Lundi | Landmine single leg squat (planche ✓) | Fentes arrière haltères (planche ✓) |
 | Romanian Deadlift | Lundi | RDL haltères (planche ✓) | Good morning barre (planche ✓) |
 | Hip Thrust | Samedi | Glute bridge barre au sol (planche ✓) | Pull-through à la poulie basse (planche ✓) |
-| Nordic Curl | Samedi | Leg curl allongé, tempo 4-0-1-0 (planche ✓) | Glute-ham raise (planche à faire) |
+| Nordic Curl | Samedi | Leg curl allongé, tempo 4-0-1-0 (planche ✓) | Glute-ham raise (planche ✓) |
 | Single-Leg RDL haltère | Samedi | RDL en appui décalé haltères (planche à faire) | Single-leg RDL au landmine (planche ✓) |
 
 ### Haut du corps — poussée
@@ -73,12 +73,12 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 
 | Mouvement du programme | Fonction | Jour | Remplaçant 1 | Remplaçant 2 |
 |---|---|---|---|---|
-| Ab Wheel | Anti-extension | Lundi | Rollout barre chargée (planche à faire) | Planche sur swiss ball en cercles (planche à faire) |
-| Hanging Leg Raise strict | Anti-extension | Dimanche | Relevé de jambes à la chaise romaine (planche à faire) | Reverse crunch sur banc décliné (planche à faire) |
-| Dead Bug avec câble | Anti-extension | Vendredi | Dead bug haltère tenu bras tendus (planche à faire) | Hollow hold (planche à faire) |
-| Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press à genou dressé (planche à faire) | Pallof isométrique bras tendus (planche à faire) |
-| Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de medecine ball contre un mur (planche à faire) |
-| Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche à faire) | Lancer rotatif de medecine ball contre un mur (planche à faire) |
+| Ab Wheel | Anti-extension | Lundi | Rollout barre chargée (planche ✓) | Planche sur swiss ball en cercles (planche ✓) |
+| Hanging Leg Raise strict | Anti-extension | Dimanche | Relevé de jambes à la chaise romaine (planche ✓) | Reverse crunch sur banc décliné (planche ✓) |
+| Dead Bug avec câble | Anti-extension | Vendredi | Dead bug haltère tenu bras tendus (planche ✓) | Hollow hold (planche ✓) |
+| Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche à faire) |
+| Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
+| Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
 | Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche à faire) | Side plank pieds sur un banc (planche à faire) |
 | Copenhagen Plank dynamique | Flexion latérale | Vendredi | Copenhague plank statique (planche ✓) | Side plank genoux fléchis (planche à faire) |
 | Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold haltère, statique (planche à faire) | Barre tenue par une extrémité, comme une valise (planche à faire) |
@@ -89,15 +89,26 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 dans le programme lui-même (décision de Guillaume, 27 novembre). Dans le
 cycle 1, il reste un remplaçant au choix.
 
-**En chiffres** : 25 mouvements remplaçables, 50 remplaçants, dont 19 qui ont
-déjà leur planche et 31 à générer (au 28 novembre). Le rowing haltère
-unilatéral sur banc et sa version explosive partagent la même planche,
-avec des consignes différentes (décision de Guillaume). Planches reçues et
-refusées : Pendlay row, deux fois (le buste se relève pendant le tirage :
-il doit rester parallèle au sol, seuls les bras bougent), glute-ham raise
-(les cuisses restent à plat : c'est une extension du dos, pas une flexion
-des genoux) et rotation externe allongé sur le côté (sur la 3e vignette, le
-coude quitte le flanc et le bras monte : ce n'est plus une rotation).
+**En chiffres** (au 28 novembre) : 25 mouvements remplaçables, 50 cases
+de remplaçant, mais **47 planches distinctes** : trois remplaçants servent
+deux fois — le Landmine press assis (pour les deux Landmine Press), le
+lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
+rowing haltère unilatéral, dont la version sur banc et la version explosive
+partagent la même planche avec des consignes différentes (décision de
+Guillaume). **27 planches faites, 20 à générer.**
+
+Planches reçues et refusées : Pendlay row, deux fois (le buste se relève
+pendant le tirage : il doit rester parallèle au sol, seuls les bras
+bougent), glute-ham raise, deux fois (extension du dos au lieu d'une flexion
+des genoux ; le 3e essai est gardé SANS sa vignette du milieu, qui avait la
+même erreur) et rotation externe allongé sur le côté (sur la 3e vignette, le
+coude quitte le flanc et le bras monte : ce n'est plus une rotation), Pallof
+isométrique bras tendus (les bras partent dans l'axe du câble et le buste
+se tourne de profil : il n'y a plus rien à empêcher de tourner).
+
+Le Pallof press se fait **un genou au sol** (genou intérieur, côté poulie),
+comme sur sa planche — plus « à genou dressé ». La planche sur swiss ball ne
+peut pas montrer les cercles : c'est la consigne qui les dira.
 
 ---
 
