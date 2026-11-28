@@ -415,6 +415,91 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-rowing-unilateral-landmine.webp',
     alias: ['Single arm landmine row', 'Landmine row unilatéral'],
   },
+  /*
+   * Câble en rotation horizontale (28 novembre, 2e essai) : bras TENDUS sur
+   * les trois vignettes, c'est le buste qui tourne, de la poulie au côté
+   * opposé. Le 1er essai ramenait les mains au sternum (un développé).
+   */
+  {
+    nom: 'Câble en rotation horizontale, debout',
+    fichier: 'power12-cable-rotation-horizontale.webp',
+    alias: ['Cable horizontal rotation', 'Rotation horizontale au câble'],
+  },
+  /*
+   * Rotation externe à l'élastique (28 novembre, 2e essai) : élastique
+   * attaché du côté OPPOSÉ au bras qui travaille (le 1er essai l'attachait
+   * du même côté : c'était une rotation interne), coude collé au flanc sur
+   * une serviette roulée, seul l'avant-bras tourne. Refaite le même jour
+   * dans le style des autres planches (athlète, salle, lumière), même nom
+   * de fichier.
+   */
+  {
+    nom: "Rotation externe à l'élastique",
+    fichier: 'power12-rotation-externe-elastique.webp',
+    alias: ['Band external rotation', 'Rotation externe élastique'],
+  },
+  /*
+   * Rotation externe haltère allongé sur le côté (28 novembre, 2e essai) :
+   * coude posé sur le flanc avec la serviette roulée, seul l'avant-bras
+   * monte (le 1er essai décollait le coude). Athlète de la série du RDL en
+   * appui décalé.
+   */
+  {
+    nom: 'Rotation externe haltère, allongé sur le côté',
+    fichier: 'power12-rotation-externe-allonge.webp',
+    alias: ['Side-lying external rotation', 'Rotation externe allongé sur le côté'],
+  },
+  /*
+   * Pendlay row (28 novembre, 4e essai) : buste à 10-13° de l'horizontale
+   * sur les trois vignettes (mesuré), seuls les bras bougent ; la barre
+   * repart du sol. Les trois premiers essais redressaient le buste au
+   * tirage. Virgules des chaussures effacées. Remplacera l'Explosive Cable
+   * Row dans POWER CYCLE 2 (décision de Guillaume).
+   */
+  {
+    nom: 'Pendlay row',
+    fichier: 'power12-pendlay-row.webp',
+    alias: ['Pendlay row, barre repartant du sol', 'Rowing Pendlay'],
+  },
+  /*
+   * Six planches du 28 novembre (soir). Le suitcase hold est livré avec une
+   * KETTLEBELL, pas l'haltère du brouillon : rangé sous ce nom. Side planks
+   * pieds sur un banc, genoux fléchis et suitcase hold : UNE pose (un
+   * maintien), comme le Barbell Offset Hold. Virgules et icônes effacées.
+   * REFUSÉES le même jour : marche kettlebell en rack et marche kettlebell
+   * au-dessus de la tête, livrées avec DEUX kettlebells (le brouillon veut
+   * un seul côté : c'est ce qui fait la flexion latérale).
+   */
+  {
+    nom: 'Marche avec deux kettlebells',
+    fichier: 'power12-marche-deux-kettlebells.webp',
+    alias: ['Kettlebell farmer carry', 'Farmer carry kettlebells'],
+  },
+  {
+    nom: 'Marche à la trap bar',
+    fichier: 'power12-marche-trap-bar.webp',
+    alias: ['Trap bar carry', 'Trap bar farmer carry'],
+  },
+  {
+    nom: 'Side plank avec montée-descente du bassin',
+    fichier: 'power12-side-plank-bassin.webp',
+    alias: ['Side plank hip dips', 'Side plank hip dip'],
+  },
+  {
+    nom: 'Side plank pieds sur un banc',
+    fichier: 'power12-side-plank-pieds-banc.webp',
+    alias: ['Feet elevated side plank'],
+  },
+  {
+    nom: 'Side plank genoux fléchis',
+    fichier: 'power12-side-plank-genoux.webp',
+    alias: ['Kneeling side plank', 'Side plank sur les genoux'],
+  },
+  {
+    nom: 'Suitcase hold kettlebell, statique',
+    fichier: 'power12-suitcase-hold-kettlebell.webp',
+    alias: ['Kettlebell suitcase hold', 'Suitcase hold statique'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */
