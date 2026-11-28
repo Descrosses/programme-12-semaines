@@ -110,6 +110,11 @@ const PLANCHES = [
     'power12-cable-rotation-horizontale',
     ['Cable horizontal rotation', 'Rotation horizontale au câble'],
   ],
+  [
+    "Rotation externe à l'élastique",
+    'power12-rotation-externe-elastique',
+    ['Band external rotation', 'Rotation externe élastique'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

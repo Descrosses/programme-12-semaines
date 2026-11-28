@@ -64,7 +64,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 |---|---|---|---|
 | Chest-supported Dumbbell Row | Mercredi | Rowing buste penché (planche ✓) | Rowing machine appui poitrine (planche ✓) |
 | Face Pull | Mercredi | Oiseau penché haltères (planche ✓) | Y-raise allongé sur banc incliné (planche ✓) |
-| Rotation externe câble | Mercredi | Rotation externe haltère, allongé sur le côté (planche à faire) | Rotation externe à l'élastique (planche à faire) |
+| Rotation externe câble | Mercredi | Rotation externe haltère, allongé sur le côté (planche à faire) | Rotation externe à l'élastique (planche ✓) |
 | Explosive Cable Row | Vendredi | Pendlay row, barre repartant du sol (planche à faire) | Rowing haltère unilatéral explosif (planche ✓) |
 | Tractions prise neutre | Dimanche | Tirage vertical poulie prise neutre (planche ✓) | Tractions supination (planche ✓) |
 | One-Arm Cable Row | Dimanche | Rowing haltère unilatéral sur banc (planche ✓) | Rowing unilatéral au landmine (planche ✓) |
@@ -95,7 +95,7 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **34 planches faites, 13 à générer.** Le développé incliné haltères prise
+Guillaume). **35 planches faites, 12 à générer.** Le développé incliné haltères prise
 neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
 28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing
 unilatéral au landmine (décision de Guillaume, 28 novembre) : deux essais

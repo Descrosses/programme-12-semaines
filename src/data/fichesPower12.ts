@@ -425,6 +425,17 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-cable-rotation-horizontale.webp',
     alias: ['Cable horizontal rotation', 'Rotation horizontale au câble'],
   },
+  /*
+   * Rotation externe à l'élastique (28 novembre, 2e essai) : élastique
+   * attaché du côté OPPOSÉ au bras qui travaille (le 1er essai l'attachait
+   * du même côté : c'était une rotation interne), coude collé au flanc sur
+   * une serviette roulée, seul l'avant-bras tourne.
+   */
+  {
+    nom: "Rotation externe à l'élastique",
+    fichier: 'power12-rotation-externe-elastique.webp',
+    alias: ['Band external rotation', 'Rotation externe élastique'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */
