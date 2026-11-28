@@ -88,6 +88,11 @@ const PLANCHES = [
     'power12-chaise-romaine',
     ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
   ],
+  [
+    'Pallof isométrique bras tendus',
+    'power12-pallof-isometrique',
+    ['Pallof hold', 'Pallof press isométrique'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

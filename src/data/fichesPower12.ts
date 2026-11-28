@@ -367,6 +367,16 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-chaise-romaine.webp',
     alias: ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
   },
+  /*
+   * Pallof isométrique, 2e essai (28 novembre) : torse face à l'objectif
+   * sur les trois vignettes, bras tendus droit devant le sternum, câble
+   * perpendiculaire. Les vignettes 2 et 3 sont la même tenue : c'est voulu.
+   */
+  {
+    nom: 'Pallof isométrique bras tendus',
+    fichier: 'power12-pallof-isometrique.webp',
+    alias: ['Pallof hold', 'Pallof press isométrique'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */
