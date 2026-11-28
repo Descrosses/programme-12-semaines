@@ -115,6 +115,11 @@ const PLANCHES = [
     'power12-rotation-externe-elastique',
     ['Band external rotation', 'Rotation externe élastique'],
   ],
+  [
+    'Rotation externe haltère, allongé sur le côté',
+    'power12-rotation-externe-allonge',
+    ['Side-lying external rotation', 'Rotation externe allongé sur le côté'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

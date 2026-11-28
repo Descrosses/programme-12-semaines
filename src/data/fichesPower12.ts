@@ -436,6 +436,17 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-rotation-externe-elastique.webp',
     alias: ['Band external rotation', 'Rotation externe élastique'],
   },
+  /*
+   * Rotation externe haltère allongé sur le côté (28 novembre, 2e essai) :
+   * coude posé sur le flanc avec la serviette roulée, seul l'avant-bras
+   * monte (le 1er essai décollait le coude). Athlète de la série du RDL en
+   * appui décalé.
+   */
+  {
+    nom: 'Rotation externe haltère, allongé sur le côté',
+    fichier: 'power12-rotation-externe-allonge.webp',
+    alias: ['Side-lying external rotation', 'Rotation externe allongé sur le côté'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */
