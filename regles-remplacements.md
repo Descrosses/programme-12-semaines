@@ -1,8 +1,8 @@
 # Remplacements d'exercices d'un cycle à l'autre — POWER
 
-**Statut : BROUILLON, à corriger puis valider par Guillaume.** Rien n'est codé.
-Une fois validé, ce fichier devient la source de vérité, comme les autres
-`.md`, et un test le relira tableau par tableau.
+**Statut : VALIDÉ par Guillaume le 28 novembre (« brouillon validé »).**
+Rien n'est encore codé. Ce fichier est la source de vérité, comme les autres
+`.md` : le code le transcrira et un test le relira tableau par tableau.
 
 ---
 
@@ -122,10 +122,11 @@ peut pas montrer les cercles : c'est la consigne qui les dira.
 
 ---
 
-## 4. Ce que ce brouillon a choisi, et que tu dois confirmer
+## 4. Les choix validés
 
-1. **Deux remplaçants par mouvement.** C'est assez pour un vrai choix sans
-   multiplier les planches.
+1. **Deux remplaçants par mouvement**, sauf le Woodchop et le Barbell
+   Offset Hold qui n'en ont qu'un (deux remplaçants retirés le 28 novembre,
+   faute de planche juste).
 2. **Aucune règle propre au remplaçant.** Il hérite de la ligne de
    l'original. Exemple : la règle « monte d'un cran si le RPE est resté à 7
    ou moins » du RDL vaudrait pour le Good morning.
@@ -134,6 +135,7 @@ peut pas montrer les cercles : c'est la consigne qui les dira.
    4-0-1-0, câble horizontal, side plank avec montée du bassin (la landmine
    en rotation descendante et la barre tenue comme une valise ont été
    retirées le 28 novembre).
-4. **Les planches.** Sans planche, la proposition apparaît quand même, avec
-   « Ajouter la fiche technique » à la place de l'image. Autre choix
-   possible : ne proposer un remplaçant qu'une fois sa planche faite.
+4. **Les planches.** Chaque remplaçant a sa planche POWER (45 sur 45, en
+   ligne le 28 novembre). Si un remplaçant venait à être ajouté sans
+   planche, la proposition apparaîtrait quand même, avec « Ajouter la fiche
+   technique » à la place de l'image.

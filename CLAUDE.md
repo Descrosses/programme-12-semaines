@@ -913,6 +913,10 @@ matériel et la durée avant d'écrire la moindre séance.
   tenue par une extrémité comme une valise sont RETIRÉES du brouillon
   (Guillaume : vrai mouvement introuvable, donc pas de planche juste) ; le
   Woodchop et le Barbell Offset Hold n'ont qu'un remplaçant.
+  **`regles-remplacements.md` VALIDÉ** (Guillaume, 28 novembre, « brouillon
+  validé ») : source de vérité du questionnaire de fin de cycle (j'aime /
+  neutre / je n'aime pas, remplaçant pour le cycle suivant, hérite de la
+  ligne de l'original). RIEN n'est codé : attendre son « go ».
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
