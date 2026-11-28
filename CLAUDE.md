@@ -890,7 +890,10 @@ matériel et la durée avant d'écrire la moindre séance.
   prise neutre et tractions supination ; le développé incliné haltères prise
   neutre est REMPLACÉ par le développé incliné Smith (Guillaume). Le « P »
   de POWER sur les vêtements reste ; les virgules Nike et les autres logos
-  partent. 32 faites, 15 à générer.
+  partent. 32 faites, 15 à générer. Le 2e essai du Meadows row est un
+  ROWING UNILATÉRAL AU LANDMINE (face à l'ancrage, barre dans l'axe) :
+  rangé sous ce nom en bibliothèque, le Meadows row reste à faire tant que
+  Guillaume n'a pas choisi.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -902,7 +905,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (72 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (73 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de

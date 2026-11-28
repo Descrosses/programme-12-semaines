@@ -100,6 +100,11 @@ const PLANCHES = [
     ['Neutral grip lat pulldown', 'Tirage vertical prise neutre'],
   ],
   ['Tractions supination', 'power12-tractions-supination', ['Chin-up', 'Tractions en supination']],
+  [
+    'Rowing unilatéral au landmine',
+    'power12-rowing-unilateral-landmine',
+    ['Single arm landmine row', 'Landmine row unilatéral'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

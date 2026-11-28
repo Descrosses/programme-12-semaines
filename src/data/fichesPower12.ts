@@ -404,6 +404,17 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-tractions-supination.webp',
     alias: ['Chin-up', 'Tractions en supination'],
   },
+  /*
+   * Rowing unilatéral au landmine (28 novembre) : demandé comme Meadows row,
+   * livré face à l'ancrage, barre dans l'axe du corps. C'est le rowing
+   * unilatéral au landmine, juste, pas un Meadows row (qui se fait de
+   * côté, la barre perpendiculaire au buste) : rangé sous son vrai nom.
+   */
+  {
+    nom: 'Rowing unilatéral au landmine',
+    fichier: 'power12-rowing-unilateral-landmine.webp',
+    alias: ['Single arm landmine row', 'Landmine row unilatéral'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */
