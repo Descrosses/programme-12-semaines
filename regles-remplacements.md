@@ -82,7 +82,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche ✓) | Side plank pieds sur un banc (planche ✓) |
 | Copenhagen Plank dynamique | Flexion latérale | Vendredi | Copenhague plank statique (planche ✓) | Side plank genoux fléchis (planche ✓) |
 | Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold kettlebell, statique (planche ✓) | Barre tenue par une extrémité, comme une valise (planche à faire) |
-| Suitcase Carry | Flexion latérale | Samedi | Marche kettlebell en rack, d'un seul côté (planche à faire) | Marche kettlebell bras tendu au-dessus de la tête, d'un seul côté (planche à faire) |
+| Suitcase Carry | Flexion latérale | Samedi | Marche kettlebell en rack, d'un seul côté (planche ✓) | Marche kettlebell bras tendu au-dessus de la tête, d'un seul côté (planche ✓) |
 | Farmer Carry | Porté symétrique | Vendredi | Marche à la trap bar (planche ✓) | Marche avec deux kettlebells (planche ✓) |
 
 **Pendlay row** : dans POWER CYCLE 2, il remplacera l'Explosive Cable Row
@@ -95,7 +95,7 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **43 planches faites, 4 à générer.** Le suitcase hold a été livré avec
+Guillaume). **45 planches faites, 2 à générer.** Le suitcase hold a été livré avec
 une kettlebell : l'entrée dit désormais « kettlebell » (même fonction). Le développé incliné haltères prise
 neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
 28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing

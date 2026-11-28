@@ -143,6 +143,16 @@ const PLANCHES = [
     'power12-suitcase-hold-kettlebell',
     ['Kettlebell suitcase hold', 'Suitcase hold statique'],
   ],
+  [
+    "Marche kettlebell en rack, d'un seul côté",
+    'power12-marche-kettlebell-rack',
+    ['Single arm kettlebell rack carry', 'Rack carry unilatéral'],
+  ],
+  [
+    "Marche kettlebell bras tendu au-dessus de la tête, d'un seul côté",
+    'power12-marche-kettlebell-au-dessus-tete',
+    ['Single arm overhead kettlebell carry', 'Waiter carry'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {
