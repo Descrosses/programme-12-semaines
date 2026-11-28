@@ -945,7 +945,10 @@ matériel et la durée avant d'écrire la moindre séance.
   (`screens/RemplacementsScreen.tsx`, route `#/remplacements`), ouvert par
   une carte d'Aujourd'hui en FIN de cycle et par une carte des Réglages,
   sous POWER seulement. Les 25 exercices sous les 4 titres `###` du §3
-  (champ `groupe`, relu par le test) ; trois réponses (`AVIS`), rangées dans
+  (champ `groupe`, relu par le test), chacun avec SA planche en tête de
+  carte (Guillaume : « que ça soit parlant tout de suite » ; la Landmine
+  Rotation n'en a pas : « Pas encore de planche pour ce mouvement. ») ;
+  trois réponses (`AVIS`), rangées dans
   `avisExercicesPower` (réglage non indexé : elles ne décident de rien) ;
   « Je n'aime pas » montre les remplaçants du .md avec leur planche ;
   toucher le retenu le retire ; « J'aime » / « Neutre » le retirent aussi

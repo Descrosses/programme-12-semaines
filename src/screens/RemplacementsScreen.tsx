@@ -14,6 +14,7 @@
 
 import { useEffect, useState } from 'react';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { EXERCISES } from '../data/exercises';
 import { REMPLACEMENTS_POWER, type LigneRemplacable } from '../data/remplacementsPower';
 import { choisirRemplacement, donnerAvis, getSettingsRow } from '../db/repo';
 import { ficheLibrePower } from '../engine/customExercise';
@@ -149,8 +150,22 @@ function LigneExercice({
   onChoix: (id: string) => void;
 }) {
   const remplacant = ligne.remplacants.find((r) => idRemplacant(r) === choisi);
+  // La planche de l'exercice fait pendant le cycle (Guillaume : « que ça
+  // soit parlant tout de suite »). Landmine Rotation n'en a pas encore.
+  const fiche = EXERCISES[ligne.original]?.fiche;
   return (
     <article className={`${styles.card} ${local.ligne}`} aria-label={ligne.nom}>
+      {fiche === undefined ? (
+        <p className={local.sansPlanche}>Pas encore de planche pour ce mouvement.</p>
+      ) : (
+        <img
+          className={local.plancheOriginale}
+          src={`${import.meta.env.BASE_URL}${fiche}`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <h3 className={local.nom}>{ligne.nom}</h3>
       <p className={local.meta}>
         {ligne.jour}

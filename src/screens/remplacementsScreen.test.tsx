@@ -3,7 +3,8 @@
  * remplacements, `regles-remplacements.md`, VALIDÉ).
  *
  * Ce que ces tests figent :
- * - les 25 exercices remplaçables, rangés sous les quatre titres du §3 ;
+ * - les 25 exercices remplaçables, rangés sous les quatre titres du §3,
+ *   chacun avec SA planche en tête de carte (Guillaume, 28 novembre) ;
  *   aucun mouvement du §2 ;
  * - trois réponses par exercice, celle donnée marquée (`aria-pressed`) ;
  * - les remplaçants n'apparaissent QUE sur « je n'aime pas », ceux du .md
@@ -15,6 +16,7 @@ import 'fake-indexeddb/auto';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { EXERCISES } from '../data/exercises';
 import { JAMAIS_REMPLACABLES, REMPLACEMENTS_POWER } from '../data/remplacementsPower';
 import { ficheLibrePower } from '../engine/customExercise';
 import { idRemplacant, remplacantsDe } from '../engine/remplacementsPower';
@@ -63,6 +65,28 @@ describe('la liste', () => {
   });
 });
 
+describe('la planche de l’exercice fait pendant le cycle', () => {
+  it('en tête de chaque carte, avant son nom : la sienne, pas celle d’un remplaçant', () => {
+    const html = rendre(VIDE);
+    for (const l of REMPLACEMENTS_POWER) {
+      const a = article(html, echappe(l.nom));
+      const fiche = EXERCISES[l.original]?.fiche;
+      if (fiche === undefined) {
+        expect(a, l.nom).toContain('Pas encore de planche pour ce mouvement.');
+        expect(a, l.nom).not.toContain('<img');
+      } else {
+        expect(a.indexOf(`src="${import.meta.env.BASE_URL}${fiche}"`), l.nom).toBeGreaterThan(0);
+        expect(a.indexOf('<img'), l.nom).toBeLessThan(a.indexOf('<h3'));
+      }
+    }
+  });
+
+  it('24 exercices sur 25 ont la leur ; seule la Landmine Rotation n’en a pas encore', () => {
+    const sans = REMPLACEMENTS_POWER.filter((l) => EXERCISES[l.original]?.fiche === undefined);
+    expect(sans.map((l) => l.nom)).toEqual(['Landmine Rotation']);
+  });
+});
+
 describe('les trois réponses', () => {
   it('trois boutons par exercice, aucun enfoncé sans réponse, aucun remplaçant montré', () => {
     const html = rendre(VIDE);
@@ -73,14 +97,15 @@ describe('les trois réponses', () => {
       'Je n’aime pas',
     ]);
     expect(a).not.toContain('aria-pressed="true"');
-    expect(html).not.toContain('fiches/power12-');
+    for (const r of REMPLACEMENTS_POWER.flatMap((l) => l.remplacants))
+      expect(html, r.libelle).not.toContain(`>${echappe(r.libelle)}<`);
   });
 
   it('« j’aime » et « neutre » ne montrent aucun remplaçant', () => {
     for (const avis of ['aime', 'neutre'] as const) {
       const a = article(rendre({ avis: { 'nordic-curl': avis }, choix: {} }), 'Nordic Curl');
       expect(a).toMatch(/aria-pressed="true"[^>]*>(J’aime|Neutre)</);
-      expect(a).not.toContain('<img');
+      expect(a.match(/<img/g)).toHaveLength(1); // la planche de l'exercice, seule
     }
   });
 

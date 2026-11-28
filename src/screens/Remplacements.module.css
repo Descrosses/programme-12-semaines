@@ -32,6 +32,25 @@
   padding-top: 14px;
 }
 
+/* La planche de l'exercice du cycle, en tête de carte : on le reconnaît d'un coup d'œil. */
+.plancheOriginale {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.sansPlanche {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+}
+
 .nom {
   font-family: var(--font-cond);
   font-size: 1.25rem;
