@@ -56,7 +56,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 |---|---|---|---|
 | Landmine Press half-kneeling | Mercredi | Landmine press assis (planche ✓) | Développé haltère unilatéral à genou (planche ✓) |
 | Landmine Press debout | Dimanche | Landmine press assis (planche ✓) | Développé militaire haltère unilatéral debout (planche ✓) |
-| Incline Dumbbell Press | Dimanche | Développé incliné barre (planche ✓) | Développé incliné haltères prise neutre (planche à faire) |
+| Incline Dumbbell Press | Dimanche | Développé incliné barre (planche ✓) | Développé incliné Smith (planche ✓) |
 
 ### Haut du corps — tirage et épaules
 
@@ -66,7 +66,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Face Pull | Mercredi | Oiseau penché haltères (planche ✓) | Y-raise allongé sur banc incliné (planche ✓) |
 | Rotation externe câble | Mercredi | Rotation externe haltère, allongé sur le côté (planche à faire) | Rotation externe à l'élastique (planche à faire) |
 | Explosive Cable Row | Vendredi | Pendlay row, barre repartant du sol (planche à faire) | Rowing haltère unilatéral explosif (planche ✓) |
-| Tractions prise neutre | Dimanche | Tirage vertical poulie prise neutre (planche à faire) | Tractions supination (planche à faire) |
+| Tractions prise neutre | Dimanche | Tirage vertical poulie prise neutre (planche ✓) | Tractions supination (planche ✓) |
 | One-Arm Cable Row | Dimanche | Rowing haltère unilatéral sur banc (planche ✓) | Meadows row au landmine (planche à faire) |
 
 ### Tronc et portés — même fonction que l'original
@@ -95,7 +95,9 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **29 planches faites, 18 à générer.**
+Guillaume). **32 planches faites, 15 à générer.** Le développé incliné haltères prise
+neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
+28 novembre), dont la planche existait déjà.
 
 Planches reçues et refusées : Pendlay row, deux fois (le buste se relève
 pendant le tirage : il doit rester parallèle au sol, seuls les bras

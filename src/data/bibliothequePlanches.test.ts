@@ -94,6 +94,12 @@ const PLANCHES = [
     ['Pallof hold', 'Pallof press isométrique'],
   ],
   ['RDL en appui décalé haltères', 'power12-rdl-appui-decale', ['Kickstand RDL', 'B-stance RDL']],
+  [
+    'Tirage vertical poulie prise neutre',
+    'power12-tirage-vertical-neutre',
+    ['Neutral grip lat pulldown', 'Tirage vertical prise neutre'],
+  ],
+  ['Tractions supination', 'power12-tractions-supination', ['Chin-up', 'Tractions en supination']],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

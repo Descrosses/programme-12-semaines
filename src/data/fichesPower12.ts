@@ -388,6 +388,22 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-rdl-appui-decale.webp',
     alias: ['Kickstand RDL', 'B-stance RDL'],
   },
+  /*
+   * Deux planches du 28 novembre (soir). Virgules des chaussettes et logo
+   * du short effacés ; le « P » de POWER sur le t-shirt et le short reste
+   * (la marque de l'appli). L'athlète n'est pas tout à fait celui des
+   * autres planches, comme pour le landmine single leg squat.
+   */
+  {
+    nom: 'Tirage vertical poulie prise neutre',
+    fichier: 'power12-tirage-vertical-neutre.webp', // poignée en V, assis, cuisses calées
+    alias: ['Neutral grip lat pulldown', 'Tirage vertical prise neutre'],
+  },
+  {
+    nom: 'Tractions supination',
+    fichier: 'power12-tractions-supination.webp',
+    alias: ['Chin-up', 'Tractions en supination'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

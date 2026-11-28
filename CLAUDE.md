@@ -886,7 +886,11 @@ matériel et la durée avant d'écrire la moindre séance.
   icônes touchaient le bord des chaussettes : repeintes jusqu'au bord
   ajusté, pas effacées par zone). RDL en appui décalé haltères au 2e
   essai : le pied arrière est une BÉQUILLE (orteils à hauteur du talon
-  avant), le 1er montrait un RDL en fente. 29 faites, 18 à générer.
+  avant), le 1er montrait un RDL en fente. Puis tirage vertical poulie
+  prise neutre et tractions supination ; le développé incliné haltères prise
+  neutre est REMPLACÉ par le développé incliné Smith (Guillaume). Le « P »
+  de POWER sur les vêtements reste ; les virgules Nike et les autres logos
+  partent. 32 faites, 15 à générer.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -898,7 +902,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (70 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (72 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de
