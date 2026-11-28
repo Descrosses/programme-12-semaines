@@ -79,11 +79,11 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche ✓) |
 | Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
 | Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche ✓) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
-| Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche à faire) | Side plank pieds sur un banc (planche à faire) |
-| Copenhagen Plank dynamique | Flexion latérale | Vendredi | Copenhague plank statique (planche ✓) | Side plank genoux fléchis (planche à faire) |
-| Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold haltère, statique (planche à faire) | Barre tenue par une extrémité, comme une valise (planche à faire) |
+| Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche ✓) | Side plank pieds sur un banc (planche ✓) |
+| Copenhagen Plank dynamique | Flexion latérale | Vendredi | Copenhague plank statique (planche ✓) | Side plank genoux fléchis (planche ✓) |
+| Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold kettlebell, statique (planche ✓) | Barre tenue par une extrémité, comme une valise (planche à faire) |
 | Suitcase Carry | Flexion latérale | Samedi | Marche kettlebell en rack, d'un seul côté (planche à faire) | Marche kettlebell bras tendu au-dessus de la tête, d'un seul côté (planche à faire) |
-| Farmer Carry | Porté symétrique | Vendredi | Marche à la trap bar (planche à faire) | Marche avec deux kettlebells (planche à faire) |
+| Farmer Carry | Porté symétrique | Vendredi | Marche à la trap bar (planche ✓) | Marche avec deux kettlebells (planche ✓) |
 
 **Pendlay row** : dans POWER CYCLE 2, il remplacera l'Explosive Cable Row
 dans le programme lui-même (décision de Guillaume, 27 novembre). Dans le
@@ -95,7 +95,8 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **37 planches faites, 10 à générer.** Le développé incliné haltères prise
+Guillaume). **43 planches faites, 4 à générer.** Le suitcase hold a été livré avec
+une kettlebell : l'entrée dit désormais « kettlebell » (même fonction). Le développé incliné haltères prise
 neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
 28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing
 unilatéral au landmine (décision de Guillaume, 28 novembre) : deux essais
@@ -106,7 +107,8 @@ pendant le tirage : il doit rester parallèle au sol, seuls les bras
 bougent), glute-ham raise, deux fois (extension du dos au lieu d'une flexion
 des genoux ; le 3e essai est gardé SANS sa vignette du milieu, qui avait la
 même erreur) et rotation externe allongé sur le côté (sur la 3e vignette, le
-coude quitte le flanc et le bras monte : ce n'est plus une rotation) et Pallof
+coude quitte le flanc et le bras monte : ce n'est plus une rotation) et marche kettlebell en rack et marche kettlebell au-dessus de la
+tête, 1er essai (deux kettlebells au lieu d'une : plus de flexion latérale), Pallof
 isométrique bras tendus, 1er essai (les bras partaient dans l'axe du câble
 et le buste se tournait de profil ; le 2e essai est juste).
 

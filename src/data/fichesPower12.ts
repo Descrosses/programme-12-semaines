@@ -461,6 +461,45 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-pendlay-row.webp',
     alias: ['Pendlay row, barre repartant du sol', 'Rowing Pendlay'],
   },
+  /*
+   * Six planches du 28 novembre (soir). Le suitcase hold est livré avec une
+   * KETTLEBELL, pas l'haltère du brouillon : rangé sous ce nom. Side planks
+   * pieds sur un banc, genoux fléchis et suitcase hold : UNE pose (un
+   * maintien), comme le Barbell Offset Hold. Virgules et icônes effacées.
+   * REFUSÉES le même jour : marche kettlebell en rack et marche kettlebell
+   * au-dessus de la tête, livrées avec DEUX kettlebells (le brouillon veut
+   * un seul côté : c'est ce qui fait la flexion latérale).
+   */
+  {
+    nom: 'Marche avec deux kettlebells',
+    fichier: 'power12-marche-deux-kettlebells.webp',
+    alias: ['Kettlebell farmer carry', 'Farmer carry kettlebells'],
+  },
+  {
+    nom: 'Marche à la trap bar',
+    fichier: 'power12-marche-trap-bar.webp',
+    alias: ['Trap bar carry', 'Trap bar farmer carry'],
+  },
+  {
+    nom: 'Side plank avec montée-descente du bassin',
+    fichier: 'power12-side-plank-bassin.webp',
+    alias: ['Side plank hip dips', 'Side plank hip dip'],
+  },
+  {
+    nom: 'Side plank pieds sur un banc',
+    fichier: 'power12-side-plank-pieds-banc.webp',
+    alias: ['Feet elevated side plank'],
+  },
+  {
+    nom: 'Side plank genoux fléchis',
+    fichier: 'power12-side-plank-genoux.webp',
+    alias: ['Kneeling side plank', 'Side plank sur les genoux'],
+  },
+  {
+    nom: 'Suitcase hold kettlebell, statique',
+    fichier: 'power12-suitcase-hold-kettlebell.webp',
+    alias: ['Kettlebell suitcase hold', 'Suitcase hold statique'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

@@ -121,6 +121,28 @@ const PLANCHES = [
     ['Side-lying external rotation', 'Rotation externe allongé sur le côté'],
   ],
   ['Pendlay row', 'power12-pendlay-row', ['Pendlay row, barre repartant du sol', 'Rowing Pendlay']],
+  [
+    'Marche avec deux kettlebells',
+    'power12-marche-deux-kettlebells',
+    ['Kettlebell farmer carry', 'Farmer carry kettlebells'],
+  ],
+  ['Marche à la trap bar', 'power12-marche-trap-bar', ['Trap bar carry', 'Trap bar farmer carry']],
+  [
+    'Side plank avec montée-descente du bassin',
+    'power12-side-plank-bassin',
+    ['Side plank hip dips', 'Side plank hip dip'],
+  ],
+  ['Side plank pieds sur un banc', 'power12-side-plank-pieds-banc', ['Feet elevated side plank']],
+  [
+    'Side plank genoux fléchis',
+    'power12-side-plank-genoux',
+    ['Kneeling side plank', 'Side plank sur les genoux'],
+  ],
+  [
+    'Suitcase hold kettlebell, statique',
+    'power12-suitcase-hold-kettlebell',
+    ['Kettlebell suitcase hold', 'Suitcase hold statique'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {
