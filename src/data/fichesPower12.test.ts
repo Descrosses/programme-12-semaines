@@ -23,7 +23,7 @@ import { FICHES_MASS4 } from '../programmes/mass4/fiches';
 const DOSSIER = join(process.cwd(), 'public', 'fiches');
 
 describe('fiches de mouvement de POWER 12', () => {
-  it('couvre exactement les trente-neuf planches livrées, ni plus ni moins', () => {
+  it('couvre exactement les quarante planches livrées, ni plus ni moins', () => {
     expect(Object.keys(FICHES_POWER12).sort()).toEqual(
       [
         'ab-wheel',
@@ -40,6 +40,7 @@ describe('fiches de mouvement de POWER 12', () => {
         'hang-high-pull',
         'jump-squat-db',
         'landmine-press-kneeling',
+        'landmine-rotation',
         'pallof-press',
         'barbell-offset-hold',
         'plyo-push-up',

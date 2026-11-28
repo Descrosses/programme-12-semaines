@@ -947,7 +947,8 @@ matériel et la durée avant d'écrire la moindre séance.
   sous POWER seulement. Les 25 exercices sous les 4 titres `###` du §3
   (champ `groupe`, relu par le test), chacun avec SA planche en tête de
   carte (Guillaume : « que ça soit parlant tout de suite » ; la Landmine
-  Rotation n'en a pas : « Pas encore de planche pour ce mouvement. ») ;
+  Rotation l'a depuis le 28 novembre ; sans planche, la carte dit « Pas
+  encore de planche pour ce mouvement. ») ;
   trois réponses (`AVIS`), rangées dans
   `avisExercicesPower` (réglage non indexé : elles ne décident de rien) ;
   « Je n'aime pas » montre les remplaçants du .md avec leur planche ;
@@ -972,7 +973,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (85 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (86 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de
@@ -988,6 +989,12 @@ matériel et la durée avant d'écrire la moindre séance.
   contredisait la planche ; l'alternative « comme une valise » reste, sans
   sa condition « si le rack avant est inconfortable ».
   `data/consigneOffsetHold.test.ts`.
+- **Planche de la Landmine Rotation** (Guillaume, 28 novembre) : 40e planche
+  du PROGRAMME (`FICHES_POWER12`, vendredi). UN seul côté : départ, milieu,
+  fin, bras tendus, pied arrière qui pivote. L'ancrage glisse un peu entre
+  la 1re vignette et les deux autres (accepté : invisible à taille d'écran).
+  Six marques effacées (4 icônes de chaussettes, 2 du short). Pas de texte
+  muscles/erreurs : `EN_ATTENTE_DE_TEXTE`, ne pas l'inventer.
 - **Contraste S9-11, carte du lourd** : elle porte AUSSI la planche du
   mouvement explosif (box jump, plyo push-up, broad jump), chaque bouton
   nommé (« Fiche — … ») ; elle ne se grise qu'une fois le saut de la DERNIÈRE

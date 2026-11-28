@@ -61,6 +61,9 @@ export const FICHES_POWER12: Readonly<Record<string, string>> = {
   'farmer-carry': 'power12-farmer-carry.webp',
   'lateral-bound': 'power12-lateral-bound.webp',
   'dead-bug-cable': 'power12-dead-bug-cable.webp',
+  // Planche de Guillaume (28 novembre) : un seul côté, départ → milieu → fin,
+  // bras tendus. Six petites marques (chaussettes, short) effacées.
+  'landmine-rotation': 'power12-landmine-rotation.webp',
 
   // ----------------------------------------------------------- samedi ---
   deadlift: 'power12-deadlift.webp',

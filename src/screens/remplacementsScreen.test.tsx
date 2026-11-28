@@ -81,9 +81,9 @@ describe('la planche de l’exercice fait pendant le cycle', () => {
     }
   });
 
-  it('24 exercices sur 25 ont la leur ; seule la Landmine Rotation n’en a pas encore', () => {
+  it('les 25 ont la leur (Landmine Rotation livrée le 28 novembre)', () => {
     const sans = REMPLACEMENTS_POWER.filter((l) => EXERCISES[l.original]?.fiche === undefined);
-    expect(sans.map((l) => l.nom)).toEqual(['Landmine Rotation']);
+    expect(sans.map((l) => l.nom)).toEqual([]);
   });
 });
 
