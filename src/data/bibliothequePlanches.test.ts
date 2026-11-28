@@ -120,6 +120,7 @@ const PLANCHES = [
     'power12-rotation-externe-allonge',
     ['Side-lying external rotation', 'Rotation externe allongé sur le côté'],
   ],
+  ['Pendlay row', 'power12-pendlay-row', ['Pendlay row, barre repartant du sol', 'Rowing Pendlay']],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

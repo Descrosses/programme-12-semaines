@@ -429,7 +429,9 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
    * Rotation externe à l'élastique (28 novembre, 2e essai) : élastique
    * attaché du côté OPPOSÉ au bras qui travaille (le 1er essai l'attachait
    * du même côté : c'était une rotation interne), coude collé au flanc sur
-   * une serviette roulée, seul l'avant-bras tourne.
+   * une serviette roulée, seul l'avant-bras tourne. Refaite le même jour
+   * dans le style des autres planches (athlète, salle, lumière), même nom
+   * de fichier.
    */
   {
     nom: "Rotation externe à l'élastique",
@@ -446,6 +448,18 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     nom: 'Rotation externe haltère, allongé sur le côté',
     fichier: 'power12-rotation-externe-allonge.webp',
     alias: ['Side-lying external rotation', 'Rotation externe allongé sur le côté'],
+  },
+  /*
+   * Pendlay row (28 novembre, 4e essai) : buste à 10-13° de l'horizontale
+   * sur les trois vignettes (mesuré), seuls les bras bougent ; la barre
+   * repart du sol. Les trois premiers essais redressaient le buste au
+   * tirage. Virgules des chaussures effacées. Remplacera l'Explosive Cable
+   * Row dans POWER CYCLE 2 (décision de Guillaume).
+   */
+  {
+    nom: 'Pendlay row',
+    fichier: 'power12-pendlay-row.webp',
+    alias: ['Pendlay row, barre repartant du sol', 'Rowing Pendlay'],
   },
 ];
 
