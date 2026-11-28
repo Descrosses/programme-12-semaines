@@ -256,3 +256,36 @@ export function appliquerRemplacements(
     return r === null ? ex : remplacantEnSeance(ex, r, derniere(idRemplacant(r)));
   });
 }
+
+// ---------------------------------------------------------------------------
+// Lot 3 bis — l'encadré rouge « Au prochain cycle »
+// ---------------------------------------------------------------------------
+
+/**
+ * L'article devant le nom de l'exercice remplacé : « à la place DU Nordic
+ * Curl », « DE LA Landmine Rotation ». Masculin par défaut ; seuls les noms
+ * féminins, pluriels ou à voyelle sont écrits ici.
+ */
+const ARTICLE_DE: Readonly<Record<string, string>> = {
+  'cable-external-rotation': 'de la ',
+  'neutral-grip-pullup': 'des ',
+  'ab-wheel': 'de l’',
+  'landmine-rotation': 'de la ',
+};
+
+/**
+ * Le texte de l'encadré rouge qui confirme le choix (Guillaume, 28 novembre :
+ * « un petit encadré, couleur rouge, texte blanc, lui indiquera quel
+ * mouvement est justement prévu pour le prochain cycle »).
+ *
+ * Aujourd'hui le prochain cycle POWER est POWER CYCLE 1 : c'est le remplaçant
+ * choisi qui est prévu. Quand POWER CYCLE 2 sera écrit, ce qu'il prévoit à
+ * chaque place (ex. le Pendlay row à la place de l'Explosive Cable Row) se
+ * lira ici — rien n'est codé avant qu'il existe.
+ */
+export function encadreProchainCycle(exerciceId: string, remplacant: Remplacant): string | null {
+  const ligne = PAR_ORIGINAL.get(exerciceId);
+  if (ligne === undefined || !ligne.remplacants.includes(remplacant)) return null;
+  const article = ARTICLE_DE[exerciceId] ?? 'du ';
+  return `Au prochain cycle : ${remplacant.libelle}, à la place ${article}${ligne.nom}.`;
+}

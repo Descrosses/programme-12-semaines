@@ -18,7 +18,13 @@ import { EXERCISES } from '../data/exercises';
 import { REMPLACEMENTS_POWER, type LigneRemplacable } from '../data/remplacementsPower';
 import { choisirRemplacement, donnerAvis, getSettingsRow } from '../db/repo';
 import { ficheLibrePower } from '../engine/customExercise';
-import { AVIS, choixValides, idRemplacant, type AvisExercice } from '../engine/remplacementsPower';
+import {
+  AVIS,
+  choixValides,
+  encadreProchainCycle,
+  idRemplacant,
+  type AvisExercice,
+} from '../engine/remplacementsPower';
 import styles from './Screens.module.css';
 import local from './Remplacements.module.css';
 
@@ -28,10 +34,23 @@ export interface EtatRemplacements {
   choix: Readonly<Record<string, string>>;
 }
 
+/** L'édito, mot pour mot (validé par Guillaume le 28 novembre). */
+export const EDITO = {
+  titre: 'Ton cycle est bouclé. Prenons 5 minutes.',
+  texte:
+    'Avant d’attaquer le prochain, passe en revue les exercices de ce cycle : j’aime, neutre ou je n’aime pas. Un exercice ne te convient pas ? Choisis son remplaçant : il prendra la même place, avec les mêmes séries, le même repos et la même intensité. Objectif : améliorer ton expérience et tes performances.',
+} as const;
+
 /** Les groupes du §3, dans l'ordre du .md. */
 const GROUPES: readonly string[] = [...new Set(REMPLACEMENTS_POWER.map((l) => l.groupe))];
 
-export function RemplacementsScreen({ onRetour }: { onRetour: () => void }) {
+export function RemplacementsScreen({
+  onRetour,
+  finDeCycle = false,
+}: {
+  onRetour: () => void;
+  finDeCycle?: boolean;
+}) {
   const [etat, setEtat] = useState<EtatRemplacements | null>(null);
 
   const relire = async () => {
@@ -55,6 +74,7 @@ export function RemplacementsScreen({ onRetour }: { onRetour: () => void }) {
         void choisirRemplacement(original, etat.choix[original] === id ? null : id).then(relire)
       }
       onRetour={onRetour}
+      finDeCycle={finDeCycle}
     />
   );
 }
@@ -65,8 +85,11 @@ export function VueRemplacements({
   onAvis,
   onChoix,
   onRetour,
+  finDeCycle = false,
 }: {
   etat: EtatRemplacements;
+  /** Ouvert depuis la carte de fin de cycle (Aujourd'hui) : l'édito a son titre. */
+  finDeCycle?: boolean;
   onAvis: (original: string, avis: AvisExercice) => void;
   /** Toucher le remplaçant déjà retenu le retire. */
   onChoix: (original: string, remplacantId: string) => void;
@@ -83,13 +106,12 @@ export function VueRemplacements({
         subtitle="Pour le prochain cycle"
       />
 
-      <section className={styles.card}>
-        <p className={local.intro}>
-          Pour chaque exercice : <b>j’aime</b>, <b>neutre</b> ou <b>je n’aime pas</b>. Sur « je
-          n’aime pas », choisis un remplaçant : il prend la même place, les mêmes séries,
-          répétitions, repos et RPE. Seul le mouvement change, avec son propre historique de
-          charges.
-        </p>
+      {/* L'édito (texte validé par Guillaume, 28 novembre). Le titre ne vaut
+          qu'en fin de cycle : depuis les Réglages, le cycle n'est pas
+          forcément bouclé. */}
+      <section className={styles.card} aria-label="Édito">
+        {finDeCycle && <h2 className={local.editoTitre}>{EDITO.titre}</h2>}
+        <p className={local.intro}>{EDITO.texte}</p>
         <p className={local.intro}>
           Ton choix vaut pour ton <b>prochain cycle POWER</b>, jusqu’à ce que tu reviennes dessus.
           Le cycle en cours, s’il est commencé, ne change pas.
@@ -188,11 +210,15 @@ function LigneExercice({
 
       {avis === 'naimepas' && (
         <div className={local.remplacants}>
-          <p className={local.consigne}>
-            {remplacant === undefined
-              ? `Choisis un remplaçant${ligne.remplacants.length > 1 ? ' parmi ces deux' : ''}, sinon tu gardes ${ligne.nom}.`
-              : `${remplacant.libelle} remplacera ${ligne.nom} au prochain cycle.`}
-          </p>
+          {remplacant === undefined ? (
+            <p className={local.consigne}>
+              {`Choisis un remplaçant${ligne.remplacants.length > 1 ? ' parmi ces deux' : ''}, sinon tu gardes ${ligne.nom}.`}
+            </p>
+          ) : (
+            <p className={local.prochainCycle} role="status">
+              {encadreProchainCycle(ligne.original, remplacant)}
+            </p>
+          )}
           {ligne.remplacants.map((r) => {
             const id = idRemplacant(r);
             const fiche = ficheLibrePower(id);

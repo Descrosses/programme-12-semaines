@@ -382,7 +382,7 @@ export function TodayScreen({
         (`regles-remplacements.md`). Le même écran est dans les Réglages.
       */}
       {today.kind === 'finished' && programme?.id === 'power12' && (
-        <a className={styles.finCycle} href="#/remplacements">
+        <a className={styles.finCycle} href="#/remplacements/fin">
           <span className={styles.nutriIcon} aria-hidden="true">
             <Icon name="repeat" size="22px" />
           </span>

@@ -561,6 +561,7 @@ function renderScreen(
       // Ouvert depuis Aujourd'hui (fin de cycle) ou les Réglages : on y revient.
       return (
         <RemplacementsScreen
+          finDeCycle={route.finDeCycle === true}
           onRetour={() => {
             refresh();
             if (window.history.length > 1) window.history.back();
