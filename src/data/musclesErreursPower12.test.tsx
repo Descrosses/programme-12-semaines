@@ -20,16 +20,17 @@ import { EXERCICES_MASS4 } from '../programmes/mass4/exercices';
 
 describe('une entrée par planche, et rien de plus', () => {
   /*
-   * Planches arrivées APRÈS le tableau MAJK (révision 5) : leur texte n'existe
-   * pas encore et ne s'invente pas. La section reste absente sous la planche
-   * jusqu'à ce que Guillaume valide une ligne.
+   * Planches arrivées APRÈS le tableau MAJK (révision 5) et encore sans
+   * texte : la section reste absente sous la planche. Vide depuis le 28
+   * novembre (Offset Hold et Landmine Rotation écrits à la demande de
+   * Guillaume) ; une future planche s'y inscrit en attendant le sien.
    */
-  const EN_ATTENTE_DE_TEXTE = ['barbell-offset-hold', 'landmine-rotation'];
+  const EN_ATTENTE_DE_TEXTE: string[] = [];
 
-  it('les 38 planches du tableau ont leur texte, les autres attendent le leur', () => {
+  it('les 40 planches ont leur texte (38 du tableau, 2 écrites le 28 novembre)', () => {
     const avecTexte = Object.keys(FICHES_POWER12).filter((id) => !EN_ATTENTE_DE_TEXTE.includes(id));
     expect(Object.keys(MUSCLES_ERREURS_POWER12).sort()).toEqual(avecTexte.sort());
-    expect(Object.keys(MUSCLES_ERREURS_POWER12)).toHaveLength(38);
+    expect(Object.keys(MUSCLES_ERREURS_POWER12)).toHaveLength(40);
     for (const id of EN_ATTENTE_DE_TEXTE) expect(exercise(id).infosFiche, id).toBeUndefined();
   });
 

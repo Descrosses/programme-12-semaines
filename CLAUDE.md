@@ -982,8 +982,8 @@ matériel et la durée avant d'écrire la moindre séance.
   du PROGRAMME (`FICHES_POWER12`, mercredi dès S5), pas de la bibliothèque.
   UNE seule pose (un maintien, rien à découper) et UN seul disque — c'est
   voulu, la charge décentrée fait l'exercice : ne pas « corriger » la barre.
-  Virgules Nike effacées. Pas de texte muscles/erreurs (arrivée après le
-  tableau MAJK) : `EN_ATTENTE_DE_TEXTE`, ne pas l'inventer.
+  Virgules Nike effacées. Texte muscles/erreurs écrit le 28 novembre (voir
+  « Landmine Rotation » ci-dessous).
   **Position = BRAS TENDUS** contre les cuisses, prise en pronation
   (Guillaume, 27 novembre) : la consigne disait « rack avant » et
   contredisait la planche ; l'alternative « comme une valise » reste, sans
@@ -993,8 +993,13 @@ matériel et la durée avant d'écrire la moindre séance.
   du PROGRAMME (`FICHES_POWER12`, vendredi). UN seul côté : départ, milieu,
   fin, bras tendus, pied arrière qui pivote. L'ancrage glisse un peu entre
   la 1re vignette et les deux autres (accepté : invisible à taille d'écran).
-  Six marques effacées (4 icônes de chaussettes, 2 du short). Pas de texte
-  muscles/erreurs : `EN_ATTENTE_DE_TEXTE`, ne pas l'inventer.
+  Six marques effacées (4 icônes de chaussettes, 2 du short). **Texte
+  muscles/erreurs écrit par Claude** (Guillaume, 28 novembre : « génère la
+  fiche grâce à tes connaissances et aux études ») pour elle ET l'Offset
+  Hold, en fin de `musclesErreursPower12.ts`, hors du tableau MAJK : aucune
+  étude EMG ne porte sur ces deux mouvements, le texte suit l'anatomie et
+  leurs consignes (les erreurs = ce que la consigne interdit).
+  `EN_ATTENTE_DE_TEXTE` est vide ; une future planche s'y inscrit.
 - **Contraste S9-11, carte du lourd** : elle porte AUSSI la planche du
   mouvement explosif (box jump, plyo push-up, broad jump), chaque bouton
   nommé (« Fiche — … ») ; elle ne se grise qu'une fois le saut de la DERNIÈRE
@@ -1016,7 +1021,7 @@ matériel et la durée avant d'écrire la moindre séance.
   explosif → lourd, squat, bench ET deadlift** (Guillaume, 23 novembre : « 1'30
   après le mouvement lourd et 2' après mouvement explosif » ; le squat du lundi
   était à 2 / 2). `enteteContraste.test.tsx`, `program.test.ts` (relit le §8).
-- **Muscles et erreurs sous les 38 planches POWER** (repris du lot 6 de
+- **Muscles et erreurs sous les 40 planches POWER** (38 du tableau) (repris du lot 6 de
   MAJK, 22 novembre). Texte transcrit tel quel du tableau « MAJK — Fiches
   techniques POWER 12 » (révision 5, toutes lignes « Validé » par Guillaume)
   dans `data/musclesErreursPower12.ts` : le tableau fait foi. Rattaché par
