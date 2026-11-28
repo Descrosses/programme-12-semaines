@@ -415,6 +415,16 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-rowing-unilateral-landmine.webp',
     alias: ['Single arm landmine row', 'Landmine row unilatéral'],
   },
+  /*
+   * Câble en rotation horizontale (28 novembre, 2e essai) : bras TENDUS sur
+   * les trois vignettes, c'est le buste qui tourne, de la poulie au côté
+   * opposé. Le 1er essai ramenait les mains au sternum (un développé).
+   */
+  {
+    nom: 'Câble en rotation horizontale, debout',
+    fichier: 'power12-cable-rotation-horizontale.webp',
+    alias: ['Cable horizontal rotation', 'Rotation horizontale au câble'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

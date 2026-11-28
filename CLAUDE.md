@@ -893,7 +893,9 @@ matériel et la durée avant d'écrire la moindre séance.
   partent. 32 faites, 15 à générer. Le 2e essai du Meadows row est un
   ROWING UNILATÉRAL AU LANDMINE (face à l'ancrage, barre dans l'axe) :
   et il REMPLACE le Meadows row dans le brouillon (Guillaume, « remplace
-  Meadows »). 33 faites, 14 à générer.
+  Meadows »). Câble en rotation horizontale au 2e essai (bras TENDUS du
+  début à la fin ; le 1er ramenait les mains au sternum). 34 faites, 13 à
+  générer.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -905,7 +907,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (73 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (74 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de

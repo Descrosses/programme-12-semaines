@@ -78,7 +78,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Dead Bug avec câble | Anti-extension | Vendredi | Dead bug haltère tenu bras tendus (planche ✓) | Hollow hold (planche ✓) |
 | Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche ✓) |
 | Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
-| Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
+| Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche ✓) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
 | Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche à faire) | Side plank pieds sur un banc (planche à faire) |
 | Copenhagen Plank dynamique | Flexion latérale | Vendredi | Copenhague plank statique (planche ✓) | Side plank genoux fléchis (planche à faire) |
 | Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold haltère, statique (planche à faire) | Barre tenue par une extrémité, comme une valise (planche à faire) |
@@ -95,7 +95,7 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **33 planches faites, 14 à générer.** Le développé incliné haltères prise
+Guillaume). **34 planches faites, 13 à générer.** Le développé incliné haltères prise
 neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
 28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing
 unilatéral au landmine (décision de Guillaume, 28 novembre) : deux essais

@@ -105,6 +105,11 @@ const PLANCHES = [
     'power12-rowing-unilateral-landmine',
     ['Single arm landmine row', 'Landmine row unilatéral'],
   ],
+  [
+    'Câble en rotation horizontale, debout',
+    'power12-cable-rotation-horizontale',
+    ['Cable horizontal rotation', 'Rotation horizontale au câble'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {
