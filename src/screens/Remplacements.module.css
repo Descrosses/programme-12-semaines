@@ -1,0 +1,131 @@
+/*
+ * « Mes exercices » — questionnaire de fin de cycle POWER. L'ossature (cartes,
+ * titres de section, bouton retour) vient de `Screens.module.css` ; ici, les
+ * trois réponses et les cartes de remplaçant.
+ */
+
+.intro {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.intro b {
+  color: var(--ink);
+}
+
+.compte {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jamais {
+  margin: 8px 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.ligne {
+  padding-top: 14px;
+}
+
+.nom {
+  font-family: var(--font-cond);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.meta {
+  margin: 2px 0 10px;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+}
+
+/* Les trois réponses : trois cases égales, la réponse donnée se voit d'un coup d'œil. */
+.avis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bouton {
+  min-height: var(--tap);
+  padding: 6px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+}
+
+/* La réponse donnée : jamais la couleur seule, le contour s'épaissit aussi. */
+.choisi {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+
+.remplacants {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.consigne {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.remplacant {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: left;
+}
+
+.retenu {
+  border: 2px solid var(--vert);
+}
+
+.planche {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.libelle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pastille {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--vert-fond);
+  color: var(--vert);
+  border: 1px solid var(--vert-bord);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

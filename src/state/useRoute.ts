@@ -38,6 +38,8 @@ export type Route =
   | { name: 'questionnaire' }
   /** Le « Bilan sportif et nutrition » (questionnaire du site, dans l'appli). */
   | { name: 'bilan' }
+  /** « Mes exercices » : le questionnaire de fin de cycle POWER (remplacements). */
+  | { name: 'remplacements' }
   /*
    * Les écrans FEMMES 8, sous un préfixe à eux.
    *
@@ -102,6 +104,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'questionnaire' };
     case 'bilan':
       return { name: 'bilan' };
+    case 'remplacements':
+      return { name: 'remplacements' };
     default:
       /*
        * L'ancre vide ouvre la plateforme, plus la séance du jour.

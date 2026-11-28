@@ -75,6 +75,19 @@ describe('regles-remplacements.md §3 ↔ REMPLACEMENTS_POWER', () => {
     );
   });
 
+  it('chaque ligne est rangée sous le titre ### de son tableau', () => {
+    const section = md.slice(md.indexOf('## 3.'), md.indexOf('## 4.'));
+    const relu: { groupe: string; nom: string }[] = [];
+    let groupe = '';
+    for (const l of section.split('\n')) {
+      if (l.startsWith('### ')) groupe = l.slice(4).trim();
+      else if (l.startsWith('| ') && !l.startsWith('| Mouvement') && !l.startsWith('|---'))
+        relu.push({ groupe, nom: l.slice(2).split(' | ')[0]!.trim() });
+    }
+    expect(relu).toEqual(REMPLACEMENTS_POWER.map((l) => ({ groupe: l.groupe, nom: l.nom })));
+    expect(new Set(relu.map((r) => r.groupe)).size).toBe(4);
+  });
+
   it('les chiffres du .md : 25 mouvements, 48 cases, 45 planches', () => {
     expect(REMPLACEMENTS_POWER).toHaveLength(25);
     expect(REMPLACEMENTS_POWER.flatMap((l) => l.remplacants)).toHaveLength(48);

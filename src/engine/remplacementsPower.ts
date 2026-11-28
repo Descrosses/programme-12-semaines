@@ -74,6 +74,19 @@ export function remplacantChoisi(exerciceId: string, choix: ChoixRemplacements):
   return remplacantsDe(exerciceId).find((r) => idRemplacant(r) === id) ?? null;
 }
 
+/**
+ * Les trois réponses du questionnaire de fin de cycle (§1) : « j'aime »,
+ * « neutre », « je n'aime pas ». Seul un remplaçant choisi change une séance.
+ */
+export type AvisExercice = 'aime' | 'neutre' | 'naimepas';
+
+/** Les trois réponses, dans l'ordre du .md, avec le libellé du bouton. */
+export const AVIS: readonly { id: AvisExercice; libelle: string }[] = [
+  { id: 'aime', libelle: 'J’aime' },
+  { id: 'neutre', libelle: 'Neutre' },
+  { id: 'naimepas', libelle: 'Je n’aime pas' },
+];
+
 /** Les seuls choix encore valables, tels quels ; tout le reste est écarté. */
 export function choixValides(choix: ChoixRemplacements): ChoixRemplacements {
   const garde: Record<string, string> = {};

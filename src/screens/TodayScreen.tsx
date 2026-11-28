@@ -151,7 +151,6 @@ export function TodayScreen({
   useEffect(() => {
     void (async () => {
       const settingsRow = await getSettingsRow();
-      const settings = toEngineSettings(settingsRow);
       const todayIso = new Date().toISOString().slice(0, 10);
       /*
         Le calendrier et la séance viennent du PROGRAMME du cycle. Sans ça,
@@ -160,6 +159,8 @@ export function TodayScreen({
         étaient ceux de POWER 12.
       */
       const cycle = await cycleActif();
+      // Avec le cycle : ses remplacements de fin de cycle viennent de sa ligne.
+      const settings = toEngineSettings(settingsRow, cycle);
       const module = modulePourCycle(cycle?.programmeId ?? null);
       const today = locateToday(settings.startDate, todayIso, module);
 
@@ -375,6 +376,22 @@ export function TodayScreen({
           </p>
         )}
       </ScreenHeader>
+
+      {/*
+        Fin de cycle POWER : le questionnaire des remplacements
+        (`regles-remplacements.md`). Le même écran est dans les Réglages.
+      */}
+      {today.kind === 'finished' && programme?.id === 'power12' && (
+        <a className={styles.finCycle} href="#/remplacements">
+          <span className={styles.nutriIcon} aria-hidden="true">
+            <Icon name="repeat" size="22px" />
+          </span>
+          <span className={styles.nutriText}>
+            <b>Mes exercices du prochain cycle</b>
+            <span>J’aime, neutre ou je n’aime pas : remplace ceux que tu n’aimes pas.</span>
+          </span>
+        </a>
+      )}
 
       {/*
         La pesée du jour, tout de suite sous l'en-tête : c'est le geste du

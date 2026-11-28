@@ -941,7 +941,23 @@ matériel et la durée avant d'écrire la moindre séance.
   sans kilos. Ajustement « Remplace X — Ton choix de fin de cycle. » Sans
   choix, les 12 semaines sont identiques (testé, empreinte inchangée).
   `engine/remplacementsSeance.test.ts`, `db/remplacementsPower.test.ts`.
-  Reste : lot 3 (questionnaire de fin de cycle + Réglages).
+  **Lot 3 — FAIT** (« go lot 3 ») : écran « Mes exercices »
+  (`screens/RemplacementsScreen.tsx`, route `#/remplacements`), ouvert par
+  une carte d'Aujourd'hui en FIN de cycle et par une carte des Réglages,
+  sous POWER seulement. Les 25 exercices sous les 4 titres `###` du §3
+  (champ `groupe`, relu par le test) ; trois réponses (`AVIS`), rangées dans
+  `avisExercicesPower` (réglage non indexé : elles ne décident de rien) ;
+  « Je n'aime pas » montre les remplaçants du .md avec leur planche ;
+  toucher le retenu le retire ; « J'aime » / « Neutre » le retirent aussi
+  (`donnerAvis`). **Le choix vaut pour le PROCHAIN cycle, au pied de la
+  lettre** (§1, écrit au .md) : les réglages gardent le choix, le moteur ne
+  le lit QUE sur la ligne du cycle (`CycleRow.remplacementsPower`), copiée
+  à `demarrerCycle` / `cyclePourEcriture` (POWER) et tant que le cycle actif
+  est VIERGE (`cycleEstVierge`). Corrige le lot 2, qui lisait les réglages :
+  un choix fait en fin de cycle aurait réécrit les séances DÉJÀ faites.
+  `toEngineSettings(row, cycle)` — sans cycle, aucun remplacement (les
+  écrans Progrès n'en passent pas : ils ne lisent que les lifts du §9).
+  `screens/remplacementsScreen.test.tsx`, `db/remplacementsPower.test.ts`.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y

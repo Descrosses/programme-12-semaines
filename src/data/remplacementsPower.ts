@@ -31,6 +31,8 @@ export interface Remplacant {
 export interface LigneRemplacable {
   /** Identifiant de l'exercice du programme (`EXERCISES`). */
   original: string;
+  /** Le titre `###` du tableau qui la porte (§3), mot pour mot. */
+  groupe: string;
   /** La colonne « Mouvement du programme », mot pour mot. */
   nom: string;
   /** La colonne « Fonction » (tableau du tronc et des portés seulement). */
@@ -48,30 +50,35 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   // Bas du corps
   {
     original: 'bulgarian-split-squat',
+    groupe: 'Bas du corps',
     nom: 'Bulgarian Split Squat',
     jour: 'Lundi',
     remplacants: [r('Landmine single leg squat'), r('Fentes arrière haltères')],
   },
   {
     original: 'rdl',
+    groupe: 'Bas du corps',
     nom: 'Romanian Deadlift',
     jour: 'Lundi',
     remplacants: [r('RDL haltères'), r('Good morning barre')],
   },
   {
     original: 'hip-thrust',
+    groupe: 'Bas du corps',
     nom: 'Hip Thrust',
     jour: 'Samedi',
     remplacants: [r('Glute bridge barre au sol'), r('Pull-through à la poulie basse')],
   },
   {
     original: 'nordic-curl',
+    groupe: 'Bas du corps',
     nom: 'Nordic Curl',
     jour: 'Samedi',
     remplacants: [r('Leg curl allongé, tempo 4-0-1-0', 'Leg curl allongé'), r('Glute-ham raise')],
   },
   {
     original: 'single-leg-rdl',
+    groupe: 'Bas du corps',
     nom: 'Single-Leg RDL haltère',
     jour: 'Samedi',
     remplacants: [r('RDL en appui décalé haltères'), r('Single-leg RDL au landmine')],
@@ -79,18 +86,21 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   // Haut du corps — poussée
   {
     original: 'landmine-press-kneeling',
+    groupe: 'Haut du corps — poussée',
     nom: 'Landmine Press half-kneeling',
     jour: 'Mercredi',
     remplacants: [r('Landmine press assis'), r('Développé haltère unilatéral à genou')],
   },
   {
     original: 'landmine-press-standing',
+    groupe: 'Haut du corps — poussée',
     nom: 'Landmine Press debout',
     jour: 'Dimanche',
     remplacants: [r('Landmine press assis'), r('Développé militaire haltère unilatéral debout')],
   },
   {
     original: 'incline-db-press',
+    groupe: 'Haut du corps — poussée',
     nom: 'Incline Dumbbell Press',
     jour: 'Dimanche',
     remplacants: [r('Développé incliné barre'), r('Développé incliné Smith')],
@@ -98,18 +108,21 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   // Haut du corps — tirage et épaules
   {
     original: 'chest-supported-row',
+    groupe: 'Haut du corps — tirage et épaules',
     nom: 'Chest-supported Dumbbell Row',
     jour: 'Mercredi',
     remplacants: [r('Rowing buste penché'), r('Rowing machine appui poitrine')],
   },
   {
     original: 'face-pull',
+    groupe: 'Haut du corps — tirage et épaules',
     nom: 'Face Pull',
     jour: 'Mercredi',
     remplacants: [r('Oiseau penché haltères'), r('Y-raise allongé sur banc incliné')],
   },
   {
     original: 'cable-external-rotation',
+    groupe: 'Haut du corps — tirage et épaules',
     nom: 'Rotation externe câble',
     jour: 'Mercredi',
     remplacants: [
@@ -119,6 +132,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'explosive-cable-row',
+    groupe: 'Haut du corps — tirage et épaules',
     nom: 'Explosive Cable Row',
     jour: 'Vendredi',
     remplacants: [
@@ -128,12 +142,14 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'neutral-grip-pullup',
+    groupe: 'Haut du corps — tirage et épaules',
     nom: 'Tractions prise neutre',
     jour: 'Dimanche',
     remplacants: [r('Tirage vertical poulie prise neutre'), r('Tractions supination')],
   },
   {
     original: 'one-arm-cable-row',
+    groupe: 'Haut du corps — tirage et épaules',
     nom: 'One-Arm Cable Row',
     jour: 'Dimanche',
     remplacants: [r('Rowing haltère unilatéral sur banc'), r('Rowing unilatéral au landmine')],
@@ -141,6 +157,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   // Tronc et portés — même fonction que l'original
   {
     original: 'ab-wheel',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Ab Wheel',
     fonction: 'Anti-extension',
     jour: 'Lundi',
@@ -148,6 +165,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'hanging-leg-raise',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Hanging Leg Raise strict',
     fonction: 'Anti-extension',
     jour: 'Dimanche',
@@ -155,6 +173,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'dead-bug-cable',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Dead Bug avec câble',
     fonction: 'Anti-extension',
     jour: 'Vendredi',
@@ -162,6 +181,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'pallof-press',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Pallof Press Step-Out',
     fonction: 'Anti-rotation',
     jour: 'Mercredi',
@@ -169,6 +189,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'cable-chop',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Woodchop (poulie, haut → bas)',
     fonction: 'Rotation',
     jour: 'Dimanche',
@@ -176,6 +197,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'landmine-rotation',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Landmine Rotation',
     fonction: 'Rotation',
     jour: 'Vendredi',
@@ -186,6 +208,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'roman-side-bench',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Roman Side Bench',
     fonction: 'Flexion latérale',
     jour: 'Lundi, samedi',
@@ -196,6 +219,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'copenhagen-plank',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Copenhagen Plank dynamique',
     fonction: 'Flexion latérale',
     jour: 'Vendredi',
@@ -206,6 +230,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'barbell-offset-hold',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Barbell Offset Hold',
     fonction: 'Flexion latérale',
     jour: 'Mercredi',
@@ -213,6 +238,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'suitcase-carry',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Suitcase Carry',
     fonction: 'Flexion latérale',
     jour: 'Samedi',
@@ -223,6 +249,7 @@ export const REMPLACEMENTS_POWER: readonly LigneRemplacable[] = [
   },
   {
     original: 'farmer-carry',
+    groupe: "Tronc et portés — même fonction que l'original",
     nom: 'Farmer Carry',
     fonction: 'Porté symétrique',
     jour: 'Vendredi',

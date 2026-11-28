@@ -496,6 +496,20 @@ export function SettingsScreen({
         </section>
       )}
 
+      {/* ------------------------------ remplacements de fin de cycle -- */}
+      {programme.id === 'power12' && (
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>Mes exercices du prochain cycle</h2>
+          <p className={styles.cardSub}>
+            J’aime, neutre ou je n’aime pas : un exercice que tu n’aimes pas peut être remplacé au
+            prochain cycle POWER, par un mouvement de même fonction.
+          </p>
+          <a className={styles.lienCible} href="#/remplacements">
+            Revoir mes exercices
+          </a>
+        </section>
+      )}
+
       {/* ---------------------------------------------------- alertes ---- */}
       <section className={styles.card}>
         <h2 className={styles.cardTitle}>Fin de repos</h2>

@@ -1,8 +1,9 @@
 # Remplacements d'exercices d'un cycle à l'autre — POWER
 
 **Statut : VALIDÉ par Guillaume le 28 novembre (« brouillon validé »).**
-Rien n'est encore codé. Ce fichier est la source de vérité, comme les autres
-`.md` : le code le transcrira et un test le relira tableau par tableau.
+Codé (lots 1 à 3, 28 novembre). Ce fichier est la source de vérité, comme
+les autres `.md` : le code le transcrit et un test le relit tableau par
+tableau.
 
 ---
 
@@ -18,6 +19,12 @@ mouvement, jusqu'à ce que la personne revienne dessus.
 mêmes répétitions ou durée, même repos, même RPE, même place dans la séance.
 Seul le mouvement change. Il a son propre historique de charges, sans
 conversion (comme les options de matériel de MASS FORCE).
+
+« Le prochain cycle » se lit au pied de la lettre : le choix est figé sur
+un cycle POWER à son démarrage (et tant qu'il n'a encore aucune séance). Un
+cycle commencé ne change plus — sinon ses séances déjà faites
+s'afficheraient avec le remplaçant. Le questionnaire s'ouvre en fin de cycle
+(écran Aujourd'hui) et à tout moment depuis les Réglages.
 
 Le remplacement « pour cette séance seulement » qui existe aujourd'hui ne
 change pas.
