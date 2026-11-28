@@ -48,7 +48,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Romanian Deadlift | Lundi | RDL haltères (planche ✓) | Good morning barre (planche ✓) |
 | Hip Thrust | Samedi | Glute bridge barre au sol (planche ✓) | Pull-through à la poulie basse (planche ✓) |
 | Nordic Curl | Samedi | Leg curl allongé, tempo 4-0-1-0 (planche ✓) | Glute-ham raise (planche ✓) |
-| Single-Leg RDL haltère | Samedi | RDL en appui décalé haltères (planche à faire) | Single-leg RDL au landmine (planche ✓) |
+| Single-Leg RDL haltère | Samedi | RDL en appui décalé haltères (planche ✓) | Single-leg RDL au landmine (planche ✓) |
 
 ### Haut du corps — poussée
 
@@ -95,7 +95,7 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **28 planches faites, 19 à générer.**
+Guillaume). **29 planches faites, 18 à générer.**
 
 Planches reçues et refusées : Pendlay row, deux fois (le buste se relève
 pendant le tirage : il doit rester parallèle au sol, seuls les bras

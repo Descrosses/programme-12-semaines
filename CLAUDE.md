@@ -884,7 +884,9 @@ matériel et la durée avant d'écrire la moindre séance.
   REFUSÉ au 1er essai (bras dans l'axe du câble, buste de profil), accepté
   au 2e (torse face, bras devant le sternum, câble perpendiculaire ; ses
   icônes touchaient le bord des chaussettes : repeintes jusqu'au bord
-  ajusté, pas effacées par zone). 28 faites, 19 à générer.
+  ajusté, pas effacées par zone). RDL en appui décalé haltères au 2e
+  essai : le pied arrière est une BÉQUILLE (orteils à hauteur du talon
+  avant), le 1er montrait un RDL en fente. 29 faites, 18 à générer.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -896,7 +898,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (69 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (70 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de

@@ -377,6 +377,17 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-pallof-isometrique.webp',
     alias: ['Pallof hold', 'Pallof press isométrique'],
   },
+  /*
+   * RDL en appui décalé, 2e essai (28 novembre) : le pied arrière sert de
+   * béquille (orteils à hauteur du talon avant, talon levé), pas un grand
+   * pas en arrière — le 1er essai montrait un RDL en fente. Icônes des
+   * chaussettes et logo du short effacés.
+   */
+  {
+    nom: 'RDL en appui décalé haltères',
+    fichier: 'power12-rdl-appui-decale.webp',
+    alias: ['Kickstand RDL', 'B-stance RDL'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

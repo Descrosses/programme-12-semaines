@@ -93,6 +93,7 @@ const PLANCHES = [
     'power12-pallof-isometrique',
     ['Pallof hold', 'Pallof press isométrique'],
   ],
+  ['RDL en appui décalé haltères', 'power12-rdl-appui-decale', ['Kickstand RDL', 'B-stance RDL']],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {
