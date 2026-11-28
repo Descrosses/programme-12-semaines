@@ -879,7 +879,9 @@ matériel et la durée avant d'écrire la moindre séance.
   rotatif de médecine-ball contre un mur. Icônes des chaussettes effacées
   par zones (le détecteur automatique gommait des yeux et un doigt : ne pas
   l'appliquer à l'aveugle). Brouillon des remplacements : 50 cases, 47
-  planches distinctes, 25 faites, 22 à générer.
+  planches distinctes, 27 faites, 20 à générer. Puis reverse crunch sur
+  banc décliné et relevé de jambes à la chaise romaine ; REFUSÉE : Pallof
+  isométrique (bras dans l'axe du câble, buste de profil).
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -891,7 +893,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (66 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (68 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de

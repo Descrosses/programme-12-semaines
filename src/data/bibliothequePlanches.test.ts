@@ -82,6 +82,12 @@ const PLANCHES = [
     'power12-lancer-rotatif-mur',
     ['Rotational medicine ball throw', 'Lancer rotatif de médecine-ball'],
   ],
+  ['Reverse crunch sur banc décliné', 'power12-reverse-crunch-decline', ['Decline reverse crunch']],
+  [
+    'Relevé de jambes à la chaise romaine',
+    'power12-chaise-romaine',
+    ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

@@ -350,6 +350,23 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-lancer-rotatif-mur.webp',
     alias: ['Rotational medicine ball throw', 'Lancer rotatif de médecine-ball'],
   },
+  /*
+   * Deux planches du 28 novembre (soir). Reverse crunch : le bassin
+   * s'enroule et décolle du banc en 3e vignette ; les rouleaux de pieds de
+   * la 1re vignette manquent ensuite (accepté, le geste est juste).
+   * REFUSÉE le même jour : Pallof isométrique bras tendus (bras dans l'axe
+   * du câble, buste de profil : plus aucune anti-rotation).
+   */
+  {
+    nom: 'Reverse crunch sur banc décliné',
+    fichier: 'power12-reverse-crunch-decline.webp',
+    alias: ['Decline reverse crunch'],
+  },
+  {
+    nom: 'Relevé de jambes à la chaise romaine',
+    fichier: 'power12-chaise-romaine.webp',
+    alias: ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

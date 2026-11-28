@@ -74,7 +74,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Mouvement du programme | Fonction | Jour | Remplaçant 1 | Remplaçant 2 |
 |---|---|---|---|---|
 | Ab Wheel | Anti-extension | Lundi | Rollout barre chargée (planche ✓) | Planche sur swiss ball en cercles (planche ✓) |
-| Hanging Leg Raise strict | Anti-extension | Dimanche | Relevé de jambes à la chaise romaine (planche à faire) | Reverse crunch sur banc décliné (planche à faire) |
+| Hanging Leg Raise strict | Anti-extension | Dimanche | Relevé de jambes à la chaise romaine (planche ✓) | Reverse crunch sur banc décliné (planche ✓) |
 | Dead Bug avec câble | Anti-extension | Vendredi | Dead bug haltère tenu bras tendus (planche ✓) | Hollow hold (planche ✓) |
 | Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche à faire) |
 | Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
@@ -95,14 +95,16 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **25 planches faites, 22 à générer.**
+Guillaume). **27 planches faites, 20 à générer.**
 
 Planches reçues et refusées : Pendlay row, deux fois (le buste se relève
 pendant le tirage : il doit rester parallèle au sol, seuls les bras
 bougent), glute-ham raise, deux fois (extension du dos au lieu d'une flexion
 des genoux ; le 3e essai est gardé SANS sa vignette du milieu, qui avait la
 même erreur) et rotation externe allongé sur le côté (sur la 3e vignette, le
-coude quitte le flanc et le bras monte : ce n'est plus une rotation).
+coude quitte le flanc et le bras monte : ce n'est plus une rotation), Pallof
+isométrique bras tendus (les bras partent dans l'axe du câble et le buste
+se tourne de profil : il n'y a plus rien à empêcher de tourner).
 
 Le Pallof press se fait **un genou au sol** (genou intérieur, côté poulie),
 comme sur sa planche — plus « à genou dressé ». La planche sur swiss ball ne
