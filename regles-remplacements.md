@@ -77,11 +77,11 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Hanging Leg Raise strict | Anti-extension | Dimanche | Relevé de jambes à la chaise romaine (planche ✓) | Reverse crunch sur banc décliné (planche ✓) |
 | Dead Bug avec câble | Anti-extension | Vendredi | Dead bug haltère tenu bras tendus (planche ✓) | Hollow hold (planche ✓) |
 | Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche ✓) |
-| Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
+| Woodchop (poulie, haut → bas) | Rotation | Dimanche | Lancer rotatif de médecine-ball contre un mur (planche ✓) | — |
 | Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche ✓) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
 | Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche ✓) | Side plank pieds sur un banc (planche ✓) |
 | Copenhagen Plank dynamique | Flexion latérale | Vendredi | Copenhague plank statique (planche ✓) | Side plank genoux fléchis (planche ✓) |
-| Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold kettlebell, statique (planche ✓) | Barre tenue par une extrémité, comme une valise (planche à faire) |
+| Barbell Offset Hold | Flexion latérale | Mercredi | Suitcase hold kettlebell, statique (planche ✓) | — |
 | Suitcase Carry | Flexion latérale | Samedi | Marche kettlebell en rack, d'un seul côté (planche ✓) | Marche kettlebell bras tendu au-dessus de la tête, d'un seul côté (planche ✓) |
 | Farmer Carry | Porté symétrique | Vendredi | Marche à la trap bar (planche ✓) | Marche avec deux kettlebells (planche ✓) |
 
@@ -89,13 +89,17 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 dans le programme lui-même (décision de Guillaume, 27 novembre). Dans le
 cycle 1, il reste un remplaçant au choix.
 
-**En chiffres** (au 28 novembre) : 25 mouvements remplaçables, 50 cases
-de remplaçant, mais **47 planches distinctes** : trois remplaçants servent
+**En chiffres** (au 28 novembre) : 25 mouvements remplaçables, 48 cases
+de remplaçant, mais **45 planches distinctes** : trois remplaçants servent
 deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **45 planches faites, 2 à générer.** Le suitcase hold a été livré avec
+Guillaume). **45 planches faites, toutes.** Le Woodchop et le Barbell Offset
+Hold n'ont qu'UN remplaçant : la landmine en rotation descendante et la barre
+tenue par une extrémité comme une valise sont RETIRÉES (décision de Guillaume,
+28 novembre : le vrai mouvement n'a pas pu être retrouvé, donc pas de
+planche juste). Le suitcase hold a été livré avec
 une kettlebell : l'entrée dit désormais « kettlebell » (même fonction). Le développé incliné haltères prise
 neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
 28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing
@@ -127,8 +131,9 @@ peut pas montrer les cercles : c'est la consigne qui les dira.
    ou moins » du RDL vaudrait pour le Good morning.
 3. **Les alternatives déjà écrites dans l'appli** (« si pas de machine… »)
    ont été reprises quand elles existaient : rollout barre, leg curl tempo
-   4-0-1-0, landmine en rotation descendante, câble horizontal, side plank
-   avec montée du bassin, barre tenue comme une valise.
+   4-0-1-0, câble horizontal, side plank avec montée du bassin (la landmine
+   en rotation descendante et la barre tenue comme une valise ont été
+   retirées le 28 novembre).
 4. **Les planches.** Sans planche, la proposition apparaît quand même, avec
    « Ajouter la fiche technique » à la place de l'image. Autre choix
    possible : ne proposer un remplaçant qu'une fois sa planche faite.

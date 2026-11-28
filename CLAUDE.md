@@ -909,8 +909,10 @@ matériel et la durée avant d'écrire la moindre séance.
   avec une KETTLEBELL : entrée renommée). REFUSÉES : marches kettlebell en
   rack et au-dessus de la tête livrées avec DEUX kettlebells (le brouillon
   veut UN côté) ; acceptées au 2e essai, une seule kettlebell. 45
-  faites, 2 à générer (landmine en rotation descendante, barre tenue par
-  une extrémité comme une valise).
+  planches faites, TOUTES : la landmine en rotation descendante et la barre
+  tenue par une extrémité comme une valise sont RETIRÉES du brouillon
+  (Guillaume : vrai mouvement introuvable, donc pas de planche juste) ; le
+  Woodchop et le Barbell Offset Hold n'ont qu'un remplaçant.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
