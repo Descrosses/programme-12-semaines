@@ -500,6 +500,21 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-suitcase-hold-kettlebell.webp',
     alias: ['Kettlebell suitcase hold', 'Suitcase hold statique'],
   },
+  /*
+   * Marches kettlebell d'UN seul côté (28 novembre, 2e essai) : une seule
+   * kettlebell, en rack puis bras tendu au-dessus de la tête — c'est le
+   * côté chargé qui fait la flexion latérale. Le 1er essai en portait deux.
+   */
+  {
+    nom: "Marche kettlebell en rack, d'un seul côté",
+    fichier: 'power12-marche-kettlebell-rack.webp',
+    alias: ['Single arm kettlebell rack carry', 'Rack carry unilatéral'],
+  },
+  {
+    nom: "Marche kettlebell bras tendu au-dessus de la tête, d'un seul côté",
+    fichier: 'power12-marche-kettlebell-au-dessus-tete.webp',
+    alias: ['Single arm overhead kettlebell carry', 'Waiter carry'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

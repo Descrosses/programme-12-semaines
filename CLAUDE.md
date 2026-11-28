@@ -908,7 +908,11 @@ matériel et la durée avant d'écrire la moindre séance.
   descente du bassin, pieds sur un banc, genoux fléchis, suitcase hold (livré
   avec une KETTLEBELL : entrée renommée). REFUSÉES : marches kettlebell en
   rack et au-dessus de la tête livrées avec DEUX kettlebells (le brouillon
-  veut UN côté). 43 faites, 4 à générer.
+  veut UN côté) ; acceptées au 2e essai, une seule kettlebell. 45
+  planches faites, TOUTES : la landmine en rotation descendante et la barre
+  tenue par une extrémité comme une valise sont RETIRÉES du brouillon
+  (Guillaume : vrai mouvement introuvable, donc pas de planche juste) ; le
+  Woodchop et le Barbell Offset Hold n'ont qu'un remplaçant.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -920,7 +924,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (83 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (85 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de
