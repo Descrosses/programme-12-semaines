@@ -3,6 +3,7 @@
  * et transformer les lignes en structures que l'engine sait consommer.
  */
 
+import { choixValides } from '../engine/remplacementsPower';
 import {
   estMesureDuCombine,
   meilleurResultat,
@@ -450,7 +451,30 @@ export function toEngineSettings(row: SettingsRow): Settings {
         .filter(([, d]) => d.accepte)
         .map(([id, d]) => [id, d.reps]),
     ),
+    ...(row.remplacementsPower === undefined
+      ? {}
+      : { remplacements: choixValides(row.remplacementsPower) }),
   };
+}
+
+/**
+ * Retient (ou retire, avec `null`) le remplaçant de fin de cycle d'un
+ * exercice POWER. Un choix hors de la liste du .md est refusé.
+ */
+export async function choisirRemplacement(
+  exerciceId: string,
+  remplacantId: string | null,
+): Promise<void> {
+  const row = await getSettingsRow();
+  const suivants: Record<string, string> = { ...(row.remplacementsPower ?? {}) };
+  if (remplacantId === null) delete suivants[exerciceId];
+  else {
+    if (Object.keys(choixValides({ [exerciceId]: remplacantId })).length === 0) {
+      throw new Error(`Remplaçant inconnu pour ${exerciceId} : ${remplacantId}`);
+    }
+    suivants[exerciceId] = remplacantId;
+  }
+  await saveSettings({ remplacementsPower: suivants });
 }
 
 /** Enregistre la réponse à une proposition d'alignement des reps. */

@@ -384,6 +384,12 @@ export interface SettingsRow {
    * l'utilisateur fait encore mieux). Voir `engine/alignementReps.ts`.
    */
   alignementReps?: Record<string, DecisionAlignement>;
+  /**
+   * Remplacements de fin de cycle POWER : exercice du programme → identifiant
+   * du remplaçant (`regles-remplacements.md`). Non indexé, sans migration :
+   * absent = aucun choix. Part dans l'export avec le reste des réglages.
+   */
+  remplacementsPower?: Record<string, string>;
   oneRM: Record<string, number>;
   /**
    * §12 — « moyenne de 3 matinées, à jeun ». Relevé à la maison sur plusieurs

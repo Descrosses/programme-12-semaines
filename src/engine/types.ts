@@ -46,6 +46,12 @@ export interface Settings {
    * n'est aligné.
    */
   repsAlignees?: Readonly<Record<string, number>>;
+  /**
+   * Remplacements de fin de cycle (POWER) : exercice du programme →
+   * identifiant du remplaçant retenu. Voir `remplacementsPower.ts`.
+   * Optionnel : absent, chaque exercice reste l'original.
+   */
+  remplacements?: Readonly<Record<string, string>>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

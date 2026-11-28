@@ -926,8 +926,22 @@ matériel et la durée avant d'écrire la moindre séance.
   rowing explosif garde son nom (même planche que sur banc, pas la même
   charge). Moteur pur `engine/remplacementsPower.ts` (`remplacantsDe`,
   `remplacantChoisi`, `choixValides` : un choix hors liste est ignoré,
-  jamais deviné). Rien n'est appliqué en séance : lot 2 (réglage + séance),
-  lot 3 (questionnaire de fin de cycle + Réglages).
+  jamais deviné). **Lot 2 — FAIT** (« go lot 2 ») : réglage
+  `remplacementsPower` (non indexé, sans migration, part dans l'export ;
+  `choisirRemplacement` refuse un remplaçant hors liste), passé au moteur
+  par `toEngineSettings` (`settings.remplacements`, choix invalides
+  écartés). `getSession` (POWER) l'applique en DERNIER, APRÈS la montée en
+  charge (le remplaçant de l'Incline DB Press la garde) : même place,
+  séries, travail, repos, RPE, superset ; nom = libellé du .md ; planche de
+  la bibliothèque ; règle de progression écrite reprise. PAS repris :
+  consignes, notes et intention de l'original (un autre geste), sa charge,
+  le §9, l'alignement des reps. Charge = dernière faite sur CE remplaçant,
+  sinon vide (« Première fois : choisis… »). Forme de charge déduite du nom
+  (`FORME_DE_CHARGE`, CHOIX DE L'APPLI : le .md ne l'écrit pas) ; élastique
+  sans kilos. Ajustement « Remplace X — Ton choix de fin de cycle. » Sans
+  choix, les 12 semaines sont identiques (testé, empreinte inchangée).
+  `engine/remplacementsSeance.test.ts`, `db/remplacementsPower.test.ts`.
+  Reste : lot 3 (questionnaire de fin de cycle + Réglages).
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y

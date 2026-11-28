@@ -13,6 +13,7 @@
  */
 
 import { estAlignable, repsAlignees } from './alignementReps';
+import { appliquerRemplacements } from './remplacementsPower';
 import {
   BIG_MOVEMENT_IDS,
   BLOCKS,
@@ -59,7 +60,16 @@ export interface Adjustment {
    * vraiment été soulevé — un FAIT, pas un jugement : il s'applique seul,
    * là où un ajustement §11 se propose et s'accepte.
    */
-  source: 'bloc' | 'deload' | 'orange' | 'rouge' | 'cas7' | 'plafond' | 'reel' | 'alignement';
+  source:
+    | 'bloc'
+    | 'deload'
+    | 'orange'
+    | 'rouge'
+    | 'cas7'
+    | 'plafond'
+    | 'reel'
+    | 'alignement'
+    | 'remplacement';
   what: string;
   why: string;
 }
@@ -424,6 +434,15 @@ export function getSession(
       finalExercises.find((e) => e.def.id === 'incline-db-press');
     if (premierLourd) premierLourd.monteeEnCharge = true;
   }
+
+  /*
+   * 9. Remplacements de fin de cycle (`regles-remplacements.md`) : APRÈS la
+   * montée en charge, pour que le remplaçant de l'Incline Dumbbell Press la
+   * garde (il prend sa place). Sans choix, la liste ne bouge pas.
+   */
+  finalExercises = appliquerRemplacements(finalExercises, ctx.settings.remplacements, (id) =>
+    lastCompleted(referenceOccurrences(ctx.history[id] ?? [], week, day)),
+  );
 
   const warmup = blueprint.warmup ? WARMUPS[blueprint.warmup] : null;
 
