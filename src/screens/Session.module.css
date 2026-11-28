@@ -667,8 +667,13 @@
   grid-column: 1 / -1;
 }
 
+/* Hauteur MINIMALE, pas fixe : « Valider Deadlift conventionnel — série 2 »
+   (contraste S9-11) passe sur deux lignes, et le bouton doit les contenir
+   (iPhone de Guillaume, 28 novembre : le « 2 » sortait du cadre). */
 .validate {
-  height: var(--tap);
+  min-height: var(--tap);
+  padding: 8px 14px;
+  line-height: 1.15;
   border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--ink-on-accent);
