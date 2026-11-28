@@ -880,8 +880,20 @@ matériel et la durée avant d'écrire la moindre séance.
   par zones (le détecteur automatique gommait des yeux et un doigt : ne pas
   l'appliquer à l'aveugle). Brouillon des remplacements : 50 cases, 47
   planches distinctes, 27 faites, 20 à générer. Puis reverse crunch sur
-  banc décliné et relevé de jambes à la chaise romaine ; REFUSÉE : Pallof
-  isométrique (bras dans l'axe du câble, buste de profil).
+  banc décliné et relevé de jambes à la chaise romaine ; Pallof isométrique
+  REFUSÉ au 1er essai (bras dans l'axe du câble, buste de profil), accepté
+  au 2e (torse face, bras devant le sternum, câble perpendiculaire ; ses
+  icônes touchaient le bord des chaussettes : repeintes jusqu'au bord
+  ajusté, pas effacées par zone). RDL en appui décalé haltères au 2e
+  essai : le pied arrière est une BÉQUILLE (orteils à hauteur du talon
+  avant), le 1er montrait un RDL en fente. Puis tirage vertical poulie
+  prise neutre et tractions supination ; le développé incliné haltères prise
+  neutre est REMPLACÉ par le développé incliné Smith (Guillaume). Le « P »
+  de POWER sur les vêtements reste ; les virgules Nike et les autres logos
+  partent. 32 faites, 15 à générer. Le 2e essai du Meadows row est un
+  ROWING UNILATÉRAL AU LANDMINE (face à l'ancrage, barre dans l'axe) :
+  et il REMPLACE le Meadows row dans le brouillon (Guillaume, « remplace
+  Meadows »). 33 faites, 14 à générer.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
@@ -893,7 +905,7 @@ matériel et la durée avant d'écrire la moindre séance.
   `visuels/`). Athlète, matériel et bannière « POWER » intacts ; 10 écussons
   passaient derrière un disque, un visage ou une main, protégés par un
   contour tracé à la main. Vérifié par détection automatique : 0 restant.
-  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (68 au 28 novembre)
+  `data/planchesSansLogo.test.ts` fige l'EMPREINTE des planches relues (73 au 28 novembre)
   (`__fixtures__/planches-power-relues.json`) : toute planche ajoutée ou
   remplacée se REGARDE (logo, marque) avant d'y être inscrite. **Reste,
   non traité** : la virgule Nike sur les chaussettes et les chaussures de

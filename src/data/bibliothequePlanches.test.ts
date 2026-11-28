@@ -88,6 +88,23 @@ const PLANCHES = [
     'power12-chaise-romaine',
     ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
   ],
+  [
+    'Pallof isométrique bras tendus',
+    'power12-pallof-isometrique',
+    ['Pallof hold', 'Pallof press isométrique'],
+  ],
+  ['RDL en appui décalé haltères', 'power12-rdl-appui-decale', ['Kickstand RDL', 'B-stance RDL']],
+  [
+    'Tirage vertical poulie prise neutre',
+    'power12-tirage-vertical-neutre',
+    ['Neutral grip lat pulldown', 'Tirage vertical prise neutre'],
+  ],
+  ['Tractions supination', 'power12-tractions-supination', ['Chin-up', 'Tractions en supination']],
+  [
+    'Rowing unilatéral au landmine',
+    'power12-rowing-unilateral-landmine',
+    ['Single arm landmine row', 'Landmine row unilatéral'],
+  ],
 ] as const;
 
 describe('bibliothèque : planches gardées pour les programmes à venir', () => {

@@ -367,6 +367,54 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-chaise-romaine.webp',
     alias: ["Captain's chair leg raise", 'Relevé de jambes chaise romaine'],
   },
+  /*
+   * Pallof isométrique, 2e essai (28 novembre) : torse face à l'objectif
+   * sur les trois vignettes, bras tendus droit devant le sternum, câble
+   * perpendiculaire. Les vignettes 2 et 3 sont la même tenue : c'est voulu.
+   */
+  {
+    nom: 'Pallof isométrique bras tendus',
+    fichier: 'power12-pallof-isometrique.webp',
+    alias: ['Pallof hold', 'Pallof press isométrique'],
+  },
+  /*
+   * RDL en appui décalé, 2e essai (28 novembre) : le pied arrière sert de
+   * béquille (orteils à hauteur du talon avant, talon levé), pas un grand
+   * pas en arrière — le 1er essai montrait un RDL en fente. Icônes des
+   * chaussettes et logo du short effacés.
+   */
+  {
+    nom: 'RDL en appui décalé haltères',
+    fichier: 'power12-rdl-appui-decale.webp',
+    alias: ['Kickstand RDL', 'B-stance RDL'],
+  },
+  /*
+   * Deux planches du 28 novembre (soir). Virgules des chaussettes et logo
+   * du short effacés ; le « P » de POWER sur le t-shirt et le short reste
+   * (la marque de l'appli). L'athlète n'est pas tout à fait celui des
+   * autres planches, comme pour le landmine single leg squat.
+   */
+  {
+    nom: 'Tirage vertical poulie prise neutre',
+    fichier: 'power12-tirage-vertical-neutre.webp', // poignée en V, assis, cuisses calées
+    alias: ['Neutral grip lat pulldown', 'Tirage vertical prise neutre'],
+  },
+  {
+    nom: 'Tractions supination',
+    fichier: 'power12-tractions-supination.webp',
+    alias: ['Chin-up', 'Tractions en supination'],
+  },
+  /*
+   * Rowing unilatéral au landmine (28 novembre) : demandé comme Meadows row,
+   * livré face à l'ancrage, barre dans l'axe du corps. C'est le rowing
+   * unilatéral au landmine, juste, pas un Meadows row (qui se fait de
+   * côté, la barre perpendiculaire au buste) : rangé sous son vrai nom.
+   */
+  {
+    nom: 'Rowing unilatéral au landmine',
+    fichier: 'power12-rowing-unilateral-landmine.webp',
+    alias: ['Single arm landmine row', 'Landmine row unilatéral'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */

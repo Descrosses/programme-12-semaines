@@ -28,9 +28,9 @@ const empreinte = (f: string) =>
     .digest('hex');
 
 describe('planches POWER : relues, sans marque d’un tiers', () => {
-  it('chaque planche livrée est une planche relue (68 au 28 novembre)', () => {
+  it('chaque planche livrée est une planche relue (73 au 28 novembre)', () => {
     expect(planches).toEqual(Object.keys(relues).sort());
-    expect(planches.length).toBeGreaterThanOrEqual(68);
+    expect(planches.length).toBeGreaterThanOrEqual(73);
   });
 
   it('aucune n’a changé depuis sa relecture', () => {

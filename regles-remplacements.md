@@ -48,7 +48,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Romanian Deadlift | Lundi | RDL haltères (planche ✓) | Good morning barre (planche ✓) |
 | Hip Thrust | Samedi | Glute bridge barre au sol (planche ✓) | Pull-through à la poulie basse (planche ✓) |
 | Nordic Curl | Samedi | Leg curl allongé, tempo 4-0-1-0 (planche ✓) | Glute-ham raise (planche ✓) |
-| Single-Leg RDL haltère | Samedi | RDL en appui décalé haltères (planche à faire) | Single-leg RDL au landmine (planche ✓) |
+| Single-Leg RDL haltère | Samedi | RDL en appui décalé haltères (planche ✓) | Single-leg RDL au landmine (planche ✓) |
 
 ### Haut du corps — poussée
 
@@ -56,7 +56,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 |---|---|---|---|
 | Landmine Press half-kneeling | Mercredi | Landmine press assis (planche ✓) | Développé haltère unilatéral à genou (planche ✓) |
 | Landmine Press debout | Dimanche | Landmine press assis (planche ✓) | Développé militaire haltère unilatéral debout (planche ✓) |
-| Incline Dumbbell Press | Dimanche | Développé incliné barre (planche ✓) | Développé incliné haltères prise neutre (planche à faire) |
+| Incline Dumbbell Press | Dimanche | Développé incliné barre (planche ✓) | Développé incliné Smith (planche ✓) |
 
 ### Haut du corps — tirage et épaules
 
@@ -66,8 +66,8 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Face Pull | Mercredi | Oiseau penché haltères (planche ✓) | Y-raise allongé sur banc incliné (planche ✓) |
 | Rotation externe câble | Mercredi | Rotation externe haltère, allongé sur le côté (planche à faire) | Rotation externe à l'élastique (planche à faire) |
 | Explosive Cable Row | Vendredi | Pendlay row, barre repartant du sol (planche à faire) | Rowing haltère unilatéral explosif (planche ✓) |
-| Tractions prise neutre | Dimanche | Tirage vertical poulie prise neutre (planche à faire) | Tractions supination (planche à faire) |
-| One-Arm Cable Row | Dimanche | Rowing haltère unilatéral sur banc (planche ✓) | Meadows row au landmine (planche à faire) |
+| Tractions prise neutre | Dimanche | Tirage vertical poulie prise neutre (planche ✓) | Tractions supination (planche ✓) |
+| One-Arm Cable Row | Dimanche | Rowing haltère unilatéral sur banc (planche ✓) | Rowing unilatéral au landmine (planche ✓) |
 
 ### Tronc et portés — même fonction que l'original
 
@@ -76,7 +76,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Ab Wheel | Anti-extension | Lundi | Rollout barre chargée (planche ✓) | Planche sur swiss ball en cercles (planche ✓) |
 | Hanging Leg Raise strict | Anti-extension | Dimanche | Relevé de jambes à la chaise romaine (planche ✓) | Reverse crunch sur banc décliné (planche ✓) |
 | Dead Bug avec câble | Anti-extension | Vendredi | Dead bug haltère tenu bras tendus (planche ✓) | Hollow hold (planche ✓) |
-| Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche à faire) |
+| Pallof Press Step-Out | Anti-rotation | Mercredi | Pallof press, un genou au sol (planche ✓) | Pallof isométrique bras tendus (planche ✓) |
 | Woodchop (poulie, haut → bas) | Rotation | Dimanche | Landmine en rotation descendante (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
 | Landmine Rotation | Rotation | Vendredi | Câble en rotation horizontale, debout (planche à faire) | Lancer rotatif de médecine-ball contre un mur (planche ✓) |
 | Roman Side Bench | Flexion latérale | Lundi, samedi | Side plank avec montée-descente du bassin (planche à faire) | Side plank pieds sur un banc (planche à faire) |
@@ -95,16 +95,20 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **27 planches faites, 20 à générer.**
+Guillaume). **33 planches faites, 14 à générer.** Le développé incliné haltères prise
+neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
+28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing
+unilatéral au landmine (décision de Guillaume, 28 novembre) : deux essais
+n'ont pas su montrer la position de côté.
 
 Planches reçues et refusées : Pendlay row, deux fois (le buste se relève
 pendant le tirage : il doit rester parallèle au sol, seuls les bras
 bougent), glute-ham raise, deux fois (extension du dos au lieu d'une flexion
 des genoux ; le 3e essai est gardé SANS sa vignette du milieu, qui avait la
 même erreur) et rotation externe allongé sur le côté (sur la 3e vignette, le
-coude quitte le flanc et le bras monte : ce n'est plus une rotation), Pallof
-isométrique bras tendus (les bras partent dans l'axe du câble et le buste
-se tourne de profil : il n'y a plus rien à empêcher de tourner).
+coude quitte le flanc et le bras monte : ce n'est plus une rotation) et Pallof
+isométrique bras tendus, 1er essai (les bras partaient dans l'axe du câble
+et le buste se tournait de profil ; le 2e essai est juste).
 
 Le Pallof press se fait **un genou au sol** (genou intérieur, côté poulie),
 comme sur sa planche — plus « à genou dressé ». La planche sur swiss ball ne
