@@ -916,7 +916,18 @@ matériel et la durée avant d'écrire la moindre séance.
   **`regles-remplacements.md` VALIDÉ** (Guillaume, 28 novembre, « brouillon
   validé ») : source de vérité du questionnaire de fin de cycle (j'aime /
   neutre / je n'aime pas, remplaçant pour le cycle suivant, hérite de la
-  ligne de l'original). RIEN n'est codé : attendre son « go ».
+  ligne de l'original). **Lot 1 — FAIT** (« go remplacement lot 1 ») :
+  `data/remplacementsPower.ts` (§3 ligne par ligne, §2 en noms + ids), relu
+  case par case par `data/remplacementsPower.test.ts` (aussi : chaque
+  remplaçant a sa planche, chaque mouvement est au programme le jour écrit,
+  25 / 48 / 45). Deux noms par remplaçant : `libelle` (le .md mot pour mot)
+  et `exercice` (le nom ENREGISTRÉ, entrée de la bibliothèque des planches) :
+  son `freeId` est celui du panneau « Remplacer », donc UN historique ; le
+  rowing explosif garde son nom (même planche que sur banc, pas la même
+  charge). Moteur pur `engine/remplacementsPower.ts` (`remplacantsDe`,
+  `remplacantChoisi`, `choixValides` : un choix hors liste est ignoré,
+  jamais deviné). Rien n'est appliqué en séance : lot 2 (réglage + séance),
+  lot 3 (questionnaire de fin de cycle + Réglages).
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y
