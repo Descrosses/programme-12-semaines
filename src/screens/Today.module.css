@@ -156,6 +156,13 @@
   text-align: left;
 }
 
+/* Fin de cycle POWER : même carte que le raccourci nutrition, en lien. */
+.finCycle {
+  composes: nutriCard;
+  color: inherit;
+  text-decoration: none;
+}
+
 .nutriCard:active {
   background: var(--surface-2);
 }

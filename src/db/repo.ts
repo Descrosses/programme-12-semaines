@@ -3,6 +3,7 @@
  * et transformer les lignes en structures que l'engine sait consommer.
  */
 
+import { choixValides, estRemplacable, type AvisExercice } from '../engine/remplacementsPower';
 import {
   estMesureDuCombine,
   meilleurResultat,
@@ -136,6 +137,7 @@ export async function cyclePourEcriture(): Promise<CycleRow> {
       statut: 'en-cours',
       endedAt: '',
       createdAt: aujourdhui,
+      ...remplacementsAFiger(reglages),
     };
     const id = await db.cycles.add(nouveau);
     await db.settings.put({ ...reglages, cycleActifId: id });
@@ -307,6 +309,8 @@ export async function demarrerCycle(input: {
     statut: input.statut ?? 'en-cours',
     endedAt: '',
     createdAt: aujourdhui,
+    // Les remplacements de fin de cycle : figés sur le cycle POWER qui démarre.
+    ...(input.programmeId === 'power12' ? remplacementsAFiger(await getSettingsRow()) : {}),
   };
   const id = await db.cycles.add(nouveau);
   const cycle = { ...nouveau, id };
@@ -439,7 +443,13 @@ export async function realignScheduleDates(startDate: string): Promise<number> {
   return recalees;
 }
 
-export function toEngineSettings(row: SettingsRow): Settings {
+/**
+ * Les réglages tels que le moteur les lit. `cycle` : celui dont on calcule
+ * les séances — les remplacements de fin de cycle viennent de SA ligne,
+ * jamais des réglages (voir `CycleRow.remplacementsPower`). Sans cycle, aucun
+ * remplacement.
+ */
+export function toEngineSettings(row: SettingsRow, cycle?: CycleRow | null): Settings {
   return {
     startDate: row.startDate,
     broadJumpBaselineCm: row.broadJumpBaselineCm,
@@ -450,7 +460,72 @@ export function toEngineSettings(row: SettingsRow): Settings {
         .filter(([, d]) => d.accepte)
         .map(([id, d]) => [id, d.reps]),
     ),
+    ...(cycle?.remplacementsPower === undefined
+      ? {}
+      : { remplacements: choixValides(cycle.remplacementsPower) }),
   };
+}
+
+/** Les remplacements des réglages, prêts à figer sur un cycle POWER (rien s'il n'y en a pas). */
+function remplacementsAFiger(row: SettingsRow): Pick<CycleRow, 'remplacementsPower'> {
+  const valides = choixValides(row.remplacementsPower ?? {});
+  return Object.keys(valides).length === 0 ? {} : { remplacementsPower: { ...valides } };
+}
+
+/**
+ * Recopie les choix sur le cycle actif s'il est POWER et VIERGE : un cycle
+ * démarré mais pas commencé reprend ce qu'on vient de répondre. Un cycle
+ * commencé n'est jamais touché (le choix vaut pour le suivant).
+ */
+async function propagerAuCycleNonCommence(row: SettingsRow): Promise<void> {
+  const cycle = await cycleActif();
+  if (cycle?.id === undefined || cycle.programmeId !== 'power12') return;
+  if (!(await cycleEstVierge(cycle.id))) return;
+  const figes = remplacementsAFiger(row).remplacementsPower;
+  await db.cycles.update(cycle.id, { remplacementsPower: figes });
+}
+
+/**
+ * La réponse du questionnaire de fin de cycle pour un exercice remplaçable.
+ * « J'aime » et « Neutre » retirent le remplaçant éventuel : on garde
+ * l'original. « Je n'aime pas » seul ne remplace rien tant qu'aucun
+ * remplaçant n'est choisi (`choisirRemplacement`).
+ */
+export async function donnerAvis(exerciceId: string, avis: AvisExercice): Promise<void> {
+  if (!estRemplacable(exerciceId)) throw new Error(`Exercice non remplaçable : ${exerciceId}`);
+  const row = await getSettingsRow();
+  const remplacements: Record<string, string> = { ...(row.remplacementsPower ?? {}) };
+  if (avis !== 'naimepas') delete remplacements[exerciceId];
+  const patch = {
+    avisExercicesPower: { ...(row.avisExercicesPower ?? {}), [exerciceId]: avis },
+    remplacementsPower: remplacements,
+  };
+  await saveSettings(patch);
+  await propagerAuCycleNonCommence({ ...row, ...patch });
+}
+
+/**
+ * Retient (ou retire, avec `null`) le remplaçant de fin de cycle d'un
+ * exercice POWER. Un choix hors de la liste du .md est refusé.
+ */
+export async function choisirRemplacement(
+  exerciceId: string,
+  remplacantId: string | null,
+): Promise<void> {
+  const row = await getSettingsRow();
+  const suivants: Record<string, string> = { ...(row.remplacementsPower ?? {}) };
+  const avis = { ...(row.avisExercicesPower ?? {}) };
+  if (remplacantId === null) delete suivants[exerciceId];
+  else {
+    if (Object.keys(choixValides({ [exerciceId]: remplacantId })).length === 0) {
+      throw new Error(`Remplaçant inconnu pour ${exerciceId} : ${remplacantId}`);
+    }
+    suivants[exerciceId] = remplacantId;
+    avis[exerciceId] = 'naimepas';
+  }
+  const patch = { remplacementsPower: suivants, avisExercicesPower: avis };
+  await saveSettings(patch);
+  await propagerAuCycleNonCommence({ ...row, ...patch });
 }
 
 /** Enregistre la réponse à une proposition d'alignement des reps. */

@@ -6,6 +6,7 @@ import { AccueilScreen } from './screens/AccueilScreen';
 import { CatalogueScreen } from './screens/CatalogueScreen';
 import { EcransFemmes } from './screens/femmes/EcransFemmes';
 import { AdminScreen } from './screens/AdminScreen';
+import { RemplacementsScreen } from './screens/RemplacementsScreen';
 import { QuestionnaireBilanScreen } from './screens/QuestionnaireBilanScreen';
 import { QuestionnairePlanScreen } from './screens/QuestionnairePlanScreen';
 import { EvaluationScreen } from './screens/EvaluationScreen';
@@ -555,6 +556,18 @@ function renderScreen(
 
     case 'bilan':
       return <QuestionnaireBilanScreen onRetour={() => navigate({ name: 'catalogue' })} />;
+
+    case 'remplacements':
+      // Ouvert depuis Aujourd'hui (fin de cycle) ou les Réglages : on y revient.
+      return (
+        <RemplacementsScreen
+          onRetour={() => {
+            refresh();
+            if (window.history.length > 1) window.history.back();
+            else navigate({ name: 'today' });
+          }}
+        />
+      );
 
     case 'parcours':
       return (

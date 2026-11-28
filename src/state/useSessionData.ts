@@ -106,7 +106,6 @@ export function useSessionData(week: WeekIndex, day: DayIndex): SessionData {
 
   const reload = useCallback(async () => {
     const settingsRow = await getSettingsRow();
-    const settings = toEngineSettings(settingsRow);
 
     const [sets, readinessRows, readinessRow, customRows, cycle, sessions] = await Promise.all([
       allSets(),
@@ -116,6 +115,8 @@ export function useSessionData(week: WeekIndex, day: DayIndex): SessionData {
       cycleActif(),
       allSessions(),
     ]);
+    // Avec le cycle : ses remplacements de fin de cycle viennent de sa ligne.
+    const settings = toEngineSettings(settingsRow, cycle);
 
     /*
      * La séance ne vient plus « du moteur » mais DU PROGRAMME du cycle en

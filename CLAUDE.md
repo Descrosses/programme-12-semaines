@@ -913,6 +913,54 @@ matériel et la durée avant d'écrire la moindre séance.
   tenue par une extrémité comme une valise sont RETIRÉES du brouillon
   (Guillaume : vrai mouvement introuvable, donc pas de planche juste) ; le
   Woodchop et le Barbell Offset Hold n'ont qu'un remplaçant.
+  **`regles-remplacements.md` VALIDÉ** (Guillaume, 28 novembre, « brouillon
+  validé ») : source de vérité du questionnaire de fin de cycle (j'aime /
+  neutre / je n'aime pas, remplaçant pour le cycle suivant, hérite de la
+  ligne de l'original). **Lot 1 — FAIT** (« go remplacement lot 1 ») :
+  `data/remplacementsPower.ts` (§3 ligne par ligne, §2 en noms + ids), relu
+  case par case par `data/remplacementsPower.test.ts` (aussi : chaque
+  remplaçant a sa planche, chaque mouvement est au programme le jour écrit,
+  25 / 48 / 45). Deux noms par remplaçant : `libelle` (le .md mot pour mot)
+  et `exercice` (le nom ENREGISTRÉ, entrée de la bibliothèque des planches) :
+  son `freeId` est celui du panneau « Remplacer », donc UN historique ; le
+  rowing explosif garde son nom (même planche que sur banc, pas la même
+  charge). Moteur pur `engine/remplacementsPower.ts` (`remplacantsDe`,
+  `remplacantChoisi`, `choixValides` : un choix hors liste est ignoré,
+  jamais deviné). **Lot 2 — FAIT** (« go lot 2 ») : réglage
+  `remplacementsPower` (non indexé, sans migration, part dans l'export ;
+  `choisirRemplacement` refuse un remplaçant hors liste), passé au moteur
+  par `toEngineSettings` (`settings.remplacements`, choix invalides
+  écartés). `getSession` (POWER) l'applique en DERNIER, APRÈS la montée en
+  charge (le remplaçant de l'Incline DB Press la garde) : même place,
+  séries, travail, repos, RPE, superset ; nom = libellé du .md ; planche de
+  la bibliothèque ; règle de progression écrite reprise. PAS repris :
+  consignes, notes et intention de l'original (un autre geste), sa charge,
+  le §9, l'alignement des reps. Charge = dernière faite sur CE remplaçant,
+  sinon vide (« Première fois : choisis… »). Forme de charge déduite du nom
+  (`FORME_DE_CHARGE`, CHOIX DE L'APPLI : le .md ne l'écrit pas) ; élastique
+  sans kilos. Ajustement « Remplace X — Ton choix de fin de cycle. » Sans
+  choix, les 12 semaines sont identiques (testé, empreinte inchangée).
+  `engine/remplacementsSeance.test.ts`, `db/remplacementsPower.test.ts`.
+  **Lot 3 — FAIT** (« go lot 3 ») : écran « Mes exercices »
+  (`screens/RemplacementsScreen.tsx`, route `#/remplacements`), ouvert par
+  une carte d'Aujourd'hui en FIN de cycle et par une carte des Réglages,
+  sous POWER seulement. Les 25 exercices sous les 4 titres `###` du §3
+  (champ `groupe`, relu par le test), chacun avec SA planche en tête de
+  carte (Guillaume : « que ça soit parlant tout de suite » ; la Landmine
+  Rotation n'en a pas : « Pas encore de planche pour ce mouvement. ») ;
+  trois réponses (`AVIS`), rangées dans
+  `avisExercicesPower` (réglage non indexé : elles ne décident de rien) ;
+  « Je n'aime pas » montre les remplaçants du .md avec leur planche ;
+  toucher le retenu le retire ; « J'aime » / « Neutre » le retirent aussi
+  (`donnerAvis`). **Le choix vaut pour le PROCHAIN cycle, au pied de la
+  lettre** (§1, écrit au .md) : les réglages gardent le choix, le moteur ne
+  le lit QUE sur la ligne du cycle (`CycleRow.remplacementsPower`), copiée
+  à `demarrerCycle` / `cyclePourEcriture` (POWER) et tant que le cycle actif
+  est VIERGE (`cycleEstVierge`). Corrige le lot 2, qui lisait les réglages :
+  un choix fait en fin de cycle aurait réécrit les séances DÉJÀ faites.
+  `toEngineSettings(row, cycle)` — sans cycle, aucun remplacement (les
+  écrans Progrès n'en passent pas : ils ne lisent que les lifts du §9).
+  `screens/remplacementsScreen.test.tsx`, `db/remplacementsPower.test.ts`.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).
 - **Planches POWER : plus de logo NFL** (Guillaume, 26 novembre : « il y

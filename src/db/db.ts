@@ -384,6 +384,24 @@ export interface SettingsRow {
    * l'utilisateur fait encore mieux). Voir `engine/alignementReps.ts`.
    */
   alignementReps?: Record<string, DecisionAlignement>;
+  /**
+   * Remplacements de fin de cycle POWER : exercice du programme → identifiant
+   * du remplaçant (`regles-remplacements.md`). Non indexé, sans migration :
+   * absent = aucun choix. Part dans l'export avec le reste des réglages.
+   *
+   * C'est le choix POUR LE PROCHAIN CYCLE : le moteur ne le lit jamais ici,
+   * mais sur la ligne du cycle (`CycleRow.remplacementsPower`), qui le copie
+   * à son démarrage. Sinon les séances déjà faites d'un cycle terminé
+   * s'afficheraient avec le remplaçant.
+   */
+  remplacementsPower?: Record<string, string>;
+  /**
+   * Les réponses du questionnaire de fin de cycle POWER (lot 3), par exercice
+   * remplaçable : « j'aime », « neutre », « je n'aime pas ». Elles ne
+   * décident de rien (seul `remplacementsPower` change une séance) : elles
+   * gardent la réponse à l'écran. Non indexé, sans migration.
+   */
+  avisExercicesPower?: Record<string, 'aime' | 'neutre' | 'naimepas'>;
   oneRM: Record<string, number>;
   /**
    * §12 — « moyenne de 3 matinées, à jeun ». Relevé à la maison sur plusieurs
@@ -572,6 +590,14 @@ export interface CycleRow {
    * départ. Sur la ligne du cycle : un cycle suivant peut faire d'autres choix.
    */
   massForce?: { choix: Record<string, string> };
+  /**
+   * POWER : les remplacements de fin de cycle valables pour CE cycle
+   * (exercice → remplaçant), copiés des réglages à son démarrage, puis tant
+   * qu'il n'a aucune trace (`cycleEstVierge`). Ensuite figés : un choix fait
+   * en cours ou en fin de cycle vaut pour le suivant (§1 de
+   * `regles-remplacements.md`). Absent = aucun remplacement.
+   */
+  remplacementsPower?: Record<string, string>;
 }
 
 /**

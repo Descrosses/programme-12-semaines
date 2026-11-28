@@ -91,12 +91,14 @@ export function WeekScreen({
     if (programme === null) return;
     void (async () => {
       const settingsRow = await getSettingsRow();
-      const settings = toEngineSettings(settingsRow);
-      const [sets, readinessRows, rows] = await Promise.all([
+      const [sets, readinessRows, rows, cycle] = await Promise.all([
         allSets(),
         allReadiness(),
         allSessions(),
+        cycleActif(),
       ]);
+      // Avec le cycle : ses remplacements de fin de cycle viennent de sa ligne.
+      const settings = toEngineSettings(settingsRow, cycle);
       const history = buildHistoryIndex(sets);
       const trend = explosiveTrend(toReadinessRecords(readinessRows));
       const todayIso = new Date().toISOString().slice(0, 10);
