@@ -24,7 +24,7 @@ describe('une entrée par planche, et rien de plus', () => {
    * pas encore et ne s'invente pas. La section reste absente sous la planche
    * jusqu'à ce que Guillaume valide une ligne.
    */
-  const EN_ATTENTE_DE_TEXTE = ['barbell-offset-hold'];
+  const EN_ATTENTE_DE_TEXTE = ['barbell-offset-hold', 'landmine-rotation'];
 
   it('les 38 planches du tableau ont leur texte, les autres attendent le leur', () => {
     const avecTexte = Object.keys(FICHES_POWER12).filter((id) => !EN_ATTENTE_DE_TEXTE.includes(id));
