@@ -67,7 +67,7 @@ faire » : il faudra en générer une, vérifiée comme les autres.
 | Rotation externe câble | Mercredi | Rotation externe haltère, allongé sur le côté (planche à faire) | Rotation externe à l'élastique (planche à faire) |
 | Explosive Cable Row | Vendredi | Pendlay row, barre repartant du sol (planche à faire) | Rowing haltère unilatéral explosif (planche ✓) |
 | Tractions prise neutre | Dimanche | Tirage vertical poulie prise neutre (planche ✓) | Tractions supination (planche ✓) |
-| One-Arm Cable Row | Dimanche | Rowing haltère unilatéral sur banc (planche ✓) | Meadows row au landmine (planche à faire) |
+| One-Arm Cable Row | Dimanche | Rowing haltère unilatéral sur banc (planche ✓) | Rowing unilatéral au landmine (planche ✓) |
 
 ### Tronc et portés — même fonction que l'original
 
@@ -95,9 +95,11 @@ deux fois — le Landmine press assis (pour les deux Landmine Press), le
 lancer rotatif de médecine-ball (Woodchop et Landmine Rotation), et le
 rowing haltère unilatéral, dont la version sur banc et la version explosive
 partagent la même planche avec des consignes différentes (décision de
-Guillaume). **32 planches faites, 15 à générer.** Le développé incliné haltères prise
+Guillaume). **33 planches faites, 14 à générer.** Le développé incliné haltères prise
 neutre a été remplacé par le développé incliné Smith (décision de Guillaume,
-28 novembre), dont la planche existait déjà.
+28 novembre), dont la planche existait déjà. Le Meadows row est remplacé par le rowing
+unilatéral au landmine (décision de Guillaume, 28 novembre) : deux essais
+n'ont pas su montrer la position de côté.
 
 Planches reçues et refusées : Pendlay row, deux fois (le buste se relève
 pendant le tirage : il doit rester parallèle au sol, seuls les bras
