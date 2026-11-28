@@ -961,6 +961,17 @@ matériel et la durée avant d'écrire la moindre séance.
   un choix fait en fin de cycle aurait réécrit les séances DÉJÀ faites.
   `toEngineSettings(row, cycle)` — sans cycle, aucun remplacement (les
   écrans Progrès n'en passent pas : ils ne lisent que les lifts du §9).
+  **Édito + encadré rouge** (Guillaume, 28 novembre, texte validé, « go
+  édito et encadré rouge ») : l'édito (`EDITO`, mot pour mot) ouvre l'écran ;
+  son TITRE « Ton cycle est bouclé. Prenons 5 minutes. » n'apparaît qu'en fin
+  de cycle (`#/remplacements/fin`, carte d'Aujourd'hui) — depuis les
+  Réglages le cycle n'est pas forcément bouclé. Un remplaçant choisi affiche
+  un encadré ROUGE `--accent`, texte BLANC (5,3:1) : « Au prochain cycle : X,
+  à la place du Y. » (`encadreProchainCycle`, article par exercice :
+  `ARTICLE_DE`). **Décision POWER 2** : codé MAINTENANT, l'appli s'adaptera ;
+  quand POWER CYCLE 2 sera écrit, ce qu'il prévoit à chaque place (Pendlay
+  row à la place de l'Explosive Cable Row…) se lira dans
+  `encadreProchainCycle` — rien n'est codé avant qu'il existe.
   `screens/remplacementsScreen.test.tsx`, `db/remplacementsPower.test.ts`.
   Toute nouvelle planche s'inscrit aussi dans `planches-power-relues.json`
   (après l'avoir regardée).

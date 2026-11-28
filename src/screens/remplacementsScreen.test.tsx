@@ -19,14 +19,20 @@ import { describe, expect, it } from 'vitest';
 import { EXERCISES } from '../data/exercises';
 import { JAMAIS_REMPLACABLES, REMPLACEMENTS_POWER } from '../data/remplacementsPower';
 import { ficheLibrePower } from '../engine/customExercise';
-import { idRemplacant, remplacantsDe } from '../engine/remplacementsPower';
+import { encadreProchainCycle, idRemplacant, remplacantsDe } from '../engine/remplacementsPower';
 import { parseRoute, routeToHash } from '../state/useRoute';
-import { VueRemplacements, type EtatRemplacements } from './RemplacementsScreen';
+import { EDITO, VueRemplacements, type EtatRemplacements } from './RemplacementsScreen';
 
 const rien = () => {};
-const rendre = (etat: EtatRemplacements) =>
+const rendre = (etat: EtatRemplacements, finDeCycle = false) =>
   renderToStaticMarkup(
-    <VueRemplacements etat={etat} onAvis={rien} onChoix={rien} onRetour={rien} />,
+    <VueRemplacements
+      etat={etat}
+      onAvis={rien}
+      onChoix={rien}
+      onRetour={rien}
+      finDeCycle={finDeCycle}
+    />,
   );
 const VIDE: EtatRemplacements = { avis: {}, choix: {} };
 
@@ -132,10 +138,70 @@ describe('les trois réponses', () => {
     expect(a).toMatch(
       /aria-pressed="true"[^>]*><img[^>]*><span[^>]*>Leg curl allongé, tempo 4-0-1-0<span[^>]*>Choisi</,
     );
-    expect(a).toContain(
-      'Leg curl allongé, tempo 4-0-1-0 remplacera Nordic Curl au prochain cycle.',
-    );
     expect(html).toContain('1 exercice sur 25 · 1 remplacement retenu');
+  });
+});
+
+describe('l’encadré rouge « Au prochain cycle »', () => {
+  const choisir = (original: string, i = 0) => {
+    const r = remplacantsDe(original)[i]!;
+    return rendre({ avis: { [original]: 'naimepas' }, choix: { [original]: idRemplacant(r) } });
+  };
+
+  it('l’exemple validé par Guillaume, mot pour mot', () => {
+    expect(article(choisir('nordic-curl'), 'Nordic Curl')).toContain(
+      'role="status">Au prochain cycle : Leg curl allongé, tempo 4-0-1-0, à la place du Nordic Curl.</p>',
+    );
+  });
+
+  it('rouge, texte blanc, et seulement une fois un remplaçant choisi', () => {
+    const css = readFileSync(new URL('./Remplacements.module.css', import.meta.url), 'utf8');
+    const regle = css.slice(
+      css.indexOf('.prochainCycle {'),
+      css.indexOf('}', css.indexOf('.prochainCycle {')),
+    );
+    expect(regle).toContain('background: var(--accent);');
+    expect(regle).toContain('color: #fff;');
+    const sansChoix = rendre({ avis: { 'nordic-curl': 'naimepas' }, choix: {} });
+    expect(sansChoix).not.toContain('Au prochain cycle');
+    expect(rendre(VIDE)).not.toContain('Au prochain cycle');
+  });
+
+  it('le bon article devant chacun des 25 noms', () => {
+    const attendu: Record<string, string> = {
+      'cable-external-rotation': 'à la place de la Rotation externe câble.',
+      'neutral-grip-pullup': 'à la place des Tractions prise neutre.',
+      'ab-wheel': 'à la place de l’Ab Wheel.',
+      'landmine-rotation': 'à la place de la Landmine Rotation.',
+    };
+    for (const l of REMPLACEMENTS_POWER) {
+      const r = l.remplacants[0]!;
+      const phrase = encadreProchainCycle(l.original, r)!;
+      expect(phrase, l.nom).toBe(
+        `Au prochain cycle : ${r.libelle}, ${attendu[l.original] ?? `à la place du ${l.nom}.`}`,
+      );
+    }
+  });
+
+  it('un remplaçant d’un autre exercice ne donne aucune phrase', () => {
+    expect(encadreProchainCycle('nordic-curl', remplacantsDe('rdl')[0]!)).toBeNull();
+    expect(encadreProchainCycle('back-squat', remplacantsDe('rdl')[0]!)).toBeNull();
+  });
+});
+
+describe('l’édito', () => {
+  it('le texte validé, mot pour mot ; le titre seulement en fin de cycle', () => {
+    expect(EDITO.titre).toBe('Ton cycle est bouclé. Prenons 5 minutes.');
+    expect(EDITO.texte).toBe(
+      'Avant d’attaquer le prochain, passe en revue les exercices de ce cycle : j’aime, neutre ou je n’aime pas. Un exercice ne te convient pas ? Choisis son remplaçant : il prendra la même place, avec les mêmes séries, le même repos et la même intensité. Objectif : améliorer ton expérience et tes performances.',
+    );
+    const fin = rendre(VIDE, true);
+    const reglages = rendre(VIDE, false);
+    for (const html of [fin, reglages]) expect(html).toContain(echappe(EDITO.texte));
+    expect(fin).toContain(`>${EDITO.titre}</h2>`);
+    expect(reglages).not.toContain(EDITO.titre);
+    // L'édito passe avant la liste.
+    expect(fin.indexOf(EDITO.titre)).toBeLessThan(fin.indexOf('Bas du corps'));
   });
 
   it('les libellés de toutes les cases sont ceux du .md (apostrophes comprises)', () => {
@@ -149,9 +215,11 @@ describe('les trois réponses', () => {
 });
 
 describe('l’accès', () => {
-  it('la route #/remplacements', () => {
+  it('les routes #/remplacements (Réglages) et #/remplacements/fin (fin de cycle)', () => {
     expect(parseRoute('#/remplacements')).toEqual({ name: 'remplacements' });
     expect(routeToHash({ name: 'remplacements' })).toBe('#/remplacements');
+    expect(parseRoute('#/remplacements/fin')).toEqual({ name: 'remplacements', finDeCycle: true });
+    expect(routeToHash({ name: 'remplacements', finDeCycle: true })).toBe('#/remplacements/fin');
   });
 
   const lire = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -159,7 +227,7 @@ describe('l’accès', () => {
   it('Aujourd’hui : la carte n’existe qu’en fin de cycle, sous POWER', () => {
     const src = lire('./TodayScreen.tsx');
     expect(src).toContain(
-      "{today.kind === 'finished' && programme?.id === 'power12' && (\n        <a className={styles.finCycle} href=\"#/remplacements\">",
+      "{today.kind === 'finished' && programme?.id === 'power12' && (\n        <a className={styles.finCycle} href=\"#/remplacements/fin\">",
     );
   });
 

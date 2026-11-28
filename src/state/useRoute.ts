@@ -39,7 +39,7 @@ export type Route =
   /** Le « Bilan sportif et nutrition » (questionnaire du site, dans l'appli). */
   | { name: 'bilan' }
   /** « Mes exercices » : le questionnaire de fin de cycle POWER (remplacements). */
-  | { name: 'remplacements' }
+  | { name: 'remplacements'; finDeCycle?: boolean }
   /*
    * Les écrans FEMMES 8, sous un préfixe à eux.
    *
@@ -105,7 +105,10 @@ export function parseRoute(hash: string): Route {
     case 'bilan':
       return { name: 'bilan' };
     case 'remplacements':
-      return { name: 'remplacements' };
+      // `#/remplacements/fin` : ouvert depuis la carte de fin de cycle.
+      return parts[1] === 'fin'
+        ? { name: 'remplacements', finDeCycle: true }
+        : { name: 'remplacements' };
     default:
       /*
        * L'ancre vide ouvre la plateforme, plus la séance du jour.
@@ -133,6 +136,8 @@ export function routeToHash(route: Route): string {
       return `#/femmes/${route.vue}`;
     case 'catalogue':
       return route.famille ? `#/catalogue/${route.famille}` : '#/catalogue';
+    case 'remplacements':
+      return route.finDeCycle ? '#/remplacements/fin' : '#/remplacements';
     default:
       return `#/${route.name}`;
   }
