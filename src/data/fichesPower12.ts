@@ -313,6 +313,43 @@ export const BIBLIOTHEQUE_LIBRE_POWER: readonly ExerciceLibre[] = [
     fichier: 'power12-glute-ham-raise.webp', // machine GHD, genoux juste derrière le coussin
     alias: ['Glute ham raise', 'GHR'],
   },
+  /*
+   * Six planches du tronc (Guillaume, 28 novembre), remplaçants du brouillon
+   * `regles-remplacements.md`. Icônes des chaussettes effacées.
+   * Planche sur swiss ball : les cercles ne se voient pas sur une image
+   * fixe, c'est la consigne qui les portera. Pallof : UN GENOU AU SOL
+   * (genou intérieur, côté poulie), pas à genoux dressé.
+   */
+  {
+    nom: 'Rollout barre chargée',
+    fichier: 'power12-rollout-barre.webp', // à genoux sur un tapis, disques au sol
+    alias: ['Barbell rollout', 'Rollout à la barre'],
+  },
+  {
+    nom: 'Planche sur swiss ball en cercles',
+    fichier: 'power12-planche-swiss-ball.webp',
+    alias: ['Stir the pot', 'Planche sur swiss ball'],
+  },
+  {
+    nom: 'Dead bug haltère tenu bras tendus',
+    fichier: 'power12-dead-bug-haltere.webp',
+    alias: ['Dead bug haltère', 'Dumbbell dead bug'],
+  },
+  {
+    nom: 'Hollow hold',
+    fichier: 'power12-hollow-hold.webp', // 1re vignette = mise en place, allongé
+    alias: ['Hollow body hold'],
+  },
+  {
+    nom: 'Pallof press, un genou au sol',
+    fichier: 'power12-pallof-un-genou.webp',
+    alias: ['Half-kneeling Pallof press'],
+  },
+  {
+    nom: 'Lancer rotatif de médecine-ball contre un mur',
+    fichier: 'power12-lancer-rotatif-mur.webp',
+    alias: ['Rotational medicine ball throw', 'Lancer rotatif de médecine-ball'],
+  },
 ];
 
 /** Le chemin servi pour un mouvement, ou `undefined` s'il n'a pas de fiche. */
