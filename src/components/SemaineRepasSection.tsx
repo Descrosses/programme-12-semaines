@@ -53,6 +53,8 @@ import {
   ajusterRepas,
   alerteProteines,
   cibleAChange,
+  cibleDuJourDeSemaine,
+  type ReposSemaine,
   creneauxDe,
   nombreAdmis,
   nombreDeRepas,
@@ -242,6 +244,8 @@ export function ChoixNombreRepas({
 export function SemaineRepasSection({
   semaine,
   cibleActuelle,
+  reposActuel,
+  ciblesDuJour,
   jourInitial,
   aujourdhui,
   cible,
@@ -262,12 +266,19 @@ export function SemaineRepasSection({
   semaine: SemaineRepas;
   /** La cible d'aujourd'hui dans les réglages, pour dire si elle a changé. */
   cibleActuelle: CibleRepas | null;
+  /** §5 — la cible actuelle des jours de repos, si elle diffère. */
+  reposActuel?: ReposSemaine | undefined;
   /** 0 = lundi. */
   jourInitial: number;
   /** AAAA-MM-JJ — pour dater les sept pastilles de la semaine en cours. */
   aujourdhui: string;
   /** La cible affichée par « Mon plan » pour l'écart du jour. */
   cible: CibleSaisie | null;
+  /**
+   * §5 — les deux cibles complètes : un jour de la semaine se compare à la
+   * SIENNE (repos ou entraînement), pas à celle d'aujourd'hui.
+   */
+  ciblesDuJour?: { train: CibleSaisie | null; rest: CibleSaisie | null };
   preferes: readonly string[];
   catalogue: Catalogue;
   customs: LibraryFood[];
@@ -292,6 +303,12 @@ export function SemaineRepasSection({
   conseilRepas?: string;
 }) {
   const [jour, setJour] = useState(jourInitial);
+  const cibleDuJourAffiche =
+    semaine.repos !== undefined && ciblesDuJour !== undefined
+      ? semaine.repos.joursEntrainement.includes(jour)
+        ? ciblesDuJour.train
+        : ciblesDuJour.rest
+      : cible;
   const exclus = alimentsExclus(exclusions);
   const restants = exclusDansSemaine(semaine, exclus).map((id) => catalogue[id]?.label ?? id);
   const [confirme, setConfirme] = useState<Confirmation>(null);
@@ -299,7 +316,7 @@ export function SemaineRepasSection({
   const [courses, setCourses] = useState(false);
   /** Le panneau déplié sous les tuiles. */
   const [panneau, setPanneau] = useState<null | 'exclusions' | 'point'>(null);
-  const change = cibleAChange(semaine, cibleActuelle);
+  const change = cibleAChange(semaine, cibleActuelle, reposActuel);
   const nomJour = JOURS_SEMAINE[jour] ?? JOURS_SEMAINE[0];
   const nombre = nombreDeRepas(semaine);
   const creneaux = creneauxDe(nombre).map((c) => c.repas);
@@ -421,7 +438,7 @@ export function SemaineRepasSection({
         catalogue={catalogue}
         customs={customs}
         onCreateCustom={onCreateCustom}
-        cible={cible}
+        cible={cibleDuJourAffiche}
         onChange={(suivante: JourneePerso) =>
           onChange({ ...semaine, jours: semaine.jours.map((j, i) => (i === jour ? suivante : j)) })
         }
@@ -435,7 +452,7 @@ export function SemaineRepasSection({
           ajusteur: (creneau) => {
             const part = partDe(creneau, nombre);
             if (part === null) return undefined;
-            return (r) => ajusterRepas(r, part, semaine.cible, catalogue);
+            return (r) => ajusterRepas(r, part, cibleDuJourDeSemaine(semaine, jour), catalogue);
           },
         }}
       />

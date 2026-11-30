@@ -1,4 +1,5 @@
 import { messageCibles } from '../engine/cibleDuJour';
+import { planHistoriqueAffiche } from '../engine/planHistorique';
 import { lireResume } from '../engine/lireResumeQuestionnaire';
 import { CalculCoach } from '../components/CalculCoach';
 import { cloudDisponible } from '../cloud/sauvegarde';
@@ -751,27 +752,6 @@ export function SettingsScreen({
         )}
       </section>
 
-      {/* ------------------------------------------- plan nutritionnel -- */}
-      <section className={styles.card}>
-        <h2 className={styles.cardTitle}>Plan nutritionnel</h2>
-        <button
-          type="button"
-          className={styles.toggle}
-          onClick={() => void patch({ legacyNutritionPlan: !row.legacyNutritionPlan })}
-          aria-pressed={row.legacyNutritionPlan}
-        >
-          Afficher mon plan
-          <span className={`${styles.switch} ${row.legacyNutritionPlan ? styles.switchOn : ''}`}>
-            {row.legacyNutritionPlan ? 'affiché' : 'masqué'}
-          </span>
-        </button>
-        <p className={styles.fieldHint}>
-          Coupé, l’onglet Nutrition ne garde que la pesée du matin et tes cibles si tu en as posé.
-          Rien n’est effacé — tes pesées, tes repas cochés et tes aliments restent en base et
-          reviennent tels quels en le rallumant.
-        </p>
-      </section>
-
       <CartesNutrition row={row} patch={patch} />
       {/* « Préparer une fiche pour quelqu'un » est un outil de coach : il vit
           sur l'écran admin (`#/admin`), jamais dans les réglages d'un
@@ -881,7 +861,7 @@ export function CartesNutrition({
           d’un coach, ou les tiens — pose-les ici : l’onglet Nutrition affichera tes barres de
           macros et l’écart du jour.
         </p>
-        {avecPlanHistorique && row.legacyNutritionPlan && (
+        {avecPlanHistorique && planHistoriqueAffiche(row) && (
           <p className={styles.fieldHint}>
             {/*
             Dire pourquoi ces champs ne servent à rien en ce moment vaut
@@ -1081,7 +1061,7 @@ function CarteFiche({
               {pb}
             </p>
           ))}
-          {lecture.cibles !== null && row.legacyNutritionPlan && (
+          {lecture.cibles !== null && planHistoriqueAffiche(row) && (
             /*
               Prévenir, parce que c'est le seul effet de bord du bouton qui
               ne se lit pas dans la fiche elle-même.

@@ -303,7 +303,9 @@ const speedSquat: LiftSchedule = [
  * S1-3 : §7 (« 3 × 8 × 80 kg ») ; 85 puis 90 kg, la consigne du .md ne cite
  *        plus de kilos (« la charge monte d'un cran si RPE ≤ 7 »).
  * S5-7 : §8 « 3 × 6 × 90 kg → 4 × 5 × 92,5-95 kg », découpé 90 / 92,5 / 95.
- * S9-11 : §8 « 3 × 5 × 90-95 kg RPE 7 » → plancher 90, plafond assumé 95.
+ * S9-11 : §8 « 3 × 5 RPE 7 », repère 90. Plus de plafond : « plafond assumé
+ *         à 95 kg » était une décision de l'auteur, pour lui (Guillaume, 30
+ *         novembre) — c'est le RPE 7 qui borne la charge.
  * S4 / S8 : règle générale de deload — 80 % de la dernière semaine non-deload,
  *           2 séries, reps conservées. 90 × 0,8 → 72,5 ; 95 × 0,8 → 75.
  *           Ces deux kilos sont 80 % du PRÉVISIONNEL : `deloadFromRealFactor`
@@ -327,9 +329,9 @@ const romanianDeadlift: LiftSchedule = [
     deloadFromRealFactor: 0.8,
     note: 'Deload : 80 % de la semaine 7.',
   }),
-  p(3, 5, forme(90, 95), rpe(7), { note: 'Plafond assumé à 95 kg.' }),
-  p(3, 5, forme(90, 95), rpe(7), { note: 'Plafond assumé à 95 kg.' }),
-  p(3, 5, forme(90, 95), rpe(7), { note: 'Plafond assumé à 95 kg.' }),
+  p(3, 5, forme(90), rpe(7)),
+  p(3, 5, forme(90), rpe(7)),
+  p(3, 5, forme(90), rpe(7)),
   null, // absent du taper
 ];
 

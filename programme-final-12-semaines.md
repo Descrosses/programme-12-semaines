@@ -167,7 +167,7 @@ Progression : +2,5 kg quand les 3 reps de toutes les séries sont rapides.
 
 **E. Speed Squat — 4 × 2 × 60 kg (55 %)** — Repos 60 s — Descente contrôlée, remontée la plus rapide possible. Arrêt dès que la vitesse baisse visiblement.
 
-**F. Jump Squat haltères — 3 × 4, 2 × 6-8 kg** — Repos 90 s — Vitesse de projection, pas de charge lourde.
+**F. Jump Squat haltères — 3 × 4, une haltère par main, 5-7 % du 1RM Back Squat chacune** — Repos 90 s — L'objectif est de sauter haut, avec une légère contrainte : la charge. Ne dépasse pas 5-7 % de ton 1RM Back Squat par haltère.
 
 *Le vendredi est plafonné à 3 séries par exercice sur les douze semaines, Push Press et Speed Squat exceptés (4 séries) : trop de séries empêchent de rester explosif jusqu'au bout (décision de Guillaume, 22 novembre). Dix exercices et une trentaine de séries le faisaient durer 85 à 97 min ; il tient désormais en 72 à 75 min.*
 
@@ -210,7 +210,7 @@ Pas de gros travail excentrique jambes.
 
 **A. Incline Dumbbell Press — 4 × 8 × 30 kg** — RPE 7-8 — Repos 90 s.
 
-**B. Tractions prise neutre — 4 × 6-8, +5 à +10 kg** — RPE 7 — Repos 90 s — Ce n'est pas la séance lourde du mercredi.
+**B. Tractions prise neutre — 4 × 6-8, poids du corps ou léger lest** — RPE 7 — Repos 90 s — Lest seulement si les 8 répétitions restent sous RPE 7 au poids du corps. Ce n'est pas la séance lourde du mercredi.
 
 **C. One-Arm Cable Row — 3 × 10/côté** — Repos 60-75 s.
 
@@ -433,7 +433,7 @@ Seul ajout du cycle, et il ne s'ajoute à rien : il remplace le Cable Chop du di
 ### Semaines 9-11 — Conversion force → puissance (contraste)
 Principe : série lourde → repos → mouvement explosif → repos → série lourde suivante. C'est du contraste, pas un superset.
 
-**Lundi** : Back Squat (série) → repos 1 min 30 → Box Jump × 2 maximaux → repos 2 min → squat suivant. Cycle ≈ 3 min 30. Pogos et box jumps de début de séance supprimés. Bulgarian 3 × 5, RDL 3 × 5 × 90-95 kg RPE 7, Ab Wheel 3 × 8.
+**Lundi** : Back Squat (série) → repos 1 min 30 → Box Jump × 2 maximaux → repos 2 min → squat suivant. Cycle ≈ 3 min 30. Pogos et box jumps de début de séance supprimés. Bulgarian 3 × 5, RDL 3 × 5 RPE 7, Ab Wheel 3 × 8.
 **Mercredi** : Bench (série) → repos 1 min 30 → Plyo Push-Up × 3 → repos 2 min → bench suivant. Cycle ≈ 3 min 30. Tractions lestées 3 × 3 intention explosive, repos 3 min. Landmine explosif 4 × 5/côté RPE 6. Row 3 × 6. Pallof 3 × 5. Barbell Offset Hold 2 × 20 s/côté, repos 45 s.
 
 **Lundi** (tronc) : Ab Wheel 3 × 8 en alternance avec **Roman Side Bench 3 × 8/côté**, 45 s entre les stations.

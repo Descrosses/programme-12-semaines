@@ -52,6 +52,22 @@ réinterprète pas.**
   place annoncée, plan historique masqué annoncé (même règle que la fiche).
   « Aucune cible posée » (Nutrition) mène au questionnaire. Rien avant le
   bouton. `components/cibleCalculee.test.tsx`.
+  **Jour de repos − 15 % (perte et maintien) — FAIT** (brouillon VALIDÉ par
+  Guillaume le 30 novembre ; §5 de `regles-cibles-nutrition.md`,
+  `JOUR_DE_REPOS`) : glucides seulement, moyenne de la semaine GARDÉE (jours
+  d'entraînement relevés, arrondis à 10 kcal) ; prise : même cible. Moteur
+  `engine/cibleRepos.ts` (`ciblesEntrainementRepos`, garde-fous plancher et
+  2 g/kg de glucides → même cible, dit à l'écran). Jours d'entraînement de la
+  semaine type : ceux du programme (`joursDeLaSemaine(1)`), sinon (LADIES)
+  le nombre de séances du questionnaire (`semaineType`) ; notés dans
+  `profilNutrition.joursEntrainement` (absent = profil d'avant, même cible).
+  La semaine de repas compose les MÊMES plats, quantités à la cible DU jour
+  (`SemaineRepas.repos`, `cibleDuJourDeSemaine`) ; chaque jour se compare à
+  la sienne (`ciblesDuJour`). Le point des deux semaines juge la MOYENNE
+  (`moyenneDeLaSemaine`) et répartit la nouvelle cible pareil. Pas fait : le
+  calcul du coach (`#/admin`) remplit toujours les deux jours pareil ; une
+  cible acceptée avant ne change pas tant qu'on ne repasse pas le
+  questionnaire. `engine/cibleRepos.test.ts`.
   **Côté utilisateur, lot 2 — FAIT** (« go lot 2 », 26 novembre) : la
   semaine de repas. Source de vérité : `regles-repas-automatiques.md`
   (choix de l'appli, relu par `data/reglesRepasAutomatiques.test.ts`) :
@@ -382,6 +398,19 @@ Trois obligations avant d'annoncer qu'une chose marche :
 
 ---
 
+## À RAPPELER À CHAQUE AUDIT — tant que ce n'est pas fait
+
+Guillaume l'exige (30 novembre : « action à me rappeler obligatoirement lors
+du prochain audit et même les suivants ») : à CHAQUE audit, dire en tête si
+c'est fait ou non. Ne retirer une ligne que quand il confirme que c'est fait.
+
+- [ ] **Passer à GitHub Pro, PUIS mettre le dépôt en privé.** Le dépôt est
+  PUBLIC : son profil (§1 : taille, poids, âge), ses 1RM, son plan
+  alimentaire et son prénom sont lisibles par tous. Dans CET ORDRE : en
+  privé sur un compte gratuit, GitHub Pages retire le site — plus personne
+  ne peut installer ni mettre à jour l'appli. Ne PAS changer d'hébergeur :
+  l'adresse changerait et chaque utilisateur perdrait ses données locales.
+
 ## Travailler avec Guillaume
 
 - **Ne déploie jamais sans son « déploie » explicite.** Commit et push sur la
@@ -545,7 +574,19 @@ vendredi en levier court) sont **gardées telles quelles**. Des tests
 
 1. ~~Les rampes d'échauffement du combine~~ — FAIT le 30 novembre : en %
    du max estimé (voir « Paliers des tests 1RM »).
-2. **Le plan alimentaire** (`plan-alimentaire-12-semaines.md`) est le sien.
+2. ~~Le plan alimentaire~~ — RETIRÉ de l'appli le 30 novembre (« adapte à
+   l'utilisateur ») : `planHistoriqueAffiche()` renvoie toujours `false`,
+   plus d'interrupteur « Afficher mon plan » dans les Réglages ; chacun passe
+   par le questionnaire → cible → semaine de repas. Le drapeau
+   `legacyNutritionPlan` reste en base (données saisies, vieilles
+   sauvegardes). Le code de l'écran historique est MORT, à supprimer dans un
+   lot dédié (`data/nutrition.ts`, branche `legacyPlan` de
+   `NutritionScreen`). **Pesée** : plus de fourchette de prise de l'auteur
+   (« viser 80-81 kg… 84 ») ; la moyenne de 7 jours est jugée sur l'objectif
+   de la personne — cible acceptée (`profilNutrition`), sinon question 16 du
+   bilan sportif, sinon aucun verdict — avec les bornes VALIDÉES du point des
+   deux semaines (`REAJUSTEMENT`) : `engine/tendancePoids.ts`,
+   `engine/planEtPoids.test.ts`.
 3. **Les objectifs du §13**, calculés sur ses 1RM à lui.
 
 **FEMMES 8 n'est PAS un programme post-partum** (Guillaume, 23 novembre :
@@ -1268,6 +1309,10 @@ matériel et la durée avant d'écrire la moindre séance.
   vide « — » (`chargeTestee`, `measureOf`) — il y avait « PDC » + un second
   champ kg à 0. `db/maximaCombine.test.ts`,
   `components/champChargeTest.test.ts`.
+  **RDL S9-11 sans plafond** (« décision perso, adaptée à moi ») : le RPE 7
+  borne la charge. **Jump Squat en %** : une haltère par main, 5-7 % du 1RM
+  Back Squat chacune, consigne en sensation (« sauter haut, avec une légère
+  contrainte ») — plus de « 2 × 6-8 kg » ni « Ne mets pas 40 kg ».
   **S12 calquée sur la S0** (Guillaume, 30 novembre, « go s12 calquée sur
   s0 ») : lundi taper (inchangé), mercredi deadlift, VENDREDI tractions
   lestées PUIS push press (+ speed squat léger), SAMEDI sauts, sprints puis

@@ -318,7 +318,7 @@ describe('bloc puissance (S9-11) — contraste', () => {
     expect(find(s, 'speed-squat').loadLine).toBe('4 × 2 × 65 kg');
     expect(find(s, 'push-press').sets).toBe(4);
     expect(find(s, 'broad-jump').sets).toBe(3);
-    expect(find(s, 'jump-squat-db').loadLine).toBe('3 × 3 — 2 × 6-8 kg');
+    expect(find(s, 'jump-squat-db').loadLine).toBe('3 × 3 — 1 haltère/main, 5-7 % du 1RM squat');
   });
 
   it('aucune progression automatique : le tableau tient, la vitesse pilote', () => {

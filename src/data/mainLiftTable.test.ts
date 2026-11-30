@@ -287,10 +287,14 @@ describe('RDL (hors tableau §9)', () => {
     });
   });
 
-  it('S9-11 porte un plafond assumé à 95 kg', () => {
+  // « Plafond assumé à 95 kg » était une décision de l'auteur, pour lui
+  // (Guillaume, 30 novembre) : plus de plafond, le RPE 7 borne la charge.
+  it('S9-11 : aucun plafond en kilos, aucune note en kilos', () => {
     for (const week of [9, 10, 11]) {
-      const load = prescriptionFor('rdl', week)!.load!;
-      expect(load).toMatchObject({ kind: 'forme', kg: 90, kgMax: 95 });
+      const p = prescriptionFor('rdl', week)!;
+      expect(p.load).toMatchObject({ kind: 'forme', kg: 90 });
+      expect(p.load).not.toHaveProperty('kgMax');
+      expect(JSON.stringify(p)).not.toMatch(/Plafond|95 kg/);
     }
   });
 });

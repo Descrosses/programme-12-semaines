@@ -176,7 +176,7 @@ const VENDREDI: SessionBlueprint = {
     fromTable('push-press', 'push-press', 120),
     fromTable('speed-squat', 'speed-squat', 60),
     // 3 séries et non plus 4 : le plafond du vendredi (§7, Guillaume).
-    s('jump-squat-db', 3, reps(4), textLoad('2 × 6-8 kg'), null, 90),
+    s('jump-squat-db', 3, reps(4), textLoad('1 haltère/main, 5-7 % du 1RM squat'), null, 90),
     s('explosive-cable-row', 3, reps(5), autoreg(undefined, 1, 'cable'), rpe(6), 75),
     s('farmer-carry', 3, meters(25), autoreg(undefined, 2, 'dbPair'), null, 90),
     s('dead-bug-cable', 3, reps(6, true), autoreg(undefined, 1, 'cable'), null, 45),
@@ -240,7 +240,14 @@ const DIMANCHE: SessionBlueprint = {
   notes: ['Pas de gros travail excentrique jambes.'],
   slots: [
     s('incline-db-press', 4, reps(8), autoreg(undefined, 2, 'dbPair'), rpeRange(7, 8), 90),
-    s('neutral-grip-pullup', 4, reps({ min: 6, max: 8 }), textLoad('+5 à +10 kg'), rpe(7), 90),
+    s(
+      'neutral-grip-pullup',
+      4,
+      reps({ min: 6, max: 8 }),
+      textLoad('poids du corps ou léger lest'),
+      rpe(7),
+      90,
+    ),
     s('one-arm-cable-row', 3, reps(10, true), autoreg(undefined, 1, 'cable'), null, 75),
     s('landmine-press-standing', 3, reps(8, true), autoreg(undefined, 2.5, 'barbell'), null, 75),
     s('cable-chop', 3, reps(8, true), autoreg(undefined, 1, 'cable'), null, 60),

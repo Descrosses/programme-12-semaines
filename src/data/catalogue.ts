@@ -179,7 +179,7 @@ export const FAMILLES: readonly Famille[] = [
         materiel: [
           {
             objet: 'Ceinture de lest',
-            usage: 'Tractions lestées (de +20 à +45 kg) et tractions prise neutre à +5-10 kg.',
+            usage: 'Tractions lestées et tractions prise neutre : le lest suit ton niveau.',
             exercices: ['weighted-pullup', 'neutral-grip-pullup', 'test-weighted-pullup-1rm'],
           },
           {

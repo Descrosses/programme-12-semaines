@@ -52,6 +52,59 @@ de plus : « + Ajouter un repas », sous le dernier repas de la journée.
 La collation du soir puise dans les mêmes repas de la bibliothèque que la
 collation de l'après-midi.
 
+> **BROUILLON v2 du 30 novembre — à valider par Guillaume, rien n'est
+> codé.** Demandes : « questionnaire : horaires ? Ajoutes » ; « une frise de
+> 24 h où l'utilisateur place ses repas et un écart entre 2 repas lui est
+> suggéré […] Question pas si facultative : […] lui donner son emploi du
+> temps alimentaire ».
+>
+> **Ce que disent les études :** à calories égales, le nombre de repas ne
+> change pas la perte de poids (ISSN, La Bounty 2011). Répartir les
+> protéines toutes les 3 h environ (4 prises de 20 g sur 12 h) a donné une
+> meilleure synthèse musculaire que 2 grosses prises ou 8 petites (Areta
+> 2013). Rien de solide sur l'heure du dernier repas : la règle « 2 h avant
+> le coucher » ci-dessous est un choix de confort de l'appli.
+>
+> **Proposition (choix de l'appli) :**
+> - **Une question OBLIGATOIRE** à la fin du questionnaire, après les
+>   aliments : « Ton emploi du temps alimentaire ». Une **frise de 24 h**
+>   (de 0 h à 24 h, graduée toutes les heures).
+> - La personne y pose **cinq repères** en touchant la frise : son
+>   **lever**, son **petit-déjeuner**, son **déjeuner**, son **dîner**, puis
+>   son **coucher**. Chaque repère se déplace au doigt, au quart d'heure.
+> - L'appli **place les collations seule**, sur la même frise, en
+>   pointillés, et dit pourquoi :
+>   - **collation de l'après-midi** (toujours, c'est le 4e repas) :
+>     **2 h 30 après le déjeuner** (fenêtre de 2 à 3 h), jamais à moins de
+>     1 h 30 du dîner — si le trou est trop court, au milieu ;
+>   - **collation du matin** (5e repas) : seulement si le trou entre
+>     petit-déjeuner et déjeuner fait **au moins 4 h 30** ; **2 h 30 après
+>     le petit-déjeuner** (2 à 3 h). Une collation est légère : le déjeuner
+>     ne se décale pas pour elle (collation à 10 h 15, déjeuner à midi :
+>     on garde midi) ;
+>   - **collation du soir** (6e repas) : seulement si le dîner tombe
+>     **au moins 4 h 30 avant le coucher** ; 2 h 30 après le dîner, et
+>     jamais à moins de **2 h du coucher**.
+> - Ordre d'ajout = celui des tableaux ci-dessus (après-midi, puis matin,
+>   puis soir) : **le nombre de collations posées donne le nombre de repas**
+>   (4, 5 ou 6), plafonné par la « Cible minimale » ci-dessous.
+> - Garde-fous : deux repas jamais à moins de **1 h 30** ; un trou de plus
+>   de **5 h** entre deux repas est signalé (« un long trou : une collation
+>   ici ? »), sans rien imposer.
+> - La personne peut déplacer une collation proposée, ou la retirer
+>   (jamais sous 4 repas). Elle valide : c'est **son emploi du temps**,
+>   affiché sur chaque repas de la semaine (« 07 h 30 · Petit-déjeuner »)
+>   et en tête de l'onglet Nutrition (le prochain repas et son heure).
+> - Ce n'est PAS ajouté au résumé envoyé au coach (copie du site, identique
+>   au caractère près) : un geste propre à l'appli.
+> - Modifiable ensuite dans Nutrition ; changer le nombre de repas passe par
+>   « Recomposer », avec sa confirmation.
+>
+> **Exemple** — lever 6 h 45, petit-déjeuner 7 h 30, déjeuner 12 h 30,
+> dîner 19 h 30, coucher 23 h : collation de l'après-midi 15 h 00, collation
+> du matin 10 h 00 (trou de 5 h), pas de collation du soir (dîner à 3 h 30
+> du coucher) → **5 repas**.
+
 ### Cible minimale pour 5 et 6 repas
 
 | Nombre de repas | Cible minimale |
