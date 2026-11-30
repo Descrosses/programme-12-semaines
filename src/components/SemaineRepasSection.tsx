@@ -67,6 +67,13 @@ import {
 import { Icon } from './Icon';
 import { ListeCourses } from './ListeCourses';
 import { PlanPerso } from './PlanPerso';
+import { EmploiDuTempsCarte } from './EmploiDuTemps';
+import {
+  heureFr,
+  heuresDesRepas,
+  nombreDeRepasDe,
+  type EmploiDuTemps,
+} from '../engine/emploiDuTemps';
 import styles from './SemaineRepasSection.module.css';
 
 const kcalFr = (n: number) => n.toLocaleString('fr-FR');
@@ -255,6 +262,7 @@ export function SemaineRepasSection({
   onCreateCustom,
   onChange,
   onRecomposer,
+  emploi,
   onQuitter,
   faits,
   exclusions = [],
@@ -286,6 +294,16 @@ export function SemaineRepasSection({
   onChange: (suivante: SemaineRepas) => void;
   /** Recompose les 7 jours, avec ce nombre de repas par jour (§1). */
   onRecomposer: (nombre: NombreRepas) => void;
+  /**
+   * L'emploi du temps alimentaire (§1, VALIDÉ le 30 novembre) : ses heures
+   * s'affichent sur chaque repas, et la tuile « Mon emploi du temps » le
+   * modifie. Absent : aucune heure (semaines d'avant).
+   */
+  emploi?: {
+    valeur: EmploiDuTemps | null;
+    nombreMax: NombreRepas;
+    onChange: (e: EmploiDuTemps) => void;
+  };
   onQuitter: () => void;
   /** Les repas d'AUJOURD'HUI cochés « mangé », et le geste pour en cocher un. */
   faits?: { pris: ReadonlySet<RepasId>; onBasculer: (repas: RepasId) => void };
@@ -315,7 +333,7 @@ export function SemaineRepasSection({
   /** « Ma liste de courses » ouverte en plein écran (lot 3). */
   const [courses, setCourses] = useState(false);
   /** Le panneau déplié sous les tuiles. */
-  const [panneau, setPanneau] = useState<null | 'exclusions' | 'point'>(null);
+  const [panneau, setPanneau] = useState<null | 'exclusions' | 'point' | 'emploi'>(null);
   const change = cibleAChange(semaine, cibleActuelle, reposActuel);
   const nomJour = JOURS_SEMAINE[jour] ?? JOURS_SEMAINE[0];
   const nombre = nombreDeRepas(semaine);
@@ -447,6 +465,13 @@ export function SemaineRepasSection({
         semaine={{
           jour: nomJour,
           creneaux,
+          ...(emploi?.valeur
+            ? {
+                heures: Object.fromEntries(
+                  Object.entries(heuresDesRepas(emploi.valeur)).map(([id, m]) => [id, heureFr(m)]),
+                ),
+              }
+            : {}),
           // On ne coche que les repas du jour : la semaine est un modèle.
           ...(faits && jour === jourInitial ? { faits } : {}),
           ajusteur: (creneau) => {
@@ -540,6 +565,24 @@ export function SemaineRepasSection({
             </span>
           </button>
         )}
+        {emploi && (
+          <button
+            type="button"
+            className={styles.tuile}
+            aria-expanded={panneau === 'emploi'}
+            onClick={() => setPanneau(panneau === 'emploi' ? null : 'emploi')}
+          >
+            <Icon name="stopwatch" size="22px" />
+            <span>
+              Mon emploi du temps
+              <small>
+                {emploi.valeur === null
+                  ? 'à poser'
+                  : `${heureFr(emploi.valeur.pdej)} → ${heureFr(emploi.valeur.diner)}`}
+              </small>
+            </span>
+          </button>
+        )}
         <button
           type="button"
           className={styles.tuile}
@@ -553,6 +596,32 @@ export function SemaineRepasSection({
       </div>
 
       {panneau === 'point' && point && <div className={styles.panneau}>{point.detail}</div>}
+      {panneau === 'emploi' && emploi && (
+        <div className={styles.panneau}>
+          <EmploiDuTempsCarte
+            initial={emploi.valeur}
+            nombreMax={emploi.nombreMax}
+            enregistre={emploi.valeur !== null}
+            onValider={emploi.onChange}
+          />
+        </div>
+      )}
+      {emploi?.valeur && nombreDeRepasDe(emploi.valeur) !== nombre && (
+        <section className={styles.bandeau} role="note" data-semaine="emploi-change">
+          <p>
+            Ton emploi du temps compte <b>{nombreDeRepasDe(emploi.valeur)} repas</b>, ta semaine{' '}
+            {nombre}. Recomposer la refait sur tes heures : les changements faits à la main seront
+            perdus.
+          </p>
+          <button
+            type="button"
+            className={styles.principal}
+            onClick={() => onRecomposer(nombreDeRepasDe(emploi.valeur!))}
+          >
+            Recomposer à {nombreDeRepasDe(emploi.valeur)} repas
+          </button>
+        </section>
+      )}
       {onExclusions && (
         <JeNeMangePas
           exclusions={exclusions}

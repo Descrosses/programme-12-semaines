@@ -13,6 +13,7 @@ import type { DecisionAlignement } from '../engine/alignementReps';
 import type { ExclusionId } from '../data/exclusionsRepas';
 import type { ProfilNutrition } from '../engine/reajustement';
 import type { SemaineRepas } from '../engine/semaineRepas';
+import type { EmploiDuTemps } from '../engine/emploiDuTemps';
 import Dexie, { type Table } from 'dexie';
 import type { ProgrammeNormalise } from '../engine/perso/types';
 import type { IllustrationsProgramme } from '../engine/perso/illustrations';
@@ -509,6 +510,12 @@ export interface SettingsRow {
    * `null` = jamais réglé. Non indexé : pas de migration.
    */
   exclusionsRepas: ExclusionId[] | null;
+  /**
+   * L'emploi du temps alimentaire (`regles-repas-automatiques.md` §1, VALIDÉ
+   * le 30 novembre) : les cinq repères et les collations gardées, en minutes.
+   * Absent ou `null` = jamais réglé. Non indexé : pas de migration.
+   */
+  emploiDuTemps?: EmploiDuTemps | null;
 }
 
 /**

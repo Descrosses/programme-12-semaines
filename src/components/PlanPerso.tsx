@@ -156,6 +156,8 @@ export function PlanPerso({
      * AUJOURD'HUI : on ne coche pas le repas d'un autre jour.
      */
     faits?: { pris: ReadonlySet<RepasId>; onBasculer: (repas: RepasId) => void };
+    /** L'heure de chaque repas (emploi du temps), à la place du moment de la journée. */
+    heures?: Partial<Record<RepasId, string>>;
   };
 }) {
   /** Le repas déplié. Un seul à la fois : l'écran tient dans un pouce. */
@@ -328,7 +330,7 @@ export function PlanPerso({
               {semaine && (
                 <>
                   <p className={styles.etapeNom}>
-                    {MOMENT[repas.id]} · {repas.nom}
+                    {semaine.heures?.[repas.id] ?? MOMENT[repas.id]} · {repas.nom}
                     {mange && ' · mangé'}
                   </p>
                   <div className={styles.etapeCarte}>

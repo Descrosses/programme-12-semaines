@@ -111,6 +111,7 @@ import { ScreenHeader } from '../components/ScreenHeader';
 import { planHistoriqueAffiche } from '../engine/planHistorique';
 import { ciblesPourProfil, moyenneDeLaSemaine } from '../engine/cibleRepos';
 import { reposDeLaSemaine } from '../engine/semaineRepas';
+import type { EmploiDuTemps } from '../engine/emploiDuTemps';
 import { profilDeCalcul } from '../engine/reajustement';
 import { objectifDuPoids, phraseTendance } from '../engine/tendancePoids';
 import { lireBilan } from '../state/questionnaireBilan';
@@ -192,6 +193,8 @@ export function NutritionScreen({
   apres?: ReactNode;
 }) {
   const [rows, setRows] = useState<Measurement[] | null>(null);
+  /** L'emploi du temps alimentaire (§1 des règles des repas, VALIDÉ le 30 novembre). */
+  const [emploi, setEmploi] = useState<EmploiDuTemps | null>(null);
   const [legacyPlan, setLegacyPlan] = useState<boolean | null>(null);
   const [cibles, setCibles] = useState<CiblesNutrition | null>(null);
   const [plan, setPlan] = useState<PlanPerso | null>(null);
@@ -232,6 +235,7 @@ export function NutritionScreen({
     setPlan(settings.planPerso);
     setSemaine(settings.semaineRepas);
     setProfil(settings.profilNutrition);
+    setEmploi(settings.emploiDuTemps ?? null);
     setExclusions(settings.exclusionsRepas ?? []);
     setPreferes(settings.alimentsPreferes ?? []);
     const all = await allMeasurements();
@@ -637,6 +641,18 @@ export function NutritionScreen({
             semaine={semaine}
             cibleActuelle={cibleSemaine}
             reposActuel={reposActuel}
+            emploi={{
+              valeur: emploi,
+              nombreMax: nombreAdmis(
+                6,
+                Math.min((cibleSemaine ?? semaine.cible).kcal, reposActuel?.cible.kcal ?? Infinity),
+              ),
+              onChange: (e) =>
+                void (async () => {
+                  setEmploi(e);
+                  await saveSettings({ emploiDuTemps: e });
+                })(),
+            }}
             ciblesDuJour={{ train: cibleSaisie(cibles?.train), rest: cibleSaisie(cibles?.rest) }}
             jourInitial={jourAujourdhui}
             aujourdhui={aujourdhuiLocal()}

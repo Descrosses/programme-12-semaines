@@ -1,0 +1,194 @@
+/* La frise de 24 h — jetons du thème seulement : elle se repeint sous POWER,
+   LADIES, MASS et ME, MYSELF & I. */
+
+.carte {
+  margin: 14px 0 18px;
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.titre {
+  margin: 0 0 6px;
+  font-family: var(--font-cond);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sousTitre {
+  margin: 14px 0 6px;
+  font-family: var(--font-cond);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.texte {
+  margin: 0 0 10px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.texte b {
+  color: var(--ink);
+}
+
+/* La frise : une bande de 24 h, touchable sur toute sa hauteur. */
+.frise {
+  position: relative;
+  height: 56px;
+  margin: 8px 0 22px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    color-mix(in srgb, var(--accent) 14%, var(--surface-2)) 50%,
+    var(--surface-2) 100%
+  );
+  border: 1px solid var(--line-strong);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.graduation {
+  position: absolute;
+  bottom: -18px;
+  transform: translateX(-50%);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.graduation[data-bord='debut'] {
+  transform: none;
+}
+
+.graduation[data-bord='fin'] {
+  transform: translateX(-100%);
+}
+
+.marque {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  pointer-events: none;
+}
+
+.marqueJour {
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+  border: 0;
+  background: var(--ink-2);
+}
+
+.marqueCollation {
+  background: transparent;
+  border: 2px dashed var(--accent-ink);
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ligne:has(.retirer) {
+  grid-template-columns: 1fr auto auto auto auto;
+}
+
+.nom {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.nom small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.heure {
+  font-family: var(--font-cond);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pas,
+.retirer {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.retirer {
+  padding: 0 10px;
+  font-size: 0.8125rem;
+}
+
+.alerte {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  color: var(--accent-ink);
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-family: var(--font-cond);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.fait {
+  margin: 6px 0 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+}

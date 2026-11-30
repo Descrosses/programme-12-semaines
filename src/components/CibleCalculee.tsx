@@ -40,6 +40,8 @@ import {
   type CiblesDeLaSemaine,
 } from '../engine/cibleRepos';
 import { modulePourCycle } from '../programmes/registre';
+import { EmploiDuTempsCarte } from './EmploiDuTemps';
+import { nombreDeRepasDe, type EmploiDuTemps } from '../engine/emploiDuTemps';
 import { composerSemaine, nombreAdmis, repasParDefaut } from '../engine/semaineRepas';
 import {
   alimentsPourMonPlan,
@@ -89,7 +91,13 @@ export function CibleCalculee({
   onUtiliser,
   allergies,
   joursEntrainement,
+  bloque,
 }: {
+  /**
+   * Pourquoi « Utiliser cette cible » est fermé (emploi du temps pas encore
+   * validé). Absent : ouvert.
+   */
+  bloque?: string;
   /**
    * §5 — les jours d'entraînement de la semaine type (0 = lundi). Absent :
    * même cible les deux jours (écran d'avant le 30 novembre).
@@ -258,7 +266,13 @@ export function CibleCalculee({
             Ensuite, toutes les 2 semaines, MAJK fait le point sur tes pesées et te propose
             d’ajuster ta cible si besoin.
           </p>
-          <button type="button" className={styles.bouton} onClick={() => onUtiliser(m, repos)}>
+          {bloque !== undefined && <p className={styles.alerte}>{bloque}</p>}
+          <button
+            type="button"
+            className={styles.bouton}
+            disabled={bloque !== undefined}
+            onClick={() => onUtiliser(m, repos)}
+          >
             Utiliser cette cible
           </button>
           <p className={styles.note}>
@@ -284,6 +298,7 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
     preferes: string[] | null;
     suivi: boolean;
     exclusions: ExclusionId[] | null;
+    emploi: EmploiDuTemps | null;
   } | null>(null);
   const [version, setVersion] = useState(0);
 
@@ -305,6 +320,7 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
         preferes: row.alimentsPreferes,
         suivi: row.profilNutrition !== null,
         exclusions: row.exclusionsRepas,
+        emploi: row.emploiDuTemps ?? null,
       });
     })();
     return () => {
@@ -338,64 +354,104 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
   const exclusions = EXCLUSIONS.filter(
     (e) => (lu.exclusions ?? []).includes(e.id) || allergies.exclusions.includes(e.id),
   ).map((e) => e.id);
+  // L'emploi du temps (OBLIGATOIRE) : le nombre de repas que la cible tient.
+  const kcalMin =
+    proposition.cas === 'proposee'
+      ? Math.min(
+          ...(() => {
+            const d = ciblesPourProfil(
+              macrosDe(proposition.resultat),
+              proposition.profil,
+              joursEntrainement,
+            );
+            return [d.train.kcal, d.rest.kcal];
+          })(),
+        )
+      : 0;
+  const emploi = lu.emploi;
   return (
-    <CibleCalculee
-      proposition={proposition}
-      allergies={allergies}
-      suiviActif={lu.suivi}
-      onSuivre={() =>
-        void (async () => {
-          if (profil !== null) await saveSettings({ profilNutrition: profil });
-          setVersion((v) => v + 1);
-        })()
-      }
-      actuelle={lu.actuelle}
-      planHistoriqueAffiche={lu.planHistorique}
-      semaineExiste={lu.semaine}
-      joursEntrainement={joursEntrainement}
-      onUtiliser={(m, repos) =>
-        void (async () => {
-          // Les aliments du questionnaire : repris seulement s'il n'y a pas
-          // déjà une liste (la remplacer s'annonce, avec son propre bouton).
-          const aliments = alimentsPourMonPlan(etat);
-          const sansListe = (lu.preferes ?? []).length === 0 && aliments.length > 0;
-          await saveSettings({
-            ciblesNutrition: { train: { ...m }, rest: { ...repos } },
-            ...(profil !== null ? { profilNutrition: profil } : {}),
-            exclusionsRepas: exclusions,
-            ...(lu.planHistorique ? { legacyNutritionPlan: false } : {}),
-            // Lot 2 : la semaine se compose UNE fois, à l'acceptation ; une
-            // semaine existante n'est jamais écrasée ici.
-            ...(lu.semaine
-              ? {}
-              : {
-                  semaineRepas: composerSemaine(
-                    { kcal: m.kcal, proteinG: m.proteinG },
-                    aliments,
-                    FOOD_LIBRARY,
-                    aujourdhui,
-                    alimentsExclus(exclusions),
-                    // MASS en prise de masse : son nombre de repas par défaut
-                    // (`regles-nutrition-mass.md`, §6), jamais au-delà de ce
-                    // que la cible tient.
-                    nombreAdmis(
-                      repasParDefaut(lu.programmeId, profil),
-                      Math.min(m.kcal, repos.kcal),
+    <>
+      {proposition.cas === 'proposee' && (
+        <EmploiDuTempsCarte
+          initial={emploi}
+          nombreMax={nombreAdmis(6, kcalMin)}
+          enregistre={emploi !== null}
+          onValider={(e) =>
+            void (async () => {
+              await saveSettings({ emploiDuTemps: e });
+              setVersion((v) => v + 1);
+            })()
+          }
+        />
+      )}
+      <CibleCalculee
+        {...(emploi === null
+          ? {
+              bloque:
+                'Valide d’abord ton emploi du temps, juste au-dessus : ta semaine se compose sur tes heures.',
+            }
+          : {})}
+        proposition={proposition}
+        allergies={allergies}
+        suiviActif={lu.suivi}
+        onSuivre={() =>
+          void (async () => {
+            if (profil !== null) await saveSettings({ profilNutrition: profil });
+            setVersion((v) => v + 1);
+          })()
+        }
+        actuelle={lu.actuelle}
+        planHistoriqueAffiche={lu.planHistorique}
+        semaineExiste={lu.semaine}
+        joursEntrainement={joursEntrainement}
+        onUtiliser={(m, repos) =>
+          void (async () => {
+            // Les aliments du questionnaire : repris seulement s'il n'y a pas
+            // déjà une liste (la remplacer s'annonce, avec son propre bouton).
+            const aliments = alimentsPourMonPlan(etat);
+            const sansListe = (lu.preferes ?? []).length === 0 && aliments.length > 0;
+            await saveSettings({
+              ciblesNutrition: { train: { ...m }, rest: { ...repos } },
+              ...(profil !== null ? { profilNutrition: profil } : {}),
+              exclusionsRepas: exclusions,
+              ...(lu.planHistorique ? { legacyNutritionPlan: false } : {}),
+              // Lot 2 : la semaine se compose UNE fois, à l'acceptation ; une
+              // semaine existante n'est jamais écrasée ici.
+              ...(lu.semaine
+                ? {}
+                : {
+                    semaineRepas: composerSemaine(
+                      { kcal: m.kcal, proteinG: m.proteinG },
+                      aliments,
+                      FOOD_LIBRARY,
+                      aujourdhui,
+                      alimentsExclus(exclusions),
+                      // MASS en prise de masse : son nombre de repas par défaut
+                      // (`regles-nutrition-mass.md`, §6), jamais au-delà de ce
+                      // que la cible tient.
+                      // Le nombre de repas de SON emploi du temps (§1), jamais
+                      // au-delà de ce que la cible tient.
+                      nombreAdmis(
+                        emploi === null
+                          ? repasParDefaut(lu.programmeId, profil)
+                          : nombreDeRepasDe(emploi),
+                        Math.min(m.kcal, repos.kcal),
+                      ),
+                      undefined,
+                      repos.kcal === m.kcal
+                        ? undefined
+                        : {
+                            cible: { kcal: repos.kcal, proteinG: repos.proteinG },
+                            joursEntrainement,
+                          },
                     ),
-                    undefined,
-                    repos.kcal === m.kcal
-                      ? undefined
-                      : {
-                          cible: { kcal: repos.kcal, proteinG: repos.proteinG },
-                          joursEntrainement,
-                        },
-                  ),
-                }),
-            ...(sansListe ? { alimentsPreferes: aliments } : {}),
-          });
-          setVersion((v) => v + 1);
-        })()
-      }
-    />
+                  }),
+              ...(sansListe ? { alimentsPreferes: aliments } : {}),
+            });
+            setVersion((v) => v + 1);
+          })()
+        }
+      />
+    </>
   );
 }

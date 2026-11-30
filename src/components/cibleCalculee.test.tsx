@@ -175,9 +175,11 @@ describe('la cible proposée à la fin du questionnaire', () => {
   it('les deux journées (§5 : repos − 15 % en perte et maintien), écrites au bouton seulement', () => {
     const src = readFileSync(new URL('./CibleCalculee.tsx', import.meta.url), 'utf8');
     expect(src).toContain('ciblesNutrition: { train: { ...m }, rest: { ...repos } }');
-    // Deux écritures, chacune derrière SON bouton : « Utiliser cette cible »
-    // et « Activer le point des 2 semaines » (lot 4).
-    expect(src.match(/saveSettings\(/g)).toHaveLength(2);
+    // Trois écritures, chacune derrière SON bouton : « Utiliser cette cible »,
+    // « Activer le point des 2 semaines » (lot 4) et « Valider mon emploi du
+    // temps » (30 novembre).
+    expect(src.match(/saveSettings\(/g)).toHaveLength(3);
+    expect(src).toContain('await saveSettings({ emploiDuTemps: e });');
     expect(src).toContain('onSuivre={() =>');
     expect(src).toContain('onUtiliser={(m, repos) =>');
   });
