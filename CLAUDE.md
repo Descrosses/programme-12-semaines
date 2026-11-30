@@ -238,7 +238,10 @@ réinterprète pas.**
   nombre vit sur la semaine (`repasParJour`, absent = 4 : une semaine à 4
   repas garde sa forme d'avant) et se choisit EN RECOMPOSANT (tuile, ou
   « + Ajouter un repas » sous le dernier repas), ou par l'emploi du temps
-  (ci-dessous).
+  (ci-dessous). Limite : 11 collations en bibliothèque, la même peut revenir
+  7 jours sur 7 à 5-6 repas. Pas fait : le style « Journal » hors mode
+  semaine. `components/journalNutrition.test.tsx`,
+  `engine/semaineRepas.test.ts`.
   **Emploi du temps alimentaire — FAIT** (brouillon v2 VALIDÉ par Guillaume
   le 30 novembre ; §1 de `regles-repas-automatiques.md`, `HORAIRES`) : à la
   fin du questionnaire, carte OBLIGATOIRE (`components/EmploiDuTemps.tsx`) —
@@ -256,10 +259,7 @@ réinterprète pas.**
   « Mon emploi du temps » dans Nutrition, et un nombre de repas différent de
   la semaine = bandeau « Recomposer à N repas ». JAMAIS dans le résumé
   envoyé au coach. Pas fait : le « prochain repas » en tête de Nutrition.
-  `engine/emploiDuTemps.test.ts`, `components/emploiDuTemps.test.tsx`. Limite : 11 collations en bibliothèque, la
-  même peut revenir 7 jours sur 7 à 5-6 repas. Pas fait : le style
-  « Journal » hors mode semaine. `components/journalNutrition.test.tsx`,
-  `engine/semaineRepas.test.ts`.
+  `engine/emploiDuTemps.test.ts`, `components/emploiDuTemps.test.tsx`.
 
   **Couleurs des macros « Relief »** (Guillaume, 27 novembre, planche de 3
   variantes, « go B, MASS suit aussi » : bleu, rose et jaune « paraissaient
