@@ -586,6 +586,24 @@ export interface SessionBlueprint {
 }
 
 /** Un palier de montée de charge d'un protocole de test (§12). */
+/** Les cinq maxima que mesure le combine (§12). */
+export type LiftDuCombine =
+  | 'back-squat'
+  | 'bench-press'
+  | 'deadlift'
+  | 'weighted-pullup'
+  | 'push-press';
+
+/** Un palier de test en % du maximum mesuré (test final, §12). */
+export interface PalierRelatif {
+  /** Pourcentage du 1RM mesuré au combine initial (lest seul pour les tractions). */
+  pct: number;
+  reps: number;
+  added?: boolean;
+  attempt?: boolean;
+  optional?: boolean;
+}
+
 export interface RampStep {
   kg: number;
   reps: number;
@@ -612,6 +630,12 @@ export interface Slot {
   note?: string;
   /** Paliers affichés pour un test 1RM (§12). */
   ramp?: RampStep[];
+  /**
+   * Paliers d'un test 1RM écrits en % du maximum MESURÉ au combine initial
+   * (test final, semaine 12). Le moteur les convertit en kilos sur le 1RM
+   * de la personne ; sans 1RM saisi, ils s'affichent en %.
+   */
+  paliers?: { lift: LiftDuCombine; liste: readonly PalierRelatif[] };
   /**
    * Deux mouvements menés ENSEMBLE, dans un seul encadré.
    *

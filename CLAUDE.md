@@ -1238,6 +1238,22 @@ matériel et la durée avant d'écrire la moindre séance.
   restent exigées par la fiche. `engine/caloriesSeules.test.tsx`. Lots 2 et
   3 (écran du choix, mises en place, écran du jour fusionné : maquettes du
   23 novembre) attendent les maquettes de la refonte visuelle.
+- **Paliers du test final (S12) en % du 1RM mesuré** (Guillaume, 30
+  novembre, « go paliers S12 ») : ils étaient en kilos fixes calés sur ses
+  maxima (110 / 115 / 140 / +45), donc faux pour tout le monde sauf lui.
+  `PALIERS_S12` (`data/testSessions.ts`, relus dans le §12 du `.md`),
+  convertis par `engine/paliersCombine.ts` sur `settings.oneRM` (arrondi
+  2,5 kg ; échauffement < maximum et doublons fusionnés ; barre ≥ 20 kg ;
+  1er essai ≥ record + 2,5 ; essais croissants de 2,5 au moins). Les %
+  redonnent EXACTEMENT ses anciens kilos sur ses maxima (testé : son combine
+  ne change pas). Le push press est recalé comme les autres (son maximum est
+  mesuré au combine initial). Sans 1RM saisi : les % à l'écran, jamais un
+  kilo (`paliersSansMax`). Séance ET écran Combine. Consignes S12 en kilos
+  (« 152,5 », « 147,5 kg ») rendues génériques. Les paliers du test INITIAL
+  restent en kilos (séance réellement montée). Pas fait : le placement du
+  push press (samedi, après le squat, veille du bench) contredit encore le
+  raisonnement du §12 — décision de programme laissée à Guillaume.
+  `data/program.test.ts` (§12, tous maxima de 20 à 250 kg).
 - Le chrono de sprint est un **indicateur de transfert**, pas un objectif :
   aucune séance ne fait sprinter.
 - **Quantités alimentaires** : « Mon plan » n'en propose AUCUNE (il

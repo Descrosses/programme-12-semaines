@@ -98,6 +98,8 @@ export interface SeanceMesurable {
     restSec: number;
     /** Paliers d'un test 1RM (§12) : du travail qui ne figure dans aucune série. */
     ramp?: readonly unknown[] | undefined;
+    /** Les mêmes paliers en %, quand le 1RM du combine n'est pas saisi. */
+    paliersSansMax?: readonly unknown[] | undefined;
     /** Montée en charge avant le premier mouvement lourd (§6) : 4 paliers d'approche. */
     monteeEnCharge?: boolean | undefined;
   }[];
@@ -122,7 +124,8 @@ export function dureeEstimeeMin(s: SeanceMesurable): number {
     const maximal = ex.work.kind === 'maxSet' || ex.work.kind === 'attempts';
     const repos = maximal ? Math.max(ex.restSec, SEC_RECUP_MAX) : ex.restSec;
     sec += ex.sets * (secondesParSerie(ex.work) + repos);
-    if (ex.ramp) sec += ex.ramp.length * (SEC_PAR_PALIER + ex.restSec);
+    const paliers = ex.ramp ?? ex.paliersSansMax;
+    if (paliers) sec += paliers.length * (SEC_PAR_PALIER + ex.restSec);
     if (ex.monteeEnCharge) sec += SEC_MONTEE_EN_CHARGE;
   }
   return Math.round(sec / 60);

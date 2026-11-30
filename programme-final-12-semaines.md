@@ -570,7 +570,7 @@ Même lieu, mêmes chaussures, même protocole, idéalement même heure.
 
 **Pourquoi le Push Press se teste le jour des tractions lestées.** Ce qui limite un push press maximal, c'est le verrouillage au-dessus de la tête. Il lui fallait donc un jour où rien ne fatigue d'avance le triceps et l'épaule : pas la veille ni le lendemain du bench, pas à la place du repos qui protège le deadlift, pas avant le squat. Reste le jour des tractions lestées, qui chargent le dos et les biceps et laissent le verrou intact — et le push press passe après, pour ne pas abîmer le test prioritaire de la journée. Les jambes sortent du squat de la veille : c'est assumé, le dip est un quart de squat à 77,5 kg pour quelqu'un qui en squatte 110.
 
-**Le Push Press n'a pas de paliers recalés en semaine 12**, parce qu'aucun maximum n'a encore été mesuré : il n'y a rien sur quoi recaler. La semaine 12 réutilise donc les paliers du test initial, ses deux derniers essais sont facultatifs, et au-delà on monte à la sensation. Le premier cycle qui passera ce combine donnera le chiffre.
+**Le Push Press est recalé en semaine 12 comme les autres** : le combine initial mesure désormais son maximum. Ses paliers suivent les rapports de montée de son test initial, ses deux derniers essais restent facultatifs, et au-delà on monte à la sensation.
 
 **Le Farmer Carry n'est plus testé.** Sa distance ne décidait de rien : aucune charge de la section 9 n'en dépendait, aucune séance ne s'y recalait, et le mouvement lui-même sort du programme à partir de la semaine 5. On mesurait tous les trois mois un chiffre que personne ne lisait, au prix d'une préhension cramée en fin de combine. L'exercice reste au vendredi des semaines 1-4 : c'est le test qui part, pas le mouvement.
 
@@ -582,12 +582,20 @@ Voir section 8 : deadlift mercredi, athlétique vendredi, squat samedi, bench + 
 
 Les paliers du test initial ne sont PAS réutilisables : ils avaient été écrits sur des maxima estimés avant le combine, et le combine a donné autre chose. Monter au squat par 100 / 115 / 130 quand le 1RM mesuré vaut 110 fait passer trois séries au-dessus du maximum avant même le premier essai.
 
-Les paliers ci-dessous appliquent au maximum **mesuré** les mêmes rapports de montée que le test initial, arrondis au 2,5 kg. Les essais vont du record personnel à la cible de la section 13.
+Les paliers ci-dessous sont des **pourcentages du maximum mesuré au combine initial**, de celui qui s'entraîne : l'appli les convertit en kilos, arrondis au 2,5 kg. Ce sont les mêmes rapports de montée que le test initial ; le dernier échauffement reste sous 95 % (un maximum ne se soulève pas à l'échauffement), le premier essai dépasse le record d'au moins 2,5 kg, et le dernier atteint la cible de la section 13. Pour un petit maximum, deux échauffements que l'arrondi rend identiques n'en font qu'un, et aucun palier à la barre ne descend sous 20 kg. Sans maximum saisi, l'appli affiche les pourcentages, jamais un kilo inventé.
 
-- **Back Squat 1RM** (mesuré 110) : 47,5×5 / 62,5×3 / 77,5×2 / 90×1 / 102,5×1, puis essais 112,5 / 117,5 / 122,5 si le précédent monte vite.
-- **Bench 1RM** (mesuré 115) : 57,5×5 / 77,5×3 / 90×1 / 102,5×1, puis essais 117,5 / 120 / 122,5 si rapide.
-- **Deadlift 1RM** (mesuré 140) : 65×5 / 85×3 / 107,5×2 / 125×1 / 130×1, puis essais 147,5 / 155 / 162,5 selon vitesse. Le dernier palier du test initial montait à 100 % du maximum supposé : il est ramené à 93 %, un maximum mesuré ne se soulève pas à l'échauffement.
-- **Tractions lestées 1RM** (mesuré +45) : +20×3 / +30×1 / +40×1, puis essais +47,5 / +50 / +52,5 si rapide.
+- **Back Squat 1RM** : 43 %×5 / 57 %×3 / 70 %×2 / 82 %×1 / 93 %×1, puis essais 102 % / 107 % / 111 % si le précédent monte vite.
+- **Bench 1RM** : 50 %×5 / 67 %×3 / 78 %×1 / 89 %×1, puis essais 102 % / 104 % / 106 % si rapide.
+- **Deadlift 1RM** : 46 %×5 / 61 %×3 / 77 %×2 / 89 %×1 / 93 %×1, puis essais 105 % / 111 % / 116 % selon vitesse.
+- **Tractions lestées 1RM** (en % du lest) : 44 %×3 / 67 %×1 / 89 %×1, puis essais 105 % / 111 % / 117 % si rapide.
+- **Push Press 1RM** : 52 %×5 / 74 %×2 / 93 %×1, puis essais 102 % / 106 % / 110 % si le verrouillage est franc.
+
+Exemple, sur les maxima de l'auteur (squat 110, bench 115, deadlift 140, tractions +45) :
+
+- **Back Squat** : 47,5×5 / 62,5×3 / 77,5×2 / 90×1 / 102,5×1, puis essais 112,5 / 117,5 / 122,5.
+- **Bench** : 57,5×5 / 77,5×3 / 90×1 / 102,5×1, puis essais 117,5 / 120 / 122,5.
+- **Deadlift** : 65×5 / 85×3 / 107,5×2 / 125×1 / 130×1, puis essais 147,5 / 155 / 162,5. Le dernier palier du test initial montait à 100 % du maximum supposé : il est ramené à 93 %, un maximum mesuré ne se soulève pas à l'échauffement.
+- **Tractions lestées** : +20×3 / +30×1 / +40×1, puis essais +47,5 / +50 / +52,5.
 
 Le 162,5 du deadlift est la borne basse de la cible de la section 13, et déjà +16 % sur douze semaines : c'est un troisième essai, pas un objectif de départ. Le 167,5 du haut de la bande n'est volontairement pas un palier — voir la réserve en section 13.
 

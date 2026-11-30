@@ -32,6 +32,7 @@ import type { VisuelNom } from '../data/visuels';
 import { EXERCISES } from '../data/exercises';
 import { fonctionTronc } from '../data/fonctionsTronc';
 import { type DecisionAlignement } from '../engine/alignementReps';
+import { texteDesPaliers } from '../engine/paliersCombine';
 import { enregistrerOuSignaler } from './enregistrement';
 import styles from '../screens/Session.module.css';
 
@@ -484,6 +485,12 @@ export function ExerciseCard({
                 `${r.added ? '+' : ''}${fr(r.kg)}${r.reps > 1 ? `×${r.reps}` : ''}${r.optional ? ' ?' : ''}`,
             )
             .join(' / ')}
+        </div>
+      )}
+      {ex.paliersSansMax && (
+        <div className={styles.adjust} style={{ margin: '0 var(--pad) 12px' }}>
+          <b>Paliers</b> — {texteDesPaliers(ex.paliersSansMax)} de ton 1RM du combine initial.
+          Saisis-le dans Réglages pour les voir en kilos.
         </div>
       )}
 

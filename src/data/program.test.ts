@@ -62,10 +62,12 @@ import {
   COMBINE_METRICS,
   SPECIAL_SESSIONS,
   MESURES_COMBINE,
+  PALIERS_S12,
   RAMPS,
-  RAMPS_S12,
   TARGETS_12_WEEKS,
 } from './testSessions';
+import { paliersEnKilos } from '../engine/paliersCombine';
+import type { RampStep } from './types';
 import { WARMUPS } from './warmups';
 import {
   WEEK_BLOCKS,
@@ -342,7 +344,13 @@ describe('séances écrites en toutes lettres (§12, §8 S12)', () => {
   });
 
   it('les paliers de montée de charge sont croissants', () => {
-    for (const jeu of [RAMPS, RAMPS_S12]) {
+    const exemple = Object.fromEntries(
+      Object.entries(MESURES_COMBINE).map(([l, m]) => [
+        l,
+        paliersEnKilos(PALIERS_S12[l as keyof typeof MESURES_COMBINE], m),
+      ]),
+    ) as Record<string, RampStep[]>;
+    for (const jeu of [RAMPS, exemple] as Record<string, RampStep[]>[]) {
       for (const [lift, ramp] of Object.entries(jeu)) {
         for (let i = 1; i < ramp.length; i++) {
           expect(ramp[i]!.kg, `${lift} palier ${i}`).toBeGreaterThan(ramp[i - 1]!.kg);
@@ -353,105 +361,111 @@ describe('séances écrites en toutes lettres (§12, §8 S12)', () => {
 });
 
 /**
- * §12 — les paliers du test final sont calés sur les maxima MESURÉS.
+ * §12 — les paliers du test final sont des % du maximum MESURÉ.
  *
- * L'appli réutilisait en semaine 12 les paliers du test initial. Ceux-là
- * avaient été écrits sur un squat supposé à 140 : pour un 1RM mesuré à 110,
- * l'échauffement montait à 100, 115 puis 130 kg — trois séries au-dessus du
- * maximum avant le premier essai. Ces tests échouent si ces paliers reviennent.
+ * Ils étaient écrits en kilos, calés sur les maxima de l'auteur : tout le
+ * monde montait son squat à 102,5 kg avant son premier essai. Ils sont
+ * désormais en % du 1RM du combine initial, convertis par le moteur.
  */
 describe('§12 — paliers du test final', () => {
   const md = readFileSync(new URL('../../programme-final-12-semaines.md', import.meta.url), 'utf8');
+  const fr = (n: number) => String(n).replace('.', ',');
+  const LIGNE: Record<keyof typeof PALIERS_S12, string> = {
+    'back-squat': '**Back Squat 1RM** : ',
+    'bench-press': '**Bench 1RM** : ',
+    deadlift: '**Deadlift 1RM** : ',
+    'weighted-pullup': '**Tractions lestées 1RM** (en % du lest) : ',
+    'push-press': '**Push Press 1RM** : ',
+  };
 
-  /*
-   * Ces quatre boucles ne portent que sur les lifts dont un maximum a été
-   * MESURÉ. Le push press n'en a pas — il vient d'entrer au combine — donc il
-   * n'a pas de paliers recalés, et comparer les siens à un maximum qui
-   * n'existe pas donnerait des NaN silencieux. Son absence est vérifiée juste
-   * en dessous, explicitement.
-   */
-  const recales = Object.entries(RAMPS_S12).filter((e) => e[0] in MESURES_COMBINE);
-
-  it('le push press n’a pas de paliers recalés : rien ne l’a jamais mesuré', () => {
-    expect(MESURES_COMBINE).not.toHaveProperty('push-press');
-    // La S12 garde les MÊMES essais — c'est ce qui rend les deux mesures
-    // comparables — avec une mise en route plus courte, le corps sortant
-    // déjà d'un squat 1RM.
-    const essaisDe = (r: readonly { kg: number; attempt?: boolean }[]) =>
-      r.filter((x) => x.attempt).map((x) => x.kg);
-    expect(essaisDe(RAMPS_S12['push-press'])).toEqual(essaisDe(RAMPS['push-press']));
-    expect(RAMPS_S12['push-press'].length).toBeLessThan(RAMPS['push-press'].length);
-    // Et ses deux derniers essais sont facultatifs, faute de savoir où il va.
-    const essais = RAMPS['push-press'].filter((r) => r.attempt);
-    expect(essais.slice(1).every((r) => r.optional === true)).toBe(true);
+  it('les % du .md, palier par palier, dans le même ordre', () => {
+    const final = md.slice(md.indexOf('### Combine final (semaine 12)'));
+    for (const [lift, liste] of Object.entries(PALIERS_S12)) {
+      const debut = final.indexOf(LIGNE[lift as keyof typeof LIGNE]);
+      expect(debut, `${lift} absent du §12`).toBeGreaterThan(0);
+      const ligne = final.slice(debut, final.indexOf('\n', debut));
+      const echauffements = liste.filter((x) => !x.attempt);
+      const essais = liste.filter((x) => x.attempt);
+      expect(ligne, lift).toContain(
+        echauffements.map((x) => `${fr(x.pct)} %×${x.reps}`).join(' / ') +
+          ', puis essais ' +
+          essais.map((x) => `${fr(x.pct)} %`).join(' / '),
+      );
+      // Les deux derniers essais sont facultatifs (« si rapide », « selon vitesse »).
+      expect(essais.map((x) => x.optional === true)).toEqual([false, true, true]);
+    }
   });
 
-  it('aucun échauffement n’atteint le 1RM mesuré', () => {
-    for (const [lift, ramp] of recales) {
-      const max = MESURES_COMBINE[lift as keyof typeof MESURES_COMBINE];
-      for (const step of ramp.filter((r) => !r.attempt)) {
-        expect(step.kg, `${lift} — échauffement à ${step.kg} pour un max de ${max}`).toBeLessThan(
-          max,
-        );
+  it('sur les maxima de l’auteur, les % redonnent ses paliers au kilo près (exemple du .md)', () => {
+    const attendu: Record<keyof typeof MESURES_COMBINE, string> = {
+      'back-squat': '47,5×5 / 62,5×3 / 77,5×2 / 90×1 / 102,5×1, puis essais 112,5 / 117,5 / 122,5',
+      'bench-press': '57,5×5 / 77,5×3 / 90×1 / 102,5×1, puis essais 117,5 / 120 / 122,5',
+      deadlift: '65×5 / 85×3 / 107,5×2 / 125×1 / 130×1, puis essais 147,5 / 155 / 162,5',
+      'weighted-pullup': '+20×3 / +30×1 / +40×1, puis essais +47,5 / +50 / +52,5',
+    };
+    for (const [lift, max] of Object.entries(MESURES_COMBINE)) {
+      const r = paliersEnKilos(PALIERS_S12[lift as keyof typeof MESURES_COMBINE], max);
+      const s = (x: RampStep) => `${x.added ? '+' : ''}${fr(x.kg)}`;
+      const texte =
+        r
+          .filter((x) => !x.attempt)
+          .map((x) => `${s(x)}×${x.reps}`)
+          .join(' / ') +
+        ', puis essais ' +
+        r
+          .filter((x) => x.attempt)
+          .map(s)
+          .join(' / ');
+      expect(texte, lift).toBe(attendu[lift as keyof typeof MESURES_COMBINE]);
+      expect(md, `${lift} — exemple absent du .md`).toContain(texte);
+    }
+  });
+
+  it('pour TOUT maximum de 20 à 250 kg : garde-fous tenus', () => {
+    for (const [lift, liste] of Object.entries(PALIERS_S12)) {
+      for (let max = 20; max <= 250; max += 2.5) {
+        const r = paliersEnKilos(liste, max);
+        const quoi = `${lift} à ${max} kg`;
+        // Strictement croissants, au pas de 2,5 kg.
+        for (let i = 1; i < r.length; i++) expect(r[i]!.kg, quoi).toBeGreaterThan(r[i - 1]!.kg);
+        for (const x of r) expect((x.kg * 2) % 5, quoi).toBe(0);
+        // Aucun échauffement n'atteint le maximum ; à la barre, jamais sous 20 kg.
+        for (const x of r.filter((y) => !y.attempt)) {
+          expect(x.kg, quoi).toBeLessThan(max);
+          if (!x.added) expect(x.kg, quoi).toBeGreaterThanOrEqual(20);
+        }
+        // Toujours trois essais, le premier au-dessus du record.
+        const essais = r.filter((x) => x.attempt);
+        expect(essais, quoi).toHaveLength(3);
+        expect(essais[0]!.kg, quoi).toBeGreaterThan(max);
       }
     }
   });
 
-  it('le dernier échauffement reste sous 95 % du maximum mesuré', () => {
-    // Un maximum mesuré ne se soulève pas à l'échauffement. Le §12 finissait à
-    // 130 pour un deadlift annoncé à 130, soit 100 % : c'était une compensation
-    // d'un chiffre que son auteur savait faux, pas un palier.
-    for (const [lift, ramp] of recales) {
-      const max = MESURES_COMBINE[lift as keyof typeof MESURES_COMBINE];
-      const dernier = [...ramp].reverse().find((r) => !r.attempt)!;
-      expect(dernier.kg / max, `${lift} — dernier échauffement`).toBeLessThanOrEqual(0.95);
+  it('le dernier échauffement reste sous 95 % ; le dernier essai atteint la cible du §13', () => {
+    for (const [lift, liste] of Object.entries(PALIERS_S12)) {
+      const dernierEchauffement = [...liste].reverse().find((x) => !x.attempt)!;
+      expect(dernierEchauffement.pct, lift).toBeLessThanOrEqual(95);
     }
-  });
-
-  it('chaque premier essai dépasse le maximum mesuré', () => {
-    // Un test de 1RM qui n'ouvre pas au-dessus du record ne peut rien prouver.
-    for (const [lift, ramp] of recales) {
-      const max = MESURES_COMBINE[lift as keyof typeof MESURES_COMBINE];
-      const premier = ramp.find((r) => r.attempt)!;
-      expect(premier.kg, `${lift} — premier essai`).toBeGreaterThan(max);
-    }
-  });
-
-  it('le dernier essai atteint la cible du §13, sans la dépasser', () => {
-    // C'est ce qui relie les deux tableaux : la cible annoncée dans Combine doit
-    // être atteignable par un essai du protocole, sinon elle n'est qu'un chiffre.
-    const CIBLE_BASSE: Record<string, number> = {
+    // Sur l'exemple de l'auteur : le protocole atteint sa cible §13.
+    const CIBLE_BASSE: Record<keyof typeof MESURES_COMBINE, number> = {
       'back-squat': 117.5,
       'bench-press': 120,
       deadlift: 162.5,
       'weighted-pullup': 50,
     };
-    for (const [lift, ramp] of recales) {
-      const essais = ramp.filter((r) => r.attempt).map((r) => r.kg);
-      expect(
-        Math.max(...essais),
-        `${lift} — le protocole n’atteint pas la cible §13`,
-      ).toBeGreaterThanOrEqual(CIBLE_BASSE[lift]!);
+    for (const [lift, max] of Object.entries(MESURES_COMBINE)) {
+      const r = paliersEnKilos(PALIERS_S12[lift as keyof typeof MESURES_COMBINE], max);
+      expect(Math.max(...r.map((x) => x.kg)), lift).toBeGreaterThanOrEqual(
+        CIBLE_BASSE[lift as keyof typeof MESURES_COMBINE],
+      );
     }
   });
 
   it('les paliers du test initial restent ceux du .md, intacts', () => {
-    // Ils décrivent la séance qui a réellement été montée ce jour-là. La
-    // réécrire après coup reviendrait à réécrire ce qui a produit les mesures.
+    // Ils décrivent la séance qui a réellement été montée ce jour-là.
     expect(RAMPS['back-squat'].map((r) => r.kg)).toEqual([60, 80, 100, 115, 130, 142.5, 147.5]);
     expect(md).toContain('60×5 / 80×3 / 100×2 / 115×1 / 130×1 / 142,5 / 147,5 si rapide');
-  });
-
-  it('les paliers du test final sont écrits dans le .md', () => {
-    const fr = (n: number) => String(n).replace('.', ',');
-    for (const [lift, ramp] of Object.entries(RAMPS_S12)) {
-      for (const step of ramp) {
-        expect(md, `${lift} — palier ${step.kg} absent du §12`).toContain(fr(step.kg));
-      }
-    }
-    expect(md).toContain('47,5×5 / 62,5×3 / 77,5×2 / 90×1 / 102,5×1');
-    expect(md).toContain('65×5 / 85×3 / 107,5×2 / 125×1 / 130×1');
-    // Le push press n'a qu'un seul jeu : il sert au test initial ET à la S12.
     expect(md).toContain('40×5 / 50×3 / 57,5×2 / 65×1 / 72,5×1, puis essais 77,5 / 82,5 / 85');
   });
 });
@@ -665,7 +679,7 @@ describe('chaque test de 1RM trouve ses paliers', () => {
     expect([...mesures1RM].sort()).toEqual(Object.keys(CLE).sort());
     for (const m of mesures1RM) {
       expect(RAMPS[CLE[m]!], `${m} — paliers initiaux`).toBeDefined();
-      expect(RAMPS_S12[CLE[m]!], `${m} — paliers finaux`).toBeDefined();
+      expect(PALIERS_S12[CLE[m]!], `${m} — paliers finaux`).toBeDefined();
     }
   });
 });
@@ -943,6 +957,9 @@ describe('§8 S9-11 — les repos du contraste sont ceux du .md', () => {
 
   it('1 min 30 après la série lourde, 2 min après l’explosif, sur les trois jours (Guillaume, 23 novembre)', () => {
     for (const d of [0, 2, 5] as const)
-      expect(CONTRAST_BY_DAY[d]).toMatchObject({ restAfterHeavySec: 90, restAfterExplosiveSec: 120 });
+      expect(CONTRAST_BY_DAY[d]).toMatchObject({
+        restAfterHeavySec: 90,
+        restAfterExplosiveSec: 120,
+      });
   });
 });

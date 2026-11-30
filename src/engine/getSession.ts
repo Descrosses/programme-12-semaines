@@ -14,6 +14,7 @@
 
 import { estAlignable, repsAlignees } from './alignementReps';
 import { appliquerRemplacements } from './remplacementsPower';
+import { resoudrePaliers } from './paliersCombine';
 import {
   BIG_MOVEMENT_IDS,
   BLOCKS,
@@ -37,6 +38,7 @@ import type {
   DayIndex,
   ExerciseDef,
   Intensity,
+  PalierRelatif,
   RampStep,
   RPETarget,
   Slot,
@@ -155,6 +157,8 @@ export interface ResolvedExercise {
   contrast?: ContrastSpec;
   /** Paliers d'un test 1RM (§12). */
   ramp?: RampStep[];
+  /** Test final sans 1RM du combine saisi : les paliers restent en %. */
+  paliersSansMax?: readonly PalierRelatif[];
   /**
    * Identifiant partagé avec le mouvement voisin : les deux s'affichent dans
    * un seul encadré. Voir `Slot.superset` et `src/engine/superset.ts`.
@@ -914,6 +918,7 @@ function resolveSlot(slot: Slot, o: ResolveOpts): ResolvedExercise | null {
     notes,
     ...(contrastWith && o.contrast ? { contrast: o.contrast } : {}),
     ...(slot.ramp ? { ramp: slot.ramp } : {}),
+    ...(slot.paliers ? resoudrePaliers(slot.paliers, o.ctx.settings.oneRM) : {}),
     ...(slot.superset ? { superset: slot.superset } : {}),
     ...(slot.blocMinutes !== undefined ? { blocMinutes: slot.blocMinutes } : {}),
     suggestion,
