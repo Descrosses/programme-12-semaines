@@ -538,7 +538,8 @@ describe('mouvement évalué sans charge cible', () => {
   it('au module : squat barre libre, et bench sans 1RM mesuré (même avec un sous-maximal)', () => {
     const jeudi = MASS_FORCE.getSession(1, 3, EMPTY_CONTEXT)!.exercises[0]!;
     expect(jeudi.id).toBe(SB);
-    expect(jeudi.chargeCible?.kind).toBe('a-determiner');
+    // Squat barre libre sans 1RM mesuré : fourchette à compléter (30 novembre).
+    expect(jeudi.chargeCible?.kind).toBe('a-completer');
     expect(jeudi.conseilProgression).toMatch(/4 × 6 complet avec 2 répétitions en réserve/);
     expect(jeudi.demandeRir).toBe(true);
 
@@ -566,6 +567,14 @@ describe('mouvement évalué sans charge cible', () => {
     })!.exercises[0]!;
     expect(smith.chargeCible?.kind).toBe('calculee');
     expect(smith.conseilProgression).toBeUndefined();
+    const barre = MASS_FORCE.getSession(1, 3, {
+      ...EMPTY_CONTEXT,
+      referencesForce: [ref('squat', 'barre', 100)],
+    })!.exercises[0]!;
+    expect(barre.id).toBe('mf-squat-barre');
+    expect(barre.chargeCible).toMatchObject({ kind: 'calculee', kgCible: 75 });
+    expect(barre.load.kg).toBe(75);
+    expect(barre.conseilProgression).toBeUndefined();
   });
 
   it('la carte sans fourchette ne dit plus « en cours de validation »', () => {
@@ -586,7 +595,7 @@ describe('mouvement évalué sans charge cible', () => {
     for (const attendu of [
       'Validé par Guillaume le 30 novembre',
       '**Sans 1RM mesuré**',
-      '**Squat à la barre libre**',
+      '**Push press** sans fourchette',
       'Toutes les séries complètes avec un RIR de 2 ou plus → augmenter.',
       'RIR de 0 ou 1, ou RIR non saisi → garder.',
       'Une série manquée → garder ; deux séances de suite → baisser.',

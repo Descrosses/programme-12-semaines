@@ -59,13 +59,30 @@ describe('calculs du brief', () => {
     ).toMatchObject({ kind: 'calculee', kgMin: 60, kgMax: 66 });
   });
 
-  it('squat Smith 120 kg → 84 à 96 kg', () => {
+  it('squat Smith 120 kg → 90 à 99 kg (75–82,5 %, 30 novembre)', () => {
     expect(charge('jeu-squat', 'mf-squat-smith', [ref('squat', 'smith', 120)])).toMatchObject({
       kind: 'calculee',
-      pctMin: 70,
-      pctMax: 80,
-      kgMin: 84,
-      kgMax: 96,
+      pctMin: 75,
+      pctMax: 82.5,
+      kgMin: 90,
+      kgMax: 99,
+      pctCible: 75,
+      kgCible: 90,
+    });
+  });
+
+  it('squat barre libre 100 kg → 75 à 82,5 kg, sur SON 1RM (jamais celui de la Smith)', () => {
+    expect(charge('jeu-squat', 'mf-squat-barre', [ref('squat', 'barre', 100)])).toMatchObject({
+      kind: 'calculee',
+      pctMin: 75,
+      pctMax: 82.5,
+      kgMin: 75,
+      kgMax: 82.5,
+      kgCible: 75,
+    });
+    // Un 1RM Smith ne sert pas à la barre libre.
+    expect(charge('jeu-squat', 'mf-squat-barre', [ref('squat', 'smith', 120)])).toMatchObject({
+      kind: 'a-completer',
     });
   });
 
@@ -167,12 +184,6 @@ describe('ce qui ne doit jamais apparaître', () => {
     expect(Object.keys(FOURCHETTES_FORCE).some((k) => k.includes('push-press'))).toBe(false);
   });
 
-  it('squat à la barre libre : pas de fourchette (décision : Smith seulement)', () => {
-    expect(charge('jeu-squat', 'mf-squat-barre', [ref('squat', 'barre', 140)])).toEqual({
-      kind: 'a-determiner',
-    });
-  });
-
   it('tirage supination : charge libre, le 1RM du tirage vertical n’y passe pas', () => {
     expect(
       charge('mar-supination', 'mf-tirage-supination-poulie', [
@@ -193,6 +204,7 @@ describe('ce qui ne doit jamais apparaître', () => {
       'mf-developpe-couche-smith',
       'mf-tirage-vertical-poulie',
       'mf-tirage-vertical-machine',
+      'mf-squat-barre',
       'mf-squat-smith',
     ]);
     for (const w of [1, 2, 3, 4]) {
