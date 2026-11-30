@@ -32,7 +32,7 @@ import type { VisuelNom } from '../data/visuels';
 import { EXERCISES } from '../data/exercises';
 import { fonctionTronc } from '../data/fonctionsTronc';
 import { type DecisionAlignement } from '../engine/alignementReps';
-import { texteDesPaliers } from '../engine/paliersCombine';
+import { phraseSansMax, texteDesPaliers } from '../engine/paliersCombine';
 import { enregistrerOuSignaler } from './enregistrement';
 import styles from '../screens/Session.module.css';
 
@@ -489,8 +489,8 @@ export function ExerciseCard({
       )}
       {ex.paliersSansMax && (
         <div className={styles.adjust} style={{ margin: '0 var(--pad) 12px' }}>
-          <b>Paliers</b> — {texteDesPaliers(ex.paliersSansMax)} de ton 1RM du combine initial.
-          Saisis-le dans Réglages pour les voir en kilos.
+          <b>Paliers</b> — {texteDesPaliers(ex.paliersSansMax)}{' '}
+          {phraseSansMax(ex.basePaliers ?? 'mesure')}
         </div>
       )}
 
@@ -1368,6 +1368,9 @@ export function measureOf(ex: ResolvedExercise): (typeof MEASURE)[keyof typeof M
   const m = ex.def.measure;
   if (m && MESURE_CHIFFREE.has(m)) return MEASURE[m];
   if (ex.def.role !== 'test') return null;
+  /* Un test 1RM se note dans le champ de charge : pas un second champ kg à
+     côté (il affichait « Charge kg : PDC » et « Charge · kg : 0 »). */
+  if (m === 'kg') return null;
   return m ? MEASURE[m] : MEASURE.reps;
 }
 

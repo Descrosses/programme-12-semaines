@@ -37,6 +37,7 @@ import {
   setsOnSessionExercise,
   saveReadiness,
   deciderAlignement,
+  maximaDuCombineInitial,
   reporterAuCombine,
   saveSet,
   startSession,
@@ -413,6 +414,10 @@ export function SessionScreen({
       incompleteExerciseIds,
     });
     if (finishing) {
+      /* Combine initial : les 1RM mesurés deviennent tes maxima (Réglages).
+         À la FIN de la séance seulement : pendant le test, les paliers
+         restent calculés sur l'estimation de départ. */
+      if (week === 0) await maximaDuCombineInitial();
       // Compte en ligne : la séance part en sauvegarde, sans rien attendre.
       sauvegardeAuto();
       timer.skip();

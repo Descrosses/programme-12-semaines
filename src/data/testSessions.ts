@@ -54,145 +54,34 @@ import {
   rpe,
   type DayIndex,
   type LiftDuCombine,
+  type BasePaliers,
   type PalierRelatif,
-  type RampStep,
   type SessionBlueprint,
   type Slot,
   type WeekIndex,
 } from './types';
 
 // ---------------------------------------------------------------------------
-// Paliers de montée de charge (§12, test initial)
+// Paliers des tests 1RM (§12) — en % du maximum, au combine initial ET final
 // ---------------------------------------------------------------------------
 
-const w = (kg: number, r: number): RampStep => ({ kg, reps: r });
-const a = (kg: number, optional = false): RampStep => ({ kg, reps: 1, attempt: true, optional });
-
 /*
- * Deux jeux de paliers, et c'est volontaire.
+ * UN SEUL protocole, en POURCENTAGE, pour les deux combines (§12 : « même
+ * protocole »). Le moteur le convertit en kilos (`engine/paliersCombine.ts`),
+ * arrondis au 2,5 kg :
  *
- * Ceux du test INITIAL sont ceux du §12, transcrits tels quels. Ils avaient été
- * écrits sur des maxima estimés avant le combine — un squat supposé à 140, un
- * deadlift à 130. Ce sont les paliers qui ont réellement été montés ce jour-là :
- * les réécrire après coup reviendrait à réécrire la séance qui a produit les
- * mesures.
+ * - au combine INITIAL, sur le maximum que la personne ESTIME (parcours
+ *   d'accueil ou Réglages) ;
+ * - au combine FINAL, sur le maximum MESURÉ au combine initial.
  *
- * Ceux du test FINAL sont recalculés sur les maxima MESURÉS. Réutiliser les
- * premiers en semaine 12 ferait monter le squat par 100 / 115 / 130 pour un 1RM
- * mesuré à 110 : trois séries au-dessus du maximum avant le premier essai.
- * C'est ce que faisait l'appli jusqu'ici.
+ * Sans maximum saisi, l'écran affiche les %, jamais un kilo inventé.
  *
- * Méthode, identique à celle du §9 et du §13 : les mêmes rapports de montée que
- * le §12, appliqués au maximum mesuré, arrondis au 2,5 kg. Les essais vont du
- * record personnel à la cible du §13.
+ * Ces paliers étaient écrits en kilos, ceux de l'auteur : au combine initial,
+ * tout le monde montait son squat par 100 / 115 / 130 kg. Les % reprennent
+ * ses rapports de montée : un dernier échauffement sous 95 % (un maximum ne
+ * se soulève pas à l'échauffement), un premier essai au-dessus du maximum,
+ * deux essais facultatifs ensuite.
  */
-
-// --- Test initial (§12) — maxima estimés d'avant combine ---------------------
-
-/** « 60×5 / 80×3 / 100×2 / 115×1 / 130×1 / 142,5 / 147,5 si rapide » */
-export const RAMP_SQUAT: RampStep[] = [
-  w(60, 5),
-  w(80, 3),
-  w(100, 2),
-  w(115, 1),
-  w(130, 1),
-  a(142.5),
-  a(147.5, true),
-];
-
-/** « 60×5 / 80×3 / 95×1 / 107,5×1 / 117,5 / 122,5 / 125 » */
-export const RAMP_BENCH: RampStep[] = [
-  w(60, 5),
-  w(80, 3),
-  w(95, 1),
-  w(107.5, 1),
-  a(117.5),
-  a(122.5),
-  a(125, true),
-];
-
-/** « 60×5 / 80×3 / 100×2 / 115×1 / 130×1 / 137,5 / 142,5 / 147,5 selon vitesse » */
-export const RAMP_DEADLIFT: RampStep[] = [
-  w(60, 5),
-  w(80, 3),
-  w(100, 2),
-  w(115, 1),
-  w(130, 1),
-  a(137.5),
-  a(142.5, true),
-  a(147.5, true),
-];
-
-/** « +20×3 / +30×1 / +36×1 / +40 / +42,5 » */
-export const RAMP_PULLUP: RampStep[] = [
-  { kg: 20, reps: 3, added: true },
-  { kg: 30, reps: 1, added: true },
-  { kg: 36, reps: 1, added: true },
-  { kg: 40, reps: 1, added: true, attempt: true },
-  { kg: 42.5, reps: 1, added: true, attempt: true, optional: true },
-];
-
-/**
- * « 40×5 / 50×3 / 57,5×2 / 65×1 / 72,5×1 / 77,5 / 82,5 / 85 selon le verrou »
- *
- * LE SEUL DES SIX DONT LE MAXIMUM N'A JAMAIS ÉTÉ ESTIMÉ PAR LE PROGRAMME. Le
- * §12 ne testait pas le push press ; la colonne §9 était écrite en kilos
- * absolus, sans jamais dire de quel maximum ils venaient.
- *
- * Point de départ : le rapport push press / bench, qui vaut 0,65 à 0,75 chez
- * à peu près tout le monde. Bench mesuré à 115 → push press autour de 77,5.
- * C'est ce que la colonne §9 supposait sans le dire, et on le vérifie plus
- * loin (voir `mainLiftTable.ts`) : ses douze cases retombent au 2,5 kg près
- * sur les kilos d'origine quand on les applique à 77,5.
- *
- * Le dernier palier d'échauffement est à 93 % du maximum supposé, comme celui
- * du deadlift recalé : un maximum ne se soulève pas à l'échauffement.
- */
-export const RAMP_PUSH_PRESS: RampStep[] = [
-  w(40, 5),
-  w(50, 3),
-  w(57.5, 2),
-  w(65, 1),
-  w(72.5, 1),
-  a(77.5),
-  a(82.5, true),
-  a(85, true),
-];
-
-export const RAMPS = {
-  'back-squat': RAMP_SQUAT,
-  'bench-press': RAMP_BENCH,
-  deadlift: RAMP_DEADLIFT,
-  'weighted-pullup': RAMP_PULLUP,
-  'push-press': RAMP_PUSH_PRESS,
-} as const;
-
-// --- Test final (semaine 12) — en % du maximum MESURÉ ----------------------
-
-/*
- * Les paliers du test final sont écrits en POURCENTAGE du 1RM mesuré au
- * combine initial (§12), et convertis en kilos par le moteur
- * (`engine/paliersCombine.ts`), arrondis au 2,5 kg.
- *
- * Ils étaient écrits en kilos, calés sur les maxima de l'auteur (squat 110,
- * bench 115, deadlift 140, tractions +45) : tout le monde montait le squat
- * à 102,5 kg avant son premier essai, et le push press à 72,5 kg. Les % ont
- * été choisis pour redonner EXACTEMENT ces kilos-là sur ces maxima-là (un
- * test le vérifie) : le combine de l'auteur ne change pas d'un kilo.
- *
- * Même méthode qu'avant : les rapports de montée du test initial, un
- * dernier échauffement sous 95 % (un maximum ne se soulève pas à
- * l'échauffement), un premier essai au-dessus du record, un dernier qui
- * atteint la cible du §13.
- */
-
-/** Les 1RM du combine initial DE L'AUTEUR : l'exemple du §12, qui vérifie les %. */
-export const MESURES_COMBINE = {
-  'back-squat': 110,
-  'bench-press': 115,
-  deadlift: 140,
-  'weighted-pullup': 45,
-} as const;
 
 const p = (pct: number, r: number): PalierRelatif => ({ pct, reps: r });
 const e = (pct: number, optional = false): PalierRelatif => ({
@@ -203,15 +92,8 @@ const e = (pct: number, optional = false): PalierRelatif => ({
 });
 const lest = (x: PalierRelatif): PalierRelatif => ({ ...x, added: true });
 
-/**
- * « 43 %×5 / 57 %×3 / 70 %×2 / 82 %×1 / 93 %×1, puis essais 102 / 107 / 111 % »
- *
- * La push press n'avait pas de paliers recalés : son maximum n'était jamais
- * mesuré. Le combine initial le mesure désormais (§12) : il est recalé comme
- * les autres, sur les rapports de montée de son test initial (52 / 74 / 93 %
- * puis 102 / 106 / 110 %), ses deux derniers essais restant facultatifs.
- */
-export const PALIERS_S12: Readonly<Record<LiftDuCombine, readonly PalierRelatif[]>> = {
+/** « 43 %×5 / 57 %×3 / 70 %×2 / 82 %×1 / 93 %×1, puis essais 102 / 107 / 111 % » */
+export const PALIERS_1RM: Readonly<Record<LiftDuCombine, readonly PalierRelatif[]>> = {
   'back-squat': [
     p(43, 5),
     p(57, 3),
@@ -240,28 +122,24 @@ const t = (exId: string, work: Slot['work'], restSec: number, note?: string): Sl
   ...(note ? { note } : {}),
 });
 
-const oneRM = (exId: string, ramp: RampStep[], note?: string): Slot => ({
+/**
+ * Un test 1RM : paliers en % du maximum ESTIMÉ (combine initial) ou MESURÉ
+ * (test final).
+ */
+const oneRM = (exId: string, lift: LiftDuCombine, base: BasePaliers, note?: string): Slot => ({
   exId,
   sets: 1,
-  work: attempts(ramp.filter((r) => r.attempt).length),
+  work: attempts(PALIERS_1RM[lift].filter((r) => r.attempt).length),
   load: noLoad(),
   targetRPE: null,
   restSec: 300,
-  ramp,
+  paliers: { lift, liste: PALIERS_1RM[lift], base },
   ...(note ? { note } : {}),
 });
 
 /** Un test 1RM de la semaine 12 : paliers en % du maximum mesuré. */
-const oneRMS12 = (exId: string, lift: LiftDuCombine, note?: string): Slot => ({
-  exId,
-  sets: 1,
-  work: attempts(PALIERS_S12[lift].filter((r) => r.attempt).length),
-  load: noLoad(),
-  targetRPE: null,
-  restSec: 300,
-  paliers: { lift, liste: PALIERS_S12[lift] },
-  ...(note ? { note } : {}),
-});
+const oneRMS12 = (exId: string, lift: LiftDuCombine, note?: string): Slot =>
+  oneRM(exId, lift, 'mesure', note);
 
 const fromTable = (exId: string, liftId: Slot['liftId'], restSec: number, note?: string): Slot => ({
   exId,
@@ -297,7 +175,12 @@ const COMBINE_LUNDI: SessionBlueprint = {
     t('test-vertical-jump', attempts(5), 90),
     t('test-sprint-10m', attempts(4), 240, 'Si la surface ne s’y prête pas, saute ce test.'),
     t('test-sprint-20m', attempts(4), 240),
-    oneRM('test-squat-1rm', RAMP_SQUAT, '147,5 seulement si 142,5 passe proprement.'),
+    oneRM(
+      'test-squat-1rm',
+      'back-squat',
+      'estime',
+      'Les deux derniers essais seulement si le précédent passe proprement.',
+    ),
   ],
 };
 
@@ -322,9 +205,8 @@ const COMBINE_LUNDI: SessionBlueprint = {
  * lui-même sur des épaules déjà travaillées.
  *
  * Les jambes, elles, sortent du squat 1RM de la veille. C'est assumé : le dip
- * d'un push press est un quart de squat à 77,5 kg pour quelqu'un qui en
- * squatte 110 — la jambe n'est pas ce qui décide, et 24 h suffisent largement
- * pour ça.
+ * d'un push press n'est qu'un quart de squat — la jambe n'est pas ce qui
+ * décide, et 24 h suffisent largement pour ça.
  *
  * Conséquence sur la règle des 48 h : le mardi reste un seul jour de
  * préhension. Le push press se tient en front rack, pas dans les doigts.
@@ -342,11 +224,12 @@ const COMBINE_MARDI: SessionBlueprint = {
     'Le push press fixe ta colonne du vendredi pour les douze semaines : ne le bâcle pas.',
   ],
   slots: [
-    oneRM('test-weighted-pullup-1rm', RAMP_PULLUP),
+    oneRM('test-weighted-pullup-1rm', 'weighted-pullup', 'estime'),
     oneRM(
       'test-push-press-1rm',
-      RAMP_PUSH_PRESS,
-      '82,5 et 85 seulement si le 77,5 verrouille vite.',
+      'push-press',
+      'estime',
+      'Les deux derniers essais seulement si le premier verrouille vite.',
     ),
   ],
 };
@@ -364,7 +247,7 @@ const COMBINE_JEUDI: SessionBlueprint = {
     'Le mercredi de repos est là pour ce test : c’est ton 1RM le plus important, il alimente tout le tableau de charges.',
     'Rien d’autre aujourd’hui. Si la barre ralentit franchement, c’est le max.',
   ],
-  slots: [oneRM('test-deadlift-1rm', RAMP_DEADLIFT)],
+  slots: [oneRM('test-deadlift-1rm', 'deadlift', 'estime')],
 };
 
 /** Vendredi — le bench ne touche ni la préhension ni les lats. */
@@ -378,7 +261,7 @@ const COMBINE_VENDREDI: SessionBlueprint = {
   notes: [
     'Le bench ne fatigue ni la préhension ni le dos : il ne compromet pas le test de demain.',
   ],
-  slots: [oneRM('test-bench-1rm', RAMP_BENCH), t('test-ab-wheel-max', maxSet(), 0)],
+  slots: [oneRM('test-bench-1rm', 'bench-press', 'estime'), t('test-ab-wheel-max', maxSet(), 0)],
 };
 
 /**

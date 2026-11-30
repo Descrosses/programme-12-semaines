@@ -38,6 +38,7 @@ import type {
   DayIndex,
   ExerciseDef,
   Intensity,
+  BasePaliers,
   PalierRelatif,
   RampStep,
   RPETarget,
@@ -157,8 +158,10 @@ export interface ResolvedExercise {
   contrast?: ContrastSpec;
   /** Paliers d'un test 1RM (§12). */
   ramp?: RampStep[];
-  /** Test final sans 1RM du combine saisi : les paliers restent en %. */
+  /** Test 1RM sans maximum saisi : les paliers restent en %. */
   paliersSansMax?: readonly PalierRelatif[];
+  /** Le maximum qui manque pour les voir en kilos : estimé (S0) ou mesuré (S12). */
+  basePaliers?: BasePaliers;
   /**
    * Identifiant partagé avec le mouvement voisin : les deux s'affichent dans
    * un seul encadré. Voir `Slot.superset` et `src/engine/superset.ts`.

@@ -1,17 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Stepper, stepValue } from '../components/Stepper';
 import { EXERCISES } from '../data/exercises';
-import {
-  COMBINE_METRICS,
-  COMBINE_S8_METRICS,
-  PALIERS_S12,
-  RAMPS,
-  cibleFor,
-} from '../data/testSessions';
-import { resoudrePaliers, texteDesPaliers } from '../engine/paliersCombine';
+import { COMBINE_METRICS, COMBINE_S8_METRICS, PALIERS_1RM, cibleFor } from '../data/testSessions';
+import { phraseSansMax, resoudrePaliers, texteDesPaliers } from '../engine/paliersCombine';
 import { fr } from '../engine/format';
 import { LOWER_IS_BETTER, SANS_JUGEMENT, ecartCombine } from '../engine/combineEcart';
-import { allCombines, getSettingsRow, saveCombine } from '../db/repo';
+import { allCombines, getSettingsRow, maximaDuCombineInitial, saveCombine } from '../db/repo';
 import { ComparatifPartage } from '../components/ComparatifPartage';
 import type { CombinePhase, CombineRow } from '../db/db';
 import { Icon } from '../components/Icon';
@@ -48,7 +42,7 @@ const MEASURE = {
  * « back-squat ». Les paliers du squat et du bench ne s'affichaient donc
  * jamais — sans erreur, juste rien.
  */
-const RAMP_KEY: Record<string, keyof typeof RAMPS | undefined> = {
+const RAMP_KEY: Record<string, keyof typeof PALIERS_1RM | undefined> = {
   'test-squat-1rm': 'back-squat',
   'test-bench-1rm': 'bench-press',
   'test-deadlift-1rm': 'deadlift',
@@ -123,6 +117,11 @@ export function CombineScreen() {
 
   async function save() {
     await saveCombine(phase, { metrics: draft, date: new Date().toISOString().slice(0, 10) });
+    // Combine initial : ses 1RM deviennent les maxima des Réglages (§9).
+    if (phase === 'initial') {
+      await maximaDuCombineInitial();
+      setOneRM((await getSettingsRow()).oneRM);
+    }
     setRows(await allCombines());
   }
 
@@ -136,25 +135,28 @@ export function CombineScreen() {
     if (!def) return null;
     const cfg = MEASURE[def.measure ?? 'reps'];
     /*
-     * Les paliers du test final ne sont pas ceux du test initial : ils sont
-     * calculés sur les maxima mesurés ce jour-là. Montrer ceux du §12 en
-     * semaine 12 ferait monter le squat à 130 pour un 1RM de 110.
-     */
-    /*
-     * Aucun palier sur une mesure hors protocole : ceux du test initial ont
-     * été écrits pour la semaine 0, sur les maxima estimés d'alors. Les
-     * afficher en semaine 8, sur un corps en deload, proposerait une montée
-     * que personne n'a calculée pour ce jour-là.
+     * Un seul protocole en % (§12) : sur le maximum ESTIMÉ au combine
+     * initial, sur le maximum MESURÉ au final. Les deux vivent dans
+     * `settings.oneRM`.
+     *
+     * Aucun palier sur une mesure hors protocole : la semaine 8 ne teste pas
+     * de 1RM, et une montée calculée pour un corps en deload ne l'a été par
+     * personne.
      */
     const cle = horsProtocole ? undefined : RAMP_KEY[id];
     const paliers =
       cle === undefined
         ? undefined
-        : phase === 'final'
-          ? resoudrePaliers({ lift: cle, liste: PALIERS_S12[cle] }, oneRM)
-          : { ramp: RAMPS[cle] };
+        : resoudrePaliers(
+            {
+              lift: cle,
+              liste: PALIERS_1RM[cle],
+              base: phase === 'final' ? 'mesure' : 'estime',
+            },
+            oneRM,
+          );
     const ramp = paliers && 'ramp' in paliers ? paliers.ramp : undefined;
-    const enPct = paliers && 'paliersSansMax' in paliers ? paliers.paliersSansMax : undefined;
+    const sansMax = paliers && 'paliersSansMax' in paliers ? paliers : undefined;
     return (
       <section key={id} className={styles.card}>
         <h3 className={styles.cardTitle}>{def.name}</h3>
@@ -172,10 +174,10 @@ export function CombineScreen() {
               .join(' / ')}
           </p>
         )}
-        {enPct && (
+        {sansMax && (
           <p className={styles.fieldHint}>
-            <b>Paliers :</b> {texteDesPaliers(enPct)} de ton 1RM du combine initial (saisis-le dans
-            Réglages pour les voir en kilos).
+            <b>Paliers :</b> {texteDesPaliers(sansMax.paliersSansMax)}{' '}
+            {phraseSansMax(sansMax.basePaliers)}
           </p>
         )}
         {id === 'test-bodyweight' && (

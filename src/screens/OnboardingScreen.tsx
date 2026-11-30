@@ -171,9 +171,9 @@ export function OnboardingScreen({
       {parcoursComplet && etape === 2 && (
         <>
           <p className={styles.lead}>
-            Rien n’est prérempli : l’application ne connaît aucun de tes chiffres. Si tu arrives
-            d’un autre programme et que tu connais déjà tes maxima, donne-les ; sinon le combine les
-            mesurera.
+            Rien n’est prérempli : l’application ne connaît aucun de tes chiffres. Le combine les
+            mesurera. Une estimation, même approximative, sert à calculer ses paliers en kilos ; tes
+            vraies mesures la remplaceront à la fin de chaque test.
           </p>
           <section className={styles.card}>
             <div className={local.choix}>
@@ -196,8 +196,8 @@ export function OnboardingScreen({
                   Je les testerai au combine
                 </span>
                 <span className={local.optionNote}>
-                  Les six premiers jours servent à ça. L’application affichera « à mesurer » en
-                  attendant.
+                  Les six premiers jours servent à ça. Sans estimation, les paliers du combine
+                  s’afficheront en pourcentages.
                 </span>
               </button>
               <button
@@ -210,10 +210,10 @@ export function OnboardingScreen({
                   <span className={local.coche}>
                     {connaitMaxima === true && <Icon name="check" size="18px" />}
                   </span>
-                  Je les connais déjà
+                  Je les connais, ou je peux les estimer
                 </span>
                 <span className={local.optionNote}>
-                  Saisis ceux dont tu es sûr. Les autres restent vides.
+                  Même approximatifs. Laisse vide ce que tu ne sais pas estimer.
                 </span>
               </button>
             </div>
@@ -221,10 +221,10 @@ export function OnboardingScreen({
 
           {connaitMaxima === true && (
             <section className={styles.card}>
-              <h2 className={styles.cardTitle}>Maxima connus</h2>
+              <h2 className={styles.cardTitle}>Mes maxima</h2>
               <p className={styles.cardSub}>
                 En kilos, barre comprise. Pour les tractions lestées, le <b>lest seul</b>. Laisse
-                vide ce que tu n’as pas mesuré.
+                vide ce que tu ne sais pas estimer.
               </p>
               <p className={styles.cardSub}>
                 Appuie sur la valeur pour la taper au clavier — plus rapide que les boutons pour un

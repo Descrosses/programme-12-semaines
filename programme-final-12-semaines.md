@@ -561,16 +561,19 @@ Règle générale : un exercice progresse quand la dernière série sort au RPE 
 
 Même lieu, mêmes chaussures, même protocole, idéalement même heure.
 
-### Test initial (avant la semaine 1)
-- **Samedi** : poids (moyenne de 3 matins), Broad Jump 3 essais (repos 3 min, orteils au départ → talon arrière), Vertical Jump 5 essais (repos 90 s, marque murale), sprint 10 m et 20 m si surface adaptée (3-4 essais, repos 3-4 min, chrono vidéo, jamais sur tapis), puis **Back Squat 1RM** : 60×5 / 80×3 / 100×2 / 115×1 / 130×1 / 142,5 / 147,5 si rapide. Repos 4-5 min.
-- **Dimanche** : **Bench 1RM** : 60×5 / 80×3 / 95×1 / 107,5×1 / 117,5 / 122,5 / 125. Puis **tractions lestées 1RM** : +20×3 / +30×1 / +36×1 / +40 / +42,5, repos 4 min. Puis Ab Wheel max strict.
-- **Push Press 1RM**, derrière les tractions lestées : 40×5 / 50×3 / 57,5×2 / 65×1 / 72,5×1, puis essais 77,5 / 82,5 / 85 si le verrouillage est franc. Repos 4 min. C'est ce test qui fixe la colonne Push Press de la section 9 pour les douze semaines.
-- **Lundi** : **Deadlift 1RM** : 60×5 / 80×3 / 100×2 / 115×1 / 130×1 / 137,5 / 142,5 / 147,5 selon vitesse. Puis tractions strictes max (1 série) et Hanging Leg Raise max.
-- La semaine 1 commence le mercredi suivant par la séance Upper.
+### Test initial (semaine 0, avant la semaine 1)
+- **Lundi** : Broad Jump 3 essais (repos 3 min, orteils au départ → talon arrière), Vertical Jump 5 essais (repos 90 s, marque murale), sprint 10 m et 20 m si surface adaptée (3-4 essais, repos 3-4 min, chrono vidéo, jamais sur tapis), puis **Back Squat 1RM**. Repos 4-5 min.
+- **Mardi** : **tractions lestées 1RM**, repos 4 min. Puis **Push Press 1RM**, repos 4 min : c'est ce test qui fixe la colonne Push Press de la section 9 pour les douze semaines.
+- **Mercredi** : repos.
+- **Jeudi** : **Deadlift 1RM**, seul.
+- **Vendredi** : **Bench 1RM**, puis Ab Wheel max strict.
+- **Samedi** : tractions strictes max (1 série), puis Hanging Leg Raise max.
+- **Dimanche** : repos. La semaine 1 commence le lundi suivant.
+- Le poids de corps ne se prend pas en salle : moyenne de 3 matins, à jeun.
 
-**Pourquoi le Push Press se teste le jour des tractions lestées.** Ce qui limite un push press maximal, c'est le verrouillage au-dessus de la tête. Il lui fallait donc un jour où rien ne fatigue d'avance le triceps et l'épaule : pas la veille ni le lendemain du bench, pas à la place du repos qui protège le deadlift, pas avant le squat. Reste le jour des tractions lestées, qui chargent le dos et les biceps et laissent le verrou intact — et le push press passe après, pour ne pas abîmer le test prioritaire de la journée. Les jambes sortent du squat de la veille : c'est assumé, le dip est un quart de squat à 77,5 kg pour quelqu'un qui en squatte 110.
+Les paliers des 1RM sont ceux de la liste « Paliers des tests 1RM » ci-dessous, calculés sur le **maximum que tu estimes** avant le combine (parcours d'accueil ou Réglages). Sans estimation, l'appli affiche les pourcentages.
 
-**Le Push Press est recalé en semaine 12 comme les autres** : le combine initial mesure désormais son maximum. Ses paliers suivent les rapports de montée de son test initial, ses deux derniers essais restent facultatifs, et au-delà on monte à la sensation.
+**Pourquoi le Push Press se teste le jour des tractions lestées.** Ce qui limite un push press maximal, c'est le verrouillage au-dessus de la tête. Il lui fallait donc un jour où rien ne fatigue d'avance le triceps et l'épaule : pas la veille ni le lendemain du bench, pas à la place du repos qui protège le deadlift, pas avant le squat. Reste le jour des tractions lestées, qui chargent le dos et les biceps et laissent le verrou intact — et le push press passe après, pour ne pas abîmer le test prioritaire de la journée. Les jambes sortent du squat de la veille : c'est assumé, le dip n'est qu'un quart de squat.
 
 **Le Farmer Carry n'est plus testé.** Sa distance ne décidait de rien : aucune charge de la section 9 n'en dépendait, aucune séance ne s'y recalait, et le mouvement lui-même sort du programme à partir de la semaine 5. On mesurait tous les trois mois un chiffre que personne ne lisait, au prix d'une préhension cramée en fin de combine. L'exercice reste au vendredi des semaines 1-4 : c'est le test qui part, pas le mouvement.
 
@@ -580,9 +583,9 @@ Poids, Broad Jump, Vertical Jump, sprint, tractions strictes max, Ab Wheel max, 
 ### Combine final (semaine 12)
 Voir section 8, calqué sur le test initial : deadlift mercredi, tractions lestées + push press vendredi, sauts + sprints + squat samedi, bench + tronc + tractions strictes dimanche.
 
-Les paliers du test initial ne sont PAS réutilisables : ils avaient été écrits sur des maxima estimés avant le combine, et le combine a donné autre chose. Monter au squat par 100 / 115 / 130 quand le 1RM mesuré vaut 110 fait passer trois séries au-dessus du maximum avant même le premier essai.
+### Paliers des tests 1RM (combine initial et final)
 
-Les paliers ci-dessous sont des **pourcentages du maximum mesuré au combine initial**, de celui qui s'entraîne : l'appli les convertit en kilos, arrondis au 2,5 kg. Ce sont les mêmes rapports de montée que le test initial ; le dernier échauffement reste sous 95 % (un maximum ne se soulève pas à l'échauffement), le premier essai dépasse le record d'au moins 2,5 kg, et le dernier atteint la cible de la section 13. Pour un petit maximum, deux échauffements que l'arrondi rend identiques n'en font qu'un, et aucun palier à la barre ne descend sous 20 kg. Sans maximum saisi, l'appli affiche les pourcentages, jamais un kilo inventé.
+Les deux combines suivent **le même protocole**, écrit en **pourcentage du maximum** de celui qui s'entraîne : au combine initial, le maximum qu'il **estime** ; au combine final, celui **mesuré** au combine initial. L'appli les convertit en kilos, arrondis au 2,5 kg. Le dernier échauffement reste sous 95 % (un maximum ne se soulève pas à l'échauffement), le premier essai dépasse le maximum d'au moins 2,5 kg — sur une estimation, il la vérifie —, et les deux suivants ne se tentent que si le précédent monte vite. Pour un petit maximum, deux échauffements que l'arrondi rend identiques n'en font qu'un, et aucun palier à la barre ne descend sous 20 kg. Sans maximum saisi, l'appli affiche les pourcentages, jamais un kilo inventé. Si la barre ralentit franchement avant le dernier palier, c'est le maximum du jour : on s'arrête là.
 
 - **Back Squat 1RM** : 43 %×5 / 57 %×3 / 70 %×2 / 82 %×1 / 93 %×1, puis essais 102 % / 107 % / 111 % si le précédent monte vite.
 - **Bench 1RM** : 50 %×5 / 67 %×3 / 78 %×1 / 89 %×1, puis essais 102 % / 104 % / 106 % si rapide.
@@ -590,14 +593,15 @@ Les paliers ci-dessous sont des **pourcentages du maximum mesuré au combine ini
 - **Tractions lestées 1RM** (en % du lest) : 44 %×3 / 67 %×1 / 89 %×1, puis essais 105 % / 111 % / 117 % si rapide.
 - **Push Press 1RM** : 52 %×5 / 74 %×2 / 93 %×1, puis essais 102 % / 106 % / 110 % si le verrouillage est franc.
 
-Exemple, sur les maxima de l'auteur (squat 110, bench 115, deadlift 140, tractions +45) :
+Exemple, pour un maximum de 100 kg (20 kg de lest aux tractions) :
 
-- **Back Squat** : 47,5×5 / 62,5×3 / 77,5×2 / 90×1 / 102,5×1, puis essais 112,5 / 117,5 / 122,5.
-- **Bench** : 57,5×5 / 77,5×3 / 90×1 / 102,5×1, puis essais 117,5 / 120 / 122,5.
-- **Deadlift** : 65×5 / 85×3 / 107,5×2 / 125×1 / 130×1, puis essais 147,5 / 155 / 162,5. Le dernier palier du test initial montait à 100 % du maximum supposé : il est ramené à 93 %, un maximum mesuré ne se soulève pas à l'échauffement.
-- **Tractions lestées** : +20×3 / +30×1 / +40×1, puis essais +47,5 / +50 / +52,5.
+- **Back Squat** : 42,5×5 / 57,5×3 / 70×2 / 82,5×1 / 92,5×1, puis essais 102,5 / 107,5 / 110.
+- **Bench** : 50×5 / 67,5×3 / 77,5×1 / 90×1, puis essais 102,5 / 105 / 107,5.
+- **Deadlift** : 45×5 / 60×3 / 77,5×2 / 90×1 / 92,5×1, puis essais 105 / 110 / 115.
+- **Tractions lestées** : +10×3 / +12,5×1 / +17,5×1, puis essais +22,5 / +25 / +27,5.
+- **Push Press** : 52,5×5 / 75×2 / 92,5×1, puis essais 102,5 / 105 / 110.
 
-Le 162,5 du deadlift est la borne basse de la cible de la section 13, et déjà +16 % sur douze semaines : c'est un troisième essai, pas un objectif de départ. Le 167,5 du haut de la bande n'est volontairement pas un palier — voir la réserve en section 13.
+Le dernier essai atteint au moins le haut de la progression visée en section 13 : c'est un troisième essai, pas un objectif de départ.
 
 ---
 

@@ -14,6 +14,7 @@ import type { DayIndex, RPETarget } from '../data/types';
 import type { HistoryIndex, Occurrence, ReadinessRecord, Settings } from '../engine/types';
 import type { FoodOverride, FoodOverrides } from '../engine/nutrition';
 import { normalizeNote } from '../engine/exerciseNotes';
+import { maximaApresCombine } from '../engine/maxima';
 import type { WeekIndex } from '../data/types';
 import { dateFor } from '../engine/calendar';
 import { lowerIsBetter } from '../engine/lastPerformance';
@@ -849,6 +850,21 @@ export async function reporterAuCombine(
   const meilleur = meilleurResultat(exerciseId, valeurs);
   if (meilleur === null) return;
   await saveCombine(phase, { metrics: { [exerciseId]: meilleur } });
+}
+
+/**
+ * Fin du combine initial : ses 1RM mesurés deviennent les maxima des
+ * réglages, ceux sur lesquels se calcule le tableau du §9. Rien s'il n'a
+ * encore rien mesuré. Voir `maximaApresCombine`.
+ */
+export async function maximaDuCombineInitial(): Promise<void> {
+  const cycleId = await idLecture();
+  if (cycleId === null) return;
+  const initial = await db.combines.where('[cycleId+phase]').equals([cycleId, 'initial']).first();
+  if (initial === undefined) return;
+  const row = await getSettingsRow();
+  const suite = maximaApresCombine(row.oneRM, initial.metrics);
+  if (JSON.stringify(suite) !== JSON.stringify(row.oneRM)) await saveSettings({ oneRM: suite });
 }
 
 export async function allCombines(): Promise<CombineRow[]> {
