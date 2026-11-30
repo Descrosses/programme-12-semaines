@@ -53,7 +53,7 @@ S1J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S1J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S1J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S1J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S1J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S1J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S1J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -96,7 +96,7 @@ S2J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S2J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S2J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S2J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S2J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S2J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S2J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -139,7 +139,7 @@ S3J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S3J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S3J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S3J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S3J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S3J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S3J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -181,7 +181,7 @@ S4J5 | single-leg-rdl | 2 × 8 / côté | séries=2 | travail={"kind":"reps","re
 S4J5 | suitcase-carry | 2 × 20 m / côté | séries=2 | travail={"kind":"distance","meters":20,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S4J6 | séance | Upper Athletic + tronc | bloc=Deload | intensité=MODÉRÉ | durée=39min | échauffement=oui | test=non | notes=4 | suspendus=—
 S4J6 | incline-db-press | 2 × 8 | séries=2 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=6-6 | superset=— | contraste=—
-S4J6 | neutral-grip-pullup | 2 × 6-8 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
+S4J6 | neutral-grip-pullup | 2 × 6-8 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
 S4J6 | one-arm-cable-row | 2 × 10 / côté | séries=2 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -225,7 +225,7 @@ S5J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S5J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S5J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S5J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S5J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S5J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -270,7 +270,7 @@ S6J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S6J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S6J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S6J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S6J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S6J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -315,7 +315,7 @@ S7J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S7J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S7J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S7J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S7J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S7J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -400,7 +400,7 @@ S9J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S9J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S9J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S9J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S9J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S9J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -442,7 +442,7 @@ S10J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S10J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S10J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S10J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S10J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S10J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -484,7 +484,7 @@ S11J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S11J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S11J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S11J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S11J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S11J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -570,7 +570,7 @@ S1J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S1J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S1J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S1J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S1J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S1J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S1J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -613,7 +613,7 @@ S2J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S2J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S2J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S2J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S2J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S2J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S2J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -656,7 +656,7 @@ S3J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S3J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S3J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S3J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S3J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S3J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S3J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -698,7 +698,7 @@ S4J5 | single-leg-rdl | 2 × 8 / côté | séries=2 | travail={"kind":"reps","re
 S4J5 | suitcase-carry | 2 × 20 m / côté | séries=2 | travail={"kind":"distance","meters":20,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S4J6 | séance | Upper Athletic + tronc | bloc=Deload | intensité=MODÉRÉ | durée=39min | échauffement=oui | test=non | notes=4 | suspendus=—
 S4J6 | incline-db-press | 2 × 8 | séries=2 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=6-6 | superset=— | contraste=—
-S4J6 | neutral-grip-pullup | 2 × 6-8 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
+S4J6 | neutral-grip-pullup | 2 × 6-8 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
 S4J6 | one-arm-cable-row | 2 × 10 / côté | séries=2 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -742,7 +742,7 @@ S5J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S5J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S5J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S5J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S5J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S5J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -787,7 +787,7 @@ S6J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S6J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S6J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S6J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S6J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S6J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -832,7 +832,7 @@ S7J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S7J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S7J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S7J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S7J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S7J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -917,7 +917,7 @@ S9J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S9J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S9J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S9J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S9J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S9J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -959,7 +959,7 @@ S10J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S10J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S10J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S10J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S10J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S10J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1001,7 +1001,7 @@ S11J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S11J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S11J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S11J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S11J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S11J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1087,7 +1087,7 @@ S1J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S1J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S1J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S1J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S1J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S1J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S1J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1130,7 +1130,7 @@ S2J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S2J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S2J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S2J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S2J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S2J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S2J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1173,7 +1173,7 @@ S3J5 | single-leg-rdl | 3 × 8 / côté | séries=3 | travail={"kind":"reps","re
 S3J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S3J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=69min | échauffement=oui | test=non | notes=1 | suspendus=—
 S3J6 | incline-db-press | 4 × 8 | séries=4 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S3J6 | neutral-grip-pullup | 4 × 6-8 — +5 à +10 kg | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S3J6 | neutral-grip-pullup | 4 × 6-8 — poids du corps ou léger lest | séries=4 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S3J6 | one-arm-cable-row | 3 × 10 / côté | séries=3 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | landmine-press-standing | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1215,7 +1215,7 @@ S4J5 | single-leg-rdl | 2 × 8 / côté | séries=2 | travail={"kind":"reps","re
 S4J5 | suitcase-carry | 2 × 20 m / côté | séries=2 | travail={"kind":"distance","meters":20,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S4J6 | séance | Upper Athletic + tronc | bloc=Deload | intensité=MODÉRÉ | durée=39min | échauffement=oui | test=non | notes=4 | suspendus=—
 S4J6 | incline-db-press | 2 × 8 | séries=2 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=6-6 | superset=— | contraste=—
-S4J6 | neutral-grip-pullup | 2 × 6-8 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
+S4J6 | neutral-grip-pullup | 2 × 6-8 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
 S4J6 | one-arm-cable-row | 2 × 10 / côté | séries=2 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1259,7 +1259,7 @@ S5J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S5J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S5J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S5J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S5J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S5J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1304,7 +1304,7 @@ S6J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S6J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S6J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S6J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S6J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S6J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1349,7 +1349,7 @@ S7J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S7J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=59min | échauffement=oui | test=non | notes=3 | suspendus=—
 S7J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S7J6 | neutral-grip-pullup | 3 × 6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S7J6 | neutral-grip-pullup | 3 × 6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S7J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | landmine-press-standing | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1434,7 +1434,7 @@ S9J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S9J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S9J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S9J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S9J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S9J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1476,7 +1476,7 @@ S10J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S10J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S10J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S10J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S10J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S10J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1518,7 +1518,7 @@ S11J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S11J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=61min | échauffement=oui | test=non | notes=2 | suspendus=—
 S11J6 | incline-db-press | 3 × 6-8 | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S11J6 | neutral-grip-pullup | 3 × 5-6 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S11J6 | neutral-grip-pullup | 3 × 5-6 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S11J6 | one-arm-cable-row | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1604,7 +1604,7 @@ S1J5 | single-leg-rdl | 2 × 8 / côté | séries=2 | travail={"kind":"reps","re
 S1J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S1J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=60min | échauffement=oui | test=non | notes=1 | suspendus=—
 S1J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S1J6 | neutral-grip-pullup | 3 × 6-8 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S1J6 | neutral-grip-pullup | 3 × 6-8 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S1J6 | one-arm-cable-row | 2 × 10 / côté | séries=2 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1647,7 +1647,7 @@ S2J5 | single-leg-rdl | 2 × 8 / côté | séries=2 | travail={"kind":"reps","re
 S2J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S2J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=60min | échauffement=oui | test=non | notes=1 | suspendus=—
 S2J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S2J6 | neutral-grip-pullup | 3 × 6-8 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S2J6 | neutral-grip-pullup | 3 × 6-8 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S2J6 | one-arm-cable-row | 2 × 10 / côté | séries=2 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1690,7 +1690,7 @@ S3J5 | single-leg-rdl | 2 × 8 / côté | séries=2 | travail={"kind":"reps","re
 S3J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distance","meters":30,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S3J6 | séance | Upper Athletic + tronc | bloc=Accumulation | intensité=MODÉRÉ | durée=60min | échauffement=oui | test=non | notes=1 | suspendus=—
 S3J6 | incline-db-press | 3 × 8 | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S3J6 | neutral-grip-pullup | 3 × 6-8 — +5 à +10 kg | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S3J6 | neutral-grip-pullup | 3 × 6-8 — poids du corps ou léger lest | séries=3 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S3J6 | one-arm-cable-row | 2 × 10 / côté | séries=2 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | landmine-press-standing | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J6 | cable-chop | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1732,7 +1732,7 @@ S4J5 | single-leg-rdl | 1 × 8 / côté | séries=1 | travail={"kind":"reps","re
 S4J5 | suitcase-carry | 2 × 20 m / côté | séries=2 | travail={"kind":"distance","meters":20,"perSide":true} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S4J6 | séance | Upper Athletic + tronc | bloc=Deload | intensité=MODÉRÉ | durée=30min | échauffement=oui | test=non | notes=4 | suspendus=—
 S4J6 | incline-db-press | 1 × 8 | séries=1 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=6-6 | superset=— | contraste=—
-S4J6 | neutral-grip-pullup | 1 × 6-8 — +5 à +10 kg | séries=1 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
+S4J6 | neutral-grip-pullup | 1 × 6-8 — poids du corps ou léger lest | séries=1 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=6-6 | superset=— | contraste=—
 S4J6 | one-arm-cable-row | 1 × 10 / côté | séries=1 | travail={"kind":"reps","reps":10,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | landmine-press-standing | 1 × 8 / côté | séries=1 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1776,7 +1776,7 @@ S5J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S5J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=51min | échauffement=oui | test=non | notes=3 | suspendus=—
 S5J6 | incline-db-press | 2 × 8 | séries=2 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S5J6 | neutral-grip-pullup | 2 × 6 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S5J6 | neutral-grip-pullup | 2 × 6 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S5J6 | one-arm-cable-row | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | landmine-press-standing | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1821,7 +1821,7 @@ S6J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S6J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=51min | échauffement=oui | test=non | notes=3 | suspendus=—
 S6J6 | incline-db-press | 2 × 8 | séries=2 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S6J6 | neutral-grip-pullup | 2 × 6 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S6J6 | neutral-grip-pullup | 2 × 6 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S6J6 | one-arm-cable-row | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | landmine-press-standing | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1866,7 +1866,7 @@ S7J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S7J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J6 | séance | Upper Athletic + tronc | bloc=Force maximale | intensité=MODÉRÉ | durée=51min | échauffement=oui | test=non | notes=3 | suspendus=—
 S7J6 | incline-db-press | 2 × 8 | séries=2 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S7J6 | neutral-grip-pullup | 2 × 6 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S7J6 | neutral-grip-pullup | 2 × 6 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":6,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S7J6 | one-arm-cable-row | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | landmine-press-standing | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1951,7 +1951,7 @@ S9J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"distan
 S9J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=52min | échauffement=oui | test=non | notes=2 | suspendus=—
 S9J6 | incline-db-press | 2 × 6-8 | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S9J6 | neutral-grip-pullup | 2 × 5-6 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S9J6 | neutral-grip-pullup | 2 × 5-6 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S9J6 | one-arm-cable-row | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | landmine-press-standing | 1 × 8 / côté | séries=1 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S9J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1993,7 +1993,7 @@ S10J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S10J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=52min | échauffement=oui | test=non | notes=2 | suspendus=—
 S10J6 | incline-db-press | 2 × 6-8 | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S10J6 | neutral-grip-pullup | 2 × 5-6 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S10J6 | neutral-grip-pullup | 2 × 5-6 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S10J6 | one-arm-cable-row | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | landmine-press-standing | 1 × 8 / côté | séries=1 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S10J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -2035,7 +2035,7 @@ S11J5 | suitcase-carry | 3 × 30 m / côté | séries=3 | travail={"kind":"dista
 S11J5 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J6 | séance | Upper Athletic + tronc | bloc=Puissance | intensité=MODÉRÉ | durée=52min | échauffement=oui | test=non | notes=2 | suspendus=—
 S11J6 | incline-db-press | 2 × 6-8 | séries=2 | travail={"kind":"reps","reps":{"min":6,"max":8},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7-8 | superset=— | contraste=—
-S11J6 | neutral-grip-pullup | 2 × 5-6 — +5 à +10 kg | séries=2 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
+S11J6 | neutral-grip-pullup | 2 × 5-6 — poids du corps ou léger lest | séries=2 | travail={"kind":"reps","reps":{"min":5,"max":6},"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=7-7 | superset=— | contraste=—
 S11J6 | one-arm-cable-row | 2 × 8 / côté | séries=2 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | landmine-press-standing | 1 × 8 / côté | séries=1 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S11J6 | cable-chop | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—

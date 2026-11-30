@@ -527,6 +527,9 @@ const LIST: ExerciseDef[] = [
     role: 'accessory',
     measure: 'kg',
     intent: 'Ce n’est pas la séance lourde du mercredi.',
+    cues: [
+      'Lest seulement si les 8 répétitions restent sous RPE 7 au poids du corps. Sinon, poids du corps.',
+    ],
   }),
   def({
     id: 'one-arm-cable-row',

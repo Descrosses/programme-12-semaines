@@ -210,7 +210,7 @@ Pas de gros travail excentrique jambes.
 
 **A. Incline Dumbbell Press — 4 × 8 × 30 kg** — RPE 7-8 — Repos 90 s.
 
-**B. Tractions prise neutre — 4 × 6-8, +5 à +10 kg** — RPE 7 — Repos 90 s — Ce n'est pas la séance lourde du mercredi.
+**B. Tractions prise neutre — 4 × 6-8, poids du corps ou léger lest** — RPE 7 — Repos 90 s — Lest seulement si les 8 répétitions restent sous RPE 7 au poids du corps. Ce n'est pas la séance lourde du mercredi.
 
 **C. One-Arm Cable Row — 3 × 10/côté** — Repos 60-75 s.
 
