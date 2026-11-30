@@ -568,6 +568,15 @@ describe('mouvement évalué sans charge cible', () => {
     expect(smith.conseilProgression).toBeUndefined();
   });
 
+  it('la carte sans fourchette ne dit plus « en cours de validation »', () => {
+    const carte = readFileSync(
+      new URL('../../components/ExerciseCard.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(carte).toContain('Pas de fourchette pour ce mouvement : charge au ressenti.');
+    expect(carte).not.toContain('prescription en cours de validation');
+  });
+
   it('la règle est écrite au §1 ter du .md, validée, avec ses sources', () => {
     const md = readFileSync(new URL('../../../programme-mass-force.md', import.meta.url), 'utf8');
     const section = md.slice(

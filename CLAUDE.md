@@ -1519,9 +1519,9 @@ matériel et la durée avant d'écrire la moindre séance.
      demandé (`demandeRir`). Un 1RM mesuré rend la main à la fourchette ; une
      charge SUSPENDUE garde son message. Sources citées au .md (Hickmott
      2022, Graham & Cleather 2021, Robinson 2024). Le résumé du catalogue ne
-     dit plus « seule la semaine 1 est écrite ». Reste affiché, non traité :
-     « Charge à déterminer — prescription en cours de validation. » (squat
-     barre libre, push press).
+     dit plus « seule la semaine 1 est écrite ». La carte sans fourchette (squat barre libre, push press) dit « Pas de
+     fourchette pour ce mouvement : charge au ressenti. » — plus « prescription
+     en cours de validation » (Guillaume, « déploie avec la phrase »).
   8. **Le parcours d'accueil et l'écran Aujourd'hui dépendent du programme**
      (régression signalée par Guillaume : MASS FORCE ouvrait le parcours de
      POWER avec ses 1RM de septembre). `OnboardingScreen` ne montre les
