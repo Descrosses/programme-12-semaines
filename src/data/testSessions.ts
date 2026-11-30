@@ -28,9 +28,8 @@
  * complet est au-dessus de `COMBINE_MARDI`.
  *
  * Le deadlift est le mieux protégé des quatre : un jour de repos complet la
- * veille. C'est voulu — son 1RM alimente tout le tableau de charges du §9, et
- * l'écart deadlift − squat est le critère central du §13. Le tester bas
- * fausserait douze semaines.
+ * veille. C'est voulu — son 1RM alimente tout le tableau de charges du §9 :
+ * le tester bas fausserait douze semaines.
  *
  * LE FARMER CARRY N'EST PLUS TESTÉ (décision de Guillaume). Il mesurait une
  * distance parcourue avec 2 × 40 kg, et cette distance ne décidait de rien :
@@ -761,19 +760,10 @@ export type Cible =
  *
  * ── Pourquoi ils ne sont plus dérivés du §13 ───────────────────────────────
  *
- * Les cibles du §13 n'avaient jamais été pensées en pourcentage. La version
- * d'origine du programme, écrite AVANT le combine, visait le même nombre pour
- * le deadlift et le squat — 150-155 kg pour les deux — parce que l'auteur
- * croyait squatter 140 et tirer 130, et voulait que le second rejoigne le
- * premier. Le « +15 à +19 % » du deadlift n'était que l'arithmétique de cette
- * convergence : 130 → 150.
+ * La version d'origine du programme dérivait ces cibles des 1RM ESTIMÉS de
+ * l'auteur, avant le combine : elles ne valaient que pour lui.
  *
- * Le combine a inversé la prémisse — deadlift 140, squat 110 — mais le recalage
- * a conservé les pourcentages au lieu de l'intention. Le deadlift traînait
- * donc un objectif de rattrapage d'un squat qui n'existe pas, deux fois plus
- * exigeant que les autres lifts.
- *
- * Ces quatre fourchettes remplacent cette dérive. Elles ne se déduisent plus
+ * Ces quatre fourchettes la remplacent. Elles ne se déduisent plus
  * d'aucun calcul : ce sont les valeurs que Guillaume a fixées pour tous les
  * utilisateurs de l'application.
  */

@@ -4,9 +4,8 @@
  * ── Pourquoi un autre écran, et pas le combine avec moins de lignes ───────
  *
  * Le combine de POWER 12 relève onze mesures : quatre 1RM, deux sprints, un
- * broad jump, un lancer, et le reste. Il affiche l'écart deadlift–squat, les
- * paliers du §9, et il réclame « un deadlift et un squat 1RM » pour calculer
- * quoi que ce soit.
+ * broad jump, un lancer, et le reste. Il affiche les paliers du §9 et
+ * réclame des 1RM de squat, de bench et de deadlift.
  *
  * MASS 4 ne contient ni squat barre, ni deadlift, ni développé couché, et ne
  * prescrit aucun kilo. Un cycle MASS ouvrant cet écran ne voyait donc pas un

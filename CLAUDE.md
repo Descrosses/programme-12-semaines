@@ -1261,6 +1261,13 @@ matériel et la durée avant d'écrire la moindre séance.
   bench, push press le même jour que les tractions lestées, après elles.
   Durées : 88 / 75 / 64 min. Le §9 (ligne 12) dit « TEST ven » pour les
   tractions lestées.
+- **Plus d'« écart deadlift − squat »** (Guillaume, 30 novembre : « il
+  n'appartient qu'à moi et dépendait de mes suggestions de 1RM ») : la carte
+  de l'écran Combine, le « vrai critère » du §13, le paragraphe « Pourquoi le
+  deadlift a été revu », la puce du §1 et la consigne « Le 130 estimé… » du
+  deadlift sont RETIRÉS. Le critère du §13 ne garde que « 1RM qui montent,
+  sauts qui stagnent = demi-échec ». `program.test.ts` refuse tout retour
+  (« rattrap », « écart deadlift »).
 - Le chrono de sprint est un **indicateur de transfert**, pas un objectif :
   aucune séance ne fait sprinter.
 - **Quantités alimentaires** : « Mon plan » n'en propose AUCUNE (il

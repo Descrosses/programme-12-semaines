@@ -126,17 +126,6 @@ export function CombineScreen() {
     setRows(await allCombines());
   }
 
-  // §13 — « Le vrai critère : l'écart deadlift − squat. »
-  const gap = (p: CombinePhase) => {
-    const m = byPhase(p);
-    const dl = m['test-deadlift-1rm'];
-    const sq = m['test-squat-1rm'];
-    return typeof dl === 'number' && typeof sq === 'number' ? dl - sq : null;
-  };
-  const gapInitial = gap('initial');
-  const gapFinal = gap('final');
-  const gapNow = gapFinal ?? gapInitial;
-
   /*
    * Une carte de saisie. Extraite de la boucle parce qu'elle sert
    * maintenant à DEUX listes en semaine 8 : les mesures du protocole, et
@@ -265,32 +254,6 @@ export function CombineScreen() {
           </button>
         ))}
       </div>
-
-      {/* --- L'indicateur clé du programme -------------------------------- */}
-      <section className={styles.card}>
-        <h2 className={styles.cardTitle}>
-          <span className={styles.cardIcon} aria-hidden="true">
-            <Icon name="chart" size="20px" />
-          </span>
-          Écart deadlift − squat
-        </h2>
-        <p className={styles.cardSub}>
-          Le vrai critère du programme. S’il devient nul ou positif, la chaîne postérieure a
-          rattrapé son retard.
-        </p>
-        <div className={styles.keyStat}>
-          <div
-            className={styles.keyStatValue}
-            style={{
-              color:
-                gapNow === null ? 'var(--ink-3)' : gapNow >= 0 ? 'var(--vert)' : 'var(--orange)',
-            }}
-          >
-            {gapNow === null ? '—' : `${gapNow > 0 ? '+' : ''}${fr(gapNow)} kg`}
-          </div>
-          <div className={styles.keyStatLabel}>{gapLabel(byPhase, gapInitial, gapFinal)}</div>
-        </div>
-      </section>
 
       {/* --- L'image à publier (Guillaume, 23 novembre) ------------------ */}
       <ComparatifPartage rows={rows} />
@@ -491,34 +454,4 @@ function Reference({
  */
 function signe(v: number): string {
   return `${v > 0 ? '+' : ''}${fr(v)}`;
-}
-
-/**
- * Légende de l'écart deadlift − squat.
- *
- * Elle affichait une phrase écrite en dur — « Départ : deadlift 130, squat
- * 140, soit −10 kg » — qui étaient les estimations d'avant le combine. Le
- * chiffre au-dessus, lui, venait des vrais tests. Deux sources pour un même
- * indicateur, et la légende contredisait le nombre qu'elle expliquait.
- *
- * Tout vient désormais des combines enregistrés, et rien d'autre.
- */
-function gapLabel(
-  byPhase: (p: CombinePhase) => Record<string, number | null>,
-  gapInitial: number | null,
-  gapFinal: number | null,
-): string {
-  if (gapInitial === null && gapFinal === null) {
-    return 'Saisis un deadlift et un squat 1RM pour le calculer.';
-  }
-  if (gapInitial !== null && gapFinal !== null) {
-    return `Au départ ${signe(gapInitial)} kg, aujourd’hui ${signe(gapFinal)} kg.`;
-  }
-  const m = byPhase('initial');
-  const dl = m['test-deadlift-1rm'];
-  const sq = m['test-squat-1rm'];
-  if (typeof dl === 'number' && typeof sq === 'number') {
-    return `Combine initial : deadlift ${fr(dl)}, squat ${fr(sq)}, soit ${signe(gapInitial!)} kg.`;
-  }
-  return 'Mesuré au combine final. Saisis le combine initial pour voir la progression.';
 }
