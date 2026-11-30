@@ -508,7 +508,7 @@ pas : le bouton n'existe pas, il n'est pas seulement grisé.
 | Famille | État |
 |---|---|
 | POWER | Disponible — c'est le programme de ce dépôt |
-| MASS | Trois programmes indépendants, ordre conseillé SANS verrou : HYPERTROPHIE (`mass8`, à venir) → FORCE (`mass-force`, **disponible en version de travail, S1 seule** — ouvert à la demande de Guillaume) → CONGESTION (`mass4`, disponible) |
+| MASS | Trois programmes indépendants, ordre conseillé SANS verrou : HYPERTROPHIE (`mass8`, à venir) → FORCE (`mass-force`, **disponible, 4 semaines** : S2-S4 reprennent la S1, seule la charge progresse — ouvert à la demande de Guillaume) → CONGESTION (`mass4`, disponible) |
 | LADIES (ex-FEMMES) | Parcours de 8 étapes. Le cycle 1 (FEMMES 8, affiché LADIES CYCLE 1) est **disponible** ; les 7 autres `a-venir` |
 | PERSO | Programme apporté par quelqu'un d'autre |
 
@@ -1508,6 +1508,20 @@ matériel et la durée avant d'écrire la moindre séance.
      (`signaleEchec`, posé par le module ; POWER : rôle `main` seulement,
      MASS CONGESTION : jamais). Une série ratée = échec pour la progression.
      `repRatee.test.tsx` fige les trois programmes.
+     **Mouvement évalué SANS charge cible** (« go règle sans 1RM », 30
+     novembre ; §1 ter du .md, validé) : sans 1RM MESURÉ au matériel choisi
+     (un sous-maximal ouvre la porte mais ne donne aucun %) ou au squat à la
+     barre libre (aucune fourchette), l'appli ne donnait ni charge ni
+     conseil sur le mouvement principal. Désormais la règle du push press,
+     étendue (`conseilSansCharge`) : complet avec RIR ≥ 2 → augmente ; RIR
+     0-1 ou non saisi, séance incomplète → garde ; série manquée deux
+     séances de suite → baisse. Aucun kilo, aucun 1RM estimé ; le RIR est
+     demandé (`demandeRir`). Un 1RM mesuré rend la main à la fourchette ; une
+     charge SUSPENDUE garde son message. Sources citées au .md (Hickmott
+     2022, Graham & Cleather 2021, Robinson 2024). Le résumé du catalogue ne
+     dit plus « seule la semaine 1 est écrite ». La carte sans fourchette (squat barre libre, push press) dit « Pas de
+     fourchette pour ce mouvement : charge au ressenti. » — plus « prescription
+     en cours de validation » (Guillaume, « déploie avec la phrase »).
   8. **Le parcours d'accueil et l'écran Aujourd'hui dépendent du programme**
      (régression signalée par Guillaume : MASS FORCE ouvrait le parcours de
      POWER avec ses 1RM de septembre). `OnboardingScreen` ne montre les

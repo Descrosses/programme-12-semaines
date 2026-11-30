@@ -147,6 +147,39 @@ qui a été réellement fait.
 - Aucun kilo n'est calculé : MAJK dit « augmente », « garde » ou « baisse ».
   Une séance incomplète garde la charge.
 
+### Mouvement évalué sans charge cible
+
+> Validé par Guillaume le 30 novembre (« go règle sans 1RM »).
+
+Deux cas, où l'appli n'a aucun pourcentage à proposer :
+
+- **Sans 1RM mesuré** au matériel choisi (développé couché, tirage vertical,
+  squat Smith) : le combiné n'a qu'un test sous-maximal, et aucune formule
+  d'estimation n'est validée.
+- **Squat à la barre libre** : aucune fourchette validée.
+
+La règle est celle du push press, étendue :
+
+- Première séance : une charge maîtrisée, qui laisse 2 répétitions en réserve
+  sur la dernière série.
+- Toutes les séries complètes avec un RIR de 2 ou plus → augmenter.
+- RIR de 0 ou 1, ou RIR non saisi → garder.
+- Séance incomplète → garder.
+- Une série manquée → garder ; deux séances de suite → baisser.
+- Aucun kilo n'est calculé, aucun 1RM n'est estimé : MAJK dit « augmente »,
+  « garde » ou « baisse ». Dès qu'un 1RM mesuré existe (développé couché,
+  tirage vertical, squat Smith), la fourchette reprend la main, au bas.
+
+Cadrage scientifique (pas une source de calcul) : régler la charge sur les
+répétitions en réserve donne des gains de force au moins égaux aux
+pourcentages fixes (méta-analyse Hickmott 2022, 15 études, différence non
+significative : https://pmc.ncbi.nlm.nih.gov/articles/PMC8762534/ ; Graham &
+Cleather 2021, 12 semaines, squat + 10,8 % contre + 7,1 % :
+https://pubmed.ncbi.nlm.nih.gov/31009432/), et la force progresse autant en
+s'arrêtant avant l'échec (méta-régression Robinson 2024 :
+https://pubmed.ncbi.nlm.nih.gov/38970765/). Le seuil de 2 répétitions en
+réserve est un choix de programmation, celui du push press.
+
 ## 2. Superset
 
 Mardi — biceps : Curl barre W (A1) → **15 s de transition** → Curl haltères

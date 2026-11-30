@@ -317,3 +317,27 @@ export function conseilComplementaire(
       return null;
   }
 }
+
+/**
+ * §1 ter, « Mouvement évalué sans charge cible » (validé le 30 novembre) :
+ * sans 1RM mesuré au matériel choisi, ou squat à la barre libre. La règle du
+ * push press, étendue — aucun kilo calculé, aucun 1RM estimé.
+ */
+export function conseilSansCharge(ligne: LigneForce, passages: readonly PassageForce[]): string {
+  const r = repsPrescrites(ligne);
+  const prescrit = `${ligne.series} × ${ligne.reps}`;
+  const p = passages.at(-1);
+  const avant = passages.at(-2) ?? null;
+  if (p === undefined)
+    return `Choisis une charge que tu maîtrises, avec 2 répétitions en réserve. ${prescrit} complet avec 2 répétitions en réserve ou plus : augmente.`;
+  if (manque(p, r))
+    return avant !== null && manque(avant, r)
+      ? 'Deux séances avec une série manquée : baisse la charge.'
+      : 'Série manquée : garde la charge.';
+  if (faites(p).length < ligne.series) return 'Séance précédente incomplète : garde la charge.';
+  const rir = rirFinal(p);
+  if (rir === null) return 'Sans RIR saisi, la charge est gardée.';
+  return rir >= 2
+    ? `${prescrit} complet avec 2 répétitions en réserve ou plus : augmente la charge.`
+    : 'Moins de 2 répétitions en réserve : garde la charge.';
+}

@@ -161,9 +161,13 @@ describe('MASS FORCE — §3 consignes et vigilance', () => {
 describe('MASS FORCE — le module ne prescrit rien de non validé', () => {
   it('est enregistré, et reste « à venir » au catalogue (pas de bouton Commencer)', () => {
     expect(moduleParId('mass-force')).toBe(MASS_FORCE);
-    // Ouvert à la demande de Guillaume ; le résumé dit que seule la S1 existe.
+    // Ouvert à la demande de Guillaume ; le résumé dit ce qui se joue : quatre
+    // semaines, seule la charge progresse (il annonçait encore « S1 seule »).
     expect(programmeParId('mass-force')?.statut).toBe('disponible');
-    expect(programmeParId('mass-force')?.resume).toMatch(/seule la semaine 1 est écrite/);
+    expect(programmeParId('mass-force')?.resume).toMatch(/seule la charge progresse/);
+    expect(programmeParId('mass-force')?.resume).not.toMatch(
+      /seule la semaine 1|en cours de validation/,
+    );
   });
 
   it('quatre semaines, prescription identique (§1 ter) : seule la charge évolue', () => {

@@ -1406,7 +1406,7 @@ function ChargeCibleBloc({ charge }: { charge: ChargeCible }) {
   if (charge.kind === 'a-determiner') {
     return (
       <p className={styles.chargeCible}>
-        Charge à déterminer — prescription en cours de validation.
+        Pas de fourchette pour ce mouvement : charge au ressenti.
       </p>
     );
   }
