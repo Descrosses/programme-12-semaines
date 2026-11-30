@@ -101,15 +101,12 @@ describe('le décalage cumulé suit le programme', () => {
     }
   });
 
-  it('le plafond de 95 kg ne fait plus redescendre de 35 kg', () => {
-    /*
-     * « Plafond assumé à 95 kg » a été écrit quand le plan partait de 90.
-     * Le décalage déplace la forme entière, plafond compris — sinon la
-     * semaine 9 prescrirait 95 kg à quelqu'un qui en tire 130.
-     */
+  it('plus aucun plafond en S9-11 : le RPE 7 borne la charge', () => {
+    // « Plafond assumé à 95 kg » était une décision de l'auteur, pour lui
+    // (Guillaume, 30 novembre). Le mécanisme de plafond reste testé à part
+    // (progression.test.ts) ; le RDL n'en porte plus.
     const ex = charge(9, ctx(REEL))!;
-    // Le plafond suit la même proportion : 95 × 130/95 = 130.
-    expect(ex.load.kgMax).toBe(130);
+    expect(ex.load.kgMax).toBeUndefined();
     expect(ex.load.kg).toBe(122.5);
   });
 
@@ -140,7 +137,6 @@ describe('le décalage cumulé suit le programme', () => {
       settings: { ...SETTINGS, tableauOrigine: true },
     })!;
     expect(ex.load.kg).toBe(90);
-    expect(ex.load.kgMax).toBe(95);
   });
 });
 

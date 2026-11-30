@@ -38,7 +38,7 @@ S1J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S1J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J4 | push-press | 4 × 3 | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=0-7 | superset=— | contraste=—
 S1J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
-S1J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S1J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S1J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -81,7 +81,7 @@ S2J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S2J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J4 | push-press | 4 × 3 | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=0-7 | superset=— | contraste=—
 S2J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
-S2J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S2J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S2J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -124,7 +124,7 @@ S3J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S3J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=0-7 | superset=— | contraste=—
 S3J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
-S3J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S3J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S3J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -167,7 +167,7 @@ S4J4 | hang-high-pull | 2 × 3 | séries=2 | travail={"kind":"reps","reps":3,"pe
 S4J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J4 | push-press | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=0-6 | superset=— | contraste=—
 S4J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
-S4J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S4J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S4J4 | farmer-carry | 2 × 20 m | séries=2 | travail={"kind":"distance","meters":20,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -211,7 +211,7 @@ S5J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S5J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=150s | rpe=6-7 | superset=— | contraste=—
 S5J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
-S5J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S5J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S5J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S5J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -256,7 +256,7 @@ S6J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S6J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=150s | rpe=6-7 | superset=— | contraste=—
 S6J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
-S6J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S6J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S6J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S6J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -301,7 +301,7 @@ S7J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S7J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=150s | rpe=6-7 | superset=— | contraste=—
 S7J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
-S7J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S7J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S7J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S7J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -346,7 +346,7 @@ S8J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","rep
 S8J4 | landmine-rotation | 2 × 4 / côté | séries=2 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S8J4 | push-press | 3 × 2 | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=0-6 | superset=— | contraste=—
 S8J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
-S8J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S8J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S8J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S8J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S8J4 | copenhagen-plank | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -387,7 +387,7 @@ S9J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S9J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S9J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=6-7 | superset=— | contraste=—
 S9J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S9J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S9J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S9J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S9J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -429,7 +429,7 @@ S10J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S10J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S10J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=6-7 | superset=— | contraste=—
 S10J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S10J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S10J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S10J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S10J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -471,7 +471,7 @@ S11J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S11J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S11J4 | push-press | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=6-7 | superset=— | contraste=—
 S11J4 | speed-squat | 4 × 2 | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S11J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S11J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S11J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S11J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -555,7 +555,7 @@ S1J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S1J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J4 | push-press | 4 × 3 × 40 kg | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=40 | kgMax=— | source=1rm | repos=120s | rpe=0-7 | superset=— | contraste=—
 S1J4 | speed-squat | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S1J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S1J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S1J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -598,7 +598,7 @@ S2J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S2J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J4 | push-press | 4 × 3 × 40 kg | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=40 | kgMax=— | source=1rm | repos=120s | rpe=0-7 | superset=— | contraste=—
 S2J4 | speed-squat | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S2J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S2J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S2J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -641,7 +641,7 @@ S3J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S3J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J4 | push-press | 4 × 2 × 42,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=42.5 | kgMax=— | source=1rm | repos=120s | rpe=0-7 | superset=— | contraste=—
 S3J4 | speed-squat | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S3J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S3J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S3J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -684,7 +684,7 @@ S4J4 | hang-high-pull | 2 × 3 | séries=2 | travail={"kind":"reps","reps":3,"pe
 S4J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J4 | push-press | 3 × 3 × 35 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=35 | kgMax=— | source=1rm | repos=120s | rpe=0-6 | superset=— | contraste=—
 S4J4 | speed-squat | 4 × 2 × 50 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=50 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S4J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S4J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S4J4 | farmer-carry | 2 × 20 m | séries=2 | travail={"kind":"distance","meters":20,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -728,7 +728,7 @@ S5J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S5J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J4 | push-press | 4 × 2 × 42,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=42.5 | kgMax=— | source=1rm | repos=150s | rpe=6-7 | superset=— | contraste=—
 S5J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=1rm | repos=75s | rpe=—-— | superset=— | contraste=—
-S5J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S5J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S5J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S5J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -773,7 +773,7 @@ S6J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S6J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J4 | push-press | 4 × 2 × 45 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=1rm | repos=150s | rpe=6-7 | superset=— | contraste=—
 S6J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=1rm | repos=75s | rpe=—-— | superset=— | contraste=—
-S6J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S6J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S6J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S6J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -818,7 +818,7 @@ S7J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S7J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J4 | push-press | 4 × 2 × 45 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=1rm | repos=150s | rpe=6-7 | superset=— | contraste=—
 S7J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=1rm | repos=75s | rpe=—-— | superset=— | contraste=—
-S7J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S7J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S7J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S7J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -863,7 +863,7 @@ S8J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","rep
 S8J4 | landmine-rotation | 2 × 4 / côté | séries=2 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S8J4 | push-press | 3 × 2 × 35 kg | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=35 | kgMax=— | source=1rm | repos=120s | rpe=0-6 | superset=— | contraste=—
 S8J4 | speed-squat | 4 × 2 × 50 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=50 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S8J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S8J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S8J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S8J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S8J4 | copenhagen-plank | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -904,7 +904,7 @@ S9J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S9J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S9J4 | push-press | 4 × 2 × 45 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=1rm | repos=120s | rpe=6-7 | superset=— | contraste=—
 S9J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S9J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S9J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S9J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S9J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -946,7 +946,7 @@ S10J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S10J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S10J4 | push-press | 4 × 2 × 45 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=1rm | repos=120s | rpe=6-7 | superset=— | contraste=—
 S10J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S10J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S10J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S10J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S10J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -988,7 +988,7 @@ S11J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S11J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S11J4 | push-press | 4 × 2 × 47,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=47.5 | kgMax=— | source=1rm | repos=120s | rpe=6-7 | superset=— | contraste=—
 S11J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S11J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S11J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S11J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S11J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -1072,7 +1072,7 @@ S1J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S1J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J4 | push-press | 4 × 3 × 50 kg | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=50 | kgMax=— | source=programme | repos=120s | rpe=0-7 | superset=— | contraste=—
 S1J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=programme | repos=60s | rpe=—-— | superset=— | contraste=—
-S1J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S1J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S1J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1115,7 +1115,7 @@ S2J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S2J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J4 | push-press | 4 × 3 × 52,5 kg | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=52.5 | kgMax=— | source=programme | repos=120s | rpe=0-7 | superset=— | contraste=—
 S2J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=programme | repos=60s | rpe=—-— | superset=— | contraste=—
-S2J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S2J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S2J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1158,7 +1158,7 @@ S3J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S3J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J4 | push-press | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=programme | repos=120s | rpe=0-7 | superset=— | contraste=—
 S3J4 | speed-squat | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=programme | repos=60s | rpe=—-— | superset=— | contraste=—
-S3J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S3J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S3J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1201,7 +1201,7 @@ S4J4 | hang-high-pull | 2 × 3 | séries=2 | travail={"kind":"reps","reps":3,"pe
 S4J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J4 | push-press | 3 × 3 × 45 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=programme | repos=120s | rpe=0-6 | superset=— | contraste=—
 S4J4 | speed-squat | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=programme | repos=60s | rpe=—-— | superset=— | contraste=—
-S4J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S4J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S4J4 | farmer-carry | 2 × 20 m | séries=2 | travail={"kind":"distance","meters":20,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1245,7 +1245,7 @@ S5J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S5J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J4 | push-press | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=programme | repos=150s | rpe=6-7 | superset=— | contraste=—
 S5J4 | speed-squat | 4 × 2 × 65 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=65 | kgMax=— | source=programme | repos=75s | rpe=—-— | superset=— | contraste=—
-S5J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S5J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S5J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S5J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1290,7 +1290,7 @@ S6J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S6J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J4 | push-press | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=programme | repos=150s | rpe=6-7 | superset=— | contraste=—
 S6J4 | speed-squat | 4 × 2 × 65 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=65 | kgMax=— | source=programme | repos=75s | rpe=—-— | superset=— | contraste=—
-S6J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S6J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S6J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S6J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1335,7 +1335,7 @@ S7J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S7J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J4 | push-press | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=programme | repos=150s | rpe=6-7 | superset=— | contraste=—
 S7J4 | speed-squat | 4 × 2 × 65 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=65 | kgMax=— | source=programme | repos=75s | rpe=—-— | superset=— | contraste=—
-S7J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S7J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S7J4 | explosive-cable-row | 3 × 5 | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S7J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1380,7 +1380,7 @@ S8J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","rep
 S8J4 | landmine-rotation | 2 × 4 / côté | séries=2 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S8J4 | push-press | 3 × 2 × 45 kg | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=programme | repos=120s | rpe=0-6 | superset=— | contraste=—
 S8J4 | speed-squat | 4 × 2 × 55 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=programme | repos=60s | rpe=—-— | superset=— | contraste=—
-S8J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S8J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S8J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S8J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S8J4 | copenhagen-plank | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1401,7 +1401,7 @@ S8J6 | cable-chop | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":
 S9J0 | séance | Lower Strength — squat | bloc=Puissance | intensité=DUR | durée=58min | échauffement=oui | test=oui | notes=1 | suspendus=—
 S9J0 | back-squat | 4 × 2 × 92,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=92.5 | kgMax=— | source=programme | repos=210s | rpe=—-— | superset=— | contraste=box-jump×2
 S9J0 | bulgarian-split-squat | 3 × 5 / jambe | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"jambe"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7.5-7.5 | superset=— | contraste=—
-S9J0 | rdl | 3 × 5 × 90 kg | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=90 | kgMax=95 | source=programme | repos=150s | rpe=7-7 | superset=— | contraste=—
+S9J0 | rdl | 3 × 5 × 90 kg | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=90 | kgMax=— | source=programme | repos=150s | rpe=7-7 | superset=— | contraste=—
 S9J0 | ab-wheel | 3 × 8 — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=tronc-lundi | contraste=—
 S9J0 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=tronc-lundi | contraste=—
 S9J2 | séance | Upper Strength — bench + tractions | bloc=Puissance | intensité=DUR | durée=66min | échauffement=oui | test=non | notes=0 | suspendus=—
@@ -1421,7 +1421,7 @@ S9J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S9J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S9J4 | push-press | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=programme | repos=120s | rpe=6-7 | superset=— | contraste=—
 S9J4 | speed-squat | 4 × 2 × 65 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=65 | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
-S9J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S9J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S9J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S9J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -1443,7 +1443,7 @@ S9J6 | zone2-bike | 15 min | séries=1 | travail={"kind":"time","seconds":900} |
 S10J0 | séance | Lower Strength — squat | bloc=Puissance | intensité=DUR | durée=58min | échauffement=oui | test=oui | notes=1 | suspendus=—
 S10J0 | back-squat | 4 × 2 × 95 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=95 | kgMax=— | source=programme | repos=210s | rpe=—-— | superset=— | contraste=box-jump×2
 S10J0 | bulgarian-split-squat | 3 × 5 / jambe | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"jambe"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7.5-7.5 | superset=— | contraste=—
-S10J0 | rdl | 3 × 5 × 90 kg | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=90 | kgMax=95 | source=programme | repos=150s | rpe=7-7 | superset=— | contraste=—
+S10J0 | rdl | 3 × 5 × 90 kg | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=90 | kgMax=— | source=programme | repos=150s | rpe=7-7 | superset=— | contraste=—
 S10J0 | ab-wheel | 3 × 8 — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=tronc-lundi | contraste=—
 S10J0 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=tronc-lundi | contraste=—
 S10J2 | séance | Upper Strength — bench + tractions | bloc=Puissance | intensité=DUR | durée=66min | échauffement=oui | test=non | notes=0 | suspendus=—
@@ -1463,7 +1463,7 @@ S10J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S10J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S10J4 | push-press | 4 × 2 × 60 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=60 | kgMax=— | source=programme | repos=120s | rpe=6-7 | superset=— | contraste=—
 S10J4 | speed-squat | 4 × 2 × 65 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=65 | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
-S10J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S10J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S10J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S10J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -1485,7 +1485,7 @@ S10J6 | zone2-bike | 15 min | séries=1 | travail={"kind":"time","seconds":900} 
 S11J0 | séance | Lower Strength — squat | bloc=Puissance | intensité=DUR | durée=58min | échauffement=oui | test=oui | notes=1 | suspendus=—
 S11J0 | back-squat | 4 × 1-2 × 97,5 kg | séries=4 | travail={"kind":"reps","reps":{"min":1,"max":2},"perSide":false,"sideLabel":"côté"} | kg=97.5 | kgMax=— | source=programme | repos=210s | rpe=—-— | superset=— | contraste=box-jump×2
 S11J0 | bulgarian-split-squat | 3 × 5 / jambe | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"jambe"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=7.5-7.5 | superset=— | contraste=—
-S11J0 | rdl | 3 × 5 × 90 kg | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=90 | kgMax=95 | source=programme | repos=150s | rpe=7-7 | superset=— | contraste=—
+S11J0 | rdl | 3 × 5 × 90 kg | séries=3 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=90 | kgMax=— | source=programme | repos=150s | rpe=7-7 | superset=— | contraste=—
 S11J0 | ab-wheel | 3 × 8 — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=tronc-lundi | contraste=—
 S11J0 | roman-side-bench | 3 × 8 / côté — poids du corps | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=45s | rpe=—-— | superset=tronc-lundi | contraste=—
 S11J2 | séance | Upper Strength — bench + tractions | bloc=Puissance | intensité=DUR | durée=66min | échauffement=oui | test=non | notes=0 | suspendus=—
@@ -1505,7 +1505,7 @@ S11J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S11J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S11J4 | push-press | 4 × 2 × 62,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=62.5 | kgMax=— | source=programme | repos=120s | rpe=6-7 | superset=— | contraste=—
 S11J4 | speed-squat | 4 × 2 × 65 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=65 | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
-S11J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S11J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S11J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S11J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=68min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -1589,7 +1589,7 @@ S1J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S1J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S1J4 | push-press | 4 × 3 × 37,5 kg | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=37.5 | kgMax=— | source=1rm | repos=120s | rpe=0-7 | superset=— | contraste=—
 S1J4 | speed-squat | 4 × 2 × 52,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=52.5 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S1J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S1J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S1J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S1J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1632,7 +1632,7 @@ S2J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S2J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S2J4 | push-press | 4 × 3 × 37,5 kg | séries=4 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=37.5 | kgMax=— | source=1rm | repos=120s | rpe=0-7 | superset=— | contraste=—
 S2J4 | speed-squat | 4 × 2 × 52,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=52.5 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S2J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S2J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S2J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S2J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1675,7 +1675,7 @@ S3J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S3J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S3J4 | push-press | 4 × 2 × 40 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=40 | kgMax=— | source=1rm | repos=120s | rpe=0-7 | superset=— | contraste=—
 S3J4 | speed-squat | 4 × 2 × 52,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=52.5 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S3J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S3J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S3J4 | farmer-carry | 3 × 25 m | séries=3 | travail={"kind":"distance","meters":25,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S3J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1718,7 +1718,7 @@ S4J4 | hang-high-pull | 2 × 3 | séries=2 | travail={"kind":"reps","reps":3,"pe
 S4J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","reps":3,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S4J4 | push-press | 3 × 3 × 32,5 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=32.5 | kgMax=— | source=1rm | repos=120s | rpe=0-6 | superset=— | contraste=—
 S4J4 | speed-squat | 4 × 2 × 47,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=47.5 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S4J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S4J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | explosive-cable-row | 1 × 5 | séries=1 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S4J4 | farmer-carry | 2 × 20 m | séries=2 | travail={"kind":"distance","meters":20,"perSide":false} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S4J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
@@ -1762,7 +1762,7 @@ S5J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S5J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S5J4 | push-press | 4 × 2 × 40 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=40 | kgMax=— | source=1rm | repos=150s | rpe=6-7 | superset=— | contraste=—
 S5J4 | speed-squat | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=1rm | repos=75s | rpe=—-— | superset=— | contraste=—
-S5J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S5J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S5J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S5J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S5J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1807,7 +1807,7 @@ S6J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S6J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S6J4 | push-press | 4 × 2 × 42,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=42.5 | kgMax=— | source=1rm | repos=150s | rpe=6-7 | superset=— | contraste=—
 S6J4 | speed-squat | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=1rm | repos=75s | rpe=—-— | superset=— | contraste=—
-S6J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S6J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S6J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S6J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S6J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1852,7 +1852,7 @@ S7J4 | lateral-bound | 3 × 3 / côté | séries=3 | travail={"kind":"reps","rep
 S7J4 | landmine-rotation | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S7J4 | push-press | 4 × 2 × 42,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=42.5 | kgMax=— | source=1rm | repos=150s | rpe=6-7 | superset=— | contraste=—
 S7J4 | speed-squat | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=1rm | repos=75s | rpe=—-— | superset=— | contraste=—
-S7J4 | jump-squat-db | 3 × 4 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S7J4 | jump-squat-db | 3 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S7J4 | explosive-cable-row | 2 × 5 | séries=2 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S7J4 | dead-bug-cable | 3 × 6 / côté | séries=3 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S7J4 | copenhagen-plank | 3 × 8 / côté | séries=3 | travail={"kind":"reps","reps":8,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1897,7 +1897,7 @@ S8J4 | lateral-bound | 2 × 3 / côté | séries=2 | travail={"kind":"reps","rep
 S8J4 | landmine-rotation | 2 × 4 / côté | séries=2 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=—-— | superset=— | contraste=—
 S8J4 | push-press | 3 × 2 × 32,5 kg | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=32.5 | kgMax=— | source=1rm | repos=120s | rpe=0-6 | superset=— | contraste=—
 S8J4 | speed-squat | 4 × 2 × 47,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=47.5 | kgMax=— | source=1rm | repos=60s | rpe=—-— | superset=— | contraste=—
-S8J4 | jump-squat-db | 2 × 4 — 2 × 6-8 kg | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
+S8J4 | jump-squat-db | 2 × 4 — 1 haltère/main, 5-7 % du 1RM squat | séries=2 | travail={"kind":"reps","reps":4,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
 S8J4 | explosive-cable-row | 1 × 5 | séries=1 | travail={"kind":"reps","reps":5,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=75s | rpe=6-6 | superset=— | contraste=—
 S8J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S8J4 | copenhagen-plank | 2 × 6 / côté | séries=2 | travail={"kind":"reps","reps":6,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
@@ -1938,7 +1938,7 @@ S9J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"pe
 S9J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S9J4 | push-press | 4 × 2 × 42,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=42.5 | kgMax=— | source=1rm | repos=120s | rpe=6-7 | superset=— | contraste=—
 S9J4 | speed-squat | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S9J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S9J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S9J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S9J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S9J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=62min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -1980,7 +1980,7 @@ S10J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S10J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S10J4 | push-press | 4 × 2 × 42,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=42.5 | kgMax=— | source=1rm | repos=120s | rpe=6-7 | superset=— | contraste=—
 S10J4 | speed-squat | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S10J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S10J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S10J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S10J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S10J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=62min | échauffement=oui | test=oui | notes=0 | suspendus=—
@@ -2022,7 +2022,7 @@ S11J4 | hang-high-pull | 3 × 3 | séries=3 | travail={"kind":"reps","reps":3,"p
 S11J4 | landmine-rotation | 3 × 4 / côté | séries=3 | travail={"kind":"reps","reps":4,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S11J4 | push-press | 4 × 2 × 45 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=45 | kgMax=— | source=1rm | repos=120s | rpe=6-7 | superset=— | contraste=—
 S11J4 | speed-squat | 4 × 2 × 57,5 kg | séries=4 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=57.5 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S11J4 | jump-squat-db | 3 × 3 — 2 × 6-8 kg | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
+S11J4 | jump-squat-db | 3 × 3 — 1 haltère/main, 5-7 % du 1RM squat | séries=3 | travail={"kind":"reps","reps":3,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=programme | repos=120s | rpe=—-— | superset=— | contraste=—
 S11J4 | dead-bug-cable | 2 × 5 / côté | séries=2 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=45s | rpe=—-— | superset=— | contraste=—
 S11J4 | copenhagen-plank | 3 × 5 / côté | séries=3 | travail={"kind":"reps","reps":5,"perSide":true,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=60s | rpe=—-— | superset=— | contraste=—
 S11J5 | séance | Posterior Chain — deadlift | bloc=Puissance | intensité=DUR | durée=62min | échauffement=oui | test=oui | notes=0 | suspendus=—

@@ -376,7 +376,9 @@ const LIST: ExerciseDef[] = [
     role: 'power',
     explosive: true,
     intent: 'Vitesse de projection, pas de charge lourde.',
-    cues: ['Ne mets pas 40 kg. L’objectif est la vitesse.'],
+    cues: [
+      'L’objectif est de sauter haut, avec une légère contrainte : la charge. Ne dépasse pas 5-7 % de ton 1RM Back Squat par haltère.',
+    ],
   }),
   def({
     id: 'explosive-cable-row',
