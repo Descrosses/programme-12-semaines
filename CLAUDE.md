@@ -543,9 +543,8 @@ vendredi en levier court) sont **gardées telles quelles**. Des tests
 
 **Ce qui reste strictement personnel à Guillaume, et doit sortir :**
 
-1. **Les rampes d'échauffement du combine** (`RAMP_SQUAT` et consorts) portent
-   des kilos absolus (« 147,5 seulement si 142,5 passe proprement »). À dériver
-   du 1RM estimé, ou à redemander à chaque combine.
+1. ~~Les rampes d'échauffement du combine~~ — FAIT le 30 novembre : en %
+   du max estimé (voir « Paliers des tests 1RM »).
 2. **Le plan alimentaire** (`plan-alimentaire-12-semaines.md`) est le sien.
 3. **Les objectifs du §13**, calculés sur ses 1RM à lui.
 
@@ -1249,9 +1248,26 @@ matériel et la durée avant d'écrire la moindre séance.
   ne change pas). Le push press est recalé comme les autres (son maximum est
   mesuré au combine initial). Sans 1RM saisi : les % à l'écran, jamais un
   kilo (`paliersSansMax`). Séance ET écran Combine. Consignes S12 en kilos
-  (« 152,5 », « 147,5 kg ») rendues génériques. Les paliers du test INITIAL
-  restent en kilos (séance réellement montée).
+  (« 152,5 », « 147,5 kg ») rendues génériques.
   `data/program.test.ts` (§12, tous maxima de 20 à 250 kg).
+  **Paliers des tests 1RM : UN protocole en %, combine initial ET final**
+  (Guillaume, 30 novembre : « chaque charge de test en %, […] sans trace de
+  mon passage »). `PALIERS_1RM` (ex-`PALIERS_S12`) ; `Slot.paliers.base` =
+  `'estime'` en S0 (max estimé au parcours d'accueil ou dans Réglages),
+  `'mesure'` en S12. Sans max : les % et la phrase qui convient
+  (`phraseSansMax`). Plus AUCUN `RAMP_*` en kilos, plus de `MESURES_COMBINE`
+  dans le code (l'exemple du §12 est neutre : 100 kg, +20 kg de lest).
+  Le §12 « Test initial » suit enfin les six jours du code (lundi → samedi).
+  **Fin du combine initial : ses 1RM mesurés deviennent les maxima**
+  (`maximaApresCombine`, `maximaDuCombineInitial`) — à « Séance terminée »
+  d'un jour de S0 et à « Enregistrer le combine » (phase initiale), JAMAIS
+  pendant le test (les paliers bougeraient) ni au combine final. Avant, rien
+  ne recopiait : sans retaper ses 1RM dans Réglages, on gardait son
+  estimation douze semaines. Parcours d'accueil : « Je les connais, ou je
+  peux les estimer ». **Champ de charge d'un test 1RM** : un seul champ,
+  vide « — » (`chargeTestee`, `measureOf`) — il y avait « PDC » + un second
+  champ kg à 0. `db/maximaCombine.test.ts`,
+  `components/champChargeTest.test.ts`.
   **S12 calquée sur la S0** (Guillaume, 30 novembre, « go s12 calquée sur
   s0 ») : lundi taper (inchangé), mercredi deadlift, VENDREDI tractions
   lestées PUIS push press (+ speed squat léger), SAMEDI sauts, sprints puis

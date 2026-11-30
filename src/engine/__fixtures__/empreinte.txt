@@ -1,12 +1,12 @@
 ### installation neuve
-S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
+S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=4 | suspendus=—
 S0J0 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S0J0 | test-squat-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=89min | échauffement=oui | test=non | notes=3 | suspendus=—
-S0J1 | test-weighted-pullup-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J0 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=84min | échauffement=oui | test=non | notes=3 | suspendus=—
+S0J1 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J1 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J3 | séance | Combine initial — deadlift 1RM | bloc=Combine initial | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=3 | suspendus=—
 S0J3 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
@@ -516,14 +516,14 @@ S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"max
 S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### maxima renseignés
-S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
+S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=4 | suspendus=—
 S0J0 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S0J0 | test-squat-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=89min | échauffement=oui | test=non | notes=3 | suspendus=—
-S0J1 | test-weighted-pullup-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J0 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=84min | échauffement=oui | test=non | notes=3 | suspendus=—
+S0J1 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J1 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J3 | séance | Combine initial — deadlift 1RM | bloc=Combine initial | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=3 | suspendus=—
 S0J3 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
@@ -1033,14 +1033,14 @@ S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"max
 S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### tableau d’origine
-S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
+S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=4 | suspendus=—
 S0J0 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S0J0 | test-squat-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=89min | échauffement=oui | test=non | notes=3 | suspendus=—
-S0J1 | test-weighted-pullup-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J0 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=84min | échauffement=oui | test=non | notes=3 | suspendus=—
+S0J1 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J1 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J3 | séance | Combine initial — deadlift 1RM | bloc=Combine initial | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=3 | suspendus=—
 S0J3 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
@@ -1550,14 +1550,14 @@ S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"max
 S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### forme orange
-S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
+S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=4 | suspendus=—
 S0J0 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S0J0 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S0J0 | test-squat-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=89min | échauffement=oui | test=non | notes=3 | suspendus=—
-S0J1 | test-weighted-pullup-1rm | 2 essais | séries=1 | travail={"kind":"attempts","attempts":2} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J0 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S0J1 | séance | Combine initial — tractions lestées 1RM + push press 1RM | bloc=Combine initial | intensité=TEST | durée=84min | échauffement=oui | test=non | notes=3 | suspendus=—
+S0J1 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J1 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S0J3 | séance | Combine initial — deadlift 1RM | bloc=Combine initial | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=3 | suspendus=—
 S0J3 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—

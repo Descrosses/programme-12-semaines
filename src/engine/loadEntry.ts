@@ -67,12 +67,22 @@ export interface LoadEntry {
   initialKg: number | null;
 }
 
+/**
+ * Un test 1RM (combine) : la charge EST la mesure. Son champ vide n'est pas
+ * le poids du corps — c'était « PDC » sur un squat 1RM — mais une charge à
+ * poser.
+ */
+export function chargeTestee(ex: ResolvedExercise): boolean {
+  return ex.def.role === 'test' && ex.def.measure === 'kg';
+}
+
 /** Le champ de charge d'un exercice résolu. Il y en a toujours un. */
 export function loadEntryFor(ex: ResolvedExercise, saved?: number | null): LoadEntry {
+  const vide = chargeTestee(ex) ? '—' : emptyLabelForShape(ex.load.shape);
   return {
     step: stepForShape(ex.load.shape),
-    emptyLabel: emptyLabelForShape(ex.load.shape),
-    emptyIsValue: emptyLabelForShape(ex.load.shape) === 'PDC',
+    emptyLabel: vide,
+    emptyIsValue: vide === 'PDC',
     initialKg: saved ?? ex.load.kg ?? ex.lastKg ?? null,
   };
 }
