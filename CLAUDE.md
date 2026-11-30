@@ -1250,10 +1250,17 @@ matériel et la durée avant d'écrire la moindre séance.
   mesuré au combine initial). Sans 1RM saisi : les % à l'écran, jamais un
   kilo (`paliersSansMax`). Séance ET écran Combine. Consignes S12 en kilos
   (« 152,5 », « 147,5 kg ») rendues génériques. Les paliers du test INITIAL
-  restent en kilos (séance réellement montée). Pas fait : le placement du
-  push press (samedi, après le squat, veille du bench) contredit encore le
-  raisonnement du §12 — décision de programme laissée à Guillaume.
+  restent en kilos (séance réellement montée).
   `data/program.test.ts` (§12, tous maxima de 20 à 250 kg).
+  **S12 calquée sur la S0** (Guillaume, 30 novembre, « go s12 calquée sur
+  s0 ») : lundi taper (inchangé), mercredi deadlift, VENDREDI tractions
+  lestées PUIS push press (+ speed squat léger), SAMEDI sauts, sprints puis
+  squat (`readinessTest` false), DIMANCHE bench + ab wheel, tractions
+  strictes et leg raise au max. Règles figées par `getSession.test.ts` :
+  efforts de tirage/grip à 48 h au moins, push press à 2 jours au moins du
+  bench, push press le même jour que les tractions lestées, après elles.
+  Durées : 88 / 75 / 64 min. Le §9 (ligne 12) dit « TEST ven » pour les
+  tractions lestées.
 - Le chrono de sprint est un **indicateur de transfert**, pas un objectif :
   aucune séance ne fait sprinter.
 - **Quantités alimentaires** : « Mon plan » n'en propose AUCUNE (il

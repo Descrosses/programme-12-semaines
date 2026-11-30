@@ -557,24 +557,45 @@ const S12_MERCREDI: SessionBlueprint = {
   ],
 };
 
+/*
+ * Semaine 12 — CALQUÉE SUR LE COMBINE INITIAL (décision de Guillaume, 30
+ * novembre, « go S12 calquée sur S0 »). Le §12 exige « même protocole » :
+ * chaque séance de test reprend celle du combine initial, dans le même
+ * ordre, pour que les deux mesures se comparent.
+ *
+ *   lundi    taper léger (inchangé)
+ *   mercredi DEADLIFT 1RM seul         ← mardi de repos (combine : jeudi)
+ *   vendredi TRACTIONS LESTÉES puis PUSH PRESS 1RM   (combine : mardi)
+ *   samedi   sauts, sprints, SQUAT 1RM (combine : lundi)
+ *   dimanche BENCH 1RM + ab wheel, puis tractions max + leg raise
+ *            (combine : vendredi + samedi)
+ *
+ * Les règles du combine tiennent : tirage et préhension à 48 h d'écart
+ * (deadlift mercredi, tractions lestées vendredi, tractions strictes
+ * dimanche) ; le push press à 48 h du bench, derrière les tractions
+ * lestées. Coût assumé : le squat vient le lendemain du push press — au
+ * combine initial, c'est le push press qui venait le lendemain du squat,
+ * et le dip n'est qu'un quart de squat.
+ */
 const S12_VENDREDI: SessionBlueprint = {
   day: 4,
-  title: 'Tests athlétiques',
-  durationLabel: '35-45 min max',
+  title: 'TEST Tractions lestées 1RM + Push Press 1RM',
+  durationLabel: '75-95 min',
   intensity: 'TEST',
-  warmup: 'lower',
+  warmup: 'upper',
   readinessTest: false,
   notes: [
-    'Mêmes chaussures, même lieu, même protocole que le test initial.',
-    'Tests d’abord, puis le speed squat léger en fin de séance (décision de Guillaume).',
+    'La même séance que le mardi du combine initial : tractions d’abord, c’est le prioritaire.',
+    'Paliers calculés sur tes 1RM du combine initial. Push press : au-delà du dernier essai, monte à la sensation et au verrouillage.',
+    'Speed squat léger en fin de séance (décision de Guillaume) : il prépare le squat de demain.',
   ],
   slots: [
-    t('test-broad-jump', attempts(3), 180),
-    t('test-vertical-jump', attempts(5), 90),
-    t('test-sprint-10m', attempts(4), 240),
-    t('test-sprint-20m', attempts(4), 240),
-    t('test-strict-pullup-max', maxSet(), 0),
-    t('test-leg-raise-max', maxSet(), 0),
+    oneRMS12(
+      'test-weighted-pullup-1rm',
+      'weighted-pullup',
+      'Repos 4 min. Dead hang, menton franchement au-dessus.',
+    ),
+    oneRMS12('test-push-press-1rm', 'push-press'),
     fromTable(
       'speed-squat',
       'speed-squat',
@@ -584,49 +605,44 @@ const S12_VENDREDI: SessionBlueprint = {
   ],
 };
 
-/**
- * Samedi — squat 1RM, puis push press 1RM.
- *
- * Le push press ne peut pas retrouver son mardi : la semaine 12 n'a pas de
- * jour libre, et le dimanche commence par un bench 1RM — exactement ce qu'on
- * a écarté au combine initial.
- *
- * Il passe donc APRÈS le squat, pour la même raison qu'il passait après les
- * tractions : ni l'un ni l'autre ne touche le verrouillage. Le coût réel est
- * sur le squat, qui prend six singles de push press derrière lui ; c'est la
- * moins mauvaise des places, et le §12 l'a déjà tranché une fois — « même
- * protocole, pas protocole parfait ».
- */
 const S12_SAMEDI: SessionBlueprint = {
   day: 5,
-  title: 'TEST Back Squat 1RM + Push Press 1RM',
-  durationLabel: '85-100 min',
+  title: 'TESTS sauts, sprints + Back Squat 1RM',
+  durationLabel: '65-75 min',
   intensity: 'TEST',
   warmup: 'lower',
-  readinessTest: true,
+  readinessTest: false,
   notes: [
+    'La même séance que le lundi du combine initial : mêmes chaussures, même lieu, même ordre.',
+    'Sauts et sprints avant le squat : peu fatigants, et ils préparent le système nerveux.',
     'Un squat propre vaut plus qu’un grinder hideux quelques kilos plus haut.',
-    'Paliers calculés sur tes 1RM du combine initial. Push press : au-delà du dernier essai, monte à la sensation et au verrouillage.',
   ],
-  slots: [oneRMS12('test-squat-1rm', 'back-squat'), oneRMS12('test-push-press-1rm', 'push-press')],
+  slots: [
+    t('test-broad-jump', attempts(3), 180),
+    t('test-vertical-jump', attempts(5), 90),
+    t('test-sprint-10m', attempts(4), 240, 'Si la surface ne s’y prête pas, saute ce test.'),
+    t('test-sprint-20m', attempts(4), 240),
+    oneRMS12('test-squat-1rm', 'back-squat'),
+  ],
 };
 
 const S12_DIMANCHE: SessionBlueprint = {
   day: 6,
-  title: 'TEST Bench + tractions + tronc',
-  durationLabel: '90-95 min',
+  title: 'TEST Bench 1RM + tronc + tractions max',
+  durationLabel: '60-70 min',
   intensity: 'TEST',
   warmup: 'upper',
   readinessTest: false,
-  notes: ['Dernière séance du programme. Note tout.'],
+  notes: [
+    'Le vendredi puis le samedi du combine initial, dans cet ordre.',
+    '48 h après les tractions lestées : ta préhension est récupérée.',
+    'Dernière séance du programme. Note tout.',
+  ],
   slots: [
     oneRMS12('test-bench-1rm', 'bench-press'),
-    oneRMS12(
-      'test-weighted-pullup-1rm',
-      'weighted-pullup',
-      'Repos 4 min. Dead hang, menton franchement au-dessus.',
-    ),
     t('test-ab-wheel-max', maxSet(), 0, 'Arrêt à la perte de rétroversion.'),
+    t('test-strict-pullup-max', maxSet(), 0, 'Poitrine à la barre.'),
+    t('test-leg-raise-max', maxSet(), 0),
   ],
 };
 

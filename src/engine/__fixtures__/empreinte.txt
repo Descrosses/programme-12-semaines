@@ -499,21 +499,21 @@ S12J0 | bench-press | 3 × 2 | séries=3 | travail={"kind":"reps","reps":2,"perS
 S12J0 | push-press | 3 × 2 | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=120s | rpe=0-6 | superset=— | contraste=—
 S12J2 | séance | TEST Deadlift 1RM | bloc=Taper + combine final | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=2 | suspendus=—
 S12J2 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J4 | séance | Tests athlétiques | bloc=Taper + combine final | intensité=TEST | durée=39min | échauffement=oui | test=non | notes=2 | suspendus=—
-S12J4 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J4 | séance | TEST Tractions lestées 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=88min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J4 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S12J4 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J4 | speed-squat | 2 × 2 | séries=2 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J5 | séance | TEST Back Squat 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=100min | échauffement=oui | test=oui | notes=2 | suspendus=—
+S12J5 | séance | TESTS sauts, sprints + Back Squat 1RM | bloc=Taper + combine final | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J5 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S12J5 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J5 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | séance | TEST Bench + tractions + tronc | bloc=Taper + combine final | intensité=TEST | durée=94min | échauffement=oui | test=non | notes=1 | suspendus=—
+S12J6 | séance | TEST Bench 1RM + tronc + tractions max | bloc=Taper + combine final | intensité=TEST | durée=64min | échauffement=oui | test=non | notes=3 | suspendus=—
 S12J6 | test-bench-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J6 | test-ab-wheel-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### maxima renseignés
 S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
@@ -1016,21 +1016,21 @@ S12J0 | bench-press | 3 × 2 × 57,5 kg | séries=3 | travail={"kind":"reps","re
 S12J0 | push-press | 3 × 2 × 40 kg | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=40 | kgMax=— | source=1rm | repos=120s | rpe=0-6 | superset=— | contraste=—
 S12J2 | séance | TEST Deadlift 1RM | bloc=Taper + combine final | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=2 | suspendus=—
 S12J2 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J4 | séance | Tests athlétiques | bloc=Taper + combine final | intensité=TEST | durée=39min | échauffement=oui | test=non | notes=2 | suspendus=—
-S12J4 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J4 | séance | TEST Tractions lestées 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=88min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J4 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S12J4 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J4 | speed-squat | 2 × 2 × 50 kg | séries=2 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=50 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J5 | séance | TEST Back Squat 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=100min | échauffement=oui | test=oui | notes=2 | suspendus=—
+S12J5 | séance | TESTS sauts, sprints + Back Squat 1RM | bloc=Taper + combine final | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J5 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S12J5 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J5 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | séance | TEST Bench + tractions + tronc | bloc=Taper + combine final | intensité=TEST | durée=94min | échauffement=oui | test=non | notes=1 | suspendus=—
+S12J6 | séance | TEST Bench 1RM + tronc + tractions max | bloc=Taper + combine final | intensité=TEST | durée=64min | échauffement=oui | test=non | notes=3 | suspendus=—
 S12J6 | test-bench-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J6 | test-ab-wheel-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### tableau d’origine
 S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
@@ -1533,21 +1533,21 @@ S12J0 | bench-press | 3 × 2 × 82,5 kg | séries=3 | travail={"kind":"reps","re
 S12J0 | push-press | 3 × 2 × 50 kg | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=50 | kgMax=— | source=programme | repos=120s | rpe=0-6 | superset=— | contraste=—
 S12J2 | séance | TEST Deadlift 1RM | bloc=Taper + combine final | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=2 | suspendus=—
 S12J2 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J4 | séance | Tests athlétiques | bloc=Taper + combine final | intensité=TEST | durée=39min | échauffement=oui | test=non | notes=2 | suspendus=—
-S12J4 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J4 | séance | TEST Tractions lestées 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=88min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J4 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S12J4 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J4 | speed-squat | 2 × 2 × 55 kg | séries=2 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=55 | kgMax=— | source=programme | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J5 | séance | TEST Back Squat 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=100min | échauffement=oui | test=oui | notes=2 | suspendus=—
+S12J5 | séance | TESTS sauts, sprints + Back Squat 1RM | bloc=Taper + combine final | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J5 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S12J5 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J5 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | séance | TEST Bench + tractions + tronc | bloc=Taper + combine final | intensité=TEST | durée=94min | échauffement=oui | test=non | notes=1 | suspendus=—
+S12J6 | séance | TEST Bench 1RM + tronc + tractions max | bloc=Taper + combine final | intensité=TEST | durée=64min | échauffement=oui | test=non | notes=3 | suspendus=—
 S12J6 | test-bench-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J6 | test-ab-wheel-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### forme orange
 S0J0 | séance | Combine initial — sauts, sprints, squat 1RM | bloc=Combine initial | intensité=TEST | durée=70min | échauffement=oui | test=non | notes=4 | suspendus=—
@@ -2050,21 +2050,21 @@ S12J0 | bench-press | 3 × 2 × 55 kg | séries=3 | travail={"kind":"reps","reps
 S12J0 | push-press | 3 × 2 × 37,5 kg | séries=3 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=37.5 | kgMax=— | source=1rm | repos=120s | rpe=0-6 | superset=— | contraste=—
 S12J2 | séance | TEST Deadlift 1RM | bloc=Taper + combine final | intensité=TEST | durée=58min | échauffement=oui | test=non | notes=2 | suspendus=—
 S12J2 | test-deadlift-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J4 | séance | Tests athlétiques | bloc=Taper + combine final | intensité=TEST | durée=39min | échauffement=oui | test=non | notes=2 | suspendus=—
-S12J4 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
-S12J4 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J4 | séance | TEST Tractions lestées 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=88min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J4 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
+S12J4 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J4 | speed-squat | 2 × 2 × 47,5 kg | séries=2 | travail={"kind":"reps","reps":2,"perSide":false,"sideLabel":"côté"} | kg=47.5 | kgMax=— | source=1rm | repos=90s | rpe=—-— | superset=— | contraste=—
-S12J5 | séance | TEST Back Squat 1RM + Push Press 1RM | bloc=Taper + combine final | intensité=TEST | durée=100min | échauffement=oui | test=oui | notes=2 | suspendus=—
+S12J5 | séance | TESTS sauts, sprints + Back Squat 1RM | bloc=Taper + combine final | intensité=TEST | durée=75min | échauffement=oui | test=non | notes=3 | suspendus=—
+S12J5 | test-broad-jump | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=180s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-vertical-jump | 5 essais | séries=1 | travail={"kind":"attempts","attempts":5} | kg=— | kgMax=— | source=aucune | repos=90s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-10m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
+S12J5 | test-sprint-20m | 4 essais | séries=1 | travail={"kind":"attempts","attempts":4} | kg=— | kgMax=— | source=aucune | repos=240s | rpe=—-— | superset=— | contraste=—
 S12J5 | test-squat-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J5 | test-push-press-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | séance | TEST Bench + tractions + tronc | bloc=Taper + combine final | intensité=TEST | durée=94min | échauffement=oui | test=non | notes=1 | suspendus=—
+S12J6 | séance | TEST Bench 1RM + tronc + tractions max | bloc=Taper + combine final | intensité=TEST | durée=64min | échauffement=oui | test=non | notes=3 | suspendus=—
 S12J6 | test-bench-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
-S12J6 | test-weighted-pullup-1rm | 3 essais | séries=1 | travail={"kind":"attempts","attempts":3} | kg=— | kgMax=— | source=aucune | repos=300s | rpe=—-— | superset=— | contraste=—
 S12J6 | test-ab-wheel-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-strict-pullup-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
+S12J6 | test-leg-raise-max | 1 série max | séries=1 | travail={"kind":"maxSet"} | kg=— | kgMax=— | source=aucune | repos=0s | rpe=—-— | superset=— | contraste=—
 
 ### forme rouge
 S1J0 | séance | Lower Strength — squat | bloc=Accumulation | intensité=DUR | durée=35min | échauffement=oui | test=oui | notes=1 | suspendus=—

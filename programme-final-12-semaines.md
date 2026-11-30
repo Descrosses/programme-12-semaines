@@ -449,9 +449,11 @@ Principe : série lourde → repos → mouvement explosif → repos → série l
 ### Semaine 12 — Taper + tests
 - **Lundi** : Box Jump 3 × 2, Squat 3 × 2 à 70 % RPE 5-6, Bulgarian 2 × 5 léger, **Ab Wheel 2 × 6 en alternance avec Roman Side Bench 2 × 6/côté** (45 s entre les stations). Terminé.
 - **Mercredi** : échauffement, puis **TEST Deadlift 1RM**. Rien d'autre.
-- **Vendredi** : **TESTS Broad Jump, Vertical Jump, sprint 10/20 m, tractions strictes max, Hanging Leg Raise max.** Durée 45 min max.
-- **Samedi** : **TEST Back Squat 1RM, puis TEST Push Press 1RM.**
-- **Dimanche** : **TEST Bench 1RM + tractions lestées 1RM + Ab Wheel max.**
+- **Vendredi** : **TEST tractions lestées 1RM, puis TEST Push Press 1RM**, puis Speed Squat 2 × 2 léger.
+- **Samedi** : **TESTS Broad Jump, Vertical Jump, sprint 10/20 m, puis TEST Back Squat 1RM.**
+- **Dimanche** : **TEST Bench 1RM + Ab Wheel max, puis tractions strictes max et Hanging Leg Raise max.**
+
+*La semaine de tests est calquée sur le combine initial (§12, « même protocole ») : chaque séance reprend celle du combine, dans le même ordre — le mardi du combine passe au vendredi, son lundi au samedi, son vendredi et son samedi au dimanche. Le tirage et la préhension restent à 48 h d'écart (deadlift mercredi, tractions lestées vendredi, tractions strictes dimanche), et le push press à 48 h du bench, derrière les tractions lestées. Coût assumé : le squat vient le lendemain du push press — au combine initial, c'était l'inverse, et le dip n'est qu'un quart de squat.*
 
 ---
 
@@ -472,7 +474,7 @@ Principe : série lourde → repos → mouvement explosif → repos → série l
 | 9 | 4×2×84 % + contraste | 4×2×83 % + contraste | 3×2×84 % + contraste | 3×3×67 % | 4×2×74 % | 3×3×64 % | 4×2×60 % |
 | 10 | 4×2×86 % + contraste | 4×2×85 % + contraste | 3×2×86 % + contraste | 3×3×72 % | 4×2×77 % | 3×3×66 % | 4×2×60 % |
 | 11 | 4×1-2×89 % + contraste | 4×1-2×89 % + contraste | 3×1-2×89 % + contraste | 3×2×78 % | 4×2×81 % | 3×3×68 % | 4×2×60 % |
-| 12 | 3×2×70 % puis TEST sam | 3×2×72 % puis TEST dim | TEST mer | TEST dim | 3×2×65 % | — | 2×2×50 % |
+| 12 | 3×2×70 % puis TEST sam | 3×2×72 % puis TEST dim | TEST mer | TEST ven | 3×2×65 % | — | 2×2×50 % |
 
 Le tableau est un plan initial. Le RPE prime sur le chiffre.
 
@@ -578,7 +580,7 @@ Même lieu, mêmes chaussures, même protocole, idéalement même heure.
 Poids, Broad Jump, Vertical Jump, sprint, tractions strictes max, Ab Wheel max, Leg Raise max.
 
 ### Combine final (semaine 12)
-Voir section 8 : deadlift mercredi, athlétique vendredi, squat samedi, bench + tractions + tronc dimanche.
+Voir section 8, calqué sur le test initial : deadlift mercredi, tractions lestées + push press vendredi, sauts + sprints + squat samedi, bench + tronc + tractions strictes dimanche.
 
 Les paliers du test initial ne sont PAS réutilisables : ils avaient été écrits sur des maxima estimés avant le combine, et le combine a donné autre chose. Monter au squat par 100 / 115 / 130 quand le 1RM mesuré vaut 110 fait passer trois séries au-dessus du maximum avant même le premier essai.
 
