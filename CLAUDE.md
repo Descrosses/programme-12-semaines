@@ -273,6 +273,25 @@ réinterprète pas.**
   `--accent` sur la ligne ouverte) : toute la ligne reste le bouton, les
   deux modes (« Mon plan » aussi). `engine/copierJour.test.ts`,
   `components/menuTousLesJours.test.tsx`.
+  **Changer de programme — adaptation de la cible — FAIT** (« go
+  adaptation cible », 30 novembre ; §5 de `regles-cibles-nutrition.md`,
+  VALIDÉ). UNE cible par personne, jamais une par programme (Guillaume
+  proposait « reprendre mes cibles de X » ou refaire le questionnaire :
+  écartés, les ajustements du point des 2 semaines se perdraient). Moteur
+  pur `engine/adaptationProgramme.ts` : regard MASS appliqué ou non, ou
+  jours d'entraînement différents (perte et maintien seulement) → la
+  répartition est refaite (`repartir` + `ciblesPourProfil`), la MOYENNE
+  de la semaine en calories GARDÉE ; poids = moyenne 7 jours, sinon
+  dernière pesée, sinon celui que supposent les protéines actuelles.
+  Carte `components/AdaptationCible.tsx` dans Nutrition (avant le point
+  des 2 semaines) : raison, SEULES les lignes qui changent, « Adapter ma
+  cible » / « Garder ma cible » (`profilNutrition.contexteRefuse`, se tait
+  pour CE contexte seulement). Rien sans profil (fiche de coach). Le
+  contexte du programme vient d'UN endroit, `programmes/contexteNutrition.ts`,
+  partagé avec la fin du questionnaire. Vu au navigateur : POWER → MASS
+  CONGESTION en prise, 78 kg : protéines 140 → 155 g, glucides 395 → 380 g,
+  2 850 kcal gardées. `engine/adaptationProgramme.test.ts`,
+  `components/adaptationCible.test.tsx`.
 
   **Couleurs des macros « Relief »** (Guillaume, 27 novembre, planche de 3
   variantes, « go B, MASS suit aussi » : bleu, rose et jaune « paraissaient

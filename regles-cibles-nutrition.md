@@ -182,6 +182,33 @@ l'entraînement les consomme (« fuel for the work required », Impey 2018).
 2 de repos) : repos 1 700 kcal (− 75 g de glucides), entraînement
 2 120 kcal (+ 30 g de glucides). Moyenne de la semaine : 2 000 kcal.
 
+### Changer de programme
+
+> **VALIDÉ par Guillaume le 30 novembre** (« go adaptation cible »).
+
+**Choix de l'appli (aucune étude ne porte sur ce point) :** la cible est
+celle de la **personne**, pas du programme — une seule, pour tous les
+programmes. Deux choses de sa répartition dépendent pourtant du programme
+suivi : le regard MASS (`regles-nutrition-mass.md` : protéines à 2,0 g/kg en
+prise de masse) et les jours d'entraînement (jour de repos ci-dessus, perte
+et maintien).
+
+- Quand le programme en cours ne correspond plus à celui du calcul (regard
+  MASS appliqué ou non, ou jours d'entraînement différents en perte et
+  maintien), l'onglet Nutrition le dit et propose **« Adapter ma cible »**.
+  Rien ne change sans ce geste ; **« Garder ma cible »** fait taire la
+  proposition pour ce programme.
+- **Les calories ne bougent pas** : la moyenne de la semaine est gardée
+  (elle a pu être ajustée par le point des deux semaines, §7). Seule la
+  **répartition** est refaite (protéines, lipides, glucides, puis jour de
+  repos), avec les règles du programme en cours.
+- Le poids de la répartition est la **moyenne des pesées des 7 derniers
+  jours**, sinon la dernière pesée ; sans aucune pesée, le poids que suppose
+  la cible actuelle (ses protéines divisées par leurs g/kg).
+- Une cible posée par Guillaume (fiche de coach) n'est jamais adaptée par
+  l'appli.
+- Le questionnaire n'est pas à refaire.
+
 ### Arrondis
 
 Calories à 50 kcal près, puis chaque macro à 5 g près (moitié vers le haut),
