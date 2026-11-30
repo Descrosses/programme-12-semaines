@@ -322,14 +322,16 @@ export const FAMILLES: readonly Famille[] = [
         version: '0.1',
         dureeSemaines: 4,
         /*
-         * Disponible à la demande de Guillaume (« personne n'a accès à
-         * l'appli pour l'instant, je veux voir le résultat ») — alors que
-         * seule la semaine 1 est écrite. Le résumé le dit.
+         * Disponible à la demande de Guillaume. Les quatre semaines se
+         * jouent : S2 à S4 reprennent la S1, seule la charge progresse
+         * (`programme-mass-force.md`, §1 ter). Le résumé le dit — il
+         * annonçait encore « seule la semaine 1 est écrite » (corrigé le 30
+         * novembre).
          */
         statut: 'disponible',
         combineAvant: true,
         resume:
-          'Quatre semaines, quatre séances : pectoraux et triceps, dos et biceps, jambes, épaules. Démarre après un combiné d’évaluation. Version de travail : seule la semaine 1 est écrite, la progression est en cours de validation.',
+          'Quatre semaines, quatre séances : pectoraux et triceps, dos et biceps, jambes, épaules. Démarre après un combiné d’évaluation. Les quatre semaines gardent les mêmes séances : seule la charge progresse, selon ce que tu as réellement fait.',
         /*
          * Les mots de Guillaume (26 novembre) : « un cycle de force de 4
          * semaines afin de continuer de progresser, devenir plus fort sans se

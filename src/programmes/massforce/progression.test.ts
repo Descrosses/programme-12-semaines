@@ -11,7 +11,8 @@ import type { ChargeCible } from '../../engine/getSession';
 import { EMPTY_CONTEXT } from '../../engine/types';
 import { chargePour } from './charges';
 import { MASS_FORCE } from './module';
-import { conseilComplementaire, passagesDe, pctSuivant } from './progression';
+import { readFileSync } from 'node:fs';
+import { conseilComplementaire, conseilSansCharge, passagesDe, pctSuivant } from './progression';
 import { SEANCES_FORCE } from './seances';
 
 let horloge = 1000;
@@ -478,14 +479,113 @@ describe('exercices complémentaires et push press', () => {
 });
 
 describe('le RIR est demandé là où il pilote une progression, et nulle part ailleurs', () => {
-  it('bench avec 1RM et push press : oui ; écarté et bench sans 1RM : non', () => {
+  it('bench avec 1RM, bench SANS 1RM et push press : oui ; écarté : non', () => {
     const avec = MASS_FORCE.getSession(1, 0, {
       ...EMPTY_CONTEXT,
       referencesForce: [ref('developpe-couche', 'barre', 100)],
     })!;
     expect(avec.exercises[0]!.demandeRir).toBe(true);
     expect(avec.exercises.find((e) => e.id === 'mf-ecarte-couche')!.demandeRir).toBeUndefined();
-    expect(MASS_FORCE.getSession(1, 0, EMPTY_CONTEXT)!.exercises[0]!.demandeRir).toBeUndefined();
+    // Sans 1RM mesuré, le RIR pilote la règle « sans charge cible » (30 novembre).
+    expect(MASS_FORCE.getSession(1, 0, EMPTY_CONTEXT)!.exercises[0]!.demandeRir).toBe(true);
     expect(MASS_FORCE.getSession(1, 4, EMPTY_CONTEXT)!.exercises[0]!.demandeRir).toBe(true);
+  });
+});
+
+/**
+ * §1 ter, « Mouvement évalué sans charge cible » (Guillaume, 30 novembre,
+ * « go règle sans 1RM ») : sans 1RM mesuré au matériel choisi, ou squat à la
+ * barre libre, l'appli ne proposait NI charge NI conseil sur le mouvement
+ * principal. La règle du push press, étendue — aucun kilo, aucun 1RM estimé.
+ */
+describe('mouvement évalué sans charge cible', () => {
+  const squat = ligne('jeu-squat');
+  const SB = 'mf-squat-barre';
+  const six = [6, 6, 6, 6];
+  const dit = (series: SetRow[], w = 5) => conseilSansCharge(squat, passagesDe(series, SB, w));
+
+  it('première séance : une charge maîtrisée, 2 répétitions en réserve', () => {
+    expect(dit([])).toBe(
+      'Choisis une charge que tu maîtrises, avec 2 répétitions en réserve. 4 × 6 complet avec 2 répétitions en réserve ou plus : augmente.',
+    );
+  });
+
+  it('complet avec RIR ≥ 2 : augmente ; RIR 0 ou 1, ou non saisi : garde', () => {
+    expect(dit(seance(1, SB, six, 80, { rir: 2 }))).toMatch(/augmente la charge/);
+    expect(dit(seance(1, SB, six, 80, { rir: 3 }))).toMatch(/augmente la charge/);
+    expect(dit(seance(1, SB, six, 80, { rir: 1 }))).toBe(
+      'Moins de 2 répétitions en réserve : garde la charge.',
+    );
+    expect(dit(seance(1, SB, six, 80, { rir: 0 }))).toMatch(/garde la charge/);
+    expect(dit(seance(1, SB, six, 80))).toBe('Sans RIR saisi, la charge est gardée.');
+  });
+
+  it('incomplète : garde ; une série manquée : garde ; deux séances de suite : baisse', () => {
+    expect(dit(seance(1, SB, [6, 6, 6], 80, { rir: 3 }))).toMatch(/incomplète : garde/);
+    const ratee = seance(1, SB, [6, 6, 5, 6], 80, { rir: 3 });
+    expect(dit(ratee)).toBe('Série manquée : garde la charge.');
+    expect(dit([...ratee, ...seance(2, SB, [6, 5, 5, 6], 80)])).toBe(
+      'Deux séances avec une série manquée : baisse la charge.',
+    );
+    // « Rep ratée » compte comme une série manquée.
+    expect(dit(seance(1, SB, six, 80, { rir: 3, ratee: 3 }))).toMatch(/Série manquée/);
+    // Une séance réussie entre deux efface la série : on ne baisse pas.
+    expect(
+      dit([...ratee, ...seance(2, SB, six, 80, { rir: 2 }), ...seance(3, SB, [6, 6, 6, 4], 80)]),
+    ).toBe('Série manquée : garde la charge.');
+  });
+
+  it('au module : squat barre libre, et bench sans 1RM mesuré (même avec un sous-maximal)', () => {
+    const jeudi = MASS_FORCE.getSession(1, 3, EMPTY_CONTEXT)!.exercises[0]!;
+    expect(jeudi.id).toBe(SB);
+    expect(jeudi.chargeCible?.kind).toBe('a-determiner');
+    expect(jeudi.conseilProgression).toMatch(/4 × 6 complet avec 2 répétitions en réserve/);
+    expect(jeudi.demandeRir).toBe(true);
+
+    const sousMax = { ...ref('developpe-couche', 'barre', 60), modalite: 'sous-maximal', reps: 8 };
+    for (const refs of [[], [sousMax as ReferenceForceRow]]) {
+      const b = MASS_FORCE.getSession(1, 0, { ...EMPTY_CONTEXT, referencesForce: refs })!
+        .exercises[0]!;
+      expect(b.chargeCible?.kind).toBe('a-completer');
+      expect(b.conseilProgression).toMatch(/4 × 5 complet avec 2 répétitions en réserve/);
+      expect(b.load.kg).toBeNull(); // aucun kilo calculé, aucun 1RM estimé
+    }
+  });
+
+  it('dès qu’un 1RM mesuré existe, la fourchette reprend la main : plus de conseil', () => {
+    const b = MASS_FORCE.getSession(1, 0, {
+      ...EMPTY_CONTEXT,
+      referencesForce: [ref('developpe-couche', 'barre', 100)],
+    })!.exercises[0]!;
+    expect(b.chargeCible?.kind).toBe('calculee');
+    expect(b.conseilProgression).toBeUndefined();
+    const smith = MASS_FORCE.getSession(1, 3, {
+      ...EMPTY_CONTEXT,
+      choixCycle: { 'jeu-squat': 'mf-squat-smith' },
+      referencesForce: [ref('squat', 'smith', 120)],
+    })!.exercises[0]!;
+    expect(smith.chargeCible?.kind).toBe('calculee');
+    expect(smith.conseilProgression).toBeUndefined();
+  });
+
+  it('la règle est écrite au §1 ter du .md, validée, avec ses sources', () => {
+    const md = readFileSync(new URL('../../../programme-mass-force.md', import.meta.url), 'utf8');
+    const section = md.slice(
+      md.indexOf('### Mouvement évalué sans charge cible'),
+      md.indexOf('## 2. Superset'),
+    );
+    for (const attendu of [
+      'Validé par Guillaume le 30 novembre',
+      '**Sans 1RM mesuré**',
+      '**Squat à la barre libre**',
+      'Toutes les séries complètes avec un RIR de 2 ou plus → augmenter.',
+      'RIR de 0 ou 1, ou RIR non saisi → garder.',
+      'Une série manquée → garder ; deux séances de suite → baisser.',
+      "Aucun kilo n'est calculé, aucun 1RM n'est estimé",
+      'PMC8762534',
+      'pubmed.ncbi.nlm.nih.gov/31009432',
+      'pubmed.ncbi.nlm.nih.gov/38970765',
+    ])
+      expect(section).toContain(attendu);
   });
 });

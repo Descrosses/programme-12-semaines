@@ -28,7 +28,7 @@ import { travailPour } from '../mass4/travail';
 import type { ModuleProgramme } from '../types';
 import { chargePour } from './charges';
 import { fichePourForce } from './fiches';
-import { conseilComplementaire, passagesDe } from './progression';
+import { conseilComplementaire, conseilSansCharge, passagesDe } from './progression';
 import { optionChoisie } from './depart';
 import { seanceForce } from './seances';
 import { JOURS_FORCE, SEMAINES_FORCE, type LigneForce } from './types';
@@ -67,12 +67,23 @@ function exercicePour(ligne: LigneForce, semaine: number, ctx: SessionContext): 
   const option = optionChoisie(ligne, ctx.choixCycle);
   const series = ctx.seriesCycle ?? [];
   const charge = chargePour(ligne, option, ctx.referencesForce ?? [], semaine, series);
+  /*
+   * §1 ter, « Mouvement évalué sans charge cible » : sans 1RM mesuré au
+   * matériel choisi, ou squat à la barre libre (aucune fourchette) — la règle
+   * du push press, étendue. Une charge suspendue garde son propre message.
+   */
+  const sansCible =
+    ligne.progression === 'pourcentage' &&
+    (charge?.kind === 'a-determiner' || charge?.kind === 'a-completer');
+  const passages = passagesDe(series, option.id, semaine);
   const conseil =
     ligne.progression === 'pourcentage'
-      ? null
-      : conseilComplementaire(ligne, passagesDe(series, option.id, semaine));
+      ? sansCible
+        ? conseilSansCharge(ligne, passages)
+        : null
+      : conseilComplementaire(ligne, passages);
   // Le RIR ne sert qu'à freiner une progression : demandé là où il en pilote une.
-  const demandeRir = charge?.kind === 'calculee' || ligne.progression === 'push-press';
+  const demandeRir = charge?.kind === 'calculee' || ligne.progression === 'push-press' || sansCible;
   const fiche = fichePourForce(option.id);
   const def: ExerciseDef = {
     id: option.id,
