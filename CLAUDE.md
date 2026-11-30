@@ -1485,7 +1485,9 @@ matériel et la durée avant d'écrire la moindre séance.
      matériels, chacun sur SON 1RM), squat **75–82,5 % sur les DEUX matériels**
      (30 novembre, « go squat 75–82,5 » ; avant : 70–80 % Smith seulement —
      règle Nuzzo 2023 : 4 × 6 à RPE 8 = 8 répétitions max ≈ 82,5 %), push
-     press AUCUNE. Seul un 1RM **mesuré** (test direct), même exercice et
+     press AUCUNE. Les autres polyarticulaires (incliné haltères, rowing /
+     tirage horizontal, supination, fentes) n'ont PAS de test 1RM, décision
+     du 30 novembre écrite au §1 du .md : ne pas en proposer. Seul un 1RM **mesuré** (test direct), même exercice et
      même matériel, sert ; le plus récent ; un sous-maximal n'est jamais pris
      pour un 1RM (aucune formule validée). Fourchette sans arrondi. Depuis
      le lot 6, le champ kg s'ouvre sur la charge cible (décision de Guillaume). Affichage `chargeCible` dans `ExerciseCard` (absent

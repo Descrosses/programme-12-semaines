@@ -48,6 +48,11 @@ Décisions de Guillaume :
   démarrage.
 - **Fentes** : 12 répétitions **par jambe**.
 - **RPE 8** : une consigne, pas un champ à saisir.
+- **Pas de test 1RM pour les autres polyarticulaires** (développé incliné
+  haltères, rowing buste penché / tirage horizontal large, tirage vertical
+  supination, fentes) — décidé par Guillaume le 30 novembre : un 1RM aux
+  haltères ou en fente est peu fiable (l'équilibre lâche avant le muscle),
+  au rowing il charge le bas du dos ; la règle « plage » (§1 ter) suffit.
 
 ## 1 bis. Fourchettes de charge (S1)
 
