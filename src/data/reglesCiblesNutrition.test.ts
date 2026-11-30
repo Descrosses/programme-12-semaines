@@ -14,6 +14,7 @@ import {
   AGE_MIN,
   AJUSTEMENT,
   ARRONDI,
+  JOUR_DE_REPOS,
   COEFFICIENT_MAX,
   GLUCIDES_ALERTE_G_KG,
   IMC_MIN_PERTE,
@@ -96,6 +97,24 @@ describe('le .md, tableau par tableau', () => {
       `Calories à ${ARRONDI.kcal} kcal près, puis chaque macro à ${ARRONDI.macroG} g près`,
     );
     expect(s5).toContain('**même cible les deux jours.**');
+    // Jour de repos (VALIDÉ le 30 novembre).
+    expect(s5).toContain(
+      `jour de repos à **− ${JOUR_DE_REPOS.baisse * 100} % des calories**, retirées **des glucides seulement**`,
+    );
+    expect(s5).toContain('- **perte** et **maintien** :');
+    expect(JOUR_DE_REPOS.objectifs).toEqual(['perte', 'maintien']);
+    expect(s5).toContain(`à **${JOUR_DE_REPOS.arrondiEntrainementKcal} kcal** près`);
+    const jours = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const texteType = Object.entries(JOUR_DE_REPOS.semaineType)
+      .map(([n, j]) =>
+        j.length === 1
+          ? `${n} : ${jours[j[0]!]}`
+          : j.length >= 5 && j.every((x, i) => x === i)
+            ? `${n} : du lundi au ${jours[j[j.length - 1]!]}`
+            : `${n} : ${j.map((x) => jours[x]).join(', ')}`,
+      )
+      .join(' ; ');
+    expect(s5).toContain(`(${texteType})`);
     const s6 = section('## 6.', '## 7.').replace(/\s+/g, ' ');
     expect(s6).toContain(
       `**${PLANCHERS_KCAL.homme.toLocaleString('fr-FR')} kcal (homme)**`.replace(/ /g, ' '),

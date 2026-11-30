@@ -276,7 +276,9 @@ describe('le câblage de l’écran', () => {
 
   it('recomposer porte le nombre de repas, jamais au-delà de ce que la cible tient', () => {
     expect(ecran).toContain('onRecomposer={(nombre) =>');
-    expect(ecran).toContain('nombreAdmis(nombre, cibleSemaine.kcal)');
+    expect(ecran.replace(/\s+/g, ' ')).toContain(
+      'nombreAdmis( nombre, Math.min(cibleSemaine.kcal, reposActuel?.cible.kcal ?? Infinity), )',
+    );
   });
 
   it('mode semaine : le sélecteur de palier ne s’affiche que si les deux cibles diffèrent', () => {

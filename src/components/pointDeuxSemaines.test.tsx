@@ -109,10 +109,13 @@ describe('le câblage', () => {
   it('Nutrition : le point seulement avec un profil ET une cible', () => {
     const src = lire('../screens/NutritionScreen.tsx');
     expect(src).toMatch(
-      /profil !== null && cibleSemaine !== null && rows !== null\s*\?\s*pointDesDeuxSemaines\(/,
+      /profil !== null && kcalSemaine !== null && rows !== null\s*\?\s*pointDesDeuxSemaines\(/,
     );
-    // Accepter écrit la même cible les deux jours ET referme le point.
-    expect(src).toContain('const c = { train: { ...nouvelle }, rest: { ...nouvelle } };');
+    // Accepter écrit les deux journées (§5 : repos − 15 % en perte et
+    // maintien, la même sinon) ET referme le point.
+    expect(src.replace(/\s+/g, ' ')).toContain(
+      'const c = { train: { ...(deux?.train ?? nouvelle) }, rest: { ...(deux?.rest ?? nouvelle) } };',
+    );
     expect(src).toContain('await saveSettings({ profilNutrition: suivant, ciblesNutrition: c });');
   });
 

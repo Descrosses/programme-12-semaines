@@ -109,6 +109,9 @@ import { shareOfDay } from '../engine/macroBar';
 import { Icon } from '../components/Icon';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { planHistoriqueAffiche } from '../engine/planHistorique';
+import { ciblesPourProfil, moyenneDeLaSemaine } from '../engine/cibleRepos';
+import { reposDeLaSemaine } from '../engine/semaineRepas';
+import { profilDeCalcul } from '../engine/reajustement';
 import { objectifDuPoids, phraseTendance } from '../engine/tendancePoids';
 import { lireBilan } from '../state/questionnaireBilan';
 import styles from './Screens.module.css';
@@ -324,11 +327,24 @@ export function NutritionScreen({
     const journeeCourante = planCourant[kind];
 
     const cibleSemaine = cibleDeSemaine(cibles);
+    // §5 — perte et maintien : la cible des jours de repos, si elle diffère.
+    const reposActuel = reposDeLaSemaine(cibles, profil);
+    /* Le point des deux semaines juge la MOYENNE de la semaine : la cible
+       d'entraînement seule la surestimerait. */
+    const kcalSemaine =
+      cibleSemaine === null
+        ? null
+        : reposActuel === undefined
+          ? cibleSemaine.kcal
+          : moyenneDeLaSemaine(
+              { train: cibleSemaine, rest: reposActuel.cible },
+              reposActuel.joursEntrainement.length,
+            );
     const exclus = alimentsExclus(exclusions);
     // Lot 4 — le point des deux semaines : seulement avec un profil ET une cible.
     const point =
-      profil !== null && cibleSemaine !== null && rows !== null
-        ? pointDesDeuxSemaines(profil, cibleSemaine.kcal, rows, todayIso)
+      profil !== null && kcalSemaine !== null && rows !== null
+        ? pointDesDeuxSemaines(profil, kcalSemaine, rows, todayIso)
         : null;
 
     /** Referme le point pour 2 semaines ; avec une cible, l'applique les deux jours. */
@@ -340,7 +356,17 @@ export function NutritionScreen({
         await saveSettings({ profilNutrition: suivant });
         return;
       }
-      const c = { train: { ...nouvelle }, rest: { ...nouvelle } };
+      // §5 — la nouvelle cible se répartit comme la première (repos − 15 %).
+      const poids = point?.cas === 'proposition' ? point.moyenneKg : null;
+      const deux =
+        poids === null
+          ? null
+          : ciblesPourProfil(
+              nouvelle,
+              profilDeCalcul(profil, poids, todayIso),
+              profil.joursEntrainement ?? [],
+            );
+      const c = { train: { ...(deux?.train ?? nouvelle) }, rest: { ...(deux?.rest ?? nouvelle) } };
       setCibles(c);
       await saveSettings({ profilNutrition: suivant, ciblesNutrition: c });
     }
@@ -560,7 +586,7 @@ export function NutritionScreen({
           <PointDeuxSemaines
             point={point}
             objectif={profil.objectif}
-            kcalActuelles={cibleSemaine.kcal}
+            kcalActuelles={kcalSemaine ?? cibleSemaine.kcal}
             onAccepter={(c) => void fermerPoint(c)}
             onGarder={() => void fermerPoint()}
           />
@@ -610,6 +636,8 @@ export function NutritionScreen({
           <SemaineRepasSection
             semaine={semaine}
             cibleActuelle={cibleSemaine}
+            reposActuel={reposActuel}
+            ciblesDuJour={{ train: cibleSaisie(cibles?.train), rest: cibleSaisie(cibles?.rest) }}
             jourInitial={jourAujourdhui}
             aujourdhui={aujourdhuiLocal()}
             {...(conseilRepasMass(
@@ -634,7 +662,7 @@ export function NutritionScreen({
                       <PointDeuxSemaines
                         point={point}
                         objectif={profil.objectif}
-                        kcalActuelles={cibleSemaine.kcal}
+                        kcalActuelles={kcalSemaine ?? cibleSemaine.kcal}
                         onAccepter={(c) => void fermerPoint(c)}
                         onGarder={() => void fermerPoint()}
                       />
@@ -666,7 +694,12 @@ export function NutritionScreen({
                   todayIso,
                   exclus,
                   // §1 — jamais un nombre de repas que la cible ne tient pas.
-                  nombreAdmis(nombre, cibleSemaine.kcal),
+                  nombreAdmis(
+                    nombre,
+                    Math.min(cibleSemaine.kcal, reposActuel?.cible.kcal ?? Infinity),
+                  ),
+                  undefined,
+                  reposActuel,
                 ),
               )
             }
@@ -694,7 +727,12 @@ export function NutritionScreen({
                       exclus,
                       // MASS en prise de masse : le nombre de repas de son
                       // programme, plafonné par ce que la cible tient.
-                      nombreAdmis(repasParDefaut(programmeId, profil), cibleSemaine.kcal),
+                      nombreAdmis(
+                        repasParDefaut(programmeId, profil),
+                        Math.min(cibleSemaine.kcal, reposActuel?.cible.kcal ?? Infinity),
+                      ),
+                      undefined,
+                      reposActuel,
                     ),
                   )
                 }

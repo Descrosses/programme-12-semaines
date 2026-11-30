@@ -34,6 +34,12 @@ import {
   type LectureAllergies,
 } from '../engine/exclusionsRepas';
 import { profilAGarder } from '../engine/reajustement';
+import {
+  ciblesPourProfil,
+  joursEntrainementTypes,
+  type CiblesDeLaSemaine,
+} from '../engine/cibleRepos';
+import { modulePourCycle } from '../programmes/registre';
 import { composerSemaine, nombreAdmis, repasParDefaut } from '../engine/semaineRepas';
 import {
   alimentsPourMonPlan,
@@ -44,14 +50,33 @@ import styles from './CibleCalculee.module.css';
 const kcalFr = (n: number) => n.toLocaleString('fr-FR');
 
 /** La cible enregistrée est-elle exactement celle-ci, les deux jours ? */
-export function dejaEnregistree(actuelle: CiblesNutrition | null, m: MacrosCompletes): boolean {
+export function dejaEnregistree(
+  actuelle: CiblesNutrition | null,
+  m: MacrosCompletes,
+  /** §5 — la cible des jours de repos, si elle diffère. */
+  repos: MacrosCompletes = m,
+): boolean {
   if (actuelle === null) return false;
   return (['train', 'rest'] as const).every((k) => {
     const j = actuelle[k];
+    const v = k === 'train' ? m : repos;
     return (
-      j.kcal === m.kcal && j.proteinG === m.proteinG && j.carbsG === m.carbsG && j.fatG === m.fatG
+      j.kcal === v.kcal && j.proteinG === v.proteinG && j.carbsG === v.carbsG && j.fatG === v.fatG
     );
   });
+}
+
+/** La phrase sous les macros : les deux jours, ou pourquoi la cible est la même. */
+function phraseDesJours(s: CiblesDeLaSemaine | null): string {
+  if (s === null || s.memeCible === 'prise')
+    return 'Une estimation à partir de tes réponses, pas une mesure. Même cible les jours d’entraînement et de repos.';
+  if (s.memeCible === null)
+    return `Une estimation à partir de tes réponses, pas une mesure. Jours d’entraînement : ${kcalFr(s.train.kcal)} kcal (${s.train.carbsG} g de glucides). Jours de repos : ${kcalFr(s.rest.kcal)} kcal (${s.rest.carbsG} g de glucides) — 15 % de moins, pris sur les glucides. La moyenne de la semaine reste celle du dessus.`;
+  if (s.memeCible === 'plancher')
+    return 'Une estimation à partir de tes réponses, pas une mesure. Même cible les jours de repos : 15 % de moins te feraient passer sous le plancher de l’appli.';
+  if (s.memeCible === 'glucides')
+    return 'Une estimation à partir de tes réponses, pas une mesure. Même cible les jours de repos : 15 % de moins te feraient passer sous 2 g de glucides par kg.';
+  return 'Une estimation à partir de tes réponses, pas une mesure. Même cible tous les jours.';
 }
 
 export function CibleCalculee({
@@ -63,7 +88,13 @@ export function CibleCalculee({
   onSuivre,
   onUtiliser,
   allergies,
+  joursEntrainement,
 }: {
+  /**
+   * §5 — les jours d'entraînement de la semaine type (0 = lundi). Absent :
+   * même cible les deux jours (écran d'avant le 30 novembre).
+   */
+  joursEntrainement?: readonly number[];
   /**
    * Les allergies écrites, lues (`regles-repas-automatiques.md` §4) : ce
    * qu'elles écarteront de la semaine, et ce qui n'est pas reconnu — dit
@@ -82,7 +113,7 @@ export function CibleCalculee({
    */
   suiviActif?: boolean;
   onSuivre?: () => void;
-  onUtiliser: (m: MacrosCompletes) => void;
+  onUtiliser: (m: MacrosCompletes, repos: MacrosCompletes) => void;
 }) {
   if (proposition.cas === 'sans-objet') return null;
 
@@ -111,8 +142,13 @@ export function CibleCalculee({
   }
 
   const r = proposition.resultat;
-  const m = macrosDe(r);
-  const enregistree = dejaEnregistree(actuelle, m);
+  const semaine =
+    joursEntrainement === undefined
+      ? null
+      : ciblesPourProfil(macrosDe(r), proposition.profil, joursEntrainement);
+  const m = semaine?.train ?? macrosDe(r);
+  const repos = semaine?.rest ?? m;
+  const enregistree = dejaEnregistree(actuelle, m, repos);
   const ancienneKcal = actuelle?.train.kcal ?? actuelle?.rest.kcal ?? null;
 
   return (
@@ -120,6 +156,7 @@ export function CibleCalculee({
       <p className={styles.badge}>Calculée pour toi</p>
       <p className={styles.kcal}>
         <b className="tnum">{kcalFr(r.kcal)}</b> kcal / jour
+        {semaine?.memeCible === null ? ' en moyenne' : ''}
       </p>
       <div className={styles.macros}>
         <p>
@@ -135,10 +172,7 @@ export function CibleCalculee({
           <b className="tnum">{r.fatG} g</b>
         </p>
       </div>
-      <p className={styles.texte}>
-        Une estimation à partir de tes réponses, pas une mesure. Même cible les jours d’entraînement
-        et de repos.
-      </p>
+      <p className={styles.texte}>{phraseDesJours(semaine)}</p>
 
       <details className={styles.detail}>
         <summary>Comment on l’a calculée</summary>
@@ -224,7 +258,7 @@ export function CibleCalculee({
             Ensuite, toutes les 2 semaines, MAJK fait le point sur tes pesées et te propose
             d’ajuster ta cible si besoin.
           </p>
-          <button type="button" className={styles.bouton} onClick={() => onUtiliser(m)}>
+          <button type="button" className={styles.bouton} onClick={() => onUtiliser(m, repos)}>
             Utiliser cette cible
           </button>
           <p className={styles.note}>
@@ -281,10 +315,22 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
   if (lu === null) return null;
   const proposition = proposerCible(etat, lu.famille);
   const aujourdhui = new Date().toISOString().slice(0, 10);
+  /*
+   * §5 — les jours d'entraînement de la semaine type : ceux du programme
+   * suivi, sinon (LADIES, aucun programme) le nombre de séances déclaré.
+   */
+  const module = lu.famille === 'femmes' ? null : modulePourCycle(lu.programmeId);
+  const joursEntrainement =
+    proposition.cas === 'proposee'
+      ? joursEntrainementTypes(module?.joursDeLaSemaine(1) ?? null, proposition.profil.seances)
+      : [];
   // Lot 4 : le profil du calcul, gardé pour le point des deux semaines.
   const profil =
     proposition.cas === 'proposee'
-      ? profilAGarder(proposition.profil, aujourdhui, proposition.regard)
+      ? {
+          ...profilAGarder(proposition.profil, aujourdhui, proposition.regard),
+          joursEntrainement,
+        }
       : null;
   // §4 — les allergies écrites pré-cochent ce qu'elles nomment ; ce que la
   // personne avait déjà écarté reste écarté (jamais retiré ici).
@@ -306,14 +352,15 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
       actuelle={lu.actuelle}
       planHistoriqueAffiche={lu.planHistorique}
       semaineExiste={lu.semaine}
-      onUtiliser={(m) =>
+      joursEntrainement={joursEntrainement}
+      onUtiliser={(m, repos) =>
         void (async () => {
           // Les aliments du questionnaire : repris seulement s'il n'y a pas
           // déjà une liste (la remplacer s'annonce, avec son propre bouton).
           const aliments = alimentsPourMonPlan(etat);
           const sansListe = (lu.preferes ?? []).length === 0 && aliments.length > 0;
           await saveSettings({
-            ciblesNutrition: { train: { ...m }, rest: { ...m } },
+            ciblesNutrition: { train: { ...m }, rest: { ...repos } },
             ...(profil !== null ? { profilNutrition: profil } : {}),
             exclusionsRepas: exclusions,
             ...(lu.planHistorique ? { legacyNutritionPlan: false } : {}),
@@ -331,7 +378,17 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
                     // MASS en prise de masse : son nombre de repas par défaut
                     // (`regles-nutrition-mass.md`, §6), jamais au-delà de ce
                     // que la cible tient.
-                    nombreAdmis(repasParDefaut(lu.programmeId, profil), m.kcal),
+                    nombreAdmis(
+                      repasParDefaut(lu.programmeId, profil),
+                      Math.min(m.kcal, repos.kcal),
+                    ),
+                    undefined,
+                    repos.kcal === m.kcal
+                      ? undefined
+                      : {
+                          cible: { kcal: repos.kcal, proteinG: repos.proteinG },
+                          joursEntrainement,
+                        },
                   ),
                 }),
             ...(sansListe ? { alimentsPreferes: aliments } : {}),

@@ -57,6 +57,13 @@ export interface ProfilNutrition {
    * Absent : les règles communes (tous les profils d'avant le 27 novembre).
    */
   regard?: 'mass';
+  /**
+   * §5 — les jours d'entraînement de la semaine type (0 = lundi), notés à
+   * l'acceptation : ils décident des jours de repos (− 15 % en perte et
+   * maintien). Absent : un profil d'avant le 30 novembre, même cible les deux
+   * jours.
+   */
+  joursEntrainement?: number[];
 }
 
 export interface Pesee {
@@ -103,6 +110,29 @@ export function profilAGarder(
     objectif: p.objectif,
     rythme: p.rythme,
     pointLe: aujourdhui,
+  };
+}
+
+/** Le profil de calcul d'un profil gardé, au poids donné (réponses de sécurité non gardées). */
+export function profilDeCalcul(
+  profil: ProfilNutrition,
+  poidsKg: number,
+  aujourdhui: string,
+): ProfilCalcul {
+  return {
+    sexe: profil.sexe,
+    age: ageAujourdhui(profil, aujourdhui),
+    tailleCm: profil.tailleCm,
+    poidsKg,
+    travail: profil.travail,
+    pas: profil.pas,
+    seances: profil.seances,
+    duree: profil.duree,
+    objectif: profil.objectif,
+    rythme: profil.rythme,
+    grossesse: null,
+    maladie: null,
+    relation: null,
   };
 }
 
@@ -158,21 +188,7 @@ export function pointDesDeuxSemaines(
   const rythme = (moyenneKg - moyenne(precedentes)) / moyenne(precedentes);
 
   // §6 — une exclusion apparue depuis (perte avec un IMC passé sous 18,5).
-  const calcul: ProfilCalcul = {
-    sexe: profil.sexe,
-    age: ageAujourdhui(profil, aujourdhui),
-    tailleCm: profil.tailleCm,
-    poidsKg: moyenneKg,
-    travail: profil.travail,
-    pas: profil.pas,
-    seances: profil.seances,
-    duree: profil.duree,
-    objectif: profil.objectif,
-    rythme: profil.rythme,
-    grossesse: null,
-    maladie: null,
-    relation: null,
-  };
+  const calcul = profilDeCalcul(profil, moyenneKg, aujourdhui);
   if (exclusions(calcul).length > 0) return { cas: 'coach' };
 
   const sens = sensDuPalier(profil.objectif, rythme);

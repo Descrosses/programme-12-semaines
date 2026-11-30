@@ -59,6 +59,25 @@ export const GLUCIDES_ALERTE_G_KG = 2;
 /** §5 — arrondis : calories, puis chaque macro. */
 export const ARRONDI = { kcal: 50, macroG: 5 } as const;
 
+/**
+ * §5 — jour de repos (VALIDÉ le 30 novembre) : perte et maintien seulement,
+ * − 15 % des calories retirées des glucides, moyenne de la semaine gardée.
+ */
+export const JOUR_DE_REPOS = {
+  baisse: 0.15,
+  objectifs: ['perte', 'maintien'] as readonly Objectif[],
+  arrondiEntrainementKcal: 10,
+  /** Semaine type d'un programme sans jours fixes (0 = lundi), par nombre de séances. */
+  semaineType: {
+    1: [0],
+    2: [0, 3],
+    3: [0, 2, 4],
+    4: [0, 1, 3, 4],
+    5: [0, 1, 2, 3, 4],
+    6: [0, 1, 2, 3, 4, 5],
+  } as Readonly<Record<number, readonly number[]>>,
+} as const;
+
 /** §6 — planchers de prudence de l'appli (jamais proposer moins). */
 export const PLANCHERS_KCAL = { homme: 1500, femme: 1200 } as const;
 

@@ -172,14 +172,14 @@ describe('la cible proposée à la fin du questionnaire', () => {
     expect(texte(rendu(p, null, false))).not.toContain('sera masqué');
   });
 
-  it('la même cible les deux jours (§5), écrite au bouton seulement', () => {
+  it('les deux journées (§5 : repos − 15 % en perte et maintien), écrites au bouton seulement', () => {
     const src = readFileSync(new URL('./CibleCalculee.tsx', import.meta.url), 'utf8');
-    expect(src).toContain('ciblesNutrition: { train: { ...m }, rest: { ...m } }');
+    expect(src).toContain('ciblesNutrition: { train: { ...m }, rest: { ...repos } }');
     // Deux écritures, chacune derrière SON bouton : « Utiliser cette cible »
     // et « Activer le point des 2 semaines » (lot 4).
     expect(src.match(/saveSettings\(/g)).toHaveLength(2);
     expect(src).toContain('onSuivre={() =>');
-    expect(src).toContain('onUtiliser={(m) =>');
+    expect(src).toContain('onUtiliser={(m, repos) =>');
   });
 
   it('branchée à la fin du questionnaire, et « Aucune cible posée » y mène', () => {

@@ -51,6 +51,17 @@ export interface CibleRepas {
   proteinG: number | null;
 }
 
+/**
+ * `regles-cibles-nutrition.md` §5 (VALIDÉ le 30 novembre) — perte et
+ * maintien : les jours de repos ont leur propre cible. `cible` reste celle
+ * des jours d'entraînement.
+ */
+export interface ReposSemaine {
+  cible: CibleRepas;
+  /** Les jours d'entraînement de la semaine type, 0 = lundi ; les autres sont au repos. */
+  joursEntrainement: readonly number[];
+}
+
 /** La semaine enregistrée : 7 journées, 0 = lundi. */
 export interface SemaineRepas {
   jours: readonly JourneePerso[];
@@ -63,6 +74,17 @@ export interface SemaineRepas {
    * semaines composées avant que le choix existe.
    */
   repasParJour?: NombreRepas;
+  /** §5 — la cible des jours de repos. Absent : une seule cible, toute la semaine. */
+  repos?: ReposSemaine;
+}
+
+/** La cible d'un jour de la semaine (0 = lundi). */
+export function cibleDuJourDeSemaine(
+  semaine: Pick<SemaineRepas, 'cible' | 'repos'>,
+  jour: number,
+): CibleRepas {
+  const r = semaine.repos;
+  return r !== undefined && !r.joursEntrainement.includes(jour) ? r.cible : semaine.cible;
 }
 
 /** §1 — le nombre de repas d'une semaine (une valeur inconnue retombe sur 4). */
@@ -133,6 +155,24 @@ const borne = (x: number, b: { min: number; max: number }) => Math.min(Math.max(
 export function cibleDeSemaine(cibles: CiblesNutrition | null): CibleRepas | null {
   const c = cibleSaisie(cibles?.train) ?? cibleSaisie(cibles?.rest);
   return c === null ? null : { kcal: c.kcal, proteinG: c.proteinG };
+}
+
+/**
+ * §5 — la cible des jours de repos, quand elle diffère de celle des jours
+ * d'entraînement ET que les jours d'entraînement sont connus (profil gardé à
+ * l'acceptation). Sinon : une seule cible, toute la semaine.
+ */
+export function reposDeLaSemaine(
+  cibles: CiblesNutrition | null,
+  profil: { joursEntrainement?: readonly number[] } | null,
+): ReposSemaine | undefined {
+  const train = cibleSaisie(cibles?.train);
+  const rest = cibleSaisie(cibles?.rest);
+  const jours = profil?.joursEntrainement;
+  if (train === null || rest === null || jours === undefined || jours.length === 0)
+    return undefined;
+  if (train.kcal === rest.kcal && train.proteinG === rest.proteinG) return undefined;
+  return { cible: { kcal: rest.kcal, proteinG: rest.proteinG }, joursEntrainement: [...jours] };
 }
 
 /** La part d'un créneau, ou `null` si l'appli ne le compose pas. */
@@ -377,30 +417,48 @@ export function composerSemaine(
   nombre: NombreRepas = NOMBRE_DE_REPAS_PAR_DEFAUT,
   /** Pour mesurer d'autres répartitions : jamais passé par l'appli. */
   creneaux: readonly Creneau[] = creneauxDe(nombre),
+  /** §5 — la cible des jours de repos (perte, maintien). */
+  repos?: ReposSemaine,
 ): SemaineRepas {
   const parId = new Map(BIBLIOTHEQUE_REPAS.map((r) => [r.id, r]));
-  const jours = choisirRepasSemaine(preferes, cible, catalogue, exclus, creneaux).map((choix) => {
-    const journee: Partial<Record<RepasId, readonly LignePerso[]>> = {};
-    for (const { repas: creneau, part } of creneaux) {
-      const r = parId.get(choix[creneau] ?? '');
-      if (r !== undefined) journee[creneau] = ajusterRepas(r, part, cible, catalogue).lignes;
-    }
-    return journee as JourneePerso;
-  });
+  const jours = choisirRepasSemaine(preferes, cible, catalogue, exclus, creneaux).map(
+    (choix, jour) => {
+      // Mêmes repas, quantités ajustées à la cible DU jour (repos ou entraînement).
+      const duJour = cibleDuJourDeSemaine({ cible, repos }, jour);
+      const journee: Partial<Record<RepasId, readonly LignePerso[]>> = {};
+      for (const { repas: creneau, part } of creneaux) {
+        const r = parId.get(choix[creneau] ?? '');
+        if (r !== undefined) journee[creneau] = ajusterRepas(r, part, duJour, catalogue).lignes;
+      }
+      return journee as JourneePerso;
+    },
+  );
   return {
     jours,
     cible,
     creeLe: aujourdhui,
     // 4 repas : le champ reste absent, la semaine garde sa forme d'avant.
     ...(nombre === NOMBRE_DE_REPAS_PAR_DEFAUT ? {} : { repasParJour: nombre }),
+    ...(repos === undefined ? {} : { repos }),
   };
 }
 
 /** La cible a-t-elle changé depuis que la semaine a été composée ? */
-export function cibleAChange(semaine: SemaineRepas, actuelle: CibleRepas | null): boolean {
+export function cibleAChange(
+  semaine: SemaineRepas,
+  actuelle: CibleRepas | null,
+  /** §5 — la cible actuelle des jours de repos, si elle diffère. */
+  reposActuel?: ReposSemaine,
+): boolean {
+  if (actuelle === null) return false;
+  const differe = (a: CibleRepas, b: CibleRepas) => a.kcal !== b.kcal || a.proteinG !== b.proteinG;
+  if (differe(actuelle, semaine.cible)) return true;
+  const avant = semaine.repos;
+  if (avant === undefined || reposActuel === undefined)
+    return (avant === undefined) !== (reposActuel === undefined);
   return (
-    actuelle !== null &&
-    (actuelle.kcal !== semaine.cible.kcal || actuelle.proteinG !== semaine.cible.proteinG)
+    differe(avant.cible, reposActuel.cible) ||
+    avant.joursEntrainement.join() !== reposActuel.joursEntrainement.join()
   );
 }
 
@@ -484,7 +542,16 @@ export function alerteProteines(
   let mieux: AlerteProteines['mieux'] = null;
   for (const n of nombresPossibles(semaine.cible.kcal).filter((x) => x > nombre)) {
     const m = moyenneProteines(
-      composerSemaine(semaine.cible, preferes, catalogue, semaine.creeLe, exclus, n),
+      composerSemaine(
+        semaine.cible,
+        preferes,
+        catalogue,
+        semaine.creeLe,
+        exclus,
+        n,
+        creneauxDe(n),
+        semaine.repos,
+      ),
       catalogue,
     );
     if (m - moyenneG >= ALERTE_PROTEINES.gainMinimalG && (mieux === null || m > mieux.moyenneG))

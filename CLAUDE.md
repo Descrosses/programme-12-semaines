@@ -382,6 +382,19 @@ Trois obligations avant d'annoncer qu'une chose marche :
 
 ---
 
+## À RAPPELER À CHAQUE AUDIT — tant que ce n'est pas fait
+
+Guillaume l'exige (30 novembre : « action à me rappeler obligatoirement lors
+du prochain audit et même les suivants ») : à CHAQUE audit, dire en tête si
+c'est fait ou non. Ne retirer une ligne que quand il confirme que c'est fait.
+
+- [ ] **Passer à GitHub Pro, PUIS mettre le dépôt en privé.** Le dépôt est
+  PUBLIC : son profil (§1 : taille, poids, âge), ses 1RM, son plan
+  alimentaire et son prénom sont lisibles par tous. Dans CET ORDRE : en
+  privé sur un compte gratuit, GitHub Pages retire le site — plus personne
+  ne peut installer ni mettre à jour l'appli. Ne PAS changer d'hébergeur :
+  l'adresse changerait et chaque utilisateur perdrait ses données locales.
+
 ## Travailler avec Guillaume
 
 - **Ne déploie jamais sans son « déploie » explicite.** Commit et push sur la

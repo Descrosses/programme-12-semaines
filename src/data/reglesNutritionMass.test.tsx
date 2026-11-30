@@ -272,12 +272,13 @@ describe('le nombre de repas d’une semaine composée la première fois', () =>
   });
 
   it('le câblage : composer passe par ce nombre, plafonné par ce que la cible tient', () => {
-    const lu = 'nombreAdmis(repasParDefaut(';
-    expect(lire('../components/CibleCalculee.tsx')).toContain(
-      `${lu}lu.programmeId, profil), m.kcal)`,
+    // §5 (30 novembre) : plafonné par la PLUS BASSE des deux cibles (repos).
+    const plat = (f: string) => lire(f).replace(/\s+/g, ' ');
+    expect(plat('../components/CibleCalculee.tsx')).toContain(
+      'nombreAdmis( repasParDefaut(lu.programmeId, profil), Math.min(m.kcal, repos.kcal), )',
     );
-    expect(lire('../screens/NutritionScreen.tsx')).toContain(
-      `${lu}programmeId, profil), cibleSemaine.kcal)`,
+    expect(plat('../screens/NutritionScreen.tsx')).toContain(
+      'nombreAdmis( repasParDefaut(programmeId, profil), Math.min(cibleSemaine.kcal, reposActuel?.cible.kcal ?? Infinity), )',
     );
   });
 });
