@@ -36,6 +36,7 @@ import {
   type EtapeProfil,
 } from '../data/questionnairePlanAlimentaire';
 import { CibleDuQuestionnaire } from '../components/CibleCalculee';
+import type { PropositionCible } from '../engine/cibleProposee';
 import { getSettingsRow, saveSettings } from '../db/repo';
 import {
   ajouter,
@@ -570,6 +571,8 @@ function Fin({
 }) {
   const texte = resume(etat);
   const [statut, setStatut] = useState('');
+  /** Le cas de la cible, lu par la carte : `null` tant qu'il n'est pas connu. */
+  const [cas, setCas] = useState<PropositionCible['cas'] | null>(null);
   const copier = async () => {
     try {
       await navigator.clipboard.writeText(texte);
@@ -582,7 +585,67 @@ function Fin({
     <div>
       <h1 className={q.titre}>{TEXTES.finTitre}</h1>
       <p className={q.chapeau}>{phraseRetenus(etat.selected.length)}</p>
-      <CibleDuQuestionnaire etat={etat} />
+      <CibleDuQuestionnaire etat={etat} onCas={setCas} />
+      {cas === 'proposee' ? (
+        /*
+          LA CIBLE EST CALCULÉE (Guillaume, 30 novembre, « go résumé ») :
+          l'appli a fait la cible et la semaine, l'envoyer ne déclencherait
+          rien — et ce sont des données de santé. Le résumé reste, replié,
+          à copier pour qui veut le montrer à un professionnel.
+        */
+        <details className={q.resumeReplie} data-resume="replie">
+          <summary>Mon résumé</summary>
+          <p className={q.chapeau}>
+            Ta cible est calculée : rien à envoyer. Tu peux copier ce résumé pour le montrer à un
+            professionnel de santé, si tu le souhaites.
+          </p>
+          <textarea
+            className={q.resume}
+            readOnly
+            aria-label="Résumé de vos réponses"
+            value={texte}
+          />
+          <div className={q.actions}>
+            <button type="button" className={q.secondaire} onClick={() => void copier()}>
+              {TEXTES.copierSeulement}
+            </button>
+            <p className={q.statut} role="status" aria-live="polite">
+              {statut}
+            </p>
+          </div>
+        </details>
+      ) : (
+        cas !== null && <EnvoiDuResume texte={texte} statut={statut} copier={copier} />
+      )}
+      <DansMonPlan etat={etat} />
+      <div className={q.nav}>
+        <button type="button" className={q.fantome} onClick={onModifier}>
+          {TEXTES.modifierReponses}
+        </button>
+        <button type="button" className={q.fantome} onClick={onRetour}>
+          Retour à Nutrition
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Cible NON calculée (posée par Guillaume, réponses incomplètes, programme
+ * sans calcul) : le résumé est la seule suite possible, envoyé comme sur le
+ * site.
+ */
+function EnvoiDuResume({
+  texte,
+  statut,
+  copier,
+}: {
+  texte: string;
+  statut: string;
+  copier: () => Promise<void>;
+}) {
+  return (
+    <div data-resume="envoi">
       <p className={q.chapeau}>{TEXTES.fin2}</p>
       <textarea className={q.resume} readOnly aria-label="Résumé de vos réponses" value={texte} />
       <div className={q.actions}>
@@ -610,15 +673,6 @@ function Fin({
         <p className={q.statut} role="status" aria-live="polite">
           {statut}
         </p>
-      </div>
-      <DansMonPlan etat={etat} />
-      <div className={q.nav}>
-        <button type="button" className={q.fantome} onClick={onModifier}>
-          {TEXTES.modifierReponses}
-        </button>
-        <button type="button" className={q.fantome} onClick={onRetour}>
-          Retour à Nutrition
-        </button>
       </div>
     </div>
   );

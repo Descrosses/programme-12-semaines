@@ -332,6 +332,45 @@
   line-height: 1.45;
 }
 
+/* Cible calculée : le résumé replié, à copier seulement (« go résumé »). */
+.resumeReplie {
+  margin: 16px 0 0;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.resumeReplie > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resumeReplie > summary::-webkit-details-marker {
+  display: none;
+}
+
+.resumeReplie > summary {
+  list-style: none;
+}
+
+.resumeReplie > summary::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+.resumeReplie[open] > summary::after {
+  content: '▴';
+}
+
+.resumeReplie[open] {
+  padding-bottom: 14px;
+}
+
 .actions {
   display: flex;
   flex-direction: column;

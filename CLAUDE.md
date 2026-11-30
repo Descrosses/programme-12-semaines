@@ -292,6 +292,14 @@ réinterprète pas.**
   CONGESTION en prise, 78 kg : protéines 140 → 155 g, glucides 395 → 380 g,
   2 850 kcal gardées. `engine/adaptationProgramme.test.ts`,
   `components/adaptationCible.test.tsx`.
+  **Résumé du questionnaire : l'envoyer seulement s'il sert** (« go
+  résumé », 30 novembre). Cible CALCULÉE par l'appli (`proposee`) : plus
+  de WhatsApp ni d'e-mail (rien à déclencher, données de santé) ; « Mon
+  résumé » replié, « Copier le résumé seulement ». Cible NON calculée
+  (posée par Guillaume, incomplète, programme sans calcul) :
+  `EnvoiDuResume`, exactement comme avant. Rien tant que le cas n'est pas
+  connu (`onCas` de `CibleDuQuestionnaire`). Le TEXTE du résumé ne change
+  pas. `screens/resumeEnvoi.test.tsx`.
 
   **Couleurs des macros « Relief »** (Guillaume, 27 novembre, planche de 3
   variantes, « go B, MASS suit aussi » : bleu, rose et jaune « paraissaient
