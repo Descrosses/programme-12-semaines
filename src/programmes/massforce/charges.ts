@@ -11,7 +11,8 @@
  * Décisions de Guillaume (lot 5) :
  * - développé couché et tirage vertical : la même fourchette pour les deux
  *   matériels proposés, chacun calculé sur SON propre 1RM ;
- * - squat : la fourchette vise la Smith seulement — la barre libre n'en a pas ;
+ * - squat : 75–82,5 % pour les deux matériels (30 novembre ; avant : 70–80 %
+ *   à la Smith seulement) ;
  * - push press : aucune fourchette (rien n'est déduit du développé couché).
  *
  * Source scientifique de cadrage, pas de calcul : méta-régression Sports
@@ -41,7 +42,10 @@ export const FOURCHETTES_FORCE: Readonly<Record<string, FourchettePct>> = {
   'mf-developpe-couche-smith': { min: 75, max: 82.5 },
   'mf-tirage-vertical-poulie': { min: 75, max: 82.5 },
   'mf-tirage-vertical-machine': { min: 75, max: 82.5 },
-  'mf-squat-smith': { min: 70, max: 80 },
+  // 30 novembre (« go squat 75–82,5 ») : les deux matériels, chacun sur SON
+  // 1RM ; Nuzzo 2023 → 8 répétitions max ≈ 82,5 % (§1 bis du .md).
+  'mf-squat-barre': { min: 75, max: 82.5 },
+  'mf-squat-smith': { min: 75, max: 82.5 },
 };
 
 /** Le 1RM mesuré le plus récent, même exercice, même matériel — ou rien. */

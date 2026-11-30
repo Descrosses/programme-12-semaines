@@ -27,7 +27,7 @@ ce matériel. « À définir » : aucune fourchette validée — charge à déte
 | Mardi — Dos / Biceps | Pull-over poulie haute | Poulie | Aucun | 3×15 · Libre · 90s |
 | Mardi — Dos / Biceps | Curl barre W | Barre W | Aucun | 4×8 · Libre · 15s |
 | Mardi — Dos / Biceps | Curl haltères | Haltères | Aucun | 4×12 · Libre · 120s |
-| Jeudi — Jambes | Squat | Barre libre / Smith | Squat | 4×6 · 70–80 % (Smith) · 180s |
+| Jeudi — Jambes | Squat | Barre libre / Smith | Squat | 4×6 · 75–82,5 % · 180s |
 | Jeudi — Jambes | Leg extension | Machine | Aucun | 3×8 · Libre · 120s |
 | Jeudi — Jambes | Leg curl | Machine | Aucun | 3×8 · Libre · 120s |
 | Jeudi — Jambes | Fentes avant / arrière / bulgares | À préciser | Aucun | 3×12/jambe · Libre · 120s |
@@ -48,6 +48,11 @@ Décisions de Guillaume :
   démarrage.
 - **Fentes** : 12 répétitions **par jambe**.
 - **RPE 8** : une consigne, pas un champ à saisir.
+- **Pas de test 1RM pour les autres polyarticulaires** (développé incliné
+  haltères, rowing buste penché / tirage horizontal large, tirage vertical
+  supination, fentes) — décidé par Guillaume le 30 novembre : un 1RM aux
+  haltères ou en fente est peu fiable (l'équilibre lâche avant le muscle),
+  au rowing il charge le bas du dos ; la règle « plage » (§1 ter) suffit.
 
 ## 1 bis. Fourchettes de charge (S1)
 
@@ -57,8 +62,18 @@ disques ne sont pas connus).
 
 - **Développé couché, tirage vertical** : 75–82,5 %, pour chacun des deux
   matériels, calculé sur le 1RM de CE matériel.
-- **Squat** : 70–80 %, à la **Smith seulement**. À la barre libre : charge à
-  déterminer.
+- **Squat** : 75–82,5 %, pour les deux matériels (barre libre et Smith),
+  calculé sur le 1RM de CE matériel. Validé par Guillaume le 30 novembre
+  (« go squat 75–82,5 ») — il remplace « 70–80 % à la Smith seulement ».
+  Règle de calcul : 4 × 6 à RPE 8 (≈ 2 répétitions en réserve) demande une
+  charge qu'on peut soulever 8 fois au plus. Nuzzo 2023 (méta-régression,
+  269 études, modèle général valable pour le squat) : ≈ 9 répétitions à
+  80 %, ≈ 7 à 85 % → 8 répétitions ≈ **82,5 %**, le haut du couloir. Shimano
+  2006 (squat barre libre, pratiquants entraînés : 12,3 répétitions à 80 %,
+  5,8 à 90 %) donnerait ≈ 86,5 % : la valeur la plus prudente est retenue,
+  pour la fatigue des 4 séries. Départ à **75 %** (≈ 11 répétitions
+  possibles) ; + 2,5 par séance réussie : 75 → 77,5 → 80 → 82,5 en quatre
+  semaines (https://pubmed.ncbi.nlm.nih.gov/17149984/).
 - **Push press** : aucune fourchette. Rien n'est déduit du développé couché.
 - **Référence exploitable** : le 1RM **mesuré** (test direct) le plus récent,
   même exercice, même matériel. Une série sous-maximale n'est jamais prise
@@ -82,7 +97,7 @@ ci-dessus sont des choix de programmation, pas des moyennes de l'article.
 répétitions, repos, consignes). Ce qui évolue, c'est la **charge**, selon ce
 qui a été réellement fait.
 
-### Mouvements à fourchette (développé couché, tirage vertical, squat Smith)
+### Mouvements à fourchette (développé couché, tirage vertical, squat)
 
 - **Ancre** : le 1RM mesuré utilisé au premier passage de l'exercice dans le
   cycle. Elle ne monte jamais en cours de cycle (un test plus haut sert au
@@ -154,9 +169,12 @@ qui a été réellement fait.
 Deux cas, où l'appli n'a aucun pourcentage à proposer :
 
 - **Sans 1RM mesuré** au matériel choisi (développé couché, tirage vertical,
-  squat Smith) : le combiné n'a qu'un test sous-maximal, et aucune formule
+  squat) : le combiné n'a qu'un test sous-maximal, et aucune formule
   d'estimation n'est validée.
-- **Squat à la barre libre** : aucune fourchette validée.
+- **Push press** sans fourchette : il suit déjà cette règle (ci-dessus).
+
+Le squat à la barre libre en relevait aussi jusqu'au 30 novembre : il a
+désormais sa fourchette (§1 bis).
 
 La règle est celle du push press, étendue :
 
@@ -168,7 +186,7 @@ La règle est celle du push press, étendue :
 - Une série manquée → garder ; deux séances de suite → baisser.
 - Aucun kilo n'est calculé, aucun 1RM n'est estimé : MAJK dit « augmente »,
   « garde » ou « baisse ». Dès qu'un 1RM mesuré existe (développé couché,
-  tirage vertical, squat Smith), la fourchette reprend la main, au bas.
+  tirage vertical, squat), la fourchette reprend la main, au bas.
 
 Cadrage scientifique (pas une source de calcul) : régler la charge sur les
 répétitions en réserve donne des gains de force au moins égaux aux
@@ -229,7 +247,7 @@ travail :
 
 ## 4. Non validé — ne rien transcrire
 
-- Fourchette du push press ; fourchette du squat à la barre libre.
+- Fourchette du push press.
 - Fourchette au-delà du haut actuel (plafond atteint : refaire le combiné).
 - Formules d'estimation du 1RM, protocole du combiné.
 - Séries fractionnées (4 + 4 avec 5 à 10 s de pause) : à l'étude.

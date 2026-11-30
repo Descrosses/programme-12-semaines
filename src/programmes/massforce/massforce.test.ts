@@ -83,16 +83,14 @@ describe('MASS FORCE — §1 semaine type, case par case', () => {
       expect({ i, v: l.materiel }).toEqual({ i, v: materiel });
       expect({ i, v: l.testLibelle }).toEqual({ i, v: test });
 
-      const m =
-        /^(\d+)×(\d+)(\/jambe)? · (À définir|Libre|([\d,]+)–([\d,]+) %( \(Smith\))?) · (\d+)s$/.exec(
-          s1!,
-        );
+      const m = /^(\d+)×(\d+)(\/jambe)? · (À définir|Libre|([\d,]+)–([\d,]+) %) · (\d+)s$/.exec(
+        s1!,
+      );
       expect(m, `${exercice} : ${s1}`).not.toBeNull();
-      const [, series, reps, jambe, charge, pMin, pMax, smithSeul, repos] = m!;
+      const [, series, reps, jambe, charge, pMin, pMax, repos] = m!;
       // §1 bis : la fourchette du .md, option par option — et rien d'autre.
       for (const o of l.options) {
-        const vise =
-          pMin !== undefined && (smithSeul === undefined || o.test?.variante === 'smith');
+        const vise = pMin !== undefined;
         expect({ o: o.id, f: FOURCHETTES_FORCE[o.id] }).toEqual({
           o: o.id,
           f: vise
@@ -217,7 +215,7 @@ describe('MASS FORCE — le module ne prescrit rien de non validé', () => {
     expect(charges).toEqual([
       ['mf-developpe-couche-barre', 'a-completer'],
       ['mf-tirage-vertical-poulie', 'a-completer'],
-      ['mf-squat-barre', 'a-determiner'],
+      ['mf-squat-barre', 'a-completer'],
       ['mf-push-press-smith', 'a-determiner'],
     ]);
   });

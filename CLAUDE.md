@@ -1482,8 +1482,12 @@ matériel et la durée avant d'écrire la moindre séance.
      propres à MASS FORCE dans `programmes/massforce/charges.ts`, rangés PAR
      SEMAINE (seule la S1 existe ; une semaine absente n'hérite de rien) et
      par exercice-matériel : bench et tirage vertical 75–82,5 % (les deux
-     matériels, chacun sur SON 1RM), squat 70–80 % **Smith seulement**, push
-     press AUCUNE. Seul un 1RM **mesuré** (test direct), même exercice et
+     matériels, chacun sur SON 1RM), squat **75–82,5 % sur les DEUX matériels**
+     (30 novembre, « go squat 75–82,5 » ; avant : 70–80 % Smith seulement —
+     règle Nuzzo 2023 : 4 × 6 à RPE 8 = 8 répétitions max ≈ 82,5 %), push
+     press AUCUNE. Les autres polyarticulaires (incliné haltères, rowing /
+     tirage horizontal, supination, fentes) n'ont PAS de test 1RM, décision
+     du 30 novembre écrite au §1 du .md : ne pas en proposer. Seul un 1RM **mesuré** (test direct), même exercice et
      même matériel, sert ; le plus récent ; un sous-maximal n'est jamais pris
      pour un 1RM (aucune formule validée). Fourchette sans arrondi. Depuis
      le lot 6, le champ kg s'ouvre sur la charge cible (décision de Guillaume). Affichage `chargeCible` dans `ExerciseCard` (absent
@@ -1511,8 +1515,9 @@ matériel et la durée avant d'écrire la moindre séance.
      **Mouvement évalué SANS charge cible** (« go règle sans 1RM », 30
      novembre ; §1 ter du .md, validé) : sans 1RM MESURÉ au matériel choisi
      (un sous-maximal ouvre la porte mais ne donne aucun %) ou au squat à la
-     barre libre (aucune fourchette), l'appli ne donnait ni charge ni
-     conseil sur le mouvement principal. Désormais la règle du push press,
+     barre libre (aucune fourchette jusqu'au 30 novembre : il a désormais la
+     sienne), l'appli ne donnait ni charge ni conseil sur le mouvement
+     principal. Désormais la règle du push press,
      étendue (`conseilSansCharge`) : complet avec RIR ≥ 2 → augmente ; RIR
      0-1 ou non saisi, séance incomplète → garde ; série manquée deux
      séances de suite → baisse. Aucun kilo, aucun 1RM estimé ; le RIR est
