@@ -260,6 +260,19 @@ réinterprète pas.**
   la semaine = bandeau « Recomposer à N repas ». JAMAIS dans le résumé
   envoyé au coach. Pas fait : le « prochain repas » en tête de Nutrition.
   `engine/emploiDuTemps.test.ts`, `components/emploiDuTemps.test.tsx`.
+  **« Ce menu tous les jours » + quantité touchable** (Guillaume, 30
+  novembre, retours sur iPhone). Sous les repas du jour affiché, le bouton
+  « Ce menu tous les jours de la semaine » (`copierJourSurSemaine`) pose
+  ses repas, quantités réglées à la main COMPRISES, sur les six autres
+  jours ; il se confirme (il écrase leurs changements) et laisse place à
+  « ✓ Les 7 jours suivent ce menu. » (`semaineSuitLeJour`). Un jour de
+  repos à une autre cible (§5) reçoit les mêmes PLATS, chaque repas remis
+  à sa part de SA cible (`ajusterRepas`), et la confirmation le dit. Rien
+  d'autre ne bouge (cible, date, coches). La quantité d'un aliment est un
+  CADRE avec le crayon de la pesée (`data-quantite-reglable`, cadre
+  `--accent` sur la ligne ouverte) : toute la ligne reste le bouton, les
+  deux modes (« Mon plan » aussi). `engine/copierJour.test.ts`,
+  `components/menuTousLesJours.test.tsx`.
 
   **Couleurs des macros « Relief »** (Guillaume, 27 novembre, planche de 3
   variantes, « go B, MASS suit aussi » : bleu, rose et jaune « paraissaient

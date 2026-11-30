@@ -51,6 +51,8 @@ import type { Catalogue } from '../engine/planPersoTotaux';
 import { ajouterJours } from '../engine/reajustement';
 import {
   ajusterRepas,
+  copierJourSurSemaine,
+  semaineSuitLeJour,
   alerteProteines,
   cibleAChange,
   cibleDuJourDeSemaine,
@@ -103,8 +105,8 @@ export function ProposerSemaine({
 }
 
 type Confirmation = null | {
-  action: 'recomposer' | 'quitter';
-  ou: 'cible' | 'exclus' | 'ajout' | 'outils';
+  action: 'recomposer' | 'quitter' | 'copier';
+  ou: 'cible' | 'exclus' | 'ajout' | 'outils' | 'copier';
   /** Le nombre de repas présélectionné en ouvrant (« + Ajouter un repas »). */
   nombre?: NombreRepas;
 };
@@ -337,6 +339,11 @@ export function SemaineRepasSection({
   const change = cibleAChange(semaine, cibleActuelle, reposActuel);
   const nomJour = JOURS_SEMAINE[jour] ?? JOURS_SEMAINE[0];
   const nombre = nombreDeRepas(semaine);
+  /** §5 — des jours de repos à une autre cible : la copie les recalcule. */
+  const reposDiffere =
+    semaine.repos !== undefined &&
+    (semaine.repos.cible.kcal !== semaine.cible.kcal ||
+      semaine.repos.cible.proteinG !== semaine.cible.proteinG);
   const creneaux = creneauxDe(nombre).map((c) => c.repas);
   // La cible sur laquelle on recomposerait : celle d'aujourd'hui.
   const kcal = (cibleActuelle ?? semaine.cible).kcal;
@@ -367,7 +374,13 @@ export function SemaineRepasSection({
         <p className={styles.texte}>
           {confirme.action === 'recomposer'
             ? 'MAJK recompose les 7 jours sur ta cible actuelle. Les changements faits à la main dans ta semaine seront perdus.'
-            : 'Ta semaine de repas sera retirée, avec les changements faits à la main. « Mon plan » revient tel que tu l’avais laissé.'}
+            : confirme.action === 'copier'
+              ? `Les 6 autres jours prennent les repas du ${nomJour.toLowerCase()}, quantités comprises.${
+                  reposDiffere
+                    ? ' Tes jours de repos gardent leur cible : leurs quantités sont recalculées dessus.'
+                    : ''
+                } Les changements faits à la main sur ces jours seront perdus.`
+              : 'Ta semaine de repas sera retirée, avec les changements faits à la main. « Mon plan » revient tel que tu l’avais laissé.'}
         </p>
         <button
           type="button"
@@ -375,12 +388,16 @@ export function SemaineRepasSection({
           onClick={() => {
             setConfirme(null);
             if (confirme.action === 'recomposer') onRecomposer(choix);
+            else if (confirme.action === 'copier')
+              onChange(copierJourSurSemaine(semaine, jour, catalogue));
             else onQuitter();
           }}
         >
           {confirme.action === 'recomposer'
             ? `Recomposer en ${String(choix)} repas`
-            : 'Retirer ma semaine'}
+            : confirme.action === 'copier'
+              ? 'Copier sur les 7 jours'
+              : 'Retirer ma semaine'}
         </button>
         <button type="button" className={styles.fantome} onClick={() => setConfirme(null)}>
           Annuler
@@ -481,6 +498,33 @@ export function SemaineRepasSection({
           },
         }}
       />
+
+      {/*
+        « CE MENU TOUS LES JOURS » (Guillaume, 30 novembre : « si je veux
+        manger la même chose toute la semaine […] pour ne pas avoir à refaire
+        tous les jours le même plan »). Sous les repas du jour affiché ; il
+        écrase les six autres jours, donc il se confirme. Une fois fait, la
+        phrase le dit à sa place.
+      */}
+      {confirme?.ou === 'copier' ? (
+        <section className={styles.bandeau} data-semaine="copier-jour">
+          {confirmation()}
+        </section>
+      ) : semaineSuitLeJour(semaine, jour) ? (
+        <p className={styles.noteLarge} data-menu-identique>
+          ✓ Les 7 jours suivent ce menu.
+        </p>
+      ) : (
+        <button
+          type="button"
+          className={styles.copierJour}
+          data-copier-jour
+          onClick={() => setConfirme({ action: 'copier', ou: 'copier' })}
+        >
+          <Icon name="repeat" size="18px" />
+          Ce menu tous les jours de la semaine
+        </button>
+      )}
 
       {/*
         « + AJOUTER UN REPAS » (Guillaume : « j'ai 5 repas, voire 6 ») — sous
