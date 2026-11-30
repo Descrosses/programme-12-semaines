@@ -190,7 +190,7 @@ describe('la cible proposée à la fin du questionnaire', () => {
       'utf8',
     );
     expect(fin).toMatch(
-      /<CibleDuQuestionnaire etat=\{etat\} \/>\s*<p className=\{q\.chapeau\}>\{TEXTES\.fin2\}/,
+      /<CibleDuQuestionnaire etat=\{etat\} onCas=\{setCas\} \/>\s*\{cas === 'proposee' \?/,
     );
     const nutrition = readFileSync(
       new URL('../screens/NutritionScreen.tsx', import.meta.url),

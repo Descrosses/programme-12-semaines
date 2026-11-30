@@ -284,7 +284,18 @@ export function CibleCalculee({
 }
 
 /** La carte branchée : lit la famille du cycle et les cibles, enregistre au bouton. */
-export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
+export function CibleDuQuestionnaire({
+  etat,
+  onCas,
+}: {
+  etat: EtatQuestionnaire;
+  /**
+   * Prévient l'écran de fin du cas de la cible : calculée par l'appli
+   * (`proposee`) ou non. L'envoi du résumé n'est proposé qu'en dehors du
+   * premier (Guillaume, 30 novembre, « go résumé »).
+   */
+  onCas?: (cas: PropositionCible['cas']) => void;
+}) {
   const [lu, setLu] = useState<{
     famille: FamilleId | null;
     programmeId: string | null;
@@ -323,6 +334,11 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
       vivant = false;
     };
   }, [version]);
+
+  const cas = lu === null ? null : proposerCible(etat, lu.famille).cas;
+  useEffect(() => {
+    if (cas !== null) onCas?.(cas);
+  }, [cas, onCas]);
 
   if (lu === null) return null;
   const proposition = proposerCible(etat, lu.famille);
