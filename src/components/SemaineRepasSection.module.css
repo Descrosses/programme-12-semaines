@@ -227,6 +227,25 @@
   letter-spacing: 0;
 }
 
+/* « Ce menu tous les jours de la semaine », juste sous les repas du jour. */
+.copierJour {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 2 * var(--pad));
+  min-height: var(--tap);
+  margin: 12px var(--pad) 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2, transparent);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 /* « + Ajouter un repas », sous le dernier repas de la frise. */
 .ajouterRepas {
   display: block;

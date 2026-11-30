@@ -738,16 +738,26 @@ export function LigneAliment({
             <span className={styles.horsListe}>Pas dans tes aliments déclarés</span>
           )}
         </span>
-        <span className={`${styles.foodQty} tnum`}>
-          {qty === null ? (
-            /* Un aliment choisi sans quantité reste visible, et dit ce qu'il attend. */
-            <span className={styles.foodAPoser}>à poser</span>
-          ) : (
-            <>
-              {fr(qty)} {unite}
-              {etat && <span className={styles.foodState}> {etat}</span>}
-            </>
-          )}
+        {/*
+          LA QUANTITÉ SE VOIT TOUCHABLE (Guillaume, 30 novembre : « pas très
+          clair […] qu'il faut cliquer dessus ») : un cadre et le crayon de la
+          pesée. Toute la ligne reste le bouton — le cadre ne fait que le dire.
+        */}
+        <span className={`${styles.foodQty} tnum`} data-quantite-reglable data-ouverte={ouverte}>
+          <span className={styles.foodQtyTexte}>
+            {qty === null ? (
+              /* Un aliment choisi sans quantité reste visible, et dit ce qu'il attend. */
+              <span className={styles.foodAPoser}>à poser</span>
+            ) : (
+              <>
+                {fr(qty)} {unite}
+                {etat && <span className={styles.foodState}> {etat}</span>}
+              </>
+            )}
+          </span>
+          <span className={styles.foodCrayon} aria-hidden="true">
+            <Icon name="pencil" size="12px" />
+          </span>
         </span>
         <span className={`${styles.foodKcal} tnum`}>{qty === null ? '—' : `${kcal} kcal`}</span>
       </button>

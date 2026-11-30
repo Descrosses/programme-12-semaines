@@ -443,6 +443,61 @@ export function composerSemaine(
   };
 }
 
+/**
+ * « Ce menu tous les jours » (Guillaume, 30 novembre : « si je veux manger
+ * la même chose toute la semaine ») — les repas du jour `source`, quantités
+ * comprises, posés sur les six autres jours. Un jour dont la cible DIFFÈRE
+ * (jour de repos, §5) reçoit les mêmes plats, chaque repas remis à sa part
+ * de SA cible ; un repas hors des créneaux de la semaine est copié tel quel.
+ */
+export function copierJourSurSemaine(
+  semaine: SemaineRepas,
+  source: number,
+  catalogue: Catalogue,
+): SemaineRepas {
+  const modele = semaine.jours[source] ?? {};
+  const cibleSource = cibleDuJourDeSemaine(semaine, source);
+  const nombre = nombreDeRepas(semaine);
+  return {
+    ...semaine,
+    jours: semaine.jours.map((jour, i) => {
+      if (i === source) return jour;
+      const cible = cibleDuJourDeSemaine(semaine, i);
+      if (cible.kcal === cibleSource.kcal && cible.proteinG === cibleSource.proteinG) return modele;
+      const journee: Partial<Record<RepasId, readonly LignePerso[]>> = {};
+      for (const [creneau, lignes] of Object.entries(modele) as [
+        RepasId,
+        readonly LignePerso[],
+      ][]) {
+        const part = partDe(creneau, nombre);
+        journee[creneau] =
+          part === null
+            ? lignes
+            : ajusterRepas(
+                { id: 'copie', nom: '', creneaux: [creneau], lignes },
+                part,
+                cible,
+                catalogue,
+              ).lignes;
+      }
+      return journee as JourneePerso;
+    }),
+  };
+}
+
+/** Les sept jours portent-ils déjà les repas du jour `source` (mêmes aliments) ? */
+export function semaineSuitLeJour(semaine: SemaineRepas, source: number): boolean {
+  const plats = (j: JourneePerso | undefined) =>
+    JSON.stringify(
+      Object.entries(j ?? {})
+        .filter(([, l]) => (l?.length ?? 0) > 0)
+        .map(([c, l]) => [c, l!.map((x) => x.foodId)])
+        .sort(),
+    );
+  const modele = plats(semaine.jours[source]);
+  return semaine.jours.every((j) => plats(j) === modele);
+}
+
 /** La cible a-t-elle changé depuis que la semaine a été composée ? */
 export function cibleAChange(
   semaine: SemaineRepas,
