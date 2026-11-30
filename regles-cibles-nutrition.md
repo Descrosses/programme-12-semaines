@@ -149,6 +149,34 @@ que les protéines).
 
 **Choix de l'appli :** **même cible les deux jours.**
 
+> **BROUILLON du 30 novembre — à valider par Guillaume, rien n'est codé.**
+> Demande : « cibles différentes jour de repos ? Oui pour les profils
+> cherchant à perdre du poids ou stagner ».
+>
+> **Ce que disent les études :** à apport hebdomadaire égal, faire varier
+> les calories d'un jour à l'autre ne fait pas perdre plus de graisse
+> qu'une cible fixe (Harvie 2011, restriction intermittente contre
+> continue : pertes comparables). L'intérêt est ailleurs : mettre les
+> glucides là où l'entraînement les consomme (« fuel for the work
+> required », Impey 2018).
+>
+> **Proposition (choix de l'appli) :**
+> - seulement si l'objectif est **perte** ou **maintien** ; en prise, même
+>   cible les deux jours (inchangé) ;
+> - **la moyenne de la semaine reste la cible calculée** : rien ne change au
+>   bilan de la semaine, ni au point des deux semaines ;
+> - jour de repos : **− 15 % des calories**, retirées **des glucides
+>   seulement** ; protéines et lipides identiques tous les jours ;
+> - jours d'entraînement : relevés d'autant pour garder la moyenne
+>   (+ 15 % × jours de repos ÷ jours d'entraînement) ;
+> - les jours d'entraînement sont ceux du programme suivi ;
+> - si le jour de repos passait sous le plancher du §6, ou sous les
+>   2 g/kg de glucides du §5 : même cible les deux jours, et l'écran le dit.
+>
+> **Exemple** — perte, cible de 2 000 kcal, POWER (5 jours d'entraînement,
+> 2 de repos) : repos 1 700 kcal (− 75 g de glucides), entraînement
+> 2 120 kcal (+ 30 g de glucides). Moyenne de la semaine : 2 000 kcal.
+
 ### Arrondis
 
 Calories à 50 kcal près, puis chaque macro à 5 g près (moitié vers le haut),

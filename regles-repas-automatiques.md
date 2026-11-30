@@ -52,6 +52,24 @@ de plus : « + Ajouter un repas », sous le dernier repas de la journée.
 La collation du soir puise dans les mêmes repas de la bibliothèque que la
 collation de l'après-midi.
 
+> **BROUILLON du 30 novembre — à valider par Guillaume, rien n'est codé.**
+> Demande : « questionnaire : horaires ? Ajoutes. »
+>
+> **Proposition (choix de l'appli) :**
+> - à la fin du questionnaire, après les aliments : « À quelle heure
+>   manges-tu ? », de **4 à 6 heures** à saisir (une par repas) ;
+> - **le nombre d'heures donne le nombre de repas** de la semaine composée
+>   (dans la limite du tableau « Cible minimale » ci-dessous) ;
+> - les heures, rangées dans l'ordre, se posent sur les repas du tableau
+>   ci-dessus dans le même ordre, et s'affichent sur chaque repas de la
+>   journée (« 07 h 00 · Petit-déjeuner ») ;
+> - facultatif : sans heures, rien ne change (4 repas, sans heure) ;
+> - ce n'est PAS ajouté au résumé envoyé au coach (copie du site,
+>   identique au caractère près) : c'est un geste propre à l'appli, comme
+>   « Utiliser ces aliments » ;
+> - modifiable ensuite dans Nutrition, avec la même confirmation que
+>   « Recomposer ».
+
 ### Cible minimale pour 5 et 6 repas
 
 | Nombre de repas | Cible minimale |
