@@ -237,11 +237,29 @@ réinterprète pas.**
   collations à 10 % ne tenaient qu'à 2 600 kcal : ne pas y revenir. Le
   nombre vit sur la semaine (`repasParJour`, absent = 4 : une semaine à 4
   repas garde sa forme d'avant) et se choisit EN RECOMPOSANT (tuile, ou
-  « + Ajouter un repas » sous le dernier repas) — jamais dans le
-  questionnaire, copie du site. Limite : 11 collations en bibliothèque, la
-  même peut revenir 7 jours sur 7 à 5-6 repas. Pas fait : le style
-  « Journal » hors mode semaine. `components/journalNutrition.test.tsx`,
+  « + Ajouter un repas » sous le dernier repas), ou par l'emploi du temps
+  (ci-dessous). Limite : 11 collations en bibliothèque, la même peut revenir
+  7 jours sur 7 à 5-6 repas. Pas fait : le style « Journal » hors mode
+  semaine. `components/journalNutrition.test.tsx`,
   `engine/semaineRepas.test.ts`.
+  **Emploi du temps alimentaire — FAIT** (brouillon v2 VALIDÉ par Guillaume
+  le 30 novembre ; §1 de `regles-repas-automatiques.md`, `HORAIRES`) : à la
+  fin du questionnaire, carte OBLIGATOIRE (`components/EmploiDuTemps.tsx`) —
+  « Utiliser cette cible » reste fermé (`bloque`) tant qu'elle n'est pas
+  validée. Frise de 24 h : la personne pose lever, petit-déjeuner,
+  déjeuner, dîner, coucher d'un toucher, puis règle au quart d'heure (− / +).
+  L'appli place les collations (`engine/emploiDuTemps.ts`) : après-midi
+  toujours (2 h 30 après le déjeuner, à 1 h 30 du dîner, sinon au milieu),
+  matin si le trou fait 4 h 30, soir (6e repas) seulement AVEC le matin et à
+  2 h du coucher ; retirer le matin retire le soir ; jamais deux repas à
+  moins de 1 h 30 ; trou > 5 h signalé. Le nombre de collations DONNE le
+  nombre de repas de la semaine composée (plafonné par `nombreAdmis`, MASS
+  compris). Réglage `emploiDuTemps` (non indexé, pas de migration). Les
+  heures remplacent « Matin / Midi… » sur chaque repas de la semaine ; tuile
+  « Mon emploi du temps » dans Nutrition, et un nombre de repas différent de
+  la semaine = bandeau « Recomposer à N repas ». JAMAIS dans le résumé
+  envoyé au coach. Pas fait : le « prochain repas » en tête de Nutrition.
+  `engine/emploiDuTemps.test.ts`, `components/emploiDuTemps.test.tsx`.
 
   **Couleurs des macros « Relief »** (Guillaume, 27 novembre, planche de 3
   variantes, « go B, MASS suit aussi » : bleu, rose et jaune « paraissaient

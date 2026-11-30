@@ -111,3 +111,23 @@ export const PORTION_MAXIMALE: Readonly<Record<string, number>> = {
  * ce gain par jour.
  */
 export const ALERTE_PROTEINES = { seuil: 0.9, gainMinimalG: 5 } as const;
+
+/**
+ * §1, « Emploi du temps alimentaire » (VALIDÉ le 30 novembre) — en minutes.
+ */
+export const HORAIRES = {
+  /** Toute heure se règle au quart d'heure. */
+  pas: 15,
+  /** Une collation se pose 2 h 30 après le repas qui la précède. */
+  collationApres: 150,
+  /** Jamais à moins de 1 h 30 du repas suivant. */
+  collationAvantRepas: 90,
+  /** Trou minimal pour poser la collation du matin ou du soir (4 h 30). */
+  trouPourCollation: 270,
+  /** La collation du soir, jamais à moins de 2 h du coucher. */
+  collationAvantCoucher: 120,
+  /** Deux repas jamais à moins de 1 h 30. */
+  ecartMinimal: 90,
+  /** Un trou de plus de 5 h est signalé. */
+  trouSignale: 300,
+} as const;

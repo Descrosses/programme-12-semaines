@@ -178,3 +178,9 @@
   line-height: 1.45;
   color: var(--ink-3);
 }
+
+/* Fermé tant que l'emploi du temps n'est pas validé. */
+.bouton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
