@@ -52,6 +52,22 @@ réinterprète pas.**
   place annoncée, plan historique masqué annoncé (même règle que la fiche).
   « Aucune cible posée » (Nutrition) mène au questionnaire. Rien avant le
   bouton. `components/cibleCalculee.test.tsx`.
+  **Jour de repos − 15 % (perte et maintien) — FAIT** (brouillon VALIDÉ par
+  Guillaume le 30 novembre ; §5 de `regles-cibles-nutrition.md`,
+  `JOUR_DE_REPOS`) : glucides seulement, moyenne de la semaine GARDÉE (jours
+  d'entraînement relevés, arrondis à 10 kcal) ; prise : même cible. Moteur
+  `engine/cibleRepos.ts` (`ciblesEntrainementRepos`, garde-fous plancher et
+  2 g/kg de glucides → même cible, dit à l'écran). Jours d'entraînement de la
+  semaine type : ceux du programme (`joursDeLaSemaine(1)`), sinon (LADIES)
+  le nombre de séances du questionnaire (`semaineType`) ; notés dans
+  `profilNutrition.joursEntrainement` (absent = profil d'avant, même cible).
+  La semaine de repas compose les MÊMES plats, quantités à la cible DU jour
+  (`SemaineRepas.repos`, `cibleDuJourDeSemaine`) ; chaque jour se compare à
+  la sienne (`ciblesDuJour`). Le point des deux semaines juge la MOYENNE
+  (`moyenneDeLaSemaine`) et répartit la nouvelle cible pareil. Pas fait : le
+  calcul du coach (`#/admin`) remplit toujours les deux jours pareil ; une
+  cible acceptée avant ne change pas tant qu'on ne repasse pas le
+  questionnaire. `engine/cibleRepos.test.ts`.
   **Côté utilisateur, lot 2 — FAIT** (« go lot 2 », 26 novembre) : la
   semaine de repas. Source de vérité : `regles-repas-automatiques.md`
   (choix de l'appli, relu par `data/reglesRepasAutomatiques.test.ts`) :
