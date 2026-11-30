@@ -222,8 +222,7 @@ export const MASS4: ModuleProgramme = {
    * celle de POWER sur un seul onglet, et ce n'est pas un détail : Combine y
    * est remplacé par Mesures.
    *
-   * Pourquoi : le combine de POWER mesure des maximums et un écart
-   * deadlift–squat. MASS 4 ne prescrit aucun kilo et ne contient ni squat
+   * Pourquoi : le combine de POWER mesure des maximums. MASS 4 ne prescrit aucun kilo et ne contient ni squat
    * barre, ni deadlift, ni développé couché. Ce qui se mesure dans MASS, c'est
    * le poids de corps et le tour de bras, au début et à la fin des quatre
    * semaines.

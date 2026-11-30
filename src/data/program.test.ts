@@ -703,7 +703,15 @@ describe('§1 — le diagnostic est écrit sur les valeurs mesurées', () => {
 
   it('il ne dit plus que le deadlift est inférieur au squat', () => {
     expect(MD_1).not.toMatch(/deadlift[^.]{0,80}inférieur au squat/i);
-    expect(MD_1).toMatch(/pas en retard sur le squat/i);
+  });
+
+  // Guillaume, 30 novembre : « rattraper le retard deadlift-squat » n'était
+  // qu'à lui, calculé sur ses 1RM ESTIMÉS. Ni critère, ni carte, ni consigne.
+  it('aucun rattrapage deadlift-squat, nulle part', () => {
+    expect(MD).not.toMatch(/rattrap|en retard sur le squat|écart deadlift/i);
+    const ecran = readFileSync(new URL('../screens/CombineScreen.tsx', import.meta.url), 'utf8');
+    expect(ecran).not.toMatch(/Écart deadlift|rattrap/i);
+    expect(JSON.stringify(EXERCISES['deadlift'])).not.toMatch(/130 estimé|retard/);
   });
 
   it('il ne conclut pas à un déficit de quadriceps', () => {

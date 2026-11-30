@@ -17,7 +17,6 @@ Lundi, mercredi, vendredi : 60-70 min — Samedi, dimanche : 90 min — Mardi, j
 | Back Squat | 140 | **110** | 1,41 |
 | Tractions lestées | +42 | **+45** | — |
 
-- **Le deadlift n'est pas en retard sur le squat : c'est l'inverse.** 140 contre 110, soit 30 kg d'écart en faveur du deadlift. La chaîne postérieure n'est pas le maillon faible, et la phrase du programme initial qui l'affirmait était fondée sur une estimation erronée. Le samedi Posterior Chain reste au programme : c'est le moteur du sprint et du saut, et il progresse. Mais il n'est plus présenté comme un rattrapage.
 - Bench 115 kg et tractions +45 : haut du corps déjà fort → on l'entretient et on le fait progresser avec un volume raisonnable, pas 15 séries de dos par semaine.
 - Puissance jamais entraînée de façon structurée → sauts et travail de vitesse présents dès la semaine 1, faible volume, priorité qualité.
 - Tronc : les six fonctions de stabilisation sont couvertes cinq jours sur sept. La seule qui manquait était la **puissance rotatoire**, corrigée à partir de la semaine 5 (§8).
@@ -188,7 +187,6 @@ Progression : +2 kg quand les 25 m sont tenus sans ralentir.
 
 **B. Deadlift conventionnel — 4 × 5 × 105 kg** — RPE 7 — Repos 3 min 30
 Chaque rep part du sol, pas de touch-and-go. Hanches hautes, tension avant décollage, barre contre les tibias, montée avec intention de vitesse maximale.
-**Le 130 estimé l'était bel et bien** : le combine initial a mesuré 140. La colonne est recalée dessus.
 
 **C. Front Squat — 3 × 6 × 60 kg** — RPE 7 — Repos 2 min — Progression +2,5 kg/semaine si RPE conforme.
 
@@ -626,10 +624,8 @@ Le chrono reste mesuré aux trois combines, parce qu'il dit quelque chose d'util
 
 Appliquées au combine initial de l'auteur — squat 110, bench 115, deadlift 140, tractions +45 — elles donnent : squat 117,5-122,5 kg, bench 117,5-122,5 kg, deadlift 145-150 kg, tractions +47,5 kg.
 
-**Pourquoi le deadlift a été revu.** La première version du programme visait le même nombre pour le deadlift et le squat — 150-155 kg pour les deux — parce qu'elle estimait le squat à 140 et le deadlift à 130, et voulait que le second rejoigne le premier. Le « +15 à +19 % » du deadlift n'était que l'arithmétique de cette convergence : 130 → 150. Le combine a inversé la prémisse (deadlift 140, squat 110), mais le recalage avait conservé le pourcentage au lieu de l'intention — le deadlift traînait un objectif de rattrapage d'un squat qui n'existe pas, deux fois plus exigeant que les autres lifts.
-
 **Le poids de corps ne porte plus de cible.** Une bande 77-80 kg est un objectif personnel, pas une recommandation transposable. Chacun fixe le sien, ou n'en fixe aucun.
 
-**Le vrai critère** : l'écart deadlift − squat. S'il devient nul ou positif, la chaîne postérieure a rattrapé son retard. Si les 1RM montent mais que les sauts stagnent, le programme n'a produit que de la force : demi-échec, le bloc suivant sera orienté vitesse.
+**Le vrai critère** : si les 1RM montent mais que les sauts stagnent, le programme n'a produit que de la force : demi-échec, le bloc suivant sera orienté vitesse.
 
 **Signaux d'alerte** : sauts en baisse deux semaines de suite → section 11 cas 7. Douleur articulaire (pas musculaire) qui dure plus de 48 h → retire l'exercice, ne pousse pas à travers. Sommeil dégradé + motivation basse + charges qui stagnent → attendre le deload prévu, qui n'est jamais à plus de trois semaines.

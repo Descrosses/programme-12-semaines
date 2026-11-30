@@ -111,43 +111,6 @@
   color: var(--ink-2);
 }
 
-/* ------------------------------------------------- l'indicateur central -- */
-
-/*
- * L'écart deadlift − squat est LE critère du programme. Il a droit au
- * traitement de tableau de score : chiffre énorme, incliné, posé sur un fond
- * propre, avec sa légende dessous.
- *
- * Sa couleur reste décidée par l'écran (vert au-dessus de zéro, orange en
- * dessous) mais elle ne porte pas seule : le signe + ou − est dans le chiffre
- * et la légende dit la progression en toutes lettres.
- */
-.keyStat {
-  position: relative;
-  margin-top: 14px;
-  padding: 18px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--bg-2);
-  text-align: center;
-}
-
-.keyStatValue {
-  font-family: var(--font-cond);
-  font-size: clamp(2.5rem, 14vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: var(--track-display);
-  transform: skewX(-6deg);
-}
-
-.keyStatLabel {
-  margin-top: 10px;
-  color: var(--ink-2);
-  font-size: var(--fs-small);
-  line-height: 1.45;
-}
-
 /* -------------------------------------------------------------- tableau -- */
 
 .tableScroll {

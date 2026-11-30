@@ -413,9 +413,6 @@ const LIST: ExerciseDef[] = [
     measure: 'kg',
     intent:
       'Chaque rep part du sol, pas de touch-and-go. Hanches hautes, tension avant décollage, barre contre les tibias, montée avec intention de vitesse maximale.',
-    cues: [
-      'Le 130 estimé l’était : le combine initial a mesuré 140. Le tableau §9 est recalé dessus — c’est ton lift le plus fort, pas ton retard.',
-    ],
   }),
   def({
     id: 'front-squat',
