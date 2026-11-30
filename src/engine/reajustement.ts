@@ -64,6 +64,12 @@ export interface ProfilNutrition {
    * jours.
    */
   joursEntrainement?: number[];
+  /**
+   * §5 « Changer de programme » — le contexte de programme pour lequel la
+   * personne a répondu « Garder ma cible » : la proposition s'y tait. Absent :
+   * aucun refus.
+   */
+  contexteRefuse?: string;
 }
 
 export interface Pesee {

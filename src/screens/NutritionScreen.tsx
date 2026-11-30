@@ -56,6 +56,7 @@ import {
   saveMeasurement,
   getSettingsRow,
   saveSettings,
+  cycleActif,
 } from '../db/repo';
 import { MealItems } from '../components/MealItems';
 import { cibleDuJour, ecartCible, phraseReste } from '../engine/cibleDuJour';
@@ -88,6 +89,10 @@ import { alimentsExclus } from '../engine/exclusionsRepas';
 import { CarteCreatine } from '../components/CarteCreatine';
 import { CONSEIL_REPAS_MASS } from '../data/reglesNutritionMass';
 import { PointDeuxSemaines } from '../components/PointDeuxSemaines';
+import { AdaptationCible } from '../components/AdaptationCible';
+import { adaptationAuProgramme, signatureContexte } from '../engine/adaptationProgramme';
+import { contexteDuProgramme } from '../programmes/contexteNutrition';
+import { programmeParId, type FamilleId } from '../data/catalogue';
 import { ResteDuJour } from '../components/ResteDuJour';
 import { pointDesDeuxSemaines, type ProfilNutrition } from '../engine/reajustement';
 import {
@@ -202,6 +207,12 @@ export function NutritionScreen({
   const [semaine, setSemaine] = useState<SemaineRepas | null>(null);
   /** Le profil du calcul des cibles (lot 4) : `null` = pas de point des 2 semaines. */
   const [profil, setProfil] = useState<ProfilNutrition | null>(null);
+  /** Le programme en cours (§5 « Changer de programme ») : sa famille, son nom. */
+  const [enCours, setEnCours] = useState<{
+    famille: FamilleId | null;
+    programmeId: string | null;
+    nom: string | null;
+  }>({ famille: null, programmeId: null, nom: null });
   /** §4 des règles de la semaine : ce que la personne ne mange pas. */
   const [exclusions, setExclusions] = useState<ExclusionId[]>([]);
   const [preferes, setPreferes] = useState<readonly string[]>([]);
@@ -235,6 +246,13 @@ export function NutritionScreen({
     setPlan(settings.planPerso);
     setSemaine(settings.semaineRepas);
     setProfil(settings.profilNutrition);
+    const cycle = await cycleActif();
+    const prog = cycle === null ? null : programmeParId(cycle.programmeId);
+    setEnCours({
+      famille: prog?.familleId ?? null,
+      programmeId: cycle?.programmeId ?? null,
+      nom: prog?.nom ?? null,
+    });
     setEmploi(settings.emploiDuTemps ?? null);
     setExclusions(settings.exclusionsRepas ?? []);
     setPreferes(settings.alimentsPreferes ?? []);
@@ -350,6 +368,42 @@ export function NutritionScreen({
       profil !== null && kcalSemaine !== null && rows !== null
         ? pointDesDeuxSemaines(profil, kcalSemaine, rows, todayIso)
         : null;
+
+    /*
+     * §5 « Changer de programme » — la cible a été calculée pour un autre
+     * programme : on propose d'en refaire la répartition, calories gardées.
+     */
+    const contexte =
+      profil === null
+        ? null
+        : contexteDuProgramme(enCours.famille, enCours.programmeId, profil.seances);
+    const dernierPoids = [...rows]
+      .filter((r) => r.weightKg !== null && r.date <= todayIso)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .at(-1)?.weightKg;
+    const adaptation =
+      contexte === null
+        ? null
+        : adaptationAuProgramme(
+            profil,
+            cibles,
+            contexte,
+            tendance.average7 ?? dernierPoids ?? null,
+            todayIso,
+          );
+    async function adapterCible(oui: boolean) {
+      if (adaptation === null || profil === null || contexte === null) return;
+      if (!oui) {
+        const suivant = { ...profil, contexteRefuse: signatureContexte(profil, contexte) };
+        setProfil(suivant);
+        await saveSettings({ profilNutrition: suivant });
+        return;
+      }
+      const c = { train: { ...adaptation.apres.train }, rest: { ...adaptation.apres.rest } };
+      setProfil(adaptation.profil);
+      setCibles(c);
+      await saveSettings({ profilNutrition: adaptation.profil, ciblesNutrition: c });
+    }
 
     /** Referme le point pour 2 semaines ; avec une cible, l'applique les deux jours. */
     async function fermerPoint(nouvelle?: MacrosCompletes) {
@@ -586,6 +640,15 @@ export function NutritionScreen({
           Le point des 2 semaines : tant qu'il n'est pas dû, en mode semaine,
           il tient dans une tuile sous la journée. Dû, il monte ici en carte.
         */}
+        {adaptation !== null && (
+          <AdaptationCible
+            adaptation={adaptation}
+            programme={enCours.nom}
+            onAdapter={() => void adapterCible(true)}
+            onGarder={() => void adapterCible(false)}
+          />
+        )}
+
         {point !== null && profil !== null && cibleSemaine !== null && !pointEnTuile && (
           <PointDeuxSemaines
             point={point}

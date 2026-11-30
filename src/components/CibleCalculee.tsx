@@ -34,12 +34,8 @@ import {
   type LectureAllergies,
 } from '../engine/exclusionsRepas';
 import { profilAGarder } from '../engine/reajustement';
-import {
-  ciblesPourProfil,
-  joursEntrainementTypes,
-  type CiblesDeLaSemaine,
-} from '../engine/cibleRepos';
-import { modulePourCycle } from '../programmes/registre';
+import { ciblesPourProfil, type CiblesDeLaSemaine } from '../engine/cibleRepos';
+import { joursDuProgramme } from '../programmes/contexteNutrition';
 import { EmploiDuTempsCarte } from './EmploiDuTemps';
 import { nombreDeRepasDe, type EmploiDuTemps } from '../engine/emploiDuTemps';
 import { composerSemaine, nombreAdmis, repasParDefaut } from '../engine/semaineRepas';
@@ -335,10 +331,9 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
    * §5 — les jours d'entraînement de la semaine type : ceux du programme
    * suivi, sinon (LADIES, aucun programme) le nombre de séances déclaré.
    */
-  const module = lu.famille === 'femmes' ? null : modulePourCycle(lu.programmeId);
   const joursEntrainement =
     proposition.cas === 'proposee'
-      ? joursEntrainementTypes(module?.joursDeLaSemaine(1) ?? null, proposition.profil.seances)
+      ? joursDuProgramme(lu.famille, lu.programmeId, proposition.profil.seances)
       : [];
   // Lot 4 : le profil du calcul, gardé pour le point des deux semaines.
   const profil =
