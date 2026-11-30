@@ -4,10 +4,11 @@ import { EXERCISES } from '../data/exercises';
 import {
   COMBINE_METRICS,
   COMBINE_S8_METRICS,
+  PALIERS_S12,
   RAMPS,
-  RAMPS_S12,
   cibleFor,
 } from '../data/testSessions';
+import { resoudrePaliers, texteDesPaliers } from '../engine/paliersCombine';
 import { fr } from '../engine/format';
 import { LOWER_IS_BETTER, SANS_JUGEMENT, ecartCombine } from '../engine/combineEcart';
 import { allCombines, getSettingsRow, saveCombine } from '../db/repo';
@@ -98,11 +99,15 @@ export function CombineScreen() {
   const [draft, setDraft] = useState<Record<string, number | null>>({});
   /** Poids de corps des Réglages : il ne se mesure pas en salle (§12). */
   const [settingsBodyweight, setSettingsBodyweight] = useState<number | null>(null);
+  /** Les 1RM du combine initial : ils calculent les paliers du test final. */
+  const [oneRM, setOneRM] = useState<Record<string, number>>({});
 
   useEffect(() => {
     void (async () => {
       setRows(await allCombines());
-      setSettingsBodyweight((await getSettingsRow()).bodyweightKg);
+      const reglages = await getSettingsRow();
+      setSettingsBodyweight(reglages.bodyweightKg);
+      setOneRM(reglages.oneRM);
     })();
   }, []);
 
@@ -153,7 +158,14 @@ export function CombineScreen() {
      * que personne n'a calculée pour ce jour-là.
      */
     const cle = horsProtocole ? undefined : RAMP_KEY[id];
-    const ramp = cle ? (phase === 'final' ? RAMPS_S12 : RAMPS)[cle] : undefined;
+    const paliers =
+      cle === undefined
+        ? undefined
+        : phase === 'final'
+          ? resoudrePaliers({ lift: cle, liste: PALIERS_S12[cle] }, oneRM)
+          : { ramp: RAMPS[cle] };
+    const ramp = paliers && 'ramp' in paliers ? paliers.ramp : undefined;
+    const enPct = paliers && 'paliersSansMax' in paliers ? paliers.paliersSansMax : undefined;
     return (
       <section key={id} className={styles.card}>
         <h3 className={styles.cardTitle}>{def.name}</h3>
@@ -169,6 +181,12 @@ export function CombineScreen() {
                   }`,
               )
               .join(' / ')}
+          </p>
+        )}
+        {enPct && (
+          <p className={styles.fieldHint}>
+            <b>Paliers :</b> {texteDesPaliers(enPct)} de ton 1RM du combine initial (saisis-le dans
+            Réglages pour les voir en kilos).
           </p>
         )}
         {id === 'test-bodyweight' && (

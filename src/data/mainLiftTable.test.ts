@@ -135,7 +135,7 @@ const RECOPIE_MANUELLE: string[][] = [
     '3×2×70 % puis TEST sam',
     '3×2×72 % puis TEST dim',
     'TEST mer',
-    'TEST dim',
+    'TEST ven',
     '3×2×65 %',
     '—',
     '2×2×50 %',

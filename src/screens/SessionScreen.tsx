@@ -200,7 +200,7 @@ export function SessionScreen({
             currentKg: ex.load.kg,
             previousKg: kg,
             previousFailed: past.some((s) => s.failed),
-            hasVariablePrescriptions: !!ex.ramp,
+            hasVariablePrescriptions: !!ex.ramp || !!ex.paliersSansMax,
           })
         )
           next[ex.id] = kg!;

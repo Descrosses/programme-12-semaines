@@ -210,16 +210,14 @@ describe('semaine 12 — absent, le vendredi est réservé aux tests', () => {
      * n'y est donc ajouté par construction — mais il faut le vérifier, parce
      * que c'est précisément la garantie que Guillaume a demandée.
      *
-     * Le speed squat léger de fin de séance est voulu, il est écrit dans les
-     * notes de la séance : « tests d'abord, puis le speed squat léger ».
+     * Depuis le 30 novembre, la semaine 12 est calquée sur le combine
+     * initial : le vendredi reprend son mardi (tractions lestées puis push
+     * press), et garde le speed squat léger de fin de séance (décision de
+     * Guillaume).
      */
     expect(vendredi(12)!.exercises.map((e) => e.id)).toEqual([
-      'test-broad-jump',
-      'test-vertical-jump',
-      'test-sprint-10m',
-      'test-sprint-20m',
-      'test-strict-pullup-max',
-      'test-leg-raise-max',
+      'test-weighted-pullup-1rm',
+      'test-push-press-1rm',
       'speed-squat',
     ]);
   });

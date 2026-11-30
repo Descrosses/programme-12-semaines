@@ -54,6 +54,8 @@ import {
   reps,
   rpe,
   type DayIndex,
+  type LiftDuCombine,
+  type PalierRelatif,
   type RampStep,
   type SessionBlueprint,
   type Slot,
@@ -166,9 +168,26 @@ export const RAMPS = {
   'push-press': RAMP_PUSH_PRESS,
 } as const;
 
-// --- Test final (semaine 12) — maxima mesurés au combine ---------------------
+// --- Test final (semaine 12) — en % du maximum MESURÉ ----------------------
 
-/** Les 1RM du combine initial. Ce sont eux qui calibrent les paliers ci-dessous. */
+/*
+ * Les paliers du test final sont écrits en POURCENTAGE du 1RM mesuré au
+ * combine initial (§12), et convertis en kilos par le moteur
+ * (`engine/paliersCombine.ts`), arrondis au 2,5 kg.
+ *
+ * Ils étaient écrits en kilos, calés sur les maxima de l'auteur (squat 110,
+ * bench 115, deadlift 140, tractions +45) : tout le monde montait le squat
+ * à 102,5 kg avant son premier essai, et le push press à 72,5 kg. Les % ont
+ * été choisis pour redonner EXACTEMENT ces kilos-là sur ces maxima-là (un
+ * test le vérifie) : le combine de l'auteur ne change pas d'un kilo.
+ *
+ * Même méthode qu'avant : les rapports de montée du test initial, un
+ * dernier échauffement sous 95 % (un maximum ne se soulève pas à
+ * l'échauffement), un premier essai au-dessus du record, un dernier qui
+ * atteint la cible du §13.
+ */
+
+/** Les 1RM du combine initial DE L'AUTEUR : l'exemple du §12, qui vérifie les %. */
 export const MESURES_COMBINE = {
   'back-squat': 110,
   'bench-press': 115,
@@ -176,105 +195,39 @@ export const MESURES_COMBINE = {
   'weighted-pullup': 45,
 } as const;
 
-/** 110 mesuré → essais 112,5 (record) / 117,5 / 122,5 (cible §13). */
-export const RAMP_SQUAT_S12: RampStep[] = [
-  w(47.5, 5),
-  w(62.5, 3),
-  w(77.5, 2),
-  w(90, 1),
-  w(102.5, 1),
-  a(112.5),
-  a(117.5, true),
-  a(122.5, true),
-];
-
-/** 115 mesuré → essais 117,5 (record) / 120 / 122,5 (cible §13). */
-export const RAMP_BENCH_S12: RampStep[] = [
-  w(57.5, 5),
-  w(77.5, 3),
-  w(90, 1),
-  w(102.5, 1),
-  a(117.5),
-  a(120, true),
-  a(122.5, true),
-];
+const p = (pct: number, r: number): PalierRelatif => ({ pct, reps: r });
+const e = (pct: number, optional = false): PalierRelatif => ({
+  pct,
+  reps: 1,
+  attempt: true,
+  ...(optional ? { optional: true } : {}),
+});
+const lest = (x: PalierRelatif): PalierRelatif => ({ ...x, added: true });
 
 /**
- * 140 mesuré → essais 147,5 / 155 / 162,5.
+ * « 43 %×5 / 57 %×3 / 70 %×2 / 82 %×1 / 93 %×1, puis essais 102 / 107 / 111 % »
  *
- * Le §12 finissait son échauffement à 130, soit 100 % du maximum supposé —
- * l'auteur compensait un 130 qu'il annonçait lui-même comme sous-estimé. Le
- * combine a donné 140 : le dernier palier revient à 93 %, parce qu'un maximum
- * mesuré ne se soulève pas à l'échauffement.
- *
- * Le 162,5 est la borne BASSE de la cible §13, déjà +16 % en douze semaines.
- * C'est un troisième essai, pas un objectif. Le 167,5 du haut de la bande n'est
- * volontairement pas un palier — voir la réserve sur TARGETS_12_WEEKS.
+ * La push press n'avait pas de paliers recalés : son maximum n'était jamais
+ * mesuré. Le combine initial le mesure désormais (§12) : il est recalé comme
+ * les autres, sur les rapports de montée de son test initial (52 / 74 / 93 %
+ * puis 102 / 106 / 110 %), ses deux derniers essais restant facultatifs.
  */
-export const RAMP_DEADLIFT_S12: RampStep[] = [
-  w(65, 5),
-  w(85, 3),
-  w(107.5, 2),
-  w(125, 1),
-  w(130, 1),
-  a(147.5),
-  a(155, true),
-  a(162.5, true),
-];
-
-/** +45 mesuré → essais +47,5 (record) / +50 (cible §13) / +52,5. */
-export const RAMP_PULLUP_S12: RampStep[] = [
-  { kg: 20, reps: 3, added: true },
-  { kg: 30, reps: 1, added: true },
-  { kg: 40, reps: 1, added: true },
-  { kg: 47.5, reps: 1, added: true, attempt: true },
-  { kg: 50, reps: 1, added: true, attempt: true, optional: true },
-  { kg: 52.5, reps: 1, added: true, attempt: true, optional: true },
-];
-
-/**
- * Les mêmes essais que le test initial, trois paliers d'échauffement au lieu
- * de cinq.
- *
- * CE N'EST PAS UN RECALAGE, c'est une mise en route plus courte. Les trois
- * essais — 77,5 / 82,5 / 85 — sont identiques à ceux du test initial : c'est
- * ce qui rend les deux mesures comparables, et on n'y touche pas. Seule
- * l'approche change, parce qu'en semaine 12 le push press suit un back squat
- * 1RM : le corps est chaud, seul le geste au-dessus de la tête a besoin
- * d'être réveillé.
- *
- * Accessoirement, ça retire dix minutes à une séance qui en fait déjà cent.
- */
-export const RAMP_PUSH_PRESS_S12: RampStep[] = [
-  w(40, 5),
-  w(57.5, 2),
-  w(72.5, 1),
-  a(77.5),
-  a(82.5, true),
-  a(85, true),
-];
-
-/*
- * Le push press n'a PAS de paliers recalés, et c'est volontaire.
- *
- * Les quatre autres se recalculent sur `MESURES_COMBINE`, les maxima que le
- * combine initial a réellement donnés. Le push press n'y figure pas : il n'a
- * jamais été testé, donc il n'y a rien sur quoi recaler. Inventer une colonne
- * S12 reviendrait à faire exactement ce que ce fichier reproche à l'ancienne
- * version — monter sur des paliers qui ne décrivent la force de personne.
- *
- * Le premier cycle qui passera le nouveau combine produira le chiffre, et
- * cette ligne pourra alors être écrite. D'ici là, la semaine 12 réutilise les
- * paliers du test initial, ses deux derniers essais sont facultatifs, et la
- * séance le dit : au-delà, on monte à la sensation.
- */
-export const RAMPS_S12 = {
-  'back-squat': RAMP_SQUAT_S12,
-  'bench-press': RAMP_BENCH_S12,
-  deadlift: RAMP_DEADLIFT_S12,
-  'weighted-pullup': RAMP_PULLUP_S12,
-  'push-press': RAMP_PUSH_PRESS_S12,
-} as const;
+export const PALIERS_S12: Readonly<Record<LiftDuCombine, readonly PalierRelatif[]>> = {
+  'back-squat': [
+    p(43, 5),
+    p(57, 3),
+    p(70, 2),
+    p(82, 1),
+    p(93, 1),
+    e(102),
+    e(107, true),
+    e(111, true),
+  ],
+  'bench-press': [p(50, 5), p(67, 3), p(78, 1), p(89, 1), e(102), e(104, true), e(106, true)],
+  deadlift: [p(46, 5), p(61, 3), p(77, 2), p(89, 1), p(93, 1), e(105), e(111, true), e(116, true)],
+  'weighted-pullup': [p(44, 3), p(67, 1), p(89, 1), e(105), e(111, true), e(117, true)].map(lest),
+  'push-press': [p(52, 5), p(74, 2), p(93, 1), e(102), e(106, true), e(110, true)],
+};
 
 // ---------------------------------------------------------------------------
 
@@ -296,6 +249,18 @@ const oneRM = (exId: string, ramp: RampStep[], note?: string): Slot => ({
   targetRPE: null,
   restSec: 300,
   ramp,
+  ...(note ? { note } : {}),
+});
+
+/** Un test 1RM de la semaine 12 : paliers en % du maximum mesuré. */
+const oneRMS12 = (exId: string, lift: LiftDuCombine, note?: string): Slot => ({
+  exId,
+  sets: 1,
+  work: attempts(PALIERS_S12[lift].filter((r) => r.attempt).length),
+  load: noLoad(),
+  targetRPE: null,
+  restSec: 300,
+  paliers: { lift, liste: PALIERS_S12[lift] },
   ...(note ? { note } : {}),
 });
 
@@ -585,35 +550,52 @@ const S12_MERCREDI: SessionBlueprint = {
   readinessTest: false,
   notes: [
     'Rien d’autre aujourd’hui.',
-    'Les paliers affichés sont ceux du test initial : au-delà de 147,5 kg, monte à la sensation et à la vitesse de barre.',
+    'Paliers calculés sur ton 1RM du combine initial : au-delà du dernier essai, monte à la sensation et à la vitesse de barre.',
   ],
   slots: [
-    oneRM(
-      'test-deadlift-1rm',
-      RAMP_DEADLIFT_S12,
-      'Si la barre ralentit franchement, c’est le max.',
-    ),
+    oneRMS12('test-deadlift-1rm', 'deadlift', 'Si la barre ralentit franchement, c’est le max.'),
   ],
 };
 
+/*
+ * Semaine 12 — CALQUÉE SUR LE COMBINE INITIAL (décision de Guillaume, 30
+ * novembre, « go S12 calquée sur S0 »). Le §12 exige « même protocole » :
+ * chaque séance de test reprend celle du combine initial, dans le même
+ * ordre, pour que les deux mesures se comparent.
+ *
+ *   lundi    taper léger (inchangé)
+ *   mercredi DEADLIFT 1RM seul         ← mardi de repos (combine : jeudi)
+ *   vendredi TRACTIONS LESTÉES puis PUSH PRESS 1RM   (combine : mardi)
+ *   samedi   sauts, sprints, SQUAT 1RM (combine : lundi)
+ *   dimanche BENCH 1RM + ab wheel, puis tractions max + leg raise
+ *            (combine : vendredi + samedi)
+ *
+ * Les règles du combine tiennent : tirage et préhension à 48 h d'écart
+ * (deadlift mercredi, tractions lestées vendredi, tractions strictes
+ * dimanche) ; le push press à 48 h du bench, derrière les tractions
+ * lestées. Coût assumé : le squat vient le lendemain du push press — au
+ * combine initial, c'est le push press qui venait le lendemain du squat,
+ * et le dip n'est qu'un quart de squat.
+ */
 const S12_VENDREDI: SessionBlueprint = {
   day: 4,
-  title: 'Tests athlétiques',
-  durationLabel: '35-45 min max',
+  title: 'TEST Tractions lestées 1RM + Push Press 1RM',
+  durationLabel: '75-95 min',
   intensity: 'TEST',
-  warmup: 'lower',
+  warmup: 'upper',
   readinessTest: false,
   notes: [
-    'Mêmes chaussures, même lieu, même protocole que le test initial.',
-    'Tests d’abord, puis le speed squat léger en fin de séance (décision de Guillaume).',
+    'La même séance que le mardi du combine initial : tractions d’abord, c’est le prioritaire.',
+    'Paliers calculés sur tes 1RM du combine initial. Push press : au-delà du dernier essai, monte à la sensation et au verrouillage.',
+    'Speed squat léger en fin de séance (décision de Guillaume) : il prépare le squat de demain.',
   ],
   slots: [
-    t('test-broad-jump', attempts(3), 180),
-    t('test-vertical-jump', attempts(5), 90),
-    t('test-sprint-10m', attempts(4), 240),
-    t('test-sprint-20m', attempts(4), 240),
-    t('test-strict-pullup-max', maxSet(), 0),
-    t('test-leg-raise-max', maxSet(), 0),
+    oneRMS12(
+      'test-weighted-pullup-1rm',
+      'weighted-pullup',
+      'Repos 4 min. Dead hang, menton franchement au-dessus.',
+    ),
+    oneRMS12('test-push-press-1rm', 'push-press'),
     fromTable(
       'speed-squat',
       'speed-squat',
@@ -623,52 +605,44 @@ const S12_VENDREDI: SessionBlueprint = {
   ],
 };
 
-/**
- * Samedi — squat 1RM, puis push press 1RM.
- *
- * Le push press ne peut pas retrouver son mardi : la semaine 12 n'a pas de
- * jour libre, et le dimanche commence par un bench 1RM — exactement ce qu'on
- * a écarté au combine initial.
- *
- * Il passe donc APRÈS le squat, pour la même raison qu'il passait après les
- * tractions : ni l'un ni l'autre ne touche le verrouillage. Le coût réel est
- * sur le squat, qui prend six singles de push press derrière lui ; c'est la
- * moins mauvaise des places, et le §12 l'a déjà tranché une fois — « même
- * protocole, pas protocole parfait ».
- */
 const S12_SAMEDI: SessionBlueprint = {
   day: 5,
-  title: 'TEST Back Squat 1RM + Push Press 1RM',
-  durationLabel: '85-100 min',
+  title: 'TESTS sauts, sprints + Back Squat 1RM',
+  durationLabel: '65-75 min',
   intensity: 'TEST',
   warmup: 'lower',
-  readinessTest: true,
+  readinessTest: false,
   notes: [
-    'Un squat propre à 152,5 vaut plus qu’un grinder hideux à 160.',
-    'Les paliers du push press sont ceux du test initial : au-delà, monte à la sensation et au verrouillage.',
+    'La même séance que le lundi du combine initial : mêmes chaussures, même lieu, même ordre.',
+    'Sauts et sprints avant le squat : peu fatigants, et ils préparent le système nerveux.',
+    'Un squat propre vaut plus qu’un grinder hideux quelques kilos plus haut.',
   ],
   slots: [
-    oneRM('test-squat-1rm', RAMP_SQUAT_S12),
-    oneRM('test-push-press-1rm', RAMP_PUSH_PRESS_S12),
+    t('test-broad-jump', attempts(3), 180),
+    t('test-vertical-jump', attempts(5), 90),
+    t('test-sprint-10m', attempts(4), 240, 'Si la surface ne s’y prête pas, saute ce test.'),
+    t('test-sprint-20m', attempts(4), 240),
+    oneRMS12('test-squat-1rm', 'back-squat'),
   ],
 };
 
 const S12_DIMANCHE: SessionBlueprint = {
   day: 6,
-  title: 'TEST Bench + tractions + tronc',
-  durationLabel: '90-95 min',
+  title: 'TEST Bench 1RM + tronc + tractions max',
+  durationLabel: '60-70 min',
   intensity: 'TEST',
   warmup: 'upper',
   readinessTest: false,
-  notes: ['Dernière séance du programme. Note tout.'],
+  notes: [
+    'Le vendredi puis le samedi du combine initial, dans cet ordre.',
+    '48 h après les tractions lestées : ta préhension est récupérée.',
+    'Dernière séance du programme. Note tout.',
+  ],
   slots: [
-    oneRM('test-bench-1rm', RAMP_BENCH_S12),
-    oneRM(
-      'test-weighted-pullup-1rm',
-      RAMP_PULLUP_S12,
-      'Repos 4 min. Dead hang, menton franchement au-dessus.',
-    ),
+    oneRMS12('test-bench-1rm', 'bench-press'),
     t('test-ab-wheel-max', maxSet(), 0, 'Arrêt à la perte de rétroversion.'),
+    t('test-strict-pullup-max', maxSet(), 0, 'Poitrine à la barre.'),
+    t('test-leg-raise-max', maxSet(), 0),
   ],
 };
 

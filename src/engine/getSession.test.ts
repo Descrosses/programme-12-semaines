@@ -436,18 +436,50 @@ describe('semaine 12 — taper', () => {
     expect(ids(s.exercises)).toEqual(['test-deadlift-1rm']);
   });
 
-  it('vendredi reste athlétique : tests puis speed squat léger', () => {
+  it('calquée sur le combine initial : vendredi tractions lestées puis push press', () => {
     const s = session(12, 4);
     expect(ids(s.exercises)).toEqual([
+      'test-weighted-pullup-1rm',
+      'test-push-press-1rm',
+      'speed-squat',
+    ]);
+    expect(find(s, 'speed-squat').loadLine).toBe('2 × 2 × 55 kg');
+  });
+
+  it('samedi : sauts et sprints, puis squat 1RM (le lundi du combine initial)', () => {
+    expect(ids(session(12, 5).exercises)).toEqual([
       'test-broad-jump',
       'test-vertical-jump',
       'test-sprint-10m',
       'test-sprint-20m',
+      'test-squat-1rm',
+    ]);
+  });
+
+  it('dimanche : bench et ab wheel, puis tractions strictes et leg raise', () => {
+    expect(ids(session(12, 6).exercises)).toEqual([
+      'test-bench-1rm',
+      'test-ab-wheel-max',
       'test-strict-pullup-max',
       'test-leg-raise-max',
-      'speed-squat',
     ]);
-    expect(find(s, 'speed-squat').loadLine).toBe('2 × 2 × 55 kg');
+  });
+
+  it('les règles du combine tiennent : tirage à 48 h, push press loin du bench', () => {
+    const jourDe = (id: string) =>
+      [0, 2, 4, 5, 6].filter((d) => ids(session(12, d as DayIndex).exercises).includes(id));
+    // Tirage et préhension : deadlift, tractions lestées, tractions strictes, à 48 h au moins.
+    const tirage = ['test-deadlift-1rm', 'test-weighted-pullup-1rm', 'test-strict-pullup-max']
+      .map((id) => jourDe(id)[0]!)
+      .sort((a, b) => a - b);
+    for (let i = 1; i < tirage.length; i++)
+      expect(tirage[i]! - tirage[i - 1]!).toBeGreaterThanOrEqual(2);
+    // Push press : ni la veille, ni le lendemain, ni le jour du bench.
+    const pp = jourDe('test-push-press-1rm')[0]!;
+    const bench = jourDe('test-bench-1rm')[0]!;
+    expect(Math.abs(pp - bench)).toBeGreaterThanOrEqual(2);
+    // Et derrière les tractions lestées, le même jour.
+    expect(jourDe('test-weighted-pullup-1rm')[0]).toBe(pp);
   });
 
   it('le front squat disparaît de la semaine 12 (« — » au tableau)', () => {

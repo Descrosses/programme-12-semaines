@@ -694,7 +694,7 @@ const LIST: ExerciseDef[] = [
     role: 'test',
     measure: 'kg',
     intent: 'Repos 4-5 min entre les singles.',
-    cues: ['Un squat propre à 152,5 vaut plus qu’un grinder hideux à 160.'],
+    cues: ['Un squat propre vaut plus qu’un grinder hideux quelques kilos plus haut.'],
   }),
   def({
     id: 'test-bench-1rm',
