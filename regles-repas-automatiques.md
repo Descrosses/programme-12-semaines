@@ -69,7 +69,7 @@ collation de l'après-midi.
 > - **Une question OBLIGATOIRE** à la fin du questionnaire, après les
 >   aliments : « Ton emploi du temps alimentaire ». Une **frise de 24 h**
 >   (de 0 h à 24 h, graduée toutes les heures).
-> - La personne y pose **quatre repères** en touchant la frise : son
+> - La personne y pose **cinq repères** en touchant la frise : son
 >   **lever**, son **petit-déjeuner**, son **déjeuner**, son **dîner**, puis
 >   son **coucher**. Chaque repère se déplace au doigt, au quart d'heure.
 > - L'appli **place les collations seule**, sur la même frise, en
