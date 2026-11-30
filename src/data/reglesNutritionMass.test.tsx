@@ -360,11 +360,11 @@ describe('l’écran Nutrition de MASS', () => {
     expect(ecran).toContain('programmeId={programmeId}');
     // À la fin du questionnaire non plus : rien à « masquer » sous MASS.
     expect(lire('../components/CibleCalculee.tsx')).toContain(
-      "famille !== 'femmes' && famille !== 'mass' && row.legacyNutritionPlan",
+      "famille !== 'femmes' && famille !== 'mass' && planHistoriqueAffiche(row)",
     );
     // Le raccourci d'Aujourd'hui lit la cible posée, jamais les menus.
     expect(lire('../screens/TodayScreen.tsx')).toContain(
-      'menus: mass === null && state.settingsRow.legacyNutritionPlan',
+      'menus: mass === null && planHistoriqueAffiche(state.settingsRow)',
     );
   });
 

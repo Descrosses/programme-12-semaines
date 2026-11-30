@@ -108,6 +108,9 @@ import { MacroProgress } from '../components/MacroProgress';
 import { shareOfDay } from '../engine/macroBar';
 import { Icon } from '../components/Icon';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { planHistoriqueAffiche } from '../engine/planHistorique';
+import { objectifDuPoids, phraseTendance } from '../engine/tendancePoids';
+import { lireBilan } from '../state/questionnaireBilan';
 import styles from './Screens.module.css';
 
 /**
@@ -221,7 +224,7 @@ export function NutritionScreen({
 
   async function reload() {
     const settings = await getSettingsRow();
-    setLegacyPlan(sansPlanHistorique ? false : settings.legacyNutritionPlan);
+    setLegacyPlan(sansPlanHistorique ? false : planHistoriqueAffiche(settings));
     setCibles(settings.ciblesNutrition);
     setPlan(settings.planPerso);
     setSemaine(settings.semaineRepas);
@@ -288,6 +291,15 @@ export function NutritionScreen({
      * que j'ai mangé »). Le compte du jour = les repas cochés d'aujourd'hui,
      * tels qu'ils sont à l'écran, plus les aliments ajoutés en plus.
      */
+    const tendance = weightTrend(rows, todayIso);
+    const verdictPoids =
+      tendance.average7 === null || tendance.deltaKg === null
+        ? null
+        : phraseTendance(
+            tendance.deltaKg,
+            tendance.average7,
+            objectifDuPoids(profil, lireBilan().A['q16']),
+          );
     const jourAujourdhui = jourDeSemaine(aujourdhuiLocal());
     const faits = semaine === null ? new Set<RepasId>() : repasFaits(pris);
     const journeeAujourdhui = semaine?.jours[jourAujourdhui] ?? {};
@@ -444,6 +456,24 @@ export function NutritionScreen({
             onCommit={(v) => void patchToday({ waistCm: v })}
           />
         </div>
+        {/* La moyenne de 7 jours, jugée sur TON objectif (cible acceptée, sinon
+            bilan sportif) — jamais sur une fourchette écrite pour un autre. */}
+        {tendance.average7 !== null && (
+          <p className={styles.fieldHint}>
+            <b>Moyenne 7 jours : {fr(tendance.average7)} kg</b>
+            {tendance.deltaKg === null
+              ? ' — il faut une semaine de plus pour comparer.'
+              : ` · ${tendance.deltaKg > 0 ? '+' : ''}${fr(tendance.deltaKg)} kg vs la semaine précédente.`}
+            {verdictPoids !== null && (
+              <>
+                {' '}
+                <span style={{ color: verdictPoids.dansLaFourchette ? 'var(--vert)' : undefined }}>
+                  {verdictPoids.texte}
+                </span>
+              </>
+            )}
+          </p>
+        )}
       </section>
     );
 

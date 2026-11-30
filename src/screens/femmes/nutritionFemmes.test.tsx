@@ -49,7 +49,7 @@ describe('Nutrition FEMMES', () => {
   it('jamais le plan historique de Guillaume, même s’il est allumé dans les réglages', () => {
     expect(lire('./NutritionFemmes.tsx')).toMatch(/<NutritionScreen[\s\S]*sansPlanHistorique/);
     expect(lire('../NutritionScreen.tsx')).toContain(
-      'setLegacyPlan(sansPlanHistorique ? false : settings.legacyNutritionPlan)',
+      'setLegacyPlan(sansPlanHistorique ? false : planHistoriqueAffiche(settings))',
     );
   });
 

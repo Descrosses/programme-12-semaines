@@ -19,6 +19,7 @@
  * Rien n'est écrit en base avant le bouton.
  */
 
+import { planHistoriqueAffiche } from '../engine/planHistorique';
 import { useEffect, useState } from 'react';
 import { programmeParId, type FamilleId } from '../data/catalogue';
 import type { CiblesNutrition, MacrosCompletes } from '../data/ciblesNutrition';
@@ -265,7 +266,7 @@ export function CibleDuQuestionnaire({ etat }: { etat: EtatQuestionnaire }) {
         actuelle: row.ciblesNutrition,
         // LADIES et MASS n'affichent jamais le plan historique
         // (`sansPlanHistorique`) : il n'y a rien à masquer chez elles.
-        planHistorique: famille !== 'femmes' && famille !== 'mass' && row.legacyNutritionPlan,
+        planHistorique: famille !== 'femmes' && famille !== 'mass' && planHistoriqueAffiche(row),
         semaine: row.semaineRepas !== null,
         preferes: row.alimentsPreferes,
         suivi: row.profilNutrition !== null,

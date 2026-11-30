@@ -545,7 +545,19 @@ vendredi en levier court) sont **gardées telles quelles**. Des tests
 
 1. ~~Les rampes d'échauffement du combine~~ — FAIT le 30 novembre : en %
    du max estimé (voir « Paliers des tests 1RM »).
-2. **Le plan alimentaire** (`plan-alimentaire-12-semaines.md`) est le sien.
+2. ~~Le plan alimentaire~~ — RETIRÉ de l'appli le 30 novembre (« adapte à
+   l'utilisateur ») : `planHistoriqueAffiche()` renvoie toujours `false`,
+   plus d'interrupteur « Afficher mon plan » dans les Réglages ; chacun passe
+   par le questionnaire → cible → semaine de repas. Le drapeau
+   `legacyNutritionPlan` reste en base (données saisies, vieilles
+   sauvegardes). Le code de l'écran historique est MORT, à supprimer dans un
+   lot dédié (`data/nutrition.ts`, branche `legacyPlan` de
+   `NutritionScreen`). **Pesée** : plus de fourchette de prise de l'auteur
+   (« viser 80-81 kg… 84 ») ; la moyenne de 7 jours est jugée sur l'objectif
+   de la personne — cible acceptée (`profilNutrition`), sinon question 16 du
+   bilan sportif, sinon aucun verdict — avec les bornes VALIDÉES du point des
+   deux semaines (`REAJUSTEMENT`) : `engine/tendancePoids.ts`,
+   `engine/planEtPoids.test.ts`.
 3. **Les objectifs du §13**, calculés sur ses 1RM à lui.
 
 **FEMMES 8 n'est PAS un programme post-partum** (Guillaume, 23 novembre :
@@ -1268,6 +1280,10 @@ matériel et la durée avant d'écrire la moindre séance.
   vide « — » (`chargeTestee`, `measureOf`) — il y avait « PDC » + un second
   champ kg à 0. `db/maximaCombine.test.ts`,
   `components/champChargeTest.test.ts`.
+  **RDL S9-11 sans plafond** (« décision perso, adaptée à moi ») : le RPE 7
+  borne la charge. **Jump Squat en %** : une haltère par main, 5-7 % du 1RM
+  Back Squat chacune, consigne en sensation (« sauter haut, avec une légère
+  contrainte ») — plus de « 2 × 6-8 kg » ni « Ne mets pas 40 kg ».
   **S12 calquée sur la S0** (Guillaume, 30 novembre, « go s12 calquée sur
   s0 ») : lundi taper (inchangé), mercredi deadlift, VENDREDI tractions
   lestées PUIS push press (+ speed squat léger), SAMEDI sauts, sprints puis

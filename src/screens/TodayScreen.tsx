@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { planHistoriqueAffiche } from '../engine/planHistorique';
 import type { DayKind } from '../data/nutrition';
 import { cibleDuJour } from '../engine/cibleDuJour';
 import { WEEK_BLOCKS, blocInfo, isCombineDay } from '../data/program';
@@ -257,7 +258,7 @@ export function TodayScreen({
     state.settingsRow === null
       ? null
       : (cibleDuJour(todayKind, {
-          menus: mass === null && state.settingsRow.legacyNutritionPlan,
+          menus: mass === null && planHistoriqueAffiche(state.settingsRow),
           cibles: state.settingsRow.ciblesNutrition,
         })?.cible ?? null);
 
