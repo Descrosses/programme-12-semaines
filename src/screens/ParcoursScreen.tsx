@@ -25,7 +25,7 @@
  * d'être.
  */
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useState, type CSSProperties } from 'react';
 import { EnTetePlateforme } from '../components/EnTetePlateforme';
 import { Icon } from '../components/Icon';
 import { Visuel } from '../components/Visuel';
@@ -37,8 +37,12 @@ import type { CombineRow, CycleRow } from '../db/db';
 import {
   activerCycle,
   combinesDuCycle,
+  bilanDuCycle as bilanAEffacer,
+  recommencerCycle,
   resumesDesCycles,
   supprimerCycleNonCommence,
+  type BilanCycle,
+  type FinDuDebut,
   type ResumeCycle,
 } from '../db/repo';
 import { currentWeek, schedule } from '../engine/calendar';
@@ -56,7 +60,25 @@ interface Vue extends ResumeCycle {
   combines: CombineRow[];
   semaine: number | null;
   semaines: number;
+  /** Cycle arrêté : la semaine où il l'a été (pas celle d'aujourd'hui). */
+  semaineArret: number | null;
 }
+
+/** « Recommencer à zéro » ouvert sur un cycle : le choix, puis l'effacement. */
+type Recommencement =
+  | { cycleId: number; etape: 'choix' }
+  | { cycleId: number; etape: 'effacer'; bilan: BilanCycle };
+
+const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+/**
+ * L'annonce du nouveau départ survit au RECHARGEMENT de l'écran : prévenir
+ * l'appli (`onDataChanged`) remonte Parcours aussitôt (sa clé change), et un
+ * état local se perdrait. Gardée en mémoire, lue au montage, valable quelques
+ * secondes seulement — une visite suivante ne la remontre pas.
+ */
+let departAnnonce: { id: number; fin: FinDuDebut; le: number } | null = null;
+const ANNONCE_VALABLE_MS = 10_000;
 
 /*
  * Les mesures qui n'ont PAS de bon sens en soi.
@@ -97,6 +119,16 @@ export function ParcoursScreen({
    * seraient sinon repoussés sous un historique qu'on consulte rarement.
    */
   const [rubrique, setRubrique] = useState<'bilans' | 'termines' | null>(null);
+  /** « Recommencer à zéro » (1er décembre, « go nouveau parcours »). */
+  const [recommencement, setRecommencement] = useState<Recommencement | null>(null);
+  const [recommenceEnCours, setRecommenceEnCours] = useState(false);
+  /** Le cycle neuf qui vient de démarrer, et ce qu'est devenu le début. */
+  const [nouveauDepart, setNouveauDepart] = useState<{ id: number; fin: FinDuDebut } | null>(() =>
+    departAnnonce !== null && Date.now() - departAnnonce.le < ANNONCE_VALABLE_MS
+      ? departAnnonce
+      : null,
+  );
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let vivant = true;
@@ -116,6 +148,7 @@ export function ParcoursScreen({
               semaine: av.semaine,
               semaines: WEEKS_FEMMES.length,
               combines: [],
+              semaineArret: r.cycle.statut === 'arrete' ? av.semaine : null,
             };
           }
           return {
@@ -139,6 +172,14 @@ export function ParcoursScreen({
                   ),
             semaines: modulePourCycle(r.cycle.programmeId).dureeSemaines,
             combines: r.cycle.id === undefined ? [] : await combinesDuCycle(r.cycle.id),
+            semaineArret:
+              r.cycle.statut === 'arrete' && r.cycle.startDate !== '' && r.cycle.endedAt !== ''
+                ? currentWeek(
+                    r.cycle.startDate,
+                    r.cycle.endedAt,
+                    modulePourCycle(r.cycle.programmeId),
+                  )
+                : null,
           };
         }),
       );
@@ -147,10 +188,14 @@ export function ParcoursScreen({
     return () => {
       vivant = false;
     };
-  }, []);
+  }, [version]);
 
   const enCours = (vues ?? []).filter((v) => v.cycle.statut === 'en-cours');
-  const termines = (vues ?? []).filter((v) => v.cycle.statut === 'termine');
+  // L'historique : les cycles terminés, et les débuts ARRÊTÉS (« Recommencer à zéro »).
+  const termines = (vues ?? []).filter(
+    (v) => v.cycle.statut === 'termine' || v.cycle.statut === 'arrete',
+  );
+  const avecArretes = termines.some((v) => v.cycle.statut === 'arrete');
   const prevus = (vues ?? []).filter((v) => v.cycle.statut === 'prevu');
   /** Les cycles qui ont de quoi faire un bilan : au moins une mesure relevée. */
   const avecBilan = (vues ?? []).filter((v) => lignesDeBilan(v).length > 0);
@@ -169,6 +214,32 @@ export function ParcoursScreen({
     await activerCycle(cycle.id);
     onDataChanged();
     onOuvrirProgramme();
+  }
+
+  /** « Effacer ce début » : la seconde confirmation chiffre ce qui part. */
+  async function versEffacer(cycleId: number) {
+    setRecommencement({ cycleId, etape: 'effacer', bilan: await bilanAEffacer(cycleId) });
+  }
+
+  async function recommencer(cycle: CycleRow, fin: FinDuDebut) {
+    if (cycle.id === undefined || recommenceEnCours) return;
+    setRecommenceEnCours(true);
+    try {
+      const neuf = await recommencerCycle(
+        cycle.id,
+        fin,
+        programmeParId(cycle.programmeId)?.version,
+      );
+      setRecommencement(null);
+      if (neuf?.id !== undefined) {
+        departAnnonce = { id: neuf.id, fin, le: Date.now() };
+        setNouveauDepart({ id: neuf.id, fin });
+      }
+      setVersion((n) => n + 1);
+      onDataChanged();
+    } finally {
+      setRecommenceEnCours(false);
+    }
   }
 
   async function supprimer(cycle: CycleRow) {
@@ -243,49 +314,97 @@ export function ParcoursScreen({
             const habillage = programme === null ? null : HABILLAGE[programme.familleId];
             const pourcent = v.total === 0 ? 0 : Math.round((v.faites / v.total) * 100);
             return (
-              <div key={v.cycle.id} className={local.cycleAvecAction}>
-                <button
-                  type="button"
-                  className={local.carteCycle}
-                  style={{ '--teinte': habillage?.teinte ?? 'var(--accent)' } as CSSProperties}
-                  onClick={() => void ouvrir(v.cycle)}
-                >
-                  {habillage?.photo !== undefined && (
-                    <span className={local.cyclePhoto} aria-hidden="true">
-                      <Visuel nom={habillage.photo} sizes="100vw" />
-                    </span>
-                  )}
-                  <span className={local.cycleVoile} aria-hidden="true" />
-                  <span className={local.cycleCorps}>
-                    <span className={local.cycleNom}>{programme?.nom ?? v.cycle.programmeId}</span>
-                    <span className={local.cycleSemaine}>
-                      Semaine <b>{v.semaine ?? 0}</b> / {v.semaines}
-                    </span>
-                    <span className={local.jauge} aria-hidden="true">
-                      <i style={{ width: `${pourcent}%` }} />
-                    </span>
-                    <span className={local.cycleChiffres}>
-                      {v.total === 0
-                        ? 'Date de début à poser.'
-                        : `${v.faites} séance${v.faites > 1 ? 's' : ''} sur ${v.total} · ${pourcent} %`}
-                    </span>
-                  </span>
-                  <span className={local.cycleChevron} aria-hidden="true">
-                    <Icon name="arrow-right" size="18px" />
-                  </span>
-                </button>
-                {v.vierge && v.cycle.id !== undefined && (
+              <Fragment key={v.cycle.id}>
+                <div className={local.cycleAvecAction}>
                   <button
                     type="button"
-                    className={local.supprimerDansCarte}
-                    aria-label={`Supprimer le programme ${programme?.nom ?? v.cycle.programmeId}`}
-                    disabled={suppressionEnCours !== null}
-                    onClick={() => void supprimer(v.cycle)}
+                    className={local.carteCycle}
+                    style={{ '--teinte': habillage?.teinte ?? 'var(--accent)' } as CSSProperties}
+                    onClick={() => void ouvrir(v.cycle)}
                   >
-                    {suppressionEnCours === v.cycle.id ? 'Suppression…' : 'Supprimer'}
+                    {habillage?.photo !== undefined && (
+                      <span className={local.cyclePhoto} aria-hidden="true">
+                        <Visuel nom={habillage.photo} sizes="100vw" />
+                      </span>
+                    )}
+                    <span className={local.cycleVoile} aria-hidden="true" />
+                    <span className={local.cycleCorps}>
+                      <span className={local.cycleNom}>
+                        {programme?.nom ?? v.cycle.programmeId}
+                      </span>
+                      <span className={local.cycleSemaine}>
+                        Semaine <b>{v.semaine ?? 0}</b> / {v.semaines}
+                      </span>
+                      <span className={local.jauge} aria-hidden="true">
+                        <i style={{ width: `${pourcent}%` }} />
+                      </span>
+                      <span className={local.cycleChiffres}>
+                        {v.total === 0
+                          ? 'Date de début à poser.'
+                          : `${v.faites} séance${v.faites > 1 ? 's' : ''} sur ${v.total} · ${pourcent} %`}
+                      </span>
+                    </span>
+                    <span className={local.cycleChevron} aria-hidden="true">
+                      <Icon name="arrow-right" size="18px" />
+                    </span>
                   </button>
+                  {v.vierge && v.cycle.id !== undefined && (
+                    <button
+                      type="button"
+                      className={local.supprimerDansCarte}
+                      aria-label={`Supprimer le programme ${programme?.nom ?? v.cycle.programmeId}`}
+                      disabled={suppressionEnCours !== null}
+                      onClick={() => void supprimer(v.cycle)}
+                    >
+                      {suppressionEnCours === v.cycle.id ? 'Suppression…' : 'Supprimer'}
+                    </button>
+                  )}
+                  {/*
+                  « RECOMMENCER À ZÉRO » (Guillaume, 1er décembre, maquettes
+                  validées, « go nouveau parcours ») : un cycle qui porte déjà
+                  quelque chose. Un cycle vierge a « Supprimer », c'est assez.
+                */}
+                  {!v.vierge &&
+                    v.cycle.id !== undefined &&
+                    recommencement?.cycleId !== v.cycle.id && (
+                      <button
+                        type="button"
+                        className={local.recommencer}
+                        data-recommencer
+                        onClick={() => setRecommencement({ cycleId: v.cycle.id!, etape: 'choix' })}
+                      >
+                        <Icon name="repeat" size="18px" />
+                        Recommencer à zéro
+                      </button>
+                    )}
+                  {recommencement !== null && recommencement.cycleId === v.cycle.id && (
+                    <PanneauRecommencer
+                      vue={v}
+                      nom={programme?.nom ?? v.cycle.programmeId}
+                      recommencement={recommencement}
+                      occupe={recommenceEnCours}
+                      onGarder={() => void recommencer(v.cycle, 'garder')}
+                      onVersEffacer={() => void versEffacer(v.cycle.id!)}
+                      onEffacer={() => void recommencer(v.cycle, 'effacer')}
+                      onAnnuler={() => setRecommencement(null)}
+                    />
+                  )}
+                </div>
+                {nouveauDepart !== null && nouveauDepart.id === v.cycle.id && (
+                  <p
+                    className={`${local.nouveauDepart} ${local.horsCarte}`}
+                    role="status"
+                    data-nouveau-depart
+                  >
+                    ✓ Nouveau départ :{' '}
+                    {v.cycle.programmeId === FEMMES_PROGRAMME_ID
+                      ? 'ton niveau t’est redemandé à l’ouverture du programme.'
+                      : 'pose ta date de début dans Réglages.'}
+                    {nouveauDepart.fin === 'garder' &&
+                      ' Ton début est gardé dans « Mes cycles terminés et arrêtés ».'}
+                  </p>
                 )}
-              </div>
+              </Fragment>
             );
           })}
 
@@ -330,7 +449,7 @@ export function ParcoursScreen({
               <Icon name="calendar" size="20px" />
             </span>
             <span className={local.rubriqueTexte}>
-              <b>Mes cycles terminés</b>
+              <b>{avecArretes ? 'Mes cycles terminés et arrêtés' : 'Mes cycles terminés'}</b>
               <span>Historique de mes programmes</span>
             </span>
             <span className={local.rubriqueChevron} aria-hidden="true">
@@ -349,12 +468,23 @@ export function ParcoursScreen({
                 return (
                   <article key={v.cycle.id} className={styles.card}>
                     <div className={local.entete}>
-                      <h3 className={local.nom}>{programme?.nom ?? v.cycle.programmeId}</h3>
+                      <h3 className={local.nom}>
+                        {programme?.nom ?? v.cycle.programmeId}
+                        {v.cycle.statut === 'arrete' && (
+                          <span className={local.pastilleArrete} data-arrete>
+                            Arrêté
+                          </span>
+                        )}
+                      </h3>
                       <span className={local.version}>révision {v.cycle.programmeVersion}</span>
                     </div>
                     <p className={styles.cardSub}>
                       {jour(v.cycle.startDate)}
-                      {v.cycle.endedAt !== '' && ` → ${jour(v.cycle.endedAt)}`} · {v.faites} séance
+                      {v.cycle.endedAt !== '' && ` → ${jour(v.cycle.endedAt)}`}
+                      {v.cycle.statut === 'arrete' &&
+                        v.semaineArret !== null &&
+                        ` · arrêté en semaine ${v.semaineArret}`}{' '}
+                      · {v.faites} séance
                       {v.faites > 1 ? 's' : ''} sur {v.total} · {pourcent} %
                     </p>
                   </article>
@@ -538,5 +668,118 @@ function bilanDuCycle(v: Vue, ouvertId: number | null, setOuvert: (id: number | 
         </table>
       )}
     </article>
+  );
+}
+
+/**
+ * « Recommencer à zéro » — le panneau sous le cycle en cours (maquettes du
+ * 1er décembre). D'abord le choix : garder le début dans le parcours, ou
+ * l'effacer ; « Effacer » passe par une SECONDE confirmation qui chiffre ce
+ * qui part. Rien n'est fait avant le dernier bouton.
+ */
+function PanneauRecommencer({
+  vue,
+  nom,
+  recommencement,
+  occupe,
+  onGarder,
+  onVersEffacer,
+  onEffacer,
+  onAnnuler,
+}: {
+  vue: Vue;
+  nom: string;
+  recommencement: Recommencement;
+  occupe: boolean;
+  onGarder: () => void;
+  onVersEffacer: () => void;
+  onEffacer: () => void;
+  onAnnuler: () => void;
+}) {
+  const femmes = vue.cycle.programmeId === FEMMES_PROGRAMME_ID;
+  if (recommencement.etape === 'effacer') {
+    const { bilan } = recommencement;
+    return (
+      <section
+        className={`${local.panneauRecommencer} ${local.panneauEffacer}`}
+        role="alertdialog"
+        aria-label="Effacer ce début"
+        data-recommencer-etape="effacer"
+      >
+        <h3 className={local.panneauTitre}>Effacer ce début ?</h3>
+        <p className={local.panneauTexte}>Voici ce qui sera supprimé, définitivement :</p>
+        <ul className={local.bilanEffacer}>
+          <li>
+            Séances faites <b className="tnum">{bilan.seances}</b>
+          </li>
+          <li>
+            Séries enregistrées <b className="tnum">{bilan.series}</b>
+          </li>
+          {bilan.medias > 0 && (
+            <li>
+              Photos et vidéos <b className="tnum">{bilan.medias}</b>
+            </li>
+          )}
+        </ul>
+        <p className={local.panneauNote}>
+          Cette action ne peut pas être annulée. Tes 1RM, ta nutrition et ta pesée sont gardés.
+        </p>
+        <button type="button" className={local.boutonEffacer} disabled={occupe} onClick={onEffacer}>
+          {occupe ? 'Effacement…' : 'Effacer et recommencer'}
+        </button>
+        <button type="button" className={local.annuler} onClick={onAnnuler}>
+          Annuler
+        </button>
+      </section>
+    );
+  }
+  const semaine = vue.semaine ?? 0;
+  return (
+    <section
+      className={local.panneauRecommencer}
+      role="dialog"
+      aria-label={`Recommencer ${nom}`}
+      data-recommencer-etape="choix"
+    >
+      <h3 className={local.panneauTitre}>Recommencer {nom} ?</h3>
+      <p className={local.panneauTexte}>
+        {vue.faites > 0 ? (
+          <>
+            Tu as fait <b>{pluriel(vue.faites, 'séance')}</b>. Que fait-on de ce début ?
+          </>
+        ) : (
+          'Aucune séance terminée, mais ce cycle porte déjà des saisies. Que fait-on de ce début ?'
+        )}
+      </p>
+      <button type="button" className={local.choix} disabled={occupe} onClick={onGarder}>
+        <b>Garder ce début dans mon parcours</b>
+        <span>
+          Il reste visible, « arrêté{femmes || semaine === 0 ? '' : ` en semaine ${semaine}`} »,
+          avec ses séances et ses séries. Il n’ouvre aucune étape suivante.
+        </span>
+      </button>
+      <button
+        type="button"
+        className={`${local.choix} ${local.choixEffacer}`}
+        disabled={occupe}
+        onClick={onVersEffacer}
+      >
+        <b>Effacer ce début</b>
+        <span>
+          Ses séances, ses séries et ses photos sont supprimées. Une seconde confirmation te dira
+          exactement quoi.
+        </span>
+      </button>
+      <p className={local.panneauNote}>
+        Dans les deux cas, un {nom} neuf démarre :{' '}
+        {femmes
+          ? 'ton niveau t’est redemandé, et tu reprends à la première séance.'
+          : 'tu choisis sa date de début dans Réglages.'}{' '}
+        Tes 1RM, ta nutrition et ta pesée ne bougent pas.
+      </p>
+      <button type="button" className={local.annuler} onClick={onAnnuler}>
+        Annuler
+      </button>
+    </section>
   );
 }

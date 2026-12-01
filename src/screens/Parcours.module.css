@@ -501,3 +501,170 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/*
+ * « Recommencer à zéro » (Guillaume, 1er décembre, maquettes validées) : le
+ * bouton sous le cycle en cours, son panneau de choix, la seconde
+ * confirmation d'effacement, l'annonce du nouveau départ, et la pastille
+ * « Arrêté » de l'historique. Tout en jetons : la plateforme garde son thème.
+ */
+.recommencer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  margin: 0 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recommencer svg {
+  color: var(--accent);
+}
+.panneauRecommencer {
+  margin: 0 0 12px;
+  padding: 18px 16px 10px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.panneauEffacer {
+  border-left-color: var(--rouge);
+}
+.panneauTitre {
+  margin: 0 0 6px;
+  font-family: var(--font-cond);
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.panneauTexte {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.panneauNote {
+  margin: 4px 0 10px;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.choix {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.choix b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+.choix span {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+.choixEffacer b {
+  color: var(--rouge);
+}
+.choix:disabled,
+.boutonEffacer:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.bilanEffacer {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  list-style: none;
+}
+.bilanEffacer li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+.boutonEffacer {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 6px 0 4px;
+  border: 1px solid rgb(255 138 138 / 80%);
+  border-radius: 12px;
+  background: linear-gradient(#d92631, #a3141c);
+  color: #fff;
+  font-family: var(--font-cond);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.annuler {
+  display: block;
+  min-height: var(--tap);
+  margin: 0 auto;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.recommencer:focus-visible,
+.choix:focus-visible,
+.boutonEffacer:focus-visible,
+.annuler:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.nouveauDepart {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid rgb(46 160 90 / 45%);
+  border-radius: 12px;
+  background: rgb(46 160 90 / 14%);
+  color: var(--ink);
+  line-height: 1.4;
+}
+.pastilleArrete {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+/* Hors de la carte : le « Supprimer » du cycle neuf (vierge) ne le couvre pas. */
+.horsCarte {
+  margin: 0 var(--pad) 12px;
+}

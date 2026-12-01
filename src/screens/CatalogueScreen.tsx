@@ -47,10 +47,16 @@ import plateforme from '../styles/plateforme.module.css';
 /** Ce que l'utilisateur peut faire d'un programme, ici et maintenant. */
 type Action = 'reprendre' | 'commencer' | 'recommencer' | 'aucune';
 
-function actionPour(programme: ProgrammeDefinition, cycles: CycleRow[]): Action {
+/**
+ * Un cycle qu'on peut reprendre : en cours ou prévu. Un cycle terminé, ou
+ * ARRÊTÉ (« Recommencer à zéro », 1er décembre), ne se reprend pas.
+ */
+const ouvert = (c: CycleRow) => c.statut === 'en-cours' || c.statut === 'prevu';
+
+export function actionPour(programme: ProgrammeDefinition, cycles: CycleRow[]): Action {
   if (programme.statut !== 'disponible') return 'aucune';
   const siens = cycles.filter((c) => c.programmeId === programme.id);
-  if (siens.some((c) => c.statut !== 'termine')) return 'reprendre';
+  if (siens.some(ouvert)) return 'reprendre';
   return siens.length === 0 ? 'commencer' : 'recommencer';
 }
 
@@ -120,7 +126,7 @@ export function CatalogueScreen({
     if (action === 'aucune') return;
 
     if (action === 'reprendre') {
-      const sien = cycles.find((c) => c.programmeId === programme.id && c.statut !== 'termine');
+      const sien = cycles.find((c) => c.programmeId === programme.id && ouvert(c));
       if (sien?.id !== undefined) await activerCycle(sien.id);
       onDataChanged();
       onOuvrirProgramme();
