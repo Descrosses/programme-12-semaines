@@ -280,6 +280,91 @@ export async function supprimerCycleNonCommence(id: number): Promise<boolean> {
   );
 }
 
+/** Ce que porte un cycle : ce que « Effacer ce début » emporterait. */
+export interface BilanCycle {
+  /** Séances faites (POWER, MASS, importés) et séances FEMMES terminées. */
+  seances: number;
+  /** Séries enregistrées. */
+  series: number;
+  /** Photos de suivi, photos et vidéos d'exercice. */
+  medias: number;
+}
+
+export async function bilanDuCycle(id: number): Promise<BilanCycle> {
+  const seances =
+    (await db.sessions
+      .where('cycleId')
+      .equals(id)
+      .filter((s) => s.status === 'done')
+      .count()) +
+    (await db.femmesSeances
+      .where('cycleId')
+      .equals(id)
+      .filter((s) => s.terminee)
+      .count());
+  return {
+    seances,
+    series: await db.sets.where('cycleId').equals(id).count(),
+    medias:
+      (await db.progressPhotos.where('cycleId').equals(id).count()) +
+      (await db.exerciseMedia.where('cycleId').equals(id).count()),
+  };
+}
+
+/** Ce qu'on fait du début quand on recommence : le garder, ou l'effacer. */
+export type FinDuDebut = 'garder' | 'effacer';
+
+/**
+ * « Recommencer à zéro » (Guillaume, 1er décembre, « go nouveau parcours »).
+ *
+ * Un cycle EN COURS laisse place à un cycle neuf du même programme, qui
+ * devient le cycle actif, sans date (les Réglages la posent, comme au tout
+ * premier départ). Le début :
+ * - `garder` : passe en « arrêté », avec tout ce qu'il porte. Jamais en
+ *   « terminé » — un cycle terminé OUVRE l'étape suivante du parcours, et
+ *   deux séances ne doivent pas ouvrir POWER CYCLE 2 ;
+ * - `effacer` : supprimé avec TOUTES ses lignes (les tables du cycle).
+ *
+ * UNE transaction : jamais un début effacé sans cycle neuf, ni deux cycles
+ * en cours du même programme. Rien d'autre ne bouge : 1RM, références du
+ * combiné MASS FORCE, nutrition, pesée et réglages restent.
+ *
+ * `null` : rien n'est fait (cycle introuvable ou pas en cours).
+ */
+export async function recommencerCycle(
+  id: number,
+  fin: FinDuDebut,
+  programmeVersion?: string,
+): Promise<CycleRow | null> {
+  return db.transaction('rw', [db.cycles, db.settings, ...TABLES_DU_CYCLE], async () => {
+    const cycle = await db.cycles.get(id);
+    if (!cycle || cycle.statut !== 'en-cours') return null;
+    const aujourdhui = new Date().toISOString().slice(0, 10);
+
+    if (fin === 'garder') {
+      await db.cycles.update(id, { statut: 'arrete', endedAt: aujourdhui });
+    } else {
+      for (const table of TABLES_DU_CYCLE) await table.where('cycleId').equals(id).delete();
+      await db.cycles.delete(id);
+    }
+
+    const reglages = await getSettingsRow();
+    const nouveau: CycleRow = {
+      programmeId: cycle.programmeId,
+      programmeVersion: programmeVersion ?? cycle.programmeVersion,
+      startDate: '',
+      statut: 'en-cours',
+      endedAt: '',
+      createdAt: aujourdhui,
+      // Comme `demarrerCycle` : les remplacements de fin de cycle, figés.
+      ...(cycle.programmeId === 'power12' ? remplacementsAFiger(reglages) : {}),
+    };
+    const nouveauId = await db.cycles.add(nouveau);
+    await db.settings.put({ ...reglages, id: 1, cycleActifId: nouveauId, startDate: '' });
+    return { ...nouveau, id: nouveauId };
+  });
+}
+
 /** Les combinés d'UN cycle précis, courant ou non. */
 export async function combinesDuCycle(cycleId: number): Promise<CombineRow[]> {
   return db.combines.where('cycleId').equals(cycleId).toArray();

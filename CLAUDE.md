@@ -689,6 +689,26 @@ matériel et la durée avant d'écrire la moindre séance.
   HDS à trancher d'abord). Le client Supabase est un chunk à part
   (`supabase-*.js`), hors pré-cache. Tests : `cloud/regles.test.ts`,
   `cloud/sauvegarde.test.ts`, `components/compteCloud.test.tsx`.
+- **« Recommencer à zéro » — FAIT** (Guillaume, 1er décembre, maquettes
+  validées, « go nouveau parcours »). Dans Parcours, sous un cycle EN COURS
+  qui porte déjà quelque chose (un cycle vierge garde « Supprimer ») : un
+  panneau propose de GARDER le début ou de l'EFFACER, et un cycle neuf du
+  même programme devient actif, sans date (Réglages la pose ; LADIES
+  redemande son niveau, MASS FORCE ses choix). `recommencerCycle`
+  (`db/repo.ts`), UNE transaction. **Garder** = nouveau statut `arrete`
+  (`CycleStatut`, sans migration) : JAMAIS `termine`, qui OUVRE l'étape
+  suivante (`acces.ts`) — deux séances n'ouvrent pas POWER CYCLE 2 (testé,
+  avec contre-épreuve). Historique « Mes cycles terminés et arrêtés »,
+  pastille « Arrêté », semaine de l'arrêt. **Effacer** = seconde
+  confirmation qui chiffre ce qui part (`bilanDuCycle` : séances, séries,
+  photos et vidéos), puis toutes les tables du cycle. Gardés toujours : 1RM,
+  références du combiné MASS FORCE, nutrition, pesée, remplacements POWER
+  (refigés sur le cycle neuf). Catalogue : un cycle arrêté ne se
+  « reprend » pas (`actionPour`, `ouvert`). L'annonce « Nouveau départ »
+  survit au remontage de Parcours (`departAnnonce`, 10 s) et se place HORS
+  de la carte (le « Supprimer » du cycle neuf la couvrait). Avec le compte
+  en ligne, effacer met l'envoi auto en pause (règle « moins de données »).
+  `db/recommencerCycle.test.ts`, `screens/recommencerParcours.test.tsx`.
 - Le Zercher March est **déprogrammé mais conservé au catalogue** : « on ne
   supprime pas d'exercices existants ».
 - Le Bear Crawl est **déprogrammé dès la semaine 1 mais conservé au catalogue**,

@@ -552,7 +552,14 @@ export const TABLES_PAR_CYCLE = [
 export const CYCLE_NON_RATTACHE = 0;
 
 /** Où en est un cycle, du point de vue de l'utilisateur. */
-export type CycleStatut = 'prevu' | 'en-cours' | 'termine';
+/**
+ * `arrete` (Guillaume, 1er décembre, « go nouveau parcours ») : un début
+ * gardé quand on recommence un programme à zéro. Il reste dans le parcours
+ * avec tout ce qu'il porte, mais n'est PAS « terminé » : il n'ouvre aucune
+ * étape suivante (`acces.ts` ne lit que `termine`). Valeur ajoutée sans
+ * migration — l'index `statut` accepte toute chaîne.
+ */
+export type CycleStatut = 'prevu' | 'en-cours' | 'termine' | 'arrete';
 
 /**
  * Une exécution d'un programme par un utilisateur.
