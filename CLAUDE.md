@@ -738,7 +738,8 @@ matériel et la durée avant d'écrire la moindre séance.
   lancement dès qu'un cycle existe (`main.tsx`), jamais d'erreur, état
   « inconnu » jamais deviné ; ligne d'état + « Demander la protection » dans
   Réglages → Sauvegarde (`EtatDuStockage`) — « protégé » ne veut PAS dire
-  « sauvegardé », l'écran le dit. **Écran de secours** (`GardeErreurs`,
+  « sauvegardé », l'écran le dit. Vu sur l'iPhone de Guillaume (appli
+  installée, 4 décembre) : « Stockage protégé ». **Écran de secours** (`GardeErreurs`,
   autour de toute l'appli) : une erreur d'affichage n'est plus un écran
   blanc ; « Exporter mes données », « Revenir à l'accueil » (change
   d'adresse AVANT de recharger), « Recharger cet écran », détail technique
