@@ -436,6 +436,19 @@ réinterprète pas.**
   commun) et 3 (volume par groupe musculaire) : à venir.
   `engine/progres.test.ts`, `components/bilanDeSeance.test.tsx`.
 
+- `programme-perte-de-poids.md` — **BROUILLON v1 de Claude (4 décembre),
+  RIEN de validé, RIEN à coder.** Guillaume (4 décembre) : « écris-le et on
+  étoffera ensuite […] pas un programme généraliste » ; il enverra son
+  programme de sèche (homme), Claude en fera la CRITIQUE, puis synthèse des
+  deux. Contenu : adulte débutant ou intermédiaire, salle, 12 semaines, 3
+  séances « corps entier » (A, B, C : 21 séries, puis 23 dès la semaine 5),
+  cardio de fin de séance sans choc (continu puis fractionné), marche par
+  paliers, double progression, semaine allégée sur signal, AUCUNE règle de
+  nutrition nouvelle. Chaque règle dit « étude » (25 références, résumés
+  relus) ou « choix de Claude ». Huit choix à trancher (§11), dont le nom et
+  la famille. Limites écrites (§12) : assemblage jamais testé, quatre points
+  cités de mémoire.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
