@@ -1,8 +1,10 @@
 # Premier lancement — règles
 
-> **BROUILLON — à valider par Guillaume** (« go les deux », 4 décembre,
-> maquettes du 4 décembre). Rien n'est codé. Les textes ci-dessous sont ceux
-> qui s'afficheront, mot pour mot.
+> **VALIDÉ par Guillaume le 4 décembre**, point par point (maquettes du 4
+> décembre) : 1 oui, AMENDÉ (aucune promesse de perte de poids par la seule
+> nutrition) ; 2, 4 et 5 validés ; **3 en discussion** (garder ou non le bilan
+> complet en option) — il ne concerne que le lot 3. Les textes ci-dessous sont
+> ceux qui s'affichent, mot pour mot.
 >
 > Décision de Guillaume (4 décembre) : **l'utilisateur est autonome.** MAJK ne
 > s'associe plus à une image de coaching : plus de « ton coach », plus de
@@ -110,9 +112,13 @@ ni dans `localStorage`.
   exactement à tes réponses pour l'instant.** Tu peux parcourir tous les
   programmes, ou suivre le tien dans ME, MYSELF & I. » Boutons : « Voir les
   programmes » · « Importer mon programme ».
-- **« Perdre du poids »** : aucun programme dédié aujourd'hui. L'écran le
-  dit, et ajoute : « La nutrition de MAJK calcule une cible de perte de
-  poids avec n'importe quel programme. »
+- **« Perdre du poids »** : « **MAJK n'a pas encore de programme de perte de
+  poids.** Il est en préparation. En attendant, tu peux parcourir les
+  programmes existants. » Bouton : « Voir les programmes ». **Aucune
+  promesse** : l'écran ne dit PAS que la nutrition suffit (Guillaume, 4
+  décembre : « une diète seule ne suffit pas et un programme sportif seul non
+  plus […] promettre de perdre du poids juste en équilibrant l'alimentation
+  mais avec un programme prise de masse n'est pas cohérent »).
 
 ## 6. Écran « Deux réglages »
 
@@ -147,19 +153,19 @@ trois étapes sont cochées. Elle ne revient pas.
 | Questionnaire nutrition         | Envoi du résumé par WhatsApp ou e-mail ; « Vos réponses restent entre vous et Guillaume » | Plus d'envoi ; « Vos réponses restent sur votre téléphone. »                                                           |
 | Consignes de séance             | « … (décision de Guillaume) »                                                             | La parenthèse est retirée, la consigne reste                                                                           |
 
-## 9. Questions à trancher (ma recommandation entre parenthèses)
+## 9. Choix tranchés (Guillaume, 4 décembre)
 
-1. **« Perdre du poids » parmi les objectifs ?** (Oui. Sans elle, la
-   personne choisit au hasard ; avec elle, l'écran est honnête et l'oriente
-   vers la nutrition.)
-2. **La question de sécurité bloque toute recommandation ?** (Oui : c'est
-   la règle actuelle du bilan pour ces situations, sans le renvoi vers toi.)
-3. **Le bilan sportif long est retiré de l'appli ?** (Oui. Il n'a de sens
-   qu'avec un coach qui le lit. Son code et sa copie du site restent dans le
-   dépôt, hors de l'appli.)
-4. **Le questionnaire nutrition garde son vouvoiement ?** (Oui pour ce lot :
-   il est la copie exacte de ton site, un test le compare au caractère
-   près. Le passer au tutoiement est un lot à part.)
-5. **Ordre des lots.** (Lot 1 : bienvenue, questions, résultat, réglages.
-   Lot 2 : carte « Bien démarrer ». Lot 3 : retrait des mentions de coach du
-   §8.)
+1. **« Perdre du poids » parmi les objectifs : OUI**, sans aucune promesse
+   (§5). Le programme de perte de poids est À CRÉER : il sera recherché, et
+   Guillaume ne veut pas l'écrire sans s'appuyer sur des études.
+2. **La question de sécurité bloque toute recommandation : VALIDÉ.**
+3. **Le bilan sportif long : EN DISCUSSION.** Guillaume propose de le garder
+   en option (« le bilan simple, ou si l'utilisateur en ressent le besoin, le
+   bilan plus complet »). Constat du code (`engine/orientation.ts`) : la
+   recommandation ne lit que huit réponses, les mêmes que les 7 questions ;
+   le bilan complet donnerait donc le même programme en 10 à 15 minutes.
+   Rien n'est retiré tant que ce n'est pas tranché.
+4. **Le questionnaire nutrition garde son vouvoiement pour ce lot : VALIDÉ.**
+5. **Ordre des lots : VALIDÉ.** Lot 1 : bienvenue, questions, résultat,
+   réglages. Lot 2 : carte « Bien démarrer ». Lot 3 : retrait des mentions de
+   coach du §8.
