@@ -1,8 +1,9 @@
 # Progrès — règles
 
-> **BROUILLON — à valider par Guillaume** (« go brouillon progrès », 4
-> décembre, P1 de l'audit). Rien n'est codé. Une fois validé, ce fichier sera
-> la source de vérité ; un test le relira.
+> **VALIDÉ par Guillaume le 4 décembre** (« progrès validé » : les six
+> recommandations du §6 sont retenues telles quelles). Source de vérité du
+> progrès ; un test le relira. Rien n'est codé tant que le lot n'a pas son
+> « go ».
 >
 > Chaque règle est un **choix de l'appli**, pas une recommandation
 > scientifique, sauf mention contraire.
@@ -102,7 +103,7 @@ Quatre blocs, dans cet ordre :
 - Pas de volume par groupe musculaire dans ce lot (lot suivant, avec les
   groupes de la bibliothèque).
 
-## 6. Questions à trancher (ma recommandation entre parenthèses)
+## 6. Choix tranchés (VALIDÉS le 4 décembre : la réponse entre parenthèses est retenue)
 
 1. **Record = « autant de kilos ET autant de reps ou plus » ?** (Oui. C'est
    la définition la plus simple qui évite de compter comme record 60 kg × 12
