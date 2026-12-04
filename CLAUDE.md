@@ -730,6 +730,24 @@ matériel et la durée avant d'écrire la moindre séance.
   de la carte (le « Supprimer » du cycle neuf la couvrait). Avec le compte
   en ligne, effacer met l'envoi auto en pause (règle « moins de données »).
   `db/recommencerCycle.test.ts`, `screens/recommencerParcours.test.tsx`.
+- **Audit du 4 décembre, P0 « protection des données » — lot 1 FAIT** (« go
+  P0 »). Constats de l'audit : en production le compte en ligne est ÉTEINT
+  (`cloud/config.ts` vide, `deploy.yml` sans variables Supabase), donc la
+  seule sauvegarde réelle est l'export manuel. **Stockage protégé**
+  (`state/stockagePersistant.ts`) : `navigator.storage.persist()` demandé au
+  lancement dès qu'un cycle existe (`main.tsx`), jamais d'erreur, état
+  « inconnu » jamais deviné ; ligne d'état + « Demander la protection » dans
+  Réglages → Sauvegarde (`EtatDuStockage`) — « protégé » ne veut PAS dire
+  « sauvegardé », l'écran le dit. **Écran de secours** (`GardeErreurs`,
+  autour de toute l'appli) : une erreur d'affichage n'est plus un écran
+  blanc ; « Exporter mes données », « Revenir à l'accueil » (change
+  d'adresse AVANT de recharger), « Recharger cet écran », détail technique
+  replié ; styles en ligne et jetons seulement (il ne dépend d'aucun
+  composant qui pourrait être en panne). Limite : une promesse rejetée hors
+  affichage n'y arrive pas. Reste du P0, à trancher par Guillaume : la
+  sauvegarde HORS du téléphone (allumer le compte Supabase déjà codé —
+  `docs/compte-en-ligne.md` — ou autre), et le dépôt en privé.
+  `state/stockagePersistant.test.ts`, `components/gardeErreurs.test.tsx`.
 - Le Zercher March est **déprogrammé mais conservé au catalogue** : « on ne
   supprime pas d'exercices existants ».
 - Le Bear Crawl est **déprogrammé dès la semaine 1 mais conservé au catalogue**,
