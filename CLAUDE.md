@@ -489,6 +489,20 @@ c'est fait ou non. Ne retirer une ligne que quand il confirme que c'est fait.
   privé sur un compte gratuit, GitHub Pages retire le site — plus personne
   ne peut installer ni mettre à jour l'appli. Ne PAS changer d'hébergeur :
   l'adresse changerait et chaque utilisateur perdrait ses données locales.
+- [ ] **Acheter `majk.fr` (OVHcloud, 1 an, AUCUNE option), puis brancher
+  Resend + SMTP dans Supabase** (Guillaume, 4 décembre : « garde-le en tête
+  comme le passage à GitHub Pro »). P0 de l'audit : c'est ce qui permet la
+  sauvegarde HORS du téléphone. Depuis décembre 2026, Supabase n'autorise la
+  modification des e-mails qu'avec un SMTP personnalisé, et le modèle par
+  défaut envoie un LIEN que la PWA ne peut pas recevoir ; une adresse
+  hotmail/gmail comme expéditeur est rejetée par Outlook. Le domaine sert
+  AUX E-MAILS SEULEMENT : l'appli reste sur GitHub Pages. Déjà fait :
+  projet Supabase « Majk » créé (URL `https://aolkqeqynjyukcwxhymh.supabase.co`,
+  publique par conception), script `supabase/setup.sql` lancé (résultat à
+  confirmer par Guillaume). Reste : domaine → Resend → « Set up SMTP » →
+  modèles « code » → les deux valeurs publiques dans `cloud/config.ts`.
+- [ ] **Vérifier « MAJK » sur data.inpi.fr AVANT d'investir dans la marque**
+  (logo, communication, vente). `majk.com` appartient déjà à quelqu'un.
 
 ## Travailler avec Guillaume
 
