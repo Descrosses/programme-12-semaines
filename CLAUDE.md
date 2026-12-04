@@ -449,6 +449,14 @@ réinterprète pas.**
   relus) ou « choix de Claude ». Huit choix à trancher (§11), dont le nom et
   la famille. Limites écrites (§12) : assemblage jamais testé, quatre points
   cités de mémoire.
+  **§14 (4 décembre) : critique d'un programme de sèche TIERS** fourni par
+  Guillaume en captures (5 semaines, vendu par un préparateur) — JAMAIS
+  reproduit ni versé au dépôt, ni nommé : idées générales seulement. Verdict
+  de Claude : un affûtage avant échéance, pas une perte de poids durable
+  (cardio jusqu'à 105 min/jour, séries de 7 à 35 reps, sudation, mégadoses).
+  Synthèse PROPOSÉE, pas validée : charges lourdes gardées, marche PRESCRITE
+  les jours sans séance (30 → 45 min), rien repris de la nutrition, une
+  « sèche » pour entraînés = un autre programme, plus tard.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

@@ -1,4 +1,4 @@
-# Programme de perte de poids — brouillon v1
+# Programme de perte de poids — brouillon v1 + critique
 
 > **BROUILLON de Claude, 4 décembre 2026 — RIEN n'est validé, rien n'est codé.**
 > Demande de Guillaume : « écris-le et on étoffera ensuite. Sois le plus
@@ -372,8 +372,16 @@ semaine 4, et le tour de taille a baissé. **Ces trois critères sont des choix
 de Claude.**
 
 **Ce que le programme ne promet pas :** un nombre de kilos, une perte
-localisée (ventre, cuisses), ni un résultat sans le déficit alimentaire. Il
-ne prescrit ni cardio à jeun, ni complément « brûle-graisse ».
+localisée (ventre, cuisses), ni un résultat sans le déficit alimentaire. Sur
+la perte localisée, les études ne sont pas unanimes : un petit essai (16
+hommes, 10 semaines) trouve plus de graisse perdue au tronc avec un travail
+d'endurance des abdominaux ajouté à la course, pour une perte totale
+identique (Brobakken 2023). C'est trop peu pour le promettre.
+
+**Ce que le programme ne prescrit pas, et pourquoi** (§14) : cardio à jeun
+(pas d'avantage : Schoenfeld 2014), tenues et ceintures de sudation, sauna
+ou soleil « pour sécher », manipulation de l'eau et du sel (dangereux, sans
+effet prouvé sur l'apparence : Helms 2014), compléments « brûle-graisse ».
 
 ---
 
@@ -430,6 +438,67 @@ ne prescrit ni cardio à jeun, ni complément « brûle-graisse ».
 
 ---
 
+## 14. Critique d'un programme de sèche tiers, et synthèse proposée
+
+> Guillaume a fourni (4 décembre) un programme de sèche pour homme qu'il a
+> suivi : 5 semaines, vendu par un préparateur. **Il n'est ni reproduit ni
+> versé au dépôt** (même règle que l'ebook de la nutrition MASS) : seules des
+> idées générales en sont discutées ici. Il manque des pages, et Guillaume
+> précise que les séances évoluaient d'une semaine à l'autre.
+>
+> **Rien dans cette section n'est validé** : c'est la critique de Claude et sa
+> proposition de synthèse.
+
+### 14.1 Ce que c'est
+
+Un **affûtage de 5 semaines avant une échéance** (repos de cardio l'avant-veille
+et la veille du dernier samedi), pas un programme de perte de poids durable.
+Six séances de musculation par semaine, un muscle par séance ; du cardio
+deux fois par jour, tous les jours ; un menu fixe en six prises ; des
+pratiques de perte d'eau.
+
+### 14.2 Ce qui est bon
+
+| Point                                                                                           | Pourquoi                                                                         |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Beaucoup de protéines (190 à 215 g par jour d'après mon calcul, soit 2,4 à 2,7 g/kg pour 80 kg) | Dans la zone qui garde le muscle en déficit (Helms 2014, Longland 2016)          |
+| Des repas simples, toujours les mêmes, des aliments bruts                                       | Facile à suivre et à peser ; l'appli le permet déjà (« Ce menu tous les jours ») |
+| La marche sur tapis incliné comme cardio                                                        | Sans choc, dosable, compatible avec la musculation (Schumann 2022)               |
+| Le cardio qui monte par paliers                                                                 | Le principe est juste ; c'est la dose qui ne l'est pas                           |
+| Moins de glucides certains jours                                                                | Proche du « jour de repos −15 % » de l'appli                                     |
+
+### 14.3 Ce qui pose problème
+
+| Point                                                                                                | Problème                                                                                                                                                           | Source                                               |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Jusqu'à 105 min de cardio par jour, 7 jours sur 7, avec environ 2 000 kcal                           | Déficit très supérieur à ce qui garde le muscle : la perte dépasse largement 1 % par semaine (**estimation de Claude**)                                            | Garthe 2011 ; Helms 2014                             |
+| Séries de 7 à 35 répétitions, 60 s de repos                                                          | Pour faire 35 répétitions, la charge doit être très légère : on ne défend plus sa force, alors que c'est elle qui signale que le muscle reste                      | Murphy & Koehler 2022 ; Roth 2022a ; Schoenfeld 2016 |
+| Un muscle par séance, une fois par semaine                                                           | Une vingtaine de séries pour un même muscle dans la séance : les dernières apportent peu                                                                           | Schoenfeld 2017 ; Iversen 2021                       |
+| Cardio à jeun                                                                                        | Pas plus de graisse perdue qu'après un repas, à volume égal                                                                                                        | Schoenfeld 2014                                      |
+| Ceinture et combinaison de sudation, vaseline, gel, sauna, soleil « pour perdre l'eau sous la peau » | On perd de l'eau, pas de la graisse ; risque de coup de chaleur ; l'heure de soleil torse nu expose la peau                                                        | Helms 2014                                           |
+| 6 litres d'eau par jour, sel compté                                                                  | Manipuler l'eau et le sel « peut être dangereux et n'améliore pas forcément l'apparence »                                                                          | Helms 2014                                           |
+| Vitamine C à plus de 4 g par jour, vitamine E à 800 UI                                               | La vitamine C + E à dose plus faible freine déjà les adaptations à l'entraînement ; la vitamine C en complément est associée à plus de calculs rénaux chez l'homme | Paulsen 2014 ; Ferraro 2016                          |
+| Chrome, L-carnitine                                                                                  | Effet sur le poids faible ou non établi (**de mémoire**, résumés tronqués)                                                                                         | Tian 2013 ; Talenezhad 2020                          |
+| Mêmes quantités pour tout le monde                                                                   | 2 000 kcal ne sont pas le même déficit à 65 kg et à 100 kg : l'appli calcule par personne                                                                          | règles de l'appli                                    |
+| Un pamplemousse à chaque repas de poisson                                                            | Le pamplemousse interagit avec plusieurs médicaments courants : à ne pas prescrire à un public qu'on ne connaît pas (**de mémoire**)                               | —                                                    |
+| Environ 40 g de lipides par jour                                                                     | Sous le plancher de l'appli (0,6 g/kg) pour 80 kg                                                                                                                  | règles de l'appli                                    |
+
+**Un point où ce programme a peut-être raison contre mon brouillon :** ses
+abdominaux en très longues séries. Un petit essai trouve plus de graisse
+perdue au tronc avec ce type de travail (Brobakken 2023). Preuve faible :
+je ne change rien, mais je ne l'écarte pas.
+
+### 14.4 Synthèse proposée (à valider)
+
+| N°  | Décision proposée                                                                                                                                                                                                                                                        | Vient de                                                                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| 1   | **On garde les trois séances corps entier et les charges lourdes** du brouillon ; pas de séries de 7 à 35 répétitions                                                                                                                                                    | §14.3                                                                                |
+| 2   | **La marche devient une prescription, plus une option** : les trois jours sans séance, 30 min (semaines 1 à 4), 40 min (5 à 8), 45 min (9 à 12), marche rapide ou tapis incliné, effort 5-6. Total hebdomadaire : 300 à 345 min d'activité, au-dessus du seuil de l'ACSM | le principe du cardio par paliers du programme tiers, à dose tenable ; Donnelly 2009 |
+| 3   | **La marche inclinée est la machine conseillée** du cardio de fin de séance                                                                                                                                                                                              | programme tiers ; Lundberg 2022                                                      |
+| 4   | **Une liste écrite de ce que le programme ne prescrit pas**, avec la raison                                                                                                                                                                                              | §10, ajoutée                                                                         |
+| 5   | **Rien n'est repris de la nutrition** : l'appli calcule déjà par personne, avec les mêmes protéines                                                                                                                                                                      | §14.2 et §14.3                                                                       |
+| 6   | **Une « sèche » pour pratiquants entraînés est un AUTRE programme**, à écrire plus tard : 4 à 5 séances, 6 à 8 semaines, découpage par groupes musculaires possible, sans aucune pratique de perte d'eau                                                                 | question 1 du §11                                                                    |
+
 ## 13. Sources
 
 Relues le 4 décembre 2026 (résumé). L'identifiant permet de retrouver
@@ -440,7 +509,9 @@ l'article.
 | Aragon 2017           | International Society of Sports Nutrition position stand: diets and body composition                                                                                                    | doi:10.1186/s12970-017-0174-y               |
 | Bellicha 2021         | Effect of exercise training on weight loss, body composition changes, and weight maintenance in adults with overweight or obesity: an overview of 12 systematic reviews and 149 studies | doi:10.1111/obr.13256                       |
 | Deller 2026           | Effects of calorie restriction with and without strength, endurance or mixed training on fat-free and skeletal muscle mass in overweight or obese individuals                           | doi:10.1111/dom.70873                       |
+| Brobakken 2023        | Abdominal aerobic endurance exercise reveals spot reduction exists: a randomized controlled trial                                                                                       | doi:10.14814/phy2.15853                     |
 | Donnelly 2009         | ACSM position stand: appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults                                                   | doi:10.1249/MSS.0b013e3181949333            |
+| Ferraro 2016          | Total, dietary, and supplemental vitamin C intake and risk of incident kidney stones                                                                                                    | doi:10.1053/j.ajkd.2015.09.005              |
 | Garthe 2011           | Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes                                                              | doi:10.1123/ijsnem.21.2.97                  |
 | Helms 2014            | Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation                                                                              | doi:10.1186/1550-2783-11-20                 |
 | Iversen 2021          | No time to lift? Designing time-efficient training programs for strength and hypertrophy                                                                                                | doi:10.1007/s40279-021-01490-1              |
@@ -450,15 +521,19 @@ l'article.
 | Lundberg 2022         | The effects of concurrent aerobic and strength training on muscle fiber hypertrophy                                                                                                     | doi:10.1007/s40279-022-01688-x              |
 | Murphy & Koehler 2022 | Energy deficiency impairs resistance training gains in lean mass but not strength                                                                                                       | doi:10.1111/sms.14075                       |
 | Nedeltcheva 2010      | Insufficient sleep undermines dietary efforts to reduce adiposity                                                                                                                       | doi:10.7326/0003-4819-153-7-201010050-00006 |
+| Paulsen 2014          | Vitamin C and E supplementation hampers cellular adaptation to endurance training in humans                                                                                             | doi:10.1113/jphysiol.2013.267419            |
 | Peos 2021             | Continuous versus intermittent dieting for fat loss and fat-free mass retention in resistance-trained adults: the ICECAP trial                                                          | doi:10.1249/MSS.0000000000002636            |
 | Poon 2024             | Efficacy of interval training in improving body composition and adiposity in apparently healthy adults: an umbrella review with meta-analysis                                           | doi:10.1007/s40279-024-02070-9              |
 | Refalo 2023           | Influence of resistance training proximity-to-failure on skeletal muscle hypertrophy                                                                                                    | doi:10.1007/s40279-022-01784-y              |
 | Roth 2022a            | Lean mass sparing in resistance-trained athletes during caloric restriction: the role of resistance training volume                                                                     | doi:10.1007/s00421-022-04896-5              |
 | Roth 2022b            | Resistance training volume does not influence lean mass preservation during energy restriction in trained males                                                                         | doi:10.1111/sms.14237                       |
 | Sardeli 2018          | Resistance training prevents muscle loss induced by caloric restriction in obese elderly individuals                                                                                    | doi:10.3390/nu10040423                      |
+| Schoenfeld 2014       | Body composition changes associated with fasted versus non-fasted aerobic exercise                                                                                                      | doi:10.1186/s12970-014-0054-7               |
 | Schoenfeld 2016       | Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men                                                                                          | doi:10.1519/JSC.0000000000001272            |
 | Schoenfeld 2017       | Dose-response relationship between weekly resistance training volume and increases in muscle mass                                                                                       | doi:10.1080/02640414.2016.1210197           |
 | Schumann 2022         | Compatibility of concurrent aerobic and strength training for skeletal muscle size and function                                                                                         | doi:10.1007/s40279-021-01587-7              |
 | Steele 2021           | Slow and steady, or hard and fast? Body composition changes between interval training and moderate intensity continuous training                                                        | doi:10.3390/sports9110155                   |
+| Talenezhad 2020       | Effects of L-carnitine supplementation on weight loss and body composition: a systematic review and meta-analysis of 37 randomized controlled clinical trials                           | doi:10.1016/j.clnesp.2020.03.008            |
+| Tian 2013             | Chromium picolinate supplementation for overweight or obese adults (Cochrane)                                                                                                           | doi:10.1002/14651858.CD010063.pub2          |
 | Trexler 2014          | Metabolic adaptation to weight loss: implications for the athlete                                                                                                                       | doi:10.1186/1550-2783-11-7                  |
 | Villareal 2017        | Aerobic or resistance exercise, or both, in dieting obese older adults                                                                                                                  | doi:10.1056/NEJMoa1616338                   |
