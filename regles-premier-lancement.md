@@ -1,0 +1,165 @@
+# Premier lancement — règles
+
+> **BROUILLON — à valider par Guillaume** (« go les deux », 4 décembre,
+> maquettes du 4 décembre). Rien n'est codé. Les textes ci-dessous sont ceux
+> qui s'afficheront, mot pour mot.
+>
+> Décision de Guillaume (4 décembre) : **l'utilisateur est autonome.** MAJK ne
+> s'associe plus à une image de coaching : plus de « ton coach », plus de
+> « Guillaume », plus d'adresse e-mail affichée.
+
+## 0. Ce que ça remplace
+
+| Aujourd'hui                                              | Demain                                         |
+| -------------------------------------------------------- | ---------------------------------------------- |
+| Accueil vierge, sans explication                         | Un écran de bienvenue                          |
+| Bilan sportif de 10 à 15 minutes, « envoyé à ton coach » | 7 questions, 2 minutes, rien n'est envoyé      |
+| « Guillaume confirme après avoir lu ton bilan »          | Une recommandation immédiate, avec ses raisons |
+| Date de début vide et obligatoire                        | Pré-remplie au prochain lundi                  |
+
+Les règles d'orientation ne changent pas : ce sont celles de
+`regles-orientation-programmes.md` (VALIDÉ). Seules les QUESTIONS sont
+raccourcies.
+
+## 1. Quand il s'affiche
+
+- **Une seule fois** : à l'ouverture, quand le téléphone n'a aucun cycle et
+  que le premier lancement n'a jamais été vu ni passé.
+- « Je sais déjà ce que je veux » le ferme et ouvre le catalogue. Il ne
+  revient pas.
+- Vu ou passé : noté sur le téléphone seulement (`localStorage`), jamais en
+  base, ni dans l'export.
+- On peut le refaire : Programmes → « Trouver mon programme ».
+
+## 2. Écran « Bienvenue »
+
+| Élément    | Texte                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------ |
+| Promesse 1 | **Un programme écrit séance par séance** — Tes charges sont calculées pour toi, semaine après semaine. |
+| Promesse 2 | **Une séance guidée du début à la fin** — Chrono de repos, consignes et fiches techniques.             |
+| Promesse 3 | **Tes repas calculés, tes progrès chiffrés** — Tout reste sur ton téléphone. Aucun compte à créer.     |
+| Bouton     | Trouver mon programme · 2 min                                                                          |
+| Lien       | Je sais déjà ce que je veux                                                                            |
+
+## 3. Les questions
+
+Une question par écran, de gros boutons, une barre d'avancement, « Retour »
+toujours possible. En bas : « Question n sur 7 · rien n'est envoyé ».
+
+| N°  | Titre                   | Réponses                                                                                                                              | Ce que la réponse donne à l'orientation |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 1   | Ton objectif            | Devenir plus fort et plus explosif · Prendre du muscle · Me renforcer, reprendre le sport · Perdre du poids · J'ai déjà mon programme | Objectif (§3 des règles d'orientation)  |
+| 2   | Tu es                   | Une femme · Un homme · Je préfère ne pas répondre                                                                                     | LADIES seulement (§5)                   |
+| 3   | Ton niveau              | Je n'ai jamais pratiqué · Débutant (moins d'1 an) · Intermédiaire · Confirmé                                                          | Niveau                                  |
+| 4   | Tes séances par semaine | 2 ou moins · 3 · 4 · 5 ou plus                                                                                                        | Séances par semaine                     |
+| 5   | La durée d'une séance   | 20 à 45 minutes · 45 à 60 minutes · 60 minutes ou plus                                                                                | Disponibilités                          |
+| 6   | Où tu t'entraînes       | En salle · À la maison · Les deux                                                                                                     | Lieu                                    |
+| 7   | Pour ta sécurité        | (voir §4)                                                                                                                             | Avant tout                              |
+
+**Question en plus, seulement si POWER peut correspondre** (objectif « plus
+fort et plus explosif », intermédiaire ou confirmé, 5 séances, 60 minutes,
+salle) : « Maîtrises-tu le squat, le développé couché et le soulevé de terre
+à la barre ? » — Oui · Pas encore.
+
+**« J'ai déjà mon programme »** saute les questions 2 à 6 : après la
+question de sécurité, l'écran ouvre ME, MYSELF & I.
+
+**Correspondance avec les règles d'orientation** (ce sont elles qui
+décident) :
+
+| Programme                              | Objectif                                                | Niveau                        | Séances            | Durée              | Lieu                 | En plus                |
+| -------------------------------------- | ------------------------------------------------------- | ----------------------------- | ------------------ | ------------------ | -------------------- | ---------------------- |
+| POWER CYCLE 1                          | Plus fort et plus explosif                              | Intermédiaire ou Confirmé     | 5 ou plus          | 60 minutes ou plus | En salle ou Les deux | Les trois barres : Oui |
+| MASS (FORCE en attendant HYPERTROPHIE) | Prendre du muscle                                       | Tout sauf « jamais pratiqué » | 4, ou 5 ou plus    | 60 minutes ou plus | En salle ou Les deux | —                      |
+| LADIES CYCLE 1                         | Me renforcer, reprendre le sport — ou Prendre du muscle | Tous                          | 3, 4, ou 5 ou plus | Toutes             | Tous                 | « Une femme »          |
+
+## 4. La question de sécurité
+
+Titre : **Pour ta sécurité**. Phrase : « Es-tu dans l'une de ces
+situations ? Coche tout ce qui te concerne. »
+
+- Une douleur ou une blessure en cours
+- Un problème de santé suivi par un médecin (cœur, tension, diabète…)
+- Enceinte, ou accouchement récent
+- Moins de 18 ans
+- **Aucune de ces situations**
+
+**Une case cochée autre que « Aucune »** : aucun programme n'est recommandé.
+L'écran dit : « **Demande d'abord l'avis d'un professionnel de santé.** Ta
+situation mérite un regard médical avant de commencer un programme
+d'entraînement. Tu peux consulter les programmes, mais MAJK ne t'en
+recommande aucun. » Bouton : « Voir les programmes ».
+
+Ces réponses ne sont **jamais enregistrées** : ni en base, ni dans l'export,
+ni dans `localStorage`.
+
+## 5. Écran « Ton programme »
+
+- **Un seul programme recommandé**, avec ses raisons tirées des réponses
+  (« Tu veux gagner en force et en explosivité », « Tu as 5 jours d'au moins
+  60 minutes »…), sa durée, ses séances par semaine et son lieu, lus au
+  catalogue. Bouton : « Commencer ce programme ».
+- Dessous : « Voir les autres programmes ».
+- **MASS** : MASS FORCE est recommandé, avec la mention « MASS HYPERTROPHIE,
+  le point de départ conseillé, arrive bientôt. »
+- **Deux programmes correspondent** (une femme qui veut prendre du muscle,
+  4 séances de 60 minutes en salle : MASS et LADIES) : le premier dans
+  l'ordre POWER, MASS, LADIES est recommandé, l'autre est proposé dessous
+  (« Autre possibilité »).
+- **Rien ne correspond** : « **Aucun programme de MAJK ne correspond
+  exactement à tes réponses pour l'instant.** Tu peux parcourir tous les
+  programmes, ou suivre le tien dans ME, MYSELF & I. » Boutons : « Voir les
+  programmes » · « Importer mon programme ».
+- **« Perdre du poids »** : aucun programme dédié aujourd'hui. L'écran le
+  dit, et ajoute : « La nutrition de MAJK calcule une cible de perte de
+  poids avec n'importe quel programme. »
+
+## 6. Écran « Deux réglages »
+
+| Réglage                                 | Règle                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Je commence le                          | Pré-rempli : le prochain lundi (aujourd'hui si on est lundi). « Changer » ouvre le calendrier.                |
+| Mes charges maximales (POWER seulement) | « Je les mesurerai la première semaine » choisi par défaut ; « Je les connais déjà » ouvre les quatre champs. |
+
+Le poids de corps, la référence de saut et l'objectif de poids ne sont plus
+demandés ici : ils restent dans Réglages. LADIES garde son écran de niveau,
+MASS FORCE son choix de matériel et son combiné.
+
+## 7. Carte « Bien démarrer » (Accueil)
+
+| Étape                        | Cochée quand                                          | Toucher mène à             |
+| ---------------------------- | ----------------------------------------------------- | -------------------------- |
+| Faire ma première séance     | Une séance est terminée                               | La prochaine séance        |
+| Poser ma cible nutrition     | Une cible est posée                                   | Le questionnaire nutrition |
+| Faire ma première sauvegarde | Un export a été fait, ou le compte en ligne est actif | Réglages → Sauvegarde      |
+
+La carte s'affiche dès qu'un programme est démarré et disparaît quand les
+trois étapes sont cochées. Elle ne revient pas.
+
+## 8. Les mentions de coach retirées
+
+| Où                              | Aujourd'hui                                                                               | Demain                                                                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Catalogue, carte du bilan       | « Pas sûr de ton choix ? Fais ton bilan sportif — 10 à 15 minutes, envoyé à ton coach. »  | « Pas sûr de ton choix ? Trouve ton programme — 7 questions, 2 minutes. »                                              |
+| Bilan sportif (écran entier)    | Questionnaire long, consentement nommant Guillaume et son adresse e-mail, envoi du résumé | **Retiré de l'appli** (remplacé par le premier lancement)                                                              |
+| Nutrition, cas de sécurité      | « Ta cible sera posée par Guillaume »                                                     | « Ta situation demande l'avis d'un professionnel de santé (médecin ou diététicien). MAJK ne te propose pas de cible. » |
+| Nutrition, point des 2 semaines | « Ton ajustement sera vu avec Guillaume »                                                 | « MAJK ne descend pas plus bas. Pour aller plus loin, demande l'avis d'un professionnel de santé. »                    |
+| Questionnaire nutrition         | Envoi du résumé par WhatsApp ou e-mail ; « Vos réponses restent entre vous et Guillaume » | Plus d'envoi ; « Vos réponses restent sur votre téléphone. »                                                           |
+| Consignes de séance             | « … (décision de Guillaume) »                                                             | La parenthèse est retirée, la consigne reste                                                                           |
+
+## 9. Questions à trancher (ma recommandation entre parenthèses)
+
+1. **« Perdre du poids » parmi les objectifs ?** (Oui. Sans elle, la
+   personne choisit au hasard ; avec elle, l'écran est honnête et l'oriente
+   vers la nutrition.)
+2. **La question de sécurité bloque toute recommandation ?** (Oui : c'est
+   la règle actuelle du bilan pour ces situations, sans le renvoi vers toi.)
+3. **Le bilan sportif long est retiré de l'appli ?** (Oui. Il n'a de sens
+   qu'avec un coach qui le lit. Son code et sa copie du site restent dans le
+   dépôt, hors de l'appli.)
+4. **Le questionnaire nutrition garde son vouvoiement ?** (Oui pour ce lot :
+   il est la copie exacte de ton site, un test le compare au caractère
+   près. Le passer au tutoiement est un lot à part.)
+5. **Ordre des lots.** (Lot 1 : bienvenue, questions, résultat, réglages.
+   Lot 2 : carte « Bien démarrer ». Lot 3 : retrait des mentions de coach du
+   §8.)
