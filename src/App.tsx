@@ -42,6 +42,7 @@ import { currentWeek, locateToday } from './engine/calendar';
 import { cycleActif, dayKindOverride, getSettingsRow } from './db/repo';
 import type { DayKind } from './data/nutrition';
 import styles from './App.module.css';
+import { BibliothequeScreen } from './screens/BibliothequeScreen';
 import { programmeParId } from './data/catalogue';
 
 type PlateformeName = 'accueil' | 'catalogue' | 'parcours';
@@ -265,6 +266,7 @@ export function App() {
     route.name === 'catalogue' ||
     route.name === 'parcours' ||
     route.name === 'evaluation' ||
+    route.name === 'bibliotheque' ||
     route.name === 'admin';
   const ecranFemmes = route.name === 'femmes';
 
@@ -377,7 +379,9 @@ export function App() {
       {dansPlateforme && (
         <nav className={styles.nav} aria-label={`Navigation ${MARQUE_CAPITALES}`}>
           {PLATEFORME.map((tab) => {
-            const active = route.name === tab.name;
+            // La bibliothèque s'ouvre depuis l'Accueil : son onglet reste allumé.
+            const active =
+              route.name === tab.name || (tab.name === 'accueil' && route.name === 'bibliotheque');
             return (
               <button
                 key={tab.name}
@@ -525,8 +529,12 @@ function renderScreen(
           onCatalogue={() => navigate({ name: 'catalogue' })}
           onFamille={(famille) => navigate({ name: 'catalogue', famille })}
           onParcours={() => navigate({ name: 'parcours' })}
+          onBibliotheque={() => navigate({ name: 'bibliotheque' })}
         />
       );
+
+    case 'bibliotheque':
+      return <BibliothequeScreen />;
 
     case 'catalogue':
       return (

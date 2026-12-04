@@ -386,6 +386,27 @@ réinterprète pas.**
   jour, voir « Grille de la bibliothèque »).
 - `regles-orientation-programmes.md` — orienter vers un programme à partir du
   bilan sportif (validé le 23 novembre, codé : voir « Bilan sportif » plus bas).
+- `regles-bibliotheque-mouvements.md` — la **bibliothèque des mouvements**
+  (VALIDÉ le 4 décembre, « go bibliothèque », maquettes du 4 décembre). Carte
+  de l'Accueil (avant « Mon parcours ») → `#/bibliotheque`
+  (`screens/BibliothequeScreen.tsx`, écran de la plateforme, onglet Accueil
+  allumé). UNE fiche par PLANCHE de MAJK : 40 du programme POWER (muscles et
+  erreurs de `musclesErreursPower12.ts`, pas recopiés), 46 remplaçants POWER
+  (`BIBLIOTHEQUE_LIBRE_POWER`, muscles écrits par Claude, validés), 46 MASS
+  (muscles recopiés des planches) = 132. JAMAIS LADIES, illustrations
+  importées ni fiches déposées à la main. 12 groupes (`data/bibliothequeMouvements.ts`) ;
+  un muscle mène à un groupe par le DÉBUT de son nom (table du §2), un nom
+  inconnu ne mène à rien (on ne devine pas) ; lombaires et érecteurs du
+  rachis = Dos ET Abdos & tronc (Guillaume). Principal d'abord, puis
+  secondaire ; recherche sans accents sur nom et alias ; Tous / POWER /
+  MASS. Fiche ouverte dans `body` (au-dessus du menu), croix dans une barre
+  AU-DESSUS de la planche (posée dessus, elle cachait les muscles des
+  planches MASS) ; « Au programme de » lu dans les séances (POWER S1-11 via
+  `applyBlockRules`, exporté ; MASS FORCE et CONGESTION ; remplaçants =
+  « Remplaçant possible : X »). Lecture seule, rien en base. Moteur pur
+  `engine/bibliothequeMouvements.ts`. Toute nouvelle planche : sa ligne au
+  .md (validée) AVANT le code — le test relit §2 à §5 case par case.
+  `engine/bibliothequeMouvements.test.ts`, `screens/bibliotheque.test.tsx`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
