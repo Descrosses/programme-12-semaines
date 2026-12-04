@@ -33,6 +33,16 @@ que son propre dossier ».
 
 ### 3. Faire envoyer un CODE, pas un lien
 
+> **Changé chez Supabase (constaté le 4 décembre 2026) :** les modèles
+> d'e-mail ne se modifient plus qu'**après avoir branché un service d'envoi
+> (SMTP) personnalisé** (bandeau « Set up custom SMTP to edit templates »).
+> Le modèle par défaut n'envoie qu'un LIEN, que l'appli installée ne peut
+> pas recevoir. Il faut donc faire la section « Service d'envoi » plus bas
+> AVANT cette étape. Un service d'envoi depuis une adresse gratuite
+> (hotmail, gmail) ne convient pas : les messages vers Outlook / Hotmail
+> sont rejetés ou classés en indésirables sans nom de domaine authentifié
+> (règles Microsoft, rappelées par Brevo).
+
 **Authentication** → **Emails** → **Templates**. Dans les deux modèles
 **Confirm signup** et **Magic Link**, remplacer le corps par :
 
@@ -59,6 +69,12 @@ les règles du script de l'étape 2. **Ne jamais donner** la clé `secret` /
 `service_role`, ni le mot de passe de la base.
 
 ---
+
+## Service d'envoi (SMTP) — OBLIGATOIRE depuis décembre 2026
+
+Il faut un nom de domaine à toi (≈ 10 €/an), qui sert SEULEMENT aux e-mails :
+l'adresse de l'appli reste celle de GitHub Pages (la changer ferait perdre
+leurs données locales à tous les utilisateurs).
 
 ## Avant d'ouvrir les comptes à d'autres personnes
 
