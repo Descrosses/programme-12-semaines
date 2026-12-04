@@ -77,7 +77,10 @@ describe('plus de coach dans l’appli', () => {
 
   it('les deux écrans sans chiffre disent les phrases du .md, mot pour mot', () => {
     const md = REGLES.replace(/'/g, '’').replace(/\s+/g, ' ');
-    expect(md).toContain(`${AVIS_PROFESSIONNEL.cibleTexte} ${AVIS_PROFESSIONNEL.cibleTitre}`);
+    expect(md).toContain(`${AVIS_PROFESSIONNEL.cibleTitre} ${AVIS_PROFESSIONNEL.cibleTexte}`);
+    // L'exception se dit : la phrase seule ne doit pas faire croire que
+    // l'appli ne calcule jamais de cible.
+    expect(AVIS_PROFESSIONNEL.cibleTitre).toMatch(/^Dans ta situation, .*automatique\.$/);
     expect(md).toContain(`${AVIS_PROFESSIONNEL.pointTitre} ${AVIS_PROFESSIONNEL.pointTexte}`);
   });
 

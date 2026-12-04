@@ -123,7 +123,7 @@ describe('la cible proposée à la fin du questionnaire', () => {
       const p = proposerCible(reponses(c), 'power');
       expect(p.cas, JSON.stringify(c)).toBe('avis-professionnel');
       const h = texte(rendu(p));
-      expect(h).toContain('MAJK ne te propose pas de cible.');
+      expect(h).toContain('Dans ta situation, MAJK ne calcule pas de cible automatique.');
       expect(h).toContain('professionnel de santé (médecin ou diététicien)');
       expect(h).not.toMatch(/Guillaume|coach|résumé/i);
       expect(h).not.toMatch(/\d/);

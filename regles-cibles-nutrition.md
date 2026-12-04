@@ -221,9 +221,11 @@ dans cet ordre : calories, protéines, lipides, glucides. Les arrondis peuvent
 
 ### Quand l'appli NE CALCULE PAS
 
-L'écran affiche « MAJK ne te propose pas de cible. Ta situation demande
-l'avis d'un professionnel de santé (médecin ou diététicien). » (depuis le 4
-décembre ; avant : « Ta cible sera posée par Guillaume ») si :
+Dans presque tous les cas, l'appli calcule une cible. Elle ne le fait PAS, et
+l'écran affiche « Dans ta situation, MAJK ne calcule pas de cible
+automatique. Demande l'avis d'un professionnel de santé (médecin ou
+diététicien). » (depuis le 4 décembre ; avant : « Ta cible sera posée par
+Guillaume ») si :
 
 - grossesse, allaitement ou accouchement récent = Oui ;
 - maladie ou traitement influençant l'alimentation = Oui ;

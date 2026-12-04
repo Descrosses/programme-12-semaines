@@ -218,7 +218,7 @@ export const EXEMPLE_ALLERGIES = 'Ex. lactose, arachide';
 export const MENTION_SECURITE = ' — AVIS D’UN PROFESSIONNEL DE SANTÉ AVANT TOUTE PROPOSITION';
 
 export const NOTE_SECURITE =
-  'Merci pour votre réponse. Votre situation demande l’avis d’un professionnel de santé : MAJK ne vous proposera pas de cible. Vous pouvez continuer le questionnaire.';
+  'Merci pour votre réponse. Dans votre situation, MAJK ne calcule pas de cible automatique : demandez l’avis d’un professionnel de santé. Vous pouvez continuer le questionnaire.';
 
 export const TEXTES = {
   introTitre: 'Votre plan alimentaire',

@@ -157,21 +157,22 @@ MASS FORCE son choix de matériel et son combiné.
 
 ## 8. Les mentions de coach retirées
 
-| Où                              | Aujourd'hui                                                                               | Demain                                                                                                                 |
-| ------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Catalogue, carte du bilan       | « Pas sûr de ton choix ? Fais ton bilan sportif — 10 à 15 minutes, envoyé à ton coach. »  | « Pas sûr de ton choix ? Trouve ton programme — 7 questions, 2 minutes. »                                              |
-| Bilan sportif (écran entier)    | Questionnaire long, consentement nommant Guillaume et son adresse e-mail, envoi du résumé | **Retiré de l'appli** (remplacé par le premier lancement)                                                              |
-| Nutrition, cas de sécurité      | « Ta cible sera posée par Guillaume »                                                     | « Ta situation demande l'avis d'un professionnel de santé (médecin ou diététicien). MAJK ne te propose pas de cible. » |
-| Nutrition, point des 2 semaines | « Ton ajustement sera vu avec Guillaume »                                                 | « MAJK ne descend pas plus bas. Pour aller plus loin, demande l'avis d'un professionnel de santé. »                    |
-| Questionnaire nutrition         | Envoi du résumé par WhatsApp ou e-mail ; « Vos réponses restent entre vous et Guillaume » | Plus d'envoi ; « Vos réponses restent sur votre téléphone. »                                                           |
-| Consignes de séance             | « … (décision de Guillaume) »                                                             | La parenthèse est retirée, la consigne reste                                                                           |
+| Où                              | Aujourd'hui                                                                               | Demain                                                                                                                                                                                                                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Catalogue, carte du bilan       | « Pas sûr de ton choix ? Fais ton bilan sportif — 10 à 15 minutes, envoyé à ton coach. »  | « Pas sûr de ton choix ? Trouve ton programme — 7 questions, 2 minutes. »                                                                                                                                                                                                      |
+| Bilan sportif (écran entier)    | Questionnaire long, consentement nommant Guillaume et son adresse e-mail, envoi du résumé | **Retiré de l'appli** (remplacé par le premier lancement)                                                                                                                                                                                                                      |
+| Nutrition, cas de sécurité      | « Ta cible sera posée par Guillaume »                                                     | « Dans ta situation, MAJK ne calcule pas de cible automatique. Demande l'avis d'un professionnel de santé (médecin ou diététicien). » (reformulé le 4 décembre : la première version, « MAJK ne te propose pas de cible », laissait croire que l'appli ne calcule jamais rien) |
+| Nutrition, point des 2 semaines | « Ton ajustement sera vu avec Guillaume »                                                 | « MAJK ne descend pas plus bas. Pour aller plus loin, demande l'avis d'un professionnel de santé. »                                                                                                                                                                            |
+| Questionnaire nutrition         | Envoi du résumé par WhatsApp ou e-mail ; « Vos réponses restent entre vous et Guillaume » | Plus d'envoi ; « Vos réponses restent sur votre téléphone. »                                                                                                                                                                                                                   |
+| Consignes de séance             | « … (décision de Guillaume) »                                                             | La parenthèse est retirée, la consigne reste                                                                                                                                                                                                                                   |
 
 **Ce que le lot 3 a retiré en plus, dans le même esprit** (textes écrits par
 Claude, à corriger si un mot ne va pas) :
 
 - Questionnaire nutrition, réponse de sécurité : « Merci pour votre réponse.
-  Votre situation demande l'avis d'un professionnel de santé : MAJK ne vous
-  proposera pas de cible. Vous pouvez continuer le questionnaire. » (avant :
+  Dans votre situation, MAJK ne calcule pas de cible automatique : demandez
+  l'avis d'un professionnel de santé. Vous pouvez continuer le
+  questionnaire. » (avant :
   « Guillaume en parlera avec vous avant toute proposition »).
 - Résumé du questionnaire, cas de sécurité : « SÉCURITÉ — AVIS D'UN
   PROFESSIONNEL DE SANTÉ AVANT TOUTE PROPOSITION » (avant : « À VOIR AVEC

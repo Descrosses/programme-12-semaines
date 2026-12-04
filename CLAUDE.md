@@ -46,7 +46,8 @@ réinterprète pas.**
   lecture que le coach (`lireResume(resume(etat))`), donc même chiffre.
   POWER, LADIES, importés, et MASS depuis le 27 novembre
   (`regles-nutrition-mass.md`). Cas du §6
-  (exclusion OU plancher) : « MAJK ne te propose pas de cible. » + avis d'un
+  (exclusion OU plancher) : « Dans ta situation, MAJK ne calcule pas de cible
+  automatique. » (« go reformulation » : la phrase dit l'EXCEPTION) + avis d'un
   professionnel de santé (4 décembre ; avant : « posée par Guillaume »), AUCUN
   chiffre ni raison détaillée. Chiffre d'abord, calcul REPLIÉ, UN bouton
   « Utiliser cette cible » → `ciblesNutrition` les deux jours ; cible en
@@ -824,7 +825,8 @@ matériel et la durée avant d'écrire la moindre séance.
   programmes qui te correspondent » n'existent plus. Un test vérifie que
   chaque règle reste ATTEIGNABLE par les sept questions. Nutrition : le cas
   sans chiffre s'appelle `avis-professionnel` (ex-`coach`), textes du §8 dans
-  `data/avisProfessionnel.ts` (« MAJK ne te propose pas de cible. » / « MAJK
+  `data/avisProfessionnel.ts` (« Dans ta situation, MAJK ne calcule pas de
+  cible automatique. » / « MAJK
   ne descend pas plus bas. ») ; le questionnaire nutrition n'ENVOIE plus rien
   (ni WhatsApp ni e-mail, `ENVOI` supprimé), « Mon résumé » reste replié, à
   copier, dans tous les cas ; sa mention de sécurité est le SEUL écart au
