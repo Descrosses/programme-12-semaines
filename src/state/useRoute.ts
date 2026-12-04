@@ -38,6 +38,8 @@ export type Route =
   | { name: 'questionnaire' }
   /** Le « Bilan sportif et nutrition » (questionnaire du site, dans l'appli). */
   | { name: 'bilan' }
+  /** « Bibliothèque des mouvements » : les planches de MAJK, par muscle. */
+  | { name: 'bibliotheque' }
   /** « Mes exercices » : le questionnaire de fin de cycle POWER (remplacements). */
   | { name: 'remplacements'; finDeCycle?: boolean }
   /*
@@ -104,6 +106,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'questionnaire' };
     case 'bilan':
       return { name: 'bilan' };
+    case 'bibliotheque':
+      return { name: 'bibliotheque' };
     case 'remplacements':
       // `#/remplacements/fin` : ouvert depuis la carte de fin de cycle.
       return parts[1] === 'fin'

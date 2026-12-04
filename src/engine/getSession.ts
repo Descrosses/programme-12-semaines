@@ -487,7 +487,12 @@ export function getSession(
 // Règles de bloc
 // ---------------------------------------------------------------------------
 
-function applyBlockRules(slots: Slot[], block: Block, day: DayIndex, week: WeekIndex): Slot[] {
+export function applyBlockRules(
+  slots: Slot[],
+  block: Block,
+  day: DayIndex,
+  week: WeekIndex,
+): Slot[] {
   let out = slots;
   for (const rule of rulesFor(block, day, week)) {
     if (rule.op === 'remove') {

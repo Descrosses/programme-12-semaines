@@ -1,9 +1,10 @@
 # Bibliothèque des mouvements — règles
 
-> **BROUILLON** (« go brouillon », 4 décembre). Les groupes et les cinq choix
-> du §6 sont VALIDÉS par Guillaume le 4 décembre (lombaires dans Dos ET dans
-> Abdos & tronc). Rien n'est codé. Une fois tout validé, ce fichier sera la
-> source de vérité de la bibliothèque, et un test le relira case par case.
+> **VALIDÉ par Guillaume le 4 décembre** : groupes et cinq choix du §6
+> (lombaires dans Dos ET Abdos & tronc), puis muscles des §4 et §5 (« oui, go
+> bibliothèque »). Source de vérité de la bibliothèque, transcrite dans
+> `src/data/bibliothequeMouvements.ts` et relue case par case par
+> `src/engine/bibliothequeMouvements.test.ts`.
 
 ## 0. Ce que fait la bibliothèque
 
@@ -25,11 +26,11 @@
 
 ## 1. D'où viennent les muscles
 
-| Planches                | Source                                                                                                                                                                    | Statut                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| POWER, programme (40)   | Tableau « MAJK — Fiches techniques POWER 12 », révision 5 (`musclesErreursPower12.ts`)                                                                                    | Validé (21 novembre)                       |
-| MASS (46)               | **Recopié de la planche** : chaque planche MASS imprime « Muscles ciblés ». Carré rouge = principal ; tout le reste (secondaire, assistance, stabilisation…) = secondaire | À vérifier (relu par Claude le 4 décembre) |
-| POWER, remplaçants (46) | **Écrit par Claude** d'après l'anatomie et la consigne de chaque mouvement, comme pour la Landmine Rotation : aucune étude EMG ne couvre ces mouvements un par un         | **À valider ligne par ligne**              |
+| Planches                | Source                                                                                                                                                                    | Statut               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| POWER, programme (40)   | Tableau « MAJK — Fiches techniques POWER 12 », révision 5 (`musclesErreursPower12.ts`)                                                                                    | Validé (21 novembre) |
+| MASS (46)               | **Recopié de la planche** : chaque planche MASS imprime « Muscles ciblés ». Carré rouge = principal ; tout le reste (secondaire, assistance, stabilisation…) = secondaire | Validé (4 décembre)  |
+| POWER, remplaçants (46) | **Écrit par Claude** d'après l'anatomie et la consigne de chaque mouvement, comme pour la Landmine Rotation : aucune étude EMG ne couvre ces mouvements un par un         | Validé (4 décembre)  |
 
 ## 2. Les groupes musculaires
 
@@ -182,7 +183,7 @@ devine jamais un groupe.
 | Vertical Jump — test          | `power12-vertical-jump.webp`           | Grands fessiers, Quadriceps                                           | Mollets, Ischio-jambiers, Épaules (bras)                                                           | **Fessiers, Quadriceps** · Mollets, Ischios, Épaules                     |
 | Tractions strictes max        | `power12-strict-pullup.webp`           | Grand dorsal, Biceps                                                  | Rhomboïdes, Trapèzes, Avant-bras, Sangle abdominale                                                | **Dos, Biceps** · Avant-bras, Abdos & tronc                              |
 
-## 4. MASS — recopié des planches (46, à vérifier)
+## 4. MASS — recopié des planches (46, validé)
 
 | Fiche                                | Planche                           | Muscles principaux                                      | Muscles secondaires                                              | Groupes (**principaux** · secondaires)                  |
 | ------------------------------------ | --------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------- |
@@ -233,7 +234,7 @@ devine jamais un groupe.
 | Extension triceps poulie             | `triceps-pushdown.webp`           | Triceps (chef latéral)                                  | Triceps (chefs long et médial)                                   | **Triceps**                                             |
 | Tirage horizontal large — poulie     | `wide-cable-row.webp`             | Haut du dos (trapèzes moyens et inférieurs, rhomboïdes) | Arrière d’épaules (deltoïde postérieur)                          | **Dos** · Épaules                                       |
 
-## 5. POWER — bibliothèque des remplaçants (46, ÉCRIT PAR CLAUDE, à valider)
+## 5. POWER — bibliothèque des remplaçants (46, écrit par Claude, validé)
 
 | Fiche                                                             | Planche                                               | Muscles principaux                                   | Muscles secondaires                                                | Groupes (**principaux** · secondaires)                              |
 | ----------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
@@ -296,5 +297,6 @@ devine jamais un groupe.
 4. **Deux planches pour le même nom** (« Leg curl allongé », « Développé
    incliné Smith » : POWER ET MASS) : deux cartes, chacune avec son badge de
    famille.
-5. **Les 46 remplaçants POWER (§5)** : muscles écrits par Claude ; une ligne
-   non validée ne passe pas dans le code.
+5. **Les 46 remplaçants POWER (§5)** : muscles écrits par Claude, validés
+   avec ceux du §4 ; une ligne ajoutée plus tard se valide avant d'entrer dans
+   le code.

@@ -20,6 +20,7 @@
  * Aucun n'est décoratif.
  */
 
+import { fichesBibliotheque } from '../engine/bibliothequeMouvements';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { EnTetePlateforme } from '../components/EnTetePlateforme';
 import { FamilleRetournee, type Rectangle } from '../components/FamilleRetournee';
@@ -79,6 +80,7 @@ export function AccueilScreen({
   onCatalogue,
   onFamille,
   onParcours,
+  onBibliotheque,
 }: {
   onReprendre: () => void;
   onCatalogue: () => void;
@@ -89,6 +91,8 @@ export function AccueilScreen({
    */
   onFamille: (famille: FamilleId) => void;
   onParcours: () => void;
+  /** « Bibliothèque des mouvements » (`regles-bibliotheque-mouvements.md`). */
+  onBibliotheque: () => void;
 }) {
   const [etat, setEtat] = useState<Etat>(VIDE);
   const [pret, setPret] = useState(false);
@@ -412,6 +416,27 @@ export function AccueilScreen({
             );
           })}
         </div>
+
+        {/* ------------------------------------------- bibliothèque -------- */}
+        <button
+          type="button"
+          className={styles.parcours}
+          onClick={onBibliotheque}
+          data-ouvre-bibliotheque
+        >
+          <span className={styles.parcoursIcone} aria-hidden="true">
+            <Icon name="note" size="20px" />
+          </span>
+          <span className={styles.prochaineTexte}>
+            <b>Bibliothèque des mouvements</b>
+            <span className={styles.prochaineMeta}>
+              {fichesBibliotheque().length} fiches techniques, classées par muscle
+            </span>
+          </span>
+          <span className={styles.chevron} aria-hidden="true">
+            <Icon name="arrow-right" size="17px" />
+          </span>
+        </button>
 
         {/* ----------------------------------------------- parcours -------- */}
         <button type="button" className={styles.parcours} onClick={onParcours}>

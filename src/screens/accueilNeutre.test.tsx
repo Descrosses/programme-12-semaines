@@ -16,6 +16,7 @@ const html = renderToStaticMarkup(
     onCatalogue={() => {}}
     onFamille={() => {}}
     onParcours={() => {}}
+    onBibliotheque={() => {}}
   />,
 );
 
