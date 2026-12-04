@@ -7,7 +7,7 @@
  *   deviné » ;
  * - proposition : le constat AVANT la proposition, la raison avec la borne
  *   du .md, les deux boutons, « jamais une obligation » ;
- * - coach (§6) : aucun chiffre ;
+ * - avis d'un professionnel (§6) : aucun chiffre ;
  * - le câblage : profil enregistré à l'acceptation de la cible calculée,
  *   coupé par une fiche du coach ou par « Effacer mes cibles ».
  */
@@ -76,9 +76,11 @@ describe('le point des deux semaines, à l’écran', () => {
     expect(h).not.toContain('Accepter');
   });
 
-  it('coach (§6) : aucun chiffre', () => {
-    const h = rendu({ cas: 'coach' });
-    expect(texte(h)).toContain('Ton ajustement sera vu avec Guillaume');
+  it('avis d’un professionnel (§6) : aucun chiffre, plus de coach', () => {
+    const h = rendu({ cas: 'avis-professionnel' });
+    expect(texte(h)).toContain('MAJK ne descend pas plus bas.');
+    expect(texte(h)).toContain('demande l’avis d’un professionnel de santé');
+    expect(texte(h)).not.toMatch(/Guillaume|Écris-lui/);
     expect(texte(h)).not.toMatch(/\d/);
     expect(h).not.toContain('Accepter');
   });

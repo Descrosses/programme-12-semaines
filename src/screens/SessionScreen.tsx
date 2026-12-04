@@ -1,4 +1,4 @@
-import { Fragment, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { PropositionsExercice } from '../components/PropositionsExercice';
 import { RappelSauvegarde } from '../components/RappelSauvegarde';
 import {
@@ -43,6 +43,7 @@ import {
   startSession,
   toggleWarmupItem,
   updateSession,
+  toutesLesSeries,
 } from '../db/repo';
 import {
   additionChip,
@@ -58,6 +59,10 @@ import { useNow } from '../state/useNow';
 import type { RestTimer } from '../state/useRestTimer';
 import { useSessionData } from '../state/useSessionData';
 import { etiquetteRole, progressionSeance, recapAjustements } from '../engine/apercuSeance';
+import { BilanDeSeance } from '../components/BilanDeSeance';
+import { bilanDeSeance, type BilanSeance } from '../engine/progres';
+import { RecordsSeanceContext, recordsParSerie, uniteParDefaut } from '../state/recordsSeance';
+import type { SetRow } from '../db/db';
 import styles from './Session.module.css';
 import { sauvegardeAuto } from '../cloud/sauvegarde';
 
@@ -94,6 +99,27 @@ export function SessionScreen({
    * base : plus rien à recalculer, donc plus d'intervalle qui tourne.
    */
   const now = useNow(isRunning(data.row ?? {}));
+  /*
+   * Progrès (`regles-progres.md`, lot 1). Les records se jugent sur TOUT
+   * l'historique du téléphone, pas sur le cycle : on le relit à chaque série
+   * enregistrée. Le bilan, lui, s'affiche après « Séance terminée ».
+   */
+  const [historique, setHistorique] = useState<SetRow[]>([]);
+  const [bilan, setBilan] = useState<BilanSeance | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    void toutesLesSeries().then(
+      (series) => {
+        if (vivant) setHistorique(series);
+      },
+      () => undefined,
+    );
+    return () => {
+      vivant = false;
+    };
+  }, [data.savedSets]);
+  const idSeance = data.row?.id;
+  const records = useMemo(() => recordsParSerie(historique, idSeance), [historique, idSeance]);
 
   if (data.loading) {
     return <div className={styles.loading}>Chargement…</div>;
@@ -408,9 +434,10 @@ export function SessionScreen({
     const incompleteExerciseIds = finishing
       ? missingPrescribedSets(session.exercises, data.savedSets)
       : [];
+    const fin = Date.now();
     await updateSession(id, {
       status: finishing ? 'done' : 'planned',
-      finishedAt: finishing ? Date.now() : undefined,
+      finishedAt: finishing ? fin : undefined,
       incompleteExerciseIds,
     });
     if (finishing) {
@@ -421,7 +448,28 @@ export function SessionScreen({
       // Compte en ligne : la séance part en sauvegarde, sans rien attendre.
       sauvegardeAuto();
       timer.skip();
-      onBack();
+      /*
+       * Le bilan (`regles-progres.md` §3) avant de revenir à la Semaine. S'il
+       * ne peut pas être calculé, on revient à la Semaine comme avant : un
+       * bilan raté ne doit jamais retenir quelqu'un sur une séance finie.
+       */
+      try {
+        const toutes = await toutesLesSeries();
+        setBilan(
+          bilanDeSeance(
+            toutes,
+            {
+              id,
+              ...(row?.startedAt !== undefined ? { startedAt: row.startedAt } : {}),
+              finishedAt: fin,
+              seriesPrevues: plannedSets > 0 ? plannedSets : null,
+            },
+            uniteParDefaut,
+          ),
+        );
+      } catch {
+        onBack();
+      }
       return;
     }
     await data.reload();
@@ -552,110 +600,111 @@ export function SessionScreen({
   }
 
   return (
-    <div className={`${styles.screen} ${styles.ecranSeance}`}>
-      <header className={`${styles.header} ${styles.enteteSeance}`}>
-        {data.entete !== null && (
-          <Visuel nom={data.entete} className={styles.enteteFond} sizes="100vw" prioritaire />
-        )}
-        <button type="button" className={styles.back} onClick={onBack}>
-          <Icon name="arrow-left" size="18px" />
-          Semaine {week}
-        </button>
-        <h1 className={styles.title}>{session.title}</h1>
-        <span className={styles.titleRule} aria-hidden="true" />
-        <div className={styles.meta}>
-          {session.sansIntensite !== true && (
-            <span
-              className={`${styles.metaItem} ${styles.tag}`}
-              style={{ '--bloc': session.blockColor } as CSSProperties}
-            >
-              {session.intensity}
-            </span>
+    <RecordsSeanceContext.Provider value={records}>
+      <div className={`${styles.screen} ${styles.ecranSeance}`}>
+        <header className={`${styles.header} ${styles.enteteSeance}`}>
+          {data.entete !== null && (
+            <Visuel nom={data.entete} className={styles.enteteFond} sizes="100vw" prioritaire />
           )}
-          {/*
+          <button type="button" className={styles.back} onClick={onBack}>
+            <Icon name="arrow-left" size="18px" />
+            Semaine {week}
+          </button>
+          <h1 className={styles.title}>{session.title}</h1>
+          <span className={styles.titleRule} aria-hidden="true" />
+          <div className={styles.meta}>
+            {session.sansIntensite !== true && (
+              <span
+                className={`${styles.metaItem} ${styles.tag}`}
+                style={{ '--bloc': session.blockColor } as CSSProperties}
+              >
+                {session.intensity}
+              </span>
+            )}
+            {/*
             Le jour de la semaine et la date, dans une seule pastille. Ils
             étaient côte à côte mais séparés, et `humanDate` répète déjà le
             jour : on lisait « Lundi lundi 5 octobre ».
           */}
-          <span className={`${styles.metaItem} ${styles.metaDate}`}>
-            {data.date ? `${DAY_LABELS[day]} ${humanDateShort(data.date)}` : DAY_LABELS[day]}
-          </span>
-          {session.sansDuree !== true && (
-            <span className={styles.metaItem}>
-              Prévu <b>{session.durationLabel}</b>
+            <span className={`${styles.metaItem} ${styles.metaDate}`}>
+              {data.date ? `${DAY_LABELS[day]} ${humanDateShort(data.date)}` : DAY_LABELS[day]}
             </span>
-          )}
-          {chrono !== null ? (
-            <span className={`${styles.metaItem} ${styles.chrono}`}>
-              <Icon name="stopwatch" size="14px" />
-              <b className="tnum">{chrono}</b>
-              {row?.status === 'done' ? '' : ' en cours'}
-            </span>
-          ) : (
-            <span className={styles.metaItem}>
-              <Icon name="stopwatch" size="14px" /> Pas commencée
-            </span>
-          )}
-          {session.sansBloc !== true && (
-            <span className={styles.metaItem}>
-              Bloc <b>{BLOCKS[session.block].name}</b>
-            </span>
-          )}
-        </div>
+            {session.sansDuree !== true && (
+              <span className={styles.metaItem}>
+                Prévu <b>{session.durationLabel}</b>
+              </span>
+            )}
+            {chrono !== null ? (
+              <span className={`${styles.metaItem} ${styles.chrono}`}>
+                <Icon name="stopwatch" size="14px" />
+                <b className="tnum">{chrono}</b>
+                {row?.status === 'done' ? '' : ' en cours'}
+              </span>
+            ) : (
+              <span className={styles.metaItem}>
+                <Icon name="stopwatch" size="14px" /> Pas commencée
+              </span>
+            )}
+            {session.sansBloc !== true && (
+              <span className={styles.metaItem}>
+                Bloc <b>{BLOCKS[session.block].name}</b>
+              </span>
+            )}
+          </div>
 
-        {data.trend.declining && <p className={styles.note}>{data.trend.message}</p>}
-        {session.notes.map((n, i) => (
-          <p key={i} className={styles.note}>
-            {n}
-          </p>
-        ))}
-      </header>
+          {data.trend.declining && <p className={styles.note}>{data.trend.message}</p>}
+          {session.notes.map((n, i) => (
+            <p key={i} className={styles.note}>
+              {n}
+            </p>
+          ))}
+        </header>
 
-      {/*
+        {/*
         Où en est la séance — collé en haut pendant le défilement, parce que
         c'est entre deux séries, en bas de la page, qu'on se demande combien
         il en reste. Même règle que la carte grisée : un exercice est fait
         quand toutes ses séries prescrites sont validées.
       */}
-      {avancement.total > 0 && (
-        <div className={styles.avancement}>
-          <div className={styles.avancementLigne}>
-            <p className={styles.avancementTexte}>
-              {/* Le participe s'accorde avec « exercices », pas avec le compte. */}
-              <b className="tnum">{avancement.faits}</b> / {avancement.total}{' '}
-              {avancement.total > 1 ? 'exercices terminés' : 'exercice terminé'}
-            </p>
-            {data.readiness && (
+        {avancement.total > 0 && (
+          <div className={styles.avancement}>
+            <div className={styles.avancementLigne}>
               <p className={styles.avancementTexte}>
-                Readiness{' '}
-                <b className={styles[`readiness_${data.readiness.level}`]}>
-                  {data.readiness.level.toUpperCase()}
-                </b>
+                {/* Le participe s'accorde avec « exercices », pas avec le compte. */}
+                <b className="tnum">{avancement.faits}</b> / {avancement.total}{' '}
+                {avancement.total > 1 ? 'exercices terminés' : 'exercice terminé'}
               </p>
-            )}
+              {data.readiness && (
+                <p className={styles.avancementTexte}>
+                  Readiness{' '}
+                  <b className={styles[`readiness_${data.readiness.level}`]}>
+                    {data.readiness.level.toUpperCase()}
+                  </b>
+                </p>
+              )}
+            </div>
+            <div
+              className={styles.avancementBarre}
+              style={{ '--n': avancement.total } as CSSProperties}
+              aria-hidden="true"
+            >
+              {avancement.etats.map((e, i) => (
+                <span
+                  key={i}
+                  className={`${styles.avancementPas} ${
+                    e === 'fait'
+                      ? styles.avancementFait
+                      : e === 'en-cours'
+                        ? styles.avancementEnCours
+                        : ''
+                  }`}
+                />
+              ))}
+            </div>
           </div>
-          <div
-            className={styles.avancementBarre}
-            style={{ '--n': avancement.total } as CSSProperties}
-            aria-hidden="true"
-          >
-            {avancement.etats.map((e, i) => (
-              <span
-                key={i}
-                className={`${styles.avancementPas} ${
-                  e === 'fait'
-                    ? styles.avancementFait
-                    : e === 'en-cours'
-                      ? styles.avancementEnCours
-                      : ''
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      )}
+        )}
 
-      {/*
+        {/*
         Démarrer — explicite, parce qu'ouvrir n'est pas commencer.
         
         Le chrono partait à l'ouverture : consulter la séance du lendemain
@@ -663,381 +712,399 @@ export function SessionScreen({
         série validée. L'échauffement compte donc dans la durée, ce qui est
         le but : c'est du temps de séance.
       */}
-      {/* Avant toute écriture `row` est `null` : le bouton reste offert. */}
-      {(row === null || (row.startedAt === undefined && row.status !== 'done')) && (
-        <button type="button" className={styles.demarrer} onClick={() => void handleStart()}>
-          <Icon name="play" size="20px" />
-          Démarrer la séance
-        </button>
-      )}
+        {/* Avant toute écriture `row` est `null` : le bouton reste offert. */}
+        {(row === null || (row.startedAt === undefined && row.status !== 'done')) && (
+          <button type="button" className={styles.demarrer} onClick={() => void handleStart()}>
+            <Icon name="play" size="20px" />
+            Démarrer la séance
+          </button>
+        )}
 
-      {session.warmup && (
-        <WarmupSection
-          warmup={session.warmup}
-          checked={row?.warmupChecked ?? []}
-          onToggle={(id) => void handleWarmup(id)}
-        />
-      )}
+        {session.warmup && (
+          <WarmupSection
+            warmup={session.warmup}
+            checked={row?.warmupChecked ?? []}
+            onToggle={(id) => void handleWarmup(id)}
+          />
+        )}
 
-      {session.readinessTest && (
-        <ReadinessSection
-          baselineCm={data.baselineCm}
-          attempts={data.readinessRow?.attempts ?? [null, null, null]}
-          result={data.readiness}
-          onSave={(a) => void handleReadiness(a)}
-        />
-      )}
+        {session.readinessTest && (
+          <ReadinessSection
+            baselineCm={data.baselineCm}
+            attempts={data.readinessRow?.attempts ?? [null, null, null]}
+            result={data.readiness}
+            onSave={(a) => void handleReadiness(a)}
+          />
+        )}
 
-      {blocs.map((bloc, i) => {
-        /*
-         * Programme importé : l'intertitre du bloc du document (« SEANCE
-         * ABDOS »), posé à chaque changement de section. POWER et MASS n'en
-         * ont pas : rien ne s'affiche.
-         */
-        const section = sectionDe(bloc);
-        const intertitre =
-          section !== undefined && section !== (i > 0 ? sectionDe(blocs[i - 1]!) : undefined) ? (
-            <h2 key={`section-${i}`} className={styles.sectionImportee}>
-              {section}
-            </h2>
-          ) : null;
-        const contenu =
-          bloc.kind === 'circuit' ? (
-            /*
-             * Deux mouvements menés ensemble : un seul encadré, les séries dans
-             * l'ordre où elles se font. Les fiches des deux exercices — remarque,
-             * douleur, consignes, remplacement — sont rendues DANS le bloc, par
-             * les mêmes cartes que partout ailleurs, privées de leurs séries.
-             */
-            <SupersetCard
-              key={`superset-${bloc.id}`}
-              circuit={bloc}
-              week={week}
-              day={day}
-              savedSets={data.savedSets}
-              overrides={overrides}
-              timer={timer}
-              onSaveSet={handleSaveSet}
-              fiches={<>{bloc.exs.map((ex) => carte(ex, true))}</>}
-              propositions={<>{bloc.exs.map((ex) => propositions(ex))}</>}
-            />
+        {blocs.map((bloc, i) => {
+          /*
+           * Programme importé : l'intertitre du bloc du document (« SEANCE
+           * ABDOS »), posé à chaque changement de section. POWER et MASS n'en
+           * ont pas : rien ne s'affiche.
+           */
+          const section = sectionDe(bloc);
+          const intertitre =
+            section !== undefined && section !== (i > 0 ? sectionDe(blocs[i - 1]!) : undefined) ? (
+              <h2 key={`section-${i}`} className={styles.sectionImportee}>
+                {section}
+              </h2>
+            ) : null;
+          const contenu =
+            bloc.kind === 'circuit' ? (
+              /*
+               * Deux mouvements menés ensemble : un seul encadré, les séries dans
+               * l'ordre où elles se font. Les fiches des deux exercices — remarque,
+               * douleur, consignes, remplacement — sont rendues DANS le bloc, par
+               * les mêmes cartes que partout ailleurs, privées de leurs séries.
+               */
+              <SupersetCard
+                key={`superset-${bloc.id}`}
+                circuit={bloc}
+                week={week}
+                day={day}
+                savedSets={data.savedSets}
+                overrides={overrides}
+                timer={timer}
+                onSaveSet={handleSaveSet}
+                fiches={<>{bloc.exs.map((ex) => carte(ex, true))}</>}
+                propositions={<>{bloc.exs.map((ex) => propositions(ex))}</>}
+              />
+            ) : (
+              carte(bloc.ex, false)
+            );
+          return intertitre === null ? (
+            contenu
           ) : (
-            carte(bloc.ex, false)
+            <Fragment key={`avec-section-${i}`}>
+              {intertitre}
+              {contenu}
+            </Fragment>
           );
-        return intertitre === null ? (
-          contenu
-        ) : (
-          <Fragment key={`avec-section-${i}`}>
-            {intertitre}
-            {contenu}
-          </Fragment>
-        );
-      })}
+        })}
 
-      {/*
+        {/*
         Exercices suspendus — affichés, jamais prescrits.
         Les faire disparaître sans un mot laisserait croire à un oubli, et la
         raison est précisément ce qu'il faut relire pour décider de la reprise.
       */}
-      {session.suspended.map((sus) => {
-        /*
-         * Une suspension retire la PRESCRIPTION, jamais le RÉSULTAT.
-         *
-         * Les séries déjà faites ce jour-là sont réaffichées telles qu'elles
-         * ont été enregistrées. Sans ça, rouvrir une semaine passée donnait
-         * l'impression que le travail avait été effacé — alors qu'il était
-         * seulement devenu invisible.
-         *
-         * En lecture seule : pas de champ de saisie, pas de bouton de
-         * validation. L'exercice n'est pas au programme, il a juste été fait.
-         */
-        const faites = [...(data.savedSets[sus.id] ?? [])].sort((a, b) => a.setIndex - b.setIndex);
-        return (
-          <section key={sus.id} className={styles.suspendu}>
-            <div className={styles.suspenduTitre}>{sus.name} — suspendu temporairement</div>
-            <p className={styles.suspenduRaison}>{sus.reason}</p>
-            {faites.length > 0 && (
-              <>
-                <p className={styles.suspenduFait}>
-                  Ce que tu avais fait ce jour-là — conservé, non modifiable
-                </p>
-                <ul className={styles.suspenduSeries}>
-                  {faites.map((set) => (
-                    <li key={set.setIndex} className={styles.suspenduSerie}>
-                      <span className={styles.suspenduIndex}>{set.setIndex + 1}</span>
-                      <span className="tnum">{setSummary(set)}</span>
-                      {set.failed && <span className={styles.suspenduRate}>Rep ratée</span>}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </section>
-        );
-      })}
+        {session.suspended.map((sus) => {
+          /*
+           * Une suspension retire la PRESCRIPTION, jamais le RÉSULTAT.
+           *
+           * Les séries déjà faites ce jour-là sont réaffichées telles qu'elles
+           * ont été enregistrées. Sans ça, rouvrir une semaine passée donnait
+           * l'impression que le travail avait été effacé — alors qu'il était
+           * seulement devenu invisible.
+           *
+           * En lecture seule : pas de champ de saisie, pas de bouton de
+           * validation. L'exercice n'est pas au programme, il a juste été fait.
+           */
+          const faites = [...(data.savedSets[sus.id] ?? [])].sort(
+            (a, b) => a.setIndex - b.setIndex,
+          );
+          return (
+            <section key={sus.id} className={styles.suspendu}>
+              <div className={styles.suspenduTitre}>{sus.name} — suspendu temporairement</div>
+              <p className={styles.suspenduRaison}>{sus.reason}</p>
+              {faites.length > 0 && (
+                <>
+                  <p className={styles.suspenduFait}>
+                    Ce que tu avais fait ce jour-là — conservé, non modifiable
+                  </p>
+                  <ul className={styles.suspenduSeries}>
+                    {faites.map((set) => (
+                      <li key={set.setIndex} className={styles.suspenduSerie}>
+                        <span className={styles.suspenduIndex}>{set.setIndex + 1}</span>
+                        <span className="tnum">{setSummary(set)}</span>
+                        {set.failed && <span className={styles.suspenduRate}>Rep ratée</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+          );
+        })}
 
-      {/*
+        {/*
         Ajouter un exercice — en bas de la liste, après tout ce qui était
         prévu. Jamais au milieu : glisser un ajout entre deux exercices
         prescrits déplacerait le travail du programme.
       */}
-      {enCours && (
-        <section className={styles.addZone}>
-          {ajoutsPasses.length > 0 && (
-            <div className={styles.addPrev}>
-              {ajoutsPasses.map((r) => (
-                <div key={r.id ?? `${r.exerciseId}-${r.at}`} className={styles.addPrevRow}>
-                  <span className={styles.addPrevText}>➕ {additionChip(r)}</span>
-                  {/*
+        {enCours && (
+          <section className={styles.addZone}>
+            {ajoutsPasses.length > 0 && (
+              <div className={styles.addPrev}>
+                {ajoutsPasses.map((r) => (
+                  <div key={r.id ?? `${r.exerciseId}-${r.at}`} className={styles.addPrevRow}>
+                    <span className={styles.addPrevText}>➕ {additionChip(r)}</span>
+                    {/*
                     « Reprendre » refait le même choix en un geste. Il ne
                     l'applique pas tout seul : un exercice ajouté une fois
                     n'est pas une modification du programme.
                   */}
-                  <button
-                    type="button"
-                    className={styles.addPrevButton}
-                    onClick={() =>
-                      void handleSaveCustom({
-                        exerciseId: r.exerciseId,
-                        name: r.name,
-                        sets: r.sets,
-                        reps: r.reps,
-                        kg: r.kg,
-                        restSec: r.restSec,
-                      })
-                    }
-                  >
-                    Reprendre
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
+                    <button
+                      type="button"
+                      className={styles.addPrevButton}
+                      onClick={() =>
+                        void handleSaveCustom({
+                          exerciseId: r.exerciseId,
+                          name: r.name,
+                          sets: r.sets,
+                          reps: r.reps,
+                          kg: r.kg,
+                          restSec: r.restSec,
+                        })
+                      }
+                    >
+                      Reprendre
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
 
-          {panneau?.ajout ? (
-            <ExercisePanel
-              titre="Ajouter un exercice"
-              sousTitre="Il n’entre pas au programme : il compte pour cette séance."
-              used={dejaUtilises}
-              onCancel={() => setPanneau(null)}
-              onSave={(spec) => void handleSaveCustom(spec)}
-            />
-          ) : (
-            <button
-              type="button"
-              className={styles.addButton}
-              onClick={() => setPanneau({ ajout: true })}
-            >
-              ＋ Ajouter un exercice
-            </button>
-          )}
-        </section>
-      )}
+            {panneau?.ajout ? (
+              <ExercisePanel
+                titre="Ajouter un exercice"
+                sousTitre="Il n’entre pas au programme : il compte pour cette séance."
+                used={dejaUtilises}
+                onCancel={() => setPanneau(null)}
+                onSave={(spec) => void handleSaveCustom(spec)}
+              />
+            ) : (
+              <button
+                type="button"
+                className={styles.addButton}
+                onClick={() => setPanneau({ ajout: true })}
+              >
+                ＋ Ajouter un exercice
+              </button>
+            )}
+          </section>
+        )}
 
-      {/*
+        {/*
         Confirmation d'annulation — elle dit ce qui part, parce que des séries
         déjà saisies partent avec.
       */}
-      {annuleCustom && (
-        <div className={styles.resetConfirm} style={{ margin: '0 var(--pad) 16px' }}>
-          <p className={styles.resetAsk}>
-            Annuler cet exercice ? Les {annuleCustom.series} série
-            {annuleCustom.series > 1 ? 's' : ''} déjà saisie
-            {annuleCustom.series > 1 ? 's' : ''} dessus seront supprimées.
-          </p>
-          <div className={styles.resetActions}>
-            <button
-              type="button"
-              className={styles.resetYes}
-              onClick={() => void confirmCancelCustom()}
-            >
-              Oui, annuler et supprimer les séries
-            </button>
-            <button type="button" className={styles.resetNo} onClick={() => setAnnuleCustom(null)}>
-              Garder
-            </button>
+        {annuleCustom && (
+          <div className={styles.resetConfirm} style={{ margin: '0 var(--pad) 16px' }}>
+            <p className={styles.resetAsk}>
+              Annuler cet exercice ? Les {annuleCustom.series} série
+              {annuleCustom.series > 1 ? 's' : ''} déjà saisie
+              {annuleCustom.series > 1 ? 's' : ''} dessus seront supprimées.
+            </p>
+            <div className={styles.resetActions}>
+              <button
+                type="button"
+                className={styles.resetYes}
+                onClick={() => void confirmCancelCustom()}
+              >
+                Oui, annuler et supprimer les séries
+              </button>
+              <button
+                type="button"
+                className={styles.resetNo}
+                onClick={() => setAnnuleCustom(null)}
+              >
+                Garder
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/*
+        {/*
         La remarque de séance, en bas, comme avant — mais appendue elle aussi.
         Même composant que les remarques de mouvement : une remarque de séance
         n'est qu'une remarque sans mouvement, et en faire un second mécanisme
         les aurait fait divergir au premier correctif.
       */}
-      <section className={styles.notes}>
-        <ExerciseNote
-          exerciseId={null}
-          context={{ week, day, date: data.date ?? '' }}
-          label="Remarque de séance — douleur, sommeil, sensation"
-          placeholder="Genou droit sensible en fin de série. 5 h de sommeil."
-        />
-      </section>
+        <section className={styles.notes}>
+          <ExerciseNote
+            exerciseId={null}
+            context={{ week, day, date: data.date ?? '' }}
+            label="Remarque de séance — douleur, sommeil, sensation"
+            placeholder="Genou droit sensible en fin de série. 5 h de sommeil."
+          />
+        </section>
 
-      {reminder && (
-        <section className={styles.guidance} role="status">
-          <strong>Tout va bien ? 😊</strong>
-          <p>Ta séance dépasse de 50 % sa durée prévue. Tu es toujours à l’entraînement ?</p>
-          <div className={styles.guidanceActions}>
-            <button type="button" onClick={() => void dismissReminder()}>
-              Je continue
-            </button>
-            <button type="button" onClick={() => void handleFinish()}>
-              Terminer ma séance
-            </button>
-          </div>
-        </section>
-      )}
-      {previousIncomplete && row?.status !== 'done' && (
-        <section className={styles.guidance}>
-          <strong>Un point sur ta dernière séance 💪</strong>
-          <p>
-            Certaines séries de la semaine précédente n’ont pas été terminées. Tu peux suivre les
-            charges de cette semaine ou reprendre une charge réellement utilisée, seulement si elle
-            est compatible. Les exercices non compatibles conservent leur programmation. Les
-            prochaines progressions continueront à utiliser tes performances réelles.
-          </p>
-          <div className={styles.guidanceActions}>
-            <button type="button" onClick={() => void chooseFollowup('programme')}>
-              Suivre le programme
-            </button>
-            <button type="button" onClick={() => void chooseFollowup('previous')}>
-              Reprendre les charges compatibles
-            </button>
-          </div>
-        </section>
-      )}
-      <RappelSauvegarde joursDeLaSemaine={data.joursDeLaSemaine} jour={day} />
-      <button
-        type="button"
-        className={`${styles.finish} ${row?.status === 'done' ? styles.finishDone : ''}`}
-        onClick={() => void handleFinish()}
-      >
-        {row?.status === 'done' ? 'Séance terminée — annuler' : 'Séance terminée'}
-      </button>
-      {row?.status !== 'done' && (
-        <button type="button" className={styles.nonFaite} onClick={() => void handleNonFaite()}>
-          {row?.status === 'skipped'
-            ? 'Marquée non faite — annuler'
-            : 'Séance non faite — passer à la suivante'}
+        {reminder && (
+          <section className={styles.guidance} role="status">
+            <strong>Tout va bien ? 😊</strong>
+            <p>Ta séance dépasse de 50 % sa durée prévue. Tu es toujours à l’entraînement ?</p>
+            <div className={styles.guidanceActions}>
+              <button type="button" onClick={() => void dismissReminder()}>
+                Je continue
+              </button>
+              <button type="button" onClick={() => void handleFinish()}>
+                Terminer ma séance
+              </button>
+            </div>
+          </section>
+        )}
+        {previousIncomplete && row?.status !== 'done' && (
+          <section className={styles.guidance}>
+            <strong>Un point sur ta dernière séance 💪</strong>
+            <p>
+              Certaines séries de la semaine précédente n’ont pas été terminées. Tu peux suivre les
+              charges de cette semaine ou reprendre une charge réellement utilisée, seulement si
+              elle est compatible. Les exercices non compatibles conservent leur programmation. Les
+              prochaines progressions continueront à utiliser tes performances réelles.
+            </p>
+            <div className={styles.guidanceActions}>
+              <button type="button" onClick={() => void chooseFollowup('programme')}>
+                Suivre le programme
+              </button>
+              <button type="button" onClick={() => void chooseFollowup('previous')}>
+                Reprendre les charges compatibles
+              </button>
+            </div>
+          </section>
+        )}
+        <RappelSauvegarde joursDeLaSemaine={data.joursDeLaSemaine} jour={day} />
+        <button
+          type="button"
+          className={`${styles.finish} ${row?.status === 'done' ? styles.finishDone : ''}`}
+          onClick={() => void handleFinish()}
+        >
+          {row?.status === 'done' ? 'Séance terminée — annuler' : 'Séance terminée'}
         </button>
-      )}
+        {row?.status !== 'done' && (
+          <button type="button" className={styles.nonFaite} onClick={() => void handleNonFaite()}>
+            {row?.status === 'skipped'
+              ? 'Marquée non faite — annuler'
+              : 'Séance non faite — passer à la suivante'}
+          </button>
+        )}
 
-      <div className={styles.summary}>
-        <h2>Résumé</h2>
-        <dl>
-          <dt>Séries validées</dt>
-          <dd>
-            {doneSets} / {plannedSets}
-          </dd>
-          <dt>Échauffement</dt>
-          <dd>
-            {row?.warmupChecked.length ?? 0} / {session.warmup?.items.length ?? 0}
-          </dd>
-          {data.readiness && (
-            <>
-              <dt>Readiness</dt>
-              <dd>
-                {data.readiness.level.toUpperCase()} · {data.readiness.jumpCm} cm (
-                {data.readiness.pctDelta > 0 ? '+' : ''}
-                {fr(data.readiness.pctDelta)} %)
-              </dd>
-            </>
-          )}
-          <dt>Tonnage</dt>
-          <dd>{fr(tonnage(data.savedSets))} kg</dd>
-          <dt>Durée</dt>
-          <dd className="tnum">
-            {chrono ?? '—'}
-            {verdict && (
-              <span className={styles.summaryRef}> / {verdict.plannedMin} min prévu</span>
+        <div className={styles.summary}>
+          <h2>Résumé</h2>
+          <dl>
+            <dt>Séries validées</dt>
+            <dd>
+              {doneSets} / {plannedSets}
+            </dd>
+            <dt>Échauffement</dt>
+            <dd>
+              {row?.warmupChecked.length ?? 0} / {session.warmup?.items.length ?? 0}
+            </dd>
+            {data.readiness && (
+              <>
+                <dt>Readiness</dt>
+                <dd>
+                  {data.readiness.level.toUpperCase()} · {data.readiness.jumpCm} cm (
+                  {data.readiness.pctDelta > 0 ? '+' : ''}
+                  {fr(data.readiness.pctDelta)} %)
+                </dd>
+              </>
             )}
-          </dd>
-          {verdict && (
-            <>
-              <dt>Écart</dt>
-              <dd className="tnum">{gapLabel(verdict)}</dd>
-            </>
-          )}
-        </dl>
+            <dt>Tonnage</dt>
+            <dd>{fr(tonnage(data.savedSets))} kg</dd>
+            <dt>Durée</dt>
+            <dd className="tnum">
+              {chrono ?? '—'}
+              {verdict && (
+                <span className={styles.summaryRef}> / {verdict.plannedMin} min prévu</span>
+              )}
+            </dd>
+            {verdict && (
+              <>
+                <dt>Écart</dt>
+                <dd className="tnum">{gapLabel(verdict)}</dd>
+              </>
+            )}
+          </dl>
 
-        {/*
+          {/*
           Ce qui a bougé dans la séance, au même endroit. Chaque ajustement est
           déjà affiché sur la carte de son exercice ; ici on les relit d'un coup,
           sans remonter la page. Rien n'est recalculé : c'est le libellé du
           moteur, et le choix réellement fait sur la suggestion de charge.
         */}
-        {recap.length > 0 && (
-          <>
-            <h3 className={styles.recapTitre}>Ajustements de la séance</h3>
-            <ul className={styles.recap}>
-              {recap.map((r, n) => (
-                <li key={`${n}-${r.nom}`} className={styles.recapLigne}>
-                  <span className={styles.recapNom}>{r.nom}</span>
-                  {r.details.map((d, i) => (
-                    <span key={i} className={styles.recapDetail}>
-                      {d}
-                    </span>
-                  ))}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+          {recap.length > 0 && (
+            <>
+              <h3 className={styles.recapTitre}>Ajustements de la séance</h3>
+              <ul className={styles.recap}>
+                {recap.map((r, n) => (
+                  <li key={`${n}-${r.nom}`} className={styles.recapLigne}>
+                    <span className={styles.recapNom}>{r.nom}</span>
+                    {r.details.map((d, i) => (
+                      <span key={i} className={styles.recapDetail}>
+                        {d}
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
-        {/*
+          {/*
           Un constat, pas un reproche. L'appli ne sait pas si la séance a
           débordé parce que la salle était pleine, parce qu'un repos a traîné
           ou parce que l'échauffement a été fait sérieusement — donc elle ne
           tranche pas et ne conseille rien.
         */}
-        {verdict?.warn && (
-          <p className={styles.summaryWarn}>
-            Séance plus longue que prévu de {gapLabel(verdict)}. À vérifier : les repos tenus, et le
-            temps passé entre deux stations.
-          </p>
-        )}
+          {verdict?.warn && (
+            <p className={styles.summaryWarn}>
+              Séance plus longue que prévu de {gapLabel(verdict)}. À vérifier : les repos tenus, et
+              le temps passé entre deux stations.
+            </p>
+          )}
 
-        {/*
+          {/*
           Remise à zéro du chrono — avec confirmation, parce qu'elle efface la
           seule chose que le chrono sait : son heure de début.
         */}
-        {row &&
-          (resetDemande ? (
-            <div className={styles.resetConfirm}>
-              <p className={styles.resetAsk}>
-                Repartir de maintenant ? L’heure de début enregistrée sera perdue.
-              </p>
-              <div className={styles.resetActions}>
-                <button
-                  type="button"
-                  className={styles.resetYes}
-                  onClick={() => void handleResetClock()}
-                >
-                  Oui, repartir de maintenant
-                </button>
-                <button
-                  type="button"
-                  className={styles.resetNo}
-                  onClick={() => setResetDemande(false)}
-                >
-                  Annuler
-                </button>
+          {row &&
+            (resetDemande ? (
+              <div className={styles.resetConfirm}>
+                <p className={styles.resetAsk}>
+                  Repartir de maintenant ? L’heure de début enregistrée sera perdue.
+                </p>
+                <div className={styles.resetActions}>
+                  <button
+                    type="button"
+                    className={styles.resetYes}
+                    onClick={() => void handleResetClock()}
+                  >
+                    Oui, repartir de maintenant
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.resetNo}
+                    onClick={() => setResetDemande(false)}
+                  >
+                    Annuler
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className={styles.resetClock}
-              onClick={() => setResetDemande(true)}
-            >
-              <Icon name="stopwatch" size="18px" />
-              Remettre le chrono à zéro
-            </button>
-          ))}
+            ) : (
+              <button
+                type="button"
+                className={styles.resetClock}
+                onClick={() => setResetDemande(true)}
+              >
+                <Icon name="stopwatch" size="18px" />
+                Remettre le chrono à zéro
+              </button>
+            ))}
+        </div>
       </div>
-    </div>
+      {bilan !== null && (
+        <BilanDeSeance
+          titre={session.title}
+          bilan={bilan}
+          nomDe={(exerciseId) =>
+            session.exercises.find((e) => e.id === exerciseId)?.def.name ?? exerciseId
+          }
+          allegee={data.readiness?.level === 'orange' || data.readiness?.level === 'rouge'}
+          onContinuer={onBack}
+        />
+      )}
+    </RecordsSeanceContext.Provider>
   );
 }
 

@@ -3,11 +3,12 @@ import { Icon, type IconName } from './components/Icon';
 import { RestBar } from './components/RestBar';
 import type { DayIndex, WeekIndex } from './data/types';
 import { AccueilScreen } from './screens/AccueilScreen';
-import { CatalogueScreen } from './screens/CatalogueScreen';
+import { CatalogueScreen, actionPour } from './screens/CatalogueScreen';
+import { PremierLancementScreen } from './screens/PremierLancementScreen';
+import { premierLancementVu } from './state/premierLancement';
 import { EcransFemmes } from './screens/femmes/EcransFemmes';
 import { AdminScreen } from './screens/AdminScreen';
 import { RemplacementsScreen } from './screens/RemplacementsScreen';
-import { QuestionnaireBilanScreen } from './screens/QuestionnaireBilanScreen';
 import { QuestionnairePlanScreen } from './screens/QuestionnairePlanScreen';
 import { EvaluationScreen } from './screens/EvaluationScreen';
 import { ParcoursScreen } from './screens/ParcoursScreen';
@@ -39,7 +40,14 @@ import { useRoute, type Route } from './state/useRoute';
 import { weekForTab, writeLastWeek } from './state/lastWeek';
 import { useViewportOffset } from './state/useViewportOffset';
 import { currentWeek, locateToday } from './engine/calendar';
-import { cycleActif, dayKindOverride, getSettingsRow } from './db/repo';
+import {
+  activerCycle,
+  cycleActif,
+  dayKindOverride,
+  demarrerCycle,
+  getSettingsRow,
+  tousLesCycles,
+} from './db/repo';
 import type { DayKind } from './data/nutrition';
 import styles from './App.module.css';
 import { BibliothequeScreen } from './screens/BibliothequeScreen';
@@ -200,6 +208,56 @@ export function App() {
   }, [navigate]);
 
   /*
+   * « Commencer ce programme » depuis le premier lancement : le geste du
+   * catalogue (`actionPour`), sans doublon. Un cycle ouvert se reprend ; un
+   * programme jamais fait démarre, sans date (Réglages la pose) ; un programme
+   * déjà terminé ou arrêté se recommence au catalogue, qui le fait confirmer.
+   */
+  const commencerProgramme = useCallback(
+    (programmeId: string) => {
+      void (async () => {
+        const def = programmeParId(programmeId);
+        if (def === null) return;
+        const cycles = await tousLesCycles();
+        const action = actionPour(def, cycles);
+        if (action === 'reprendre') {
+          const sien = cycles.find(
+            (c) =>
+              c.programmeId === programmeId && (c.statut === 'en-cours' || c.statut === 'prevu'),
+          );
+          if (sien?.id !== undefined) await activerCycle(sien.id);
+        } else if (action === 'commencer') {
+          await demarrerCycle({ programmeId, programmeVersion: def.version, startDate: '' });
+        } else {
+          navigate({ name: 'catalogue', famille: def.familleId });
+          return;
+        }
+        refresh();
+        ouvrirProgramme();
+      })();
+    },
+    [navigate, refresh, ouvrirProgramme],
+  );
+
+  /*
+   * Le premier lancement (`regles-premier-lancement.md` §1) : une seule fois,
+   * à l'ouverture sur l'Accueil, quand le téléphone n'a AUCUN cycle et que
+   * l'écran n'a jamais été vu ni passé. `replace` : le bouton Retour ne doit
+   * pas rebondir dessus.
+   */
+  useEffect(() => {
+    if (route.name !== 'accueil' || premierLancementVu()) return;
+    let vivant = true;
+    void (async () => {
+      const aucunCycle = (await tousLesCycles()).length === 0;
+      if (vivant && aucunCycle) navigate({ name: 'bienvenue' }, true);
+    })();
+    return () => {
+      vivant = false;
+    };
+  }, [route.name, navigate]);
+
+  /*
    * L'aiguillage FEMMES, dans les deux sens.
    *
    * - Cycle FEMMES actif + route d'un module (`#/today` gardé en favori, le
@@ -258,7 +316,8 @@ export function App() {
    * un onglet de POWER 12 — sous un écran FEMMES. Chacun garde la sienne,
    * et on ne voit jamais les deux à la fois, comme pour la plateforme.
    */
-  const inSession = route.name === 'session' || route.name === 'femmes';
+  const premierLancement = route.name === 'bienvenue';
+  const inSession = route.name === 'session' || route.name === 'femmes' || premierLancement;
   // Deux niveaux : la plateforme choisit un programme, le programme mène une
   // séance. Chacun garde sa barre, et on ne voit jamais les deux à la fois.
   const dansPlateforme =
@@ -266,6 +325,7 @@ export function App() {
     route.name === 'catalogue' ||
     route.name === 'parcours' ||
     route.name === 'evaluation' ||
+    route.name === 'bienvenue' ||
     route.name === 'bibliotheque' ||
     route.name === 'admin';
   const ecranFemmes = route.name === 'femmes';
@@ -371,12 +431,14 @@ export function App() {
           refresh,
           timer,
           ouvrirProgramme,
+          commencerProgramme,
         )}
       </main>
 
       <RestBar timer={timer} />
 
-      {dansPlateforme && (
+      {/* Le premier lancement n'a pas de menu : une question par écran. */}
+      {dansPlateforme && !premierLancement && (
         <nav className={styles.nav} aria-label={`Navigation ${MARQUE_CAPITALES}`}>
           {PLATEFORME.map((tab) => {
             // La bibliothèque s'ouvre depuis l'Accueil : son onglet reste allumé.
@@ -476,6 +538,7 @@ function renderScreen(
   refresh: () => void,
   timer: ReturnType<typeof useRestTimer>,
   ouvrirProgramme: () => void,
+  commencerProgramme: (programmeId: string) => void,
 ) {
   /*
    * MASS FORCE : tant que les choix du cycle et le combiné ne sont pas faits,
@@ -530,11 +593,24 @@ function renderScreen(
           onFamille={(famille) => navigate({ name: 'catalogue', famille })}
           onParcours={() => navigate({ name: 'parcours' })}
           onBibliotheque={() => navigate({ name: 'bibliotheque' })}
+          onQuestionnaire={() => navigate({ name: 'questionnaire' })}
+          onReglages={() => navigate({ name: 'settings' })}
         />
       );
 
     case 'bibliotheque':
       return <BibliothequeScreen />;
+
+    case 'bienvenue':
+      return (
+        <PremierLancementScreen
+          key={route.questions === true ? 'questions' : 'bienvenue'}
+          depart={route.questions === true ? 'questions' : 'bienvenue'}
+          onCommencer={commencerProgramme}
+          onCatalogue={() => navigate({ name: 'catalogue' })}
+          onImporter={() => navigate({ name: 'catalogue', famille: 'perso' })}
+        />
+      );
 
     case 'catalogue':
       return (
@@ -561,9 +637,6 @@ function renderScreen(
           }}
         />
       );
-
-    case 'bilan':
-      return <QuestionnaireBilanScreen onRetour={() => navigate({ name: 'catalogue' })} />;
 
     case 'remplacements':
       // Ouvert depuis Aujourd'hui (fin de cycle) ou les Réglages : on y revient.

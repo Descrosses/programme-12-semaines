@@ -8,7 +8,7 @@
  * - seules POWER, LADIES et les programmes importés reçoivent un calcul
  *   (§0 : MASS garde ses principes sans chiffres) ;
  * - un cas du §6 (exclusion OU plancher) ne montre AUCUN chiffre : « Ta
- *   cible sera posée par Guillaume » ;
+ *   te propose pas de cible » (plus de coach, 4 décembre) ;
  * - le détail du calcul est replié, une cible en place est annoncée avant
  *   d'être remplacée, le plan historique masqué est dit ;
  * - la même cible est enregistrée les deux jours (§5), rien avant le bouton.
@@ -99,7 +99,7 @@ describe('la cible proposée à la fin du questionnaire', () => {
     expect(rendu({ cas: 'sans-objet' })).toBe('');
   });
 
-  it('§6 : exclusion ou plancher → « posée par Guillaume », aucun chiffre', () => {
+  it('§6 : exclusion ou plancher → avis d’un professionnel de santé, aucun chiffre', () => {
     const cas = [
       { medical: 'oui' },
       { eating: 'oui' },
@@ -121,9 +121,11 @@ describe('la cible proposée à la fin du questionnaire', () => {
     ];
     for (const c of cas) {
       const p = proposerCible(reponses(c), 'power');
-      expect(p.cas, JSON.stringify(c)).toBe('coach');
+      expect(p.cas, JSON.stringify(c)).toBe('avis-professionnel');
       const h = texte(rendu(p));
-      expect(h).toContain('Ta cible sera posée par Guillaume');
+      expect(h).toContain('Dans ta situation, MAJK ne calcule pas de cible automatique.');
+      expect(h).toContain('professionnel de santé (médecin ou diététicien)');
+      expect(h).not.toMatch(/Guillaume|coach|résumé/i);
       expect(h).not.toMatch(/\d/);
       expect(h).not.toContain('Utiliser cette cible');
     }
@@ -190,7 +192,7 @@ describe('la cible proposée à la fin du questionnaire', () => {
       'utf8',
     );
     expect(fin).toMatch(
-      /<CibleDuQuestionnaire etat=\{etat\} onCas=\{setCas\} \/>\s*\{cas === 'proposee' \?/,
+      /<CibleDuQuestionnaire etat=\{etat\} onCas=\{setCas\} \/>\s*\{cas !== null && \(/,
     );
     const nutrition = readFileSync(
       new URL('../screens/NutritionScreen.tsx', import.meta.url),

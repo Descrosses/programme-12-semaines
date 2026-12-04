@@ -39,17 +39,9 @@ describe('plan historique', () => {
 });
 
 describe('tendance du poids sur TON objectif', () => {
-  it('la cible acceptée d’abord, sinon la question 16 du bilan sportif, sinon rien', () => {
-    expect(objectifDuPoids({ objectif: 'perte' }, 'Prise de poids / muscle')).toEqual({
-      objectif: 'perte',
-      source: 'cible',
-    });
-    expect(objectifDuPoids(null, 'Prise de poids / muscle')).toEqual({
-      objectif: 'prise',
-      source: 'bilan',
-    });
-    expect(objectifDuPoids(null, 'Soutenir les performances')).toBeNull();
-    expect(objectifDuPoids(null, undefined)).toBeNull();
+  it('la cible acceptée, sinon rien (le bilan sportif long est retiré)', () => {
+    expect(objectifDuPoids({ objectif: 'perte' })).toEqual({ objectif: 'perte' });
+    expect(objectifDuPoids(null)).toBeNull();
   });
 
   it('les fourchettes du point des deux semaines, en % du poids moyen', () => {
@@ -60,11 +52,12 @@ describe('tendance du poids sur TON objectif', () => {
 
   it('un verdict seulement avec un objectif connu', () => {
     expect(phraseTendance(0.3, 80, null)).toBeNull();
-    const dedans = phraseTendance(0.3, 80, { objectif: 'prise', source: 'bilan' })!;
+    const dedans = phraseTendance(0.3, 80, { objectif: 'prise' })!;
     expect(dedans.dansLaFourchette).toBe(true);
-    expect(dedans.texte).toContain('d’après ton bilan sportif');
+    expect(dedans.texte).toContain('d’après ta cible');
+    expect(dedans.texte).not.toContain('bilan');
     expect(dedans.texte).toContain('+0,2 à +0,4 kg par semaine');
-    const dehors = phraseTendance(0.3, 80, { objectif: 'perte', source: 'cible' })!;
+    const dehors = phraseTendance(0.3, 80, { objectif: 'perte' })!;
     expect(dehors.dansLaFourchette).toBe(false);
     expect(dehors.texte).toContain('−0,8 à −0,4 kg');
   });

@@ -7,7 +7,7 @@
  * - le sens du palier pour les trois objectifs, bornes comprises ;
  * - la nouvelle cible : ± 100 kcal, macros du §5 refaites sur le poids
  *   moyen récent (poids de référence au-delà d'un IMC de 30) ;
- * - §6 : sous un plancher, ou perte avec un IMC passé sous 18,5 → « coach »,
+ * - §6 : sous un plancher, ou perte avec un IMC passé sous 18,5 → avis d'un professionnel,
  *   sans chiffre ; une hausse n'est jamais bloquée par le plancher ;
  * - le profil gardé ne porte aucune réponse de sécurité.
  */
@@ -166,9 +166,9 @@ describe('la proposition', () => {
 describe('sécurité (§6)', () => {
   const femme = profil({ sexe: 'femme', age: 30, tailleCm: 165 });
 
-  it('sous le plancher (ici la dépense au repos, 1 320 kcal) : coach, sans chiffre', () => {
+  it('sous le plancher (ici la dépense au repos, 1 320 kcal) : avis d’un professionnel, sans chiffre', () => {
     const p = pointDesDeuxSemaines(femme, 1350, pesees(quatre(60), quatre(60)), J);
-    expect(p).toEqual({ cas: 'coach' });
+    expect(p).toEqual({ cas: 'avis-professionnel' });
   });
 
   it('le plancher ne bloque jamais une hausse', () => {
@@ -176,10 +176,10 @@ describe('sécurité (§6)', () => {
     expect(p).toMatchObject({ cas: 'proposition', delta: 100, cible: { kcal: 1350 } });
   });
 
-  it('perte avec un IMC passé sous 18,5 : coach, même dans le rythme', () => {
+  it('perte avec un IMC passé sous 18,5 : avis d’un professionnel, même dans le rythme', () => {
     // 59 kg, 180 cm : IMC 18,2.
     const p = pointDesDeuxSemaines(profil(), 2150, pesees(quatre(59.4), quatre(59)), J);
-    expect(p).toEqual({ cas: 'coach' });
+    expect(p).toEqual({ cas: 'avis-professionnel' });
   });
 });
 

@@ -17,6 +17,7 @@
 import type { MacrosCompletes } from '../data/ciblesNutrition';
 import { REAJUSTEMENT, type Objectif } from '../data/reglesCiblesNutrition';
 import type { PointDeuxSemaines as Point } from '../engine/reajustement';
+import { AVIS_PROFESSIONNEL } from '../data/avisProfessionnel';
 import styles from './PointDeuxSemaines.module.css';
 
 const kcalFr = (n: number) => n.toLocaleString('fr-FR');
@@ -97,14 +98,15 @@ export function PointDeuxSemaines({
     );
   }
 
-  if (point.cas === 'coach') {
+  if (point.cas === 'avis-professionnel') {
     return (
-      <section className={styles.carte} aria-label="Point des 2 semaines" data-point="coach">
-        <h2 className={styles.titre}>Ton ajustement sera vu avec Guillaume</h2>
-        <p className={styles.texte}>
-          Tes pesées demandent un avis personnel plutôt qu’un ajustement automatique. Écris-lui : il
-          te répondra avec ta cible.
-        </p>
+      <section
+        className={styles.carte}
+        aria-label="Point des 2 semaines"
+        data-point="avis-professionnel"
+      >
+        <h2 className={styles.titre}>{AVIS_PROFESSIONNEL.pointTitre}</h2>
+        <p className={styles.texte}>{AVIS_PROFESSIONNEL.pointTexte}</p>
         <button type="button" className={styles.secondaire} onClick={onGarder}>
           Compris
         </button>

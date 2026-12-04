@@ -11,8 +11,9 @@
  * - `stable` : le rythme est dans la fourchette, on ne change rien ;
  * - `proposition` : ± 100 kcal, macros refaites (§5) sur le poids moyen de
  *   la semaine récente ;
- * - `coach` : la nouvelle cible passerait sous un plancher (§6), ou une
- *   exclusion est apparue — « vu avec Guillaume », sans chiffre.
+ * - `avis-professionnel` : la nouvelle cible passerait sous un plancher (§6),
+ *   ou une exclusion est apparue — « MAJK ne descend pas plus bas », sans
+ *   chiffre.
  *
  * Toujours une proposition : rien n'est appliqué ici.
  */
@@ -88,7 +89,7 @@ export type PointDeuxSemaines =
       rythme: number;
       moyenneKg: number;
     }
-  | { cas: 'coach' };
+  | { cas: 'avis-professionnel' };
 
 /** AAAA-MM-JJ + n jours (calendrier, sans fuseau). */
 export function ajouterJours(iso: string, n: number): string {
@@ -195,7 +196,7 @@ export function pointDesDeuxSemaines(
 
   // §6 — une exclusion apparue depuis (perte avec un IMC passé sous 18,5).
   const calcul = profilDeCalcul(profil, moyenneKg, aujourdhui);
-  if (exclusions(calcul).length > 0) return { cas: 'coach' };
+  if (exclusions(calcul).length > 0) return { cas: 'avis-professionnel' };
 
   const sens = sensDuPalier(profil.objectif, rythme);
   if (sens === 0) return { cas: 'stable', rythme, moyenneKg };
@@ -204,7 +205,7 @@ export function pointDesDeuxSemaines(
   const kcal = kcalActuelles + delta;
   // §6 — jamais PROPOSER sous un plancher (ni sous la dépense au repos).
   const plancher = Math.max(PLANCHERS_KCAL[profil.sexe], depenseAuRepos(calcul));
-  if (delta < 0 && kcal < plancher) return { cas: 'coach' };
+  if (delta < 0 && kcal < plancher) return { cas: 'avis-professionnel' };
 
   const r = repartir(kcal, poidsDeReference(calcul), profil.objectif, profil.regard ?? 'commun');
   return {

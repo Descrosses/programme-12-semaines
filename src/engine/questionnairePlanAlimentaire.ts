@@ -17,6 +17,7 @@
  */
 
 import {
+  MENTION_SECURITE,
   ALIMENTS,
   CATEGORIES,
   CLES_PROFIL,
@@ -322,15 +323,16 @@ export function lignesSecurite(p: Profil): [string, string][] {
   return out;
 }
 
-/** Le texte envoyé au coach — identique, au caractère près, à celui du site. */
+/**
+ * Le résumé des réponses — celui du site, au caractère près, à UNE mention
+ * près (`MENTION_SECURITE`). Il ne s'envoie plus à personne : il nourrit le
+ * calcul de la cible (`lireResume`) et se copie pour qui veut le montrer à un
+ * professionnel de santé.
+ */
 export function resume(etat: EtatQuestionnaire): string {
   const lignes = ['MON PROFIL'];
   for (const [k, v] of lignesProfil(etat.profile)) lignes.push(`${k} : ${v}`);
-  lignes.push(
-    '',
-    'SÉCURITÉ' +
-      (alerteSecurite(etat.profile) ? ' — À VOIR AVEC GUILLAUME AVANT TOUTE PROPOSITION' : ''),
-  );
+  lignes.push('', 'SÉCURITÉ' + (alerteSecurite(etat.profile) ? MENTION_SECURITE : ''));
   for (const [k, v] of lignesSecurite(etat.profile)) lignes.push(`${k} : ${v}`);
   lignes.push('', `MES ALIMENTS PRÉFÉRÉS (${etat.selected.length})`, '');
   for (const cat of CATEGORIES) {

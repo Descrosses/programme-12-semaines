@@ -715,6 +715,16 @@ export async function allSessions(): Promise<SessionRow[]> {
   return db.sessions.where('cycleId').equals(cycleId).toArray();
 }
 
+/**
+ * Une séance a-t-elle déjà été TERMINÉE sur ce téléphone, tous programmes et
+ * tous cycles confondus (carte « Bien démarrer », `regles-premier-lancement.md`
+ * §7) ? Les séances LADIES vivent dans leur propre table.
+ */
+export async function uneSeanceEstTerminee(): Promise<boolean> {
+  if ((await db.sessions.filter((s) => s.status === 'done').count()) > 0) return true;
+  return (await db.femmesSeances.filter((s) => s.terminee).count()) > 0;
+}
+
 export async function updateSession(id: number, patch: Partial<SessionRow>): Promise<void> {
   await db.sessions.update(id, patch);
 }
@@ -854,6 +864,14 @@ export async function allSets(): Promise<SetRow[]> {
   const cycleId = await idLecture();
   if (cycleId === null) return [];
   return db.sets.where('cycleId').equals(cycleId).toArray();
+}
+
+/**
+ * TOUTES les séries du téléphone, cycles terminés et arrêtés compris : la
+ * matière des records (`regles-progres.md` §1). Lecture seule.
+ */
+export async function toutesLesSeries(): Promise<SetRow[]> {
+  return db.sets.toArray();
 }
 
 // -------------------------------------------------------------- readiness --

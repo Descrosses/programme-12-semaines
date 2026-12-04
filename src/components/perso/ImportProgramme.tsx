@@ -285,8 +285,8 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
     <div className={local.panneau}>
       <h3 className={local.titre}>Importer un programme</h3>
       <p className={styles.cardSub}>
-        Un fichier .json au format MAJK, préparé à partir du PDF de ton coach — ou une archive .zip
-        qui y joint ses illustrations. Rien n’est enregistré avant ta confirmation.
+        Un fichier .json au format MAJK, préparé à partir du PDF de ton programme — ou une archive
+        .zip qui y joint ses illustrations. Rien n’est enregistré avant ta confirmation.
       </p>
       <label className={local.fichier}>
         Choisir un fichier

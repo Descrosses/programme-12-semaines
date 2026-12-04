@@ -44,9 +44,12 @@ describe('« Séance terminée » déclenche la sauvegarde', () => {
   const source = (chemin: string) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
 
   it('POWER, MASS et programmes importés : en terminant, pas en décochant', () => {
-    expect(source('../screens/SessionScreen.tsx')).toMatch(
-      /if \(finishing\) \{[^}]*sauvegardeAuto\(\);[^}]*onBack\(\);/,
-    );
+    const ecran = source('../screens/SessionScreen.tsx');
+    expect(ecran).toMatch(/if \(finishing\) \{[^}]*sauvegardeAuto\(\);/);
+    // Depuis le bilan de fin de séance (regles-progres.md §3), le retour à la
+    // Semaine passe par « Continuer » — ou directement si le bilan échoue.
+    expect(ecran).toContain('onContinuer={onBack}');
+    expect(ecran).toMatch(/catch \{\s*onBack\(\);/);
   });
 
   it('FEMMES : après avoir terminé la séance', () => {

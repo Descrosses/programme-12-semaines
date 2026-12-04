@@ -114,7 +114,7 @@ const benchPress: LiftSchedule = [
   p(4, 2, pct(85, 'bench-press', 97.5), null, { contrast: true, note: CONTRASTE }),
   p(4, r1to2, pct(89, 'bench-press', 102.5), null, { contrast: true, note: CONTRASTE }),
   p(3, 2, pct(72, 'bench-press', 82.5), rpeAtMost(6), {
-    note: 'Placé le lundi, après le squat (décision de Guillaume). TEST 1RM le dimanche.',
+    note: 'Placé le lundi, après le squat. TEST 1RM le dimanche.',
   }),
 ];
 
@@ -217,7 +217,7 @@ const pushPress: LiftSchedule = [
   p(4, 2, pct(77, 'push-press', 60), rpeRange(6, 7)),
   p(4, 2, pct(81, 'push-press', 62.5), rpeRange(6, 7)),
   p(3, 2, pct(65, 'push-press', 50), rpeAtMost(6), {
-    note: 'Placé le lundi, après le squat (décision de Guillaume).',
+    note: 'Placé le lundi, après le squat.',
   }),
 ];
 
@@ -291,7 +291,7 @@ const speedSquat: LiftSchedule = [
   p(4, 2, pct(60, 'back-squat', 65), null, { note: '60 % du 1RM — 4 séries (§8).' }),
   p(4, 2, pct(60, 'back-squat', 65), null, { note: '60 % du 1RM — 4 séries (§8).' }),
   p(2, 2, pct(50, 'back-squat', 55), null, {
-    note: 'Après les tests athlétiques du vendredi, charge légère (décision de Guillaume).',
+    note: 'Après les tests athlétiques du vendredi, charge légère.',
   }),
 ];
 

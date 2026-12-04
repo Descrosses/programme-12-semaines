@@ -14,3 +14,9 @@ libellés, erreurs et résumé à ceux de l'appli.
 Si le site change : recopier ces deux fichiers, lancer `npm test`, et
 reprendre dans l'appli exactement ce que le test signale. Ne jamais
 « corriger » ces copies à la main.
+
+**Une seule retouche, le 4 décembre :** le numéro WhatsApp et l'adresse
+e-mail de l'auteur (`WHATSAPP_NUMBER`, `EMAIL_TO`) sont vidés de cette copie.
+Le dépôt est public, et l'appli n'envoie plus le résumé à personne
+(`regles-premier-lancement.md` §8). Ces deux constantes ne servent qu'aux
+boutons d'envoi du site : questions, erreurs et résumé restent identiques.

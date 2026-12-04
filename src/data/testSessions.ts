@@ -469,7 +469,7 @@ const S12_VENDREDI: SessionBlueprint = {
   notes: [
     'La même séance que le mardi du combine initial : tractions d’abord, c’est le prioritaire.',
     'Paliers calculés sur tes 1RM du combine initial. Push press : au-delà du dernier essai, monte à la sensation et au verrouillage.',
-    'Speed squat léger en fin de séance (décision de Guillaume) : il prépare le squat de demain.',
+    'Speed squat léger en fin de séance : il prépare le squat de demain.',
   ],
   slots: [
     oneRMS12(

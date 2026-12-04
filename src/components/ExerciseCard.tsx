@@ -1,5 +1,5 @@
 import { MonteeEnCharge } from './MonteeEnCharge';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { PropositionsExercice } from './PropositionsExercice';
 import { TempoChip } from './TempoChip';
 import { tempoDuJour } from '../engine/tempo';
@@ -34,6 +34,7 @@ import { fonctionTronc } from '../data/fonctionsTronc';
 import { type DecisionAlignement } from '../engine/alignementReps';
 import { phraseSansMax, texteDesPaliers } from '../engine/paliersCombine';
 import { enregistrerOuSignaler } from './enregistrement';
+import { RecordsSeanceContext } from '../state/recordsSeance';
 import styles from '../screens/Session.module.css';
 
 export interface SetPayload {
@@ -1008,6 +1009,8 @@ export function SetEntry({
   }, [plannedReps, saved]);
 
   const done = saved !== null && !editing;
+  const records = useContext(RecordsSeanceContext);
+  const record = saved?.id !== undefined ? records.get(saved.id) : undefined;
 
   async function validate() {
     timer.prime();
@@ -1119,6 +1122,12 @@ export function SetEntry({
           )}
           {saved.failed && <span className={styles.failFlag}>Rep ratée</span>}
         </button>
+        {record !== undefined && (
+          /* regles-progres.md §2.2 : une ligne, sans animation ni son. */
+          <p className={styles.recordSerie} data-record>
+            <b>Record</b> {record}
+          </p>
+        )}
         {ex.contrast && attenteExplosif && (
           /* Le second bouton du contraste : il valide le saut et lance le
              repos avant la série lourde suivante. */

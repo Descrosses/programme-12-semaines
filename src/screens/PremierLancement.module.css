@@ -1,0 +1,379 @@
+/*
+ * Le premier lancement (maquettes du 4 décembre). Thème de la plateforme :
+ * tout passe par les jetons. Une question par écran, de gros boutons, le
+ * bouton d'avancée toujours en bas.
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px));
+  padding: 18px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ bienvenue -- */
+
+.logo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 22px auto 6px;
+  object-fit: contain;
+}
+
+.marque {
+  margin: 0;
+  font-family: var(--font-cond);
+  font-size: 2.75rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.signature {
+  margin: 8px 0 24px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.promesses {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.promesses li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.promesses li > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  color: var(--accent-ink);
+  font-family: var(--font-cond);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.promesses b {
+  display: block;
+  font-size: 1.03rem;
+  font-weight: 700;
+}
+
+.promesses small {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------- communs --- */
+
+.bas {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, #fff 20%);
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--accent) 70%, #000 30%) 100%
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+  color: #fff;
+  font-family: var(--font-cond);
+  font-size: 1.19rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.principal small {
+  font-family: var(--font);
+  font-size: 0.81rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+
+/* Tant qu'aucune réponse n'est choisie : le bouton est là, éteint. */
+.principal:disabled {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: none;
+  color: var(--ink-3);
+}
+
+.lien {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 8px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.retour {
+  align-self: flex-start;
+  min-height: var(--tap);
+  margin: -8px 0 2px -4px;
+  padding: 0 4px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.pas {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 22px;
+}
+
+.pas i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-3);
+}
+
+.pas i[data-fait] {
+  background: var(--accent);
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-cond);
+  font-size: 1.9rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.titre > span {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 30px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: skewX(-14deg);
+}
+
+.phrase {
+  margin: 0 0 14px;
+  font-size: 1.06rem;
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------- choix --- */
+
+.choix {
+  display: grid;
+  gap: 12px;
+}
+
+.choix button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Choisi : filet à gauche ET mot « Choisi » — jamais la couleur seule. */
+.choix button[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.choix em {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+/* ------------------------------------------------------------ résultat --- */
+
+.carte {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.cartePhoto {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+/* Les photos d'ambiance sont à 38 % par défaut : ici, la carte les montre. */
+.cartePhoto :global(img),
+.cartePhoto :global(picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 1;
+}
+
+.carteCorps {
+  padding: 14px 16px 16px;
+}
+
+.carteCorps h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-cond);
+  font-size: 1.65rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.carteSous {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.faits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faits li {
+  padding: 6px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.raisons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.raisons li {
+  position: relative;
+  padding: 4px 0 4px 26px;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+
+.raisons li::before {
+  content: '✓';
+  position: absolute;
+  left: 2px;
+  font-weight: 800;
+  color: var(--vert);
+}
+
+.autre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+
+.autre small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.message {
+  margin: 28px 0 0;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.message h1 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.message p {
+  margin: 0;
+  color: var(--ink-2);
+}

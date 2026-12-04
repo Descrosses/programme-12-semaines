@@ -21,8 +21,8 @@
   des réponses du questionnaire. La personne voit le détail du calcul et
   **l'accepte ou la modifie**. Rien n'est imposé.
 - Toute cible est présentée comme une **estimation**, jamais comme une mesure.
-- Elle **ne calcule rien** dans les cas du §6 : la cible est posée par
-  Guillaume, l'écran le dit.
+- Elle **ne propose rien** dans les cas du §6 : l'écran le dit et renvoie
+  vers un professionnel de santé (depuis le 4 décembre : plus de coach).
 - Elle **réajuste** toutes les deux semaines selon le poids réel (§7),
   toujours en proposition.
 - Elle ne prescrit **aucune quantité d'aliment**.
@@ -221,7 +221,11 @@ dans cet ordre : calories, protéines, lipides, glucides. Les arrondis peuvent
 
 ### Quand l'appli NE CALCULE PAS
 
-L'écran affiche « Ta cible sera posée par Guillaume » si :
+Dans presque tous les cas, l'appli calcule une cible. Elle ne le fait PAS, et
+l'écran affiche « Dans ta situation, MAJK ne calcule pas de cible
+automatique. Demande l'avis d'un professionnel de santé (médecin ou
+diététicien). » (depuis le 4 décembre ; avant : « Ta cible sera posée par
+Guillaume ») si :
 
 - grossesse, allaitement ou accouchement récent = Oui ;
 - maladie ou traitement influençant l'alimentation = Oui ;
@@ -239,7 +243,8 @@ refuse déjà toute cible sous 800 kcal).
 
 **Choix de prudence de l'appli :** ne jamais **proposer** automatiquement
 moins de **1 500 kcal (homme)** ni **1 200 kcal (femme)**, ni moins que la
-dépense au repos. En dessous, l'écran renvoie vers Guillaume. Garde-fous de
+dépense au repos. En dessous, l'écran ne propose aucune cible et renvoie vers
+un professionnel de santé (depuis le 4 décembre). Garde-fous de
 l'appli, présentés comme tels — pas des seuils médicaux.
 
 ---
@@ -283,7 +288,8 @@ Toujours une proposition, à accepter.
   reste, mêmes arrondis). La même les deux jours.
 - **Sécurité** : si la nouvelle cible passe sous un plancher du §6 (calculé
   sur le poids actuel), ou si une perte est en cours avec un IMC passé sous
-  18,5, l'appli ne propose rien et renvoie vers Guillaume, sans chiffre.
+  18,5, l'appli ne propose rien (« MAJK ne descend pas plus bas. ») et renvoie
+  vers un professionnel de santé, sans chiffre (depuis le 4 décembre).
 - **Le profil** gardé en base (§1) : sexe, âge et date de la réponse, taille,
   travail, pas, séances, durée, objectif, rythme, date du dernier point.
   Enregistré quand la cible calculée est acceptée — jamais les réponses de

@@ -1,14 +1,16 @@
 /**
- * Orienter vers un programme à partir du bilan sportif — transcription de
- * `regles-orientation-programmes.md` (validé par Guillaume le 23 novembre).
+ * Les conditions de chaque programme — transcription de
+ * `regles-orientation-programmes.md` (validé par Guillaume le 23 novembre,
+ * révisé le 4 décembre : le bilan sportif long est retiré de l'appli).
  *
  * Aucune logique ici : le calcul vit dans `engine/orientation.ts`.
  * `orientationProgrammes.test.ts` relit le .md, tableau par tableau, et
- * compare chaque condition et chaque phrase. Pour changer une règle :
- * changer le .md ET ce fichier.
+ * compare chaque condition. Pour changer une règle : changer le .md ET ce
+ * fichier.
  *
- * Les valeurs sont les libellés EXACTS du bilan (`questionnaireBilanSportif.ts`),
- * pour qu'une réponse se compare sans traduction.
+ * Les valeurs sont le VOCABULAIRE des règles (les libellés de l'ancien
+ * bilan, que le .md cite). `engine/premierLancement.ts` y traduit les sept
+ * réponses courtes ; un test vérifie que chaque règle reste atteignable.
  */
 
 import type { FamilleId } from './catalogue';
@@ -34,7 +36,7 @@ export interface RegleOrientation {
   sexe: 'Femme' | null;
 }
 
-const NIVEAUX = {
+export const NIVEAUX = {
   jamais: 'Jamais pratiqué',
   debutant: "Débutant (moins d'1 an)",
   intermediaire: 'Intermédiaire (1 à 3 ans)',
@@ -97,15 +99,3 @@ export const MAX_SUGGESTIONS = 2;
 
 /** La mention de la famille MASS tant qu'HYPERTROPHIE n'existe pas (réponse H). */
 export const MASS_POINT_DE_DEPART = { programme: 'mass8', famille: 'mass' } as const;
-
-/** Les phrases de l'écran, mot pour mot. */
-export const TEXTES_ORIENTATION = {
-  titre: 'Les programmes qui te correspondent',
-  phrase: 'Selon tes réponses. Guillaume confirme après avoir lu ton bilan.',
-  voir: 'Voir le programme',
-  orange:
-    "Une de tes réponses demande l'avis de Guillaume avant de choisir un programme. Il te répondra après avoir lu ton bilan.",
-  aucune:
-    "Aucun programme de l'appli ne correspond encore à tes réponses. Guillaume te proposera un programme adapté après avoir lu ton bilan.",
-  bientot: 'MASS HYPERTROPHIE — le point de départ conseillé, bientôt disponible',
-} as const;

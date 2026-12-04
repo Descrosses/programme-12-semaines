@@ -46,7 +46,9 @@ réinterprète pas.**
   lecture que le coach (`lireResume(resume(etat))`), donc même chiffre.
   POWER, LADIES, importés, et MASS depuis le 27 novembre
   (`regles-nutrition-mass.md`). Cas du §6
-  (exclusion OU plancher) : « Ta cible sera posée par Guillaume », AUCUN
+  (exclusion OU plancher) : « Dans ta situation, MAJK ne calcule pas de cible
+  automatique. » (« go reformulation » : la phrase dit l'EXCEPTION) + avis d'un
+  professionnel de santé (4 décembre ; avant : « posée par Guillaume »), AUCUN
   chiffre ni raison détaillée. Chiffre d'abord, calcul REPLIÉ, UN bouton
   « Utiliser cette cible » → `ciblesNutrition` les deux jours ; cible en
   place annoncée, plan historique masqué annoncé (même règle que la fiche).
@@ -114,8 +116,8 @@ réinterprète pas.**
   derniers jours contre les 7 d'avant, 4 pesées au moins dans CHACUNE ;
   bornes comprises = on ne change rien ; nouvelle cible = calories ± 100
   puis répartition du §5 refaite (`repartir`, `calculCibles.ts`) sur le
-  poids moyen récent ; plancher ou IMC < 18,5 en perte → « vu avec
-  Guillaume », sans chiffre. Moteur pur `engine/reajustement.ts`, valeurs
+  poids moyen récent ; plancher ou IMC < 18,5 en perte → « MAJK ne descend
+  pas plus bas » (4 décembre ; avant : « vu avec Guillaume »), sans chiffre. Moteur pur `engine/reajustement.ts`, valeurs
   `REAJUSTEMENT` (`data/reglesCiblesNutrition.ts`, relues dans le .md).
   Réglage `profilNutrition` (non indexé, pas de migration) : enregistré à
   « Utiliser cette cible », JAMAIS les réponses de sécurité ; il porte la
@@ -292,8 +294,9 @@ réinterprète pas.**
   CONGESTION en prise, 78 kg : protéines 140 → 155 g, glucides 395 → 380 g,
   2 850 kcal gardées. `engine/adaptationProgramme.test.ts`,
   `components/adaptationCible.test.tsx`.
-  **Résumé du questionnaire : l'envoyer seulement s'il sert** (« go
-  résumé », 30 novembre). Cible CALCULÉE par l'appli (`proposee`) : plus
+  **Résumé du questionnaire — PÉRIMÉ depuis le 4 décembre : plus AUCUN
+  envoi, dans aucun cas (voir « Premier lancement, lot 3 »).** Ce qui suit
+  décrit l'état du 30 novembre (« go résumé »). Cible CALCULÉE par l'appli (`proposee`) : plus
   de WhatsApp ni d'e-mail (rien à déclencher, données de santé) ; « Mon
   résumé » replié, « Copier le résumé seulement ». Cible NON calculée
   (posée par Guillaume, incomplète, programme sans calcul) :
@@ -384,8 +387,9 @@ réinterprète pas.**
   `regles-repas-automatiques.md`. Ne pas ajouter de règle « une seule fois
   la même source de protéines ». SEULE exception : le tofu (un repas par
   jour, voir « Grille de la bibliothèque »).
-- `regles-orientation-programmes.md` — orienter vers un programme à partir du
-  bilan sportif (validé le 23 novembre, codé : voir « Bilan sportif » plus bas).
+- `regles-orientation-programmes.md` — les conditions de chaque programme
+  (validé le 23 novembre, révisé le 4 décembre : lues par les sept questions
+  du premier lancement, le bilan sportif long est retiré).
 - `regles-bibliotheque-mouvements.md` — la **bibliothèque des mouvements**
   (VALIDÉ le 4 décembre, « go bibliothèque », maquettes du 4 décembre). Carte
   de l'Accueil (avant « Mon parcours ») → `#/bibliotheque`
@@ -407,6 +411,44 @@ réinterprète pas.**
   `engine/bibliothequeMouvements.ts`. Toute nouvelle planche : sa ligne au
   .md (validée) AVANT le code — le test relit §2 à §5 case par case.
   `engine/bibliothequeMouvements.test.ts`, `screens/bibliotheque.test.tsx`.
+
+- `regles-progres.md` — le **progrès** (VALIDÉ le 4 décembre, « progrès
+  validé », P1 de l'audit) : records et bilan pour TOUS les univers, lecture
+  seule sur les séries réelles, AUCUNE formule (pas de 1RM estimé, pas de
+  score), un identifiant = un historique (rien ne fusionne), tout
+  l'historique du téléphone (`toutesLesSeries`, cycles terminés et arrêtés
+  compris). **Lot 1 — FAIT** (« go les deux », 4 décembre) : moteur pur
+  `engine/progres.ts`. Record chargé / poids du corps (0 kg) = aucune série
+  précédente ne fait autant de kilos ET autant de reps ou plus ; saut = plus
+  loin ; sprint = plus court ; JAMAIS au premier passage (il faut une série
+  d'une autre séance), jamais pour une série ratée, un porté, une tenue.
+  Ligne « Record » sous la série validée (`RecordsSeanceContext`,
+  `state/recordsSeance.ts` : un contexte, pas une propriété de plus ; la
+  ligne prend toute la largeur de la grille) ; seul le meilleur de la séance
+  par exercice la porte. **Bilan de fin de séance** (`BilanDeSeance`, dans
+  `body`) entre « Séance terminée » et la Semaine : durée, séries validées /
+  prévues, tonnage (séries chargées, deuxième partie comprise ; poids du
+  corps exclu et dit), records, écart avec la séance PRÉCÉDENTE du même
+  exercice (« +2,5 kg », « +1 rep », « = », « −5 kg »). Recul en encre
+  discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
+  qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
+  `SessionScreen`) ; PAS ENCORE LADIES (ses séances vivent dans
+  `femmesSeances` : lot 2, avec son onglet Progrès). Lots 2 (écran Progrès
+  commun) et 3 (volume par groupe musculaire) : à venir.
+  `engine/progres.test.ts`, `components/bilanDeSeance.test.tsx`.
+
+- `programme-perte-de-poids.md` — **BROUILLON v1 de Claude (4 décembre),
+  RIEN de validé, RIEN à coder.** Guillaume (4 décembre) : « écris-le et on
+  étoffera ensuite […] pas un programme généraliste » ; il enverra son
+  programme de sèche (homme), Claude en fera la CRITIQUE, puis synthèse des
+  deux. Contenu : adulte débutant ou intermédiaire, salle, 12 semaines, 3
+  séances « corps entier » (A, B, C : 21 séries, puis 23 dès la semaine 5),
+  cardio de fin de séance sans choc (continu puis fractionné), marche par
+  paliers, double progression, semaine allégée sur signal, AUCUNE règle de
+  nutrition nouvelle. Chaque règle dit « étude » (25 références, résumés
+  relus) ou « choix de Claude ». Huit choix à trancher (§11), dont le nom et
+  la famille. Limites écrites (§12) : assemblage jamais testé, quatre points
+  cités de mémoire.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
@@ -676,8 +718,9 @@ vendredi en levier court) sont **gardées telles quelles**. Des tests
    lot dédié (`data/nutrition.ts`, branche `legacyPlan` de
    `NutritionScreen`). **Pesée** : plus de fourchette de prise de l'auteur
    (« viser 80-81 kg… 84 ») ; la moyenne de 7 jours est jugée sur l'objectif
-   de la personne — cible acceptée (`profilNutrition`), sinon question 16 du
-   bilan sportif, sinon aucun verdict — avec les bornes VALIDÉES du point des
+   de la personne — cible acceptée (`profilNutrition`), sinon aucun verdict
+   (la question 16 du bilan sportif, second recours, a disparu avec lui le 4
+   décembre) — avec les bornes VALIDÉES du point des
    deux semaines (`REAJUSTEMENT`) : `engine/tendancePoids.ts`,
    `engine/planEtPoids.test.ts`.
 3. **Les objectifs du §13**, calculés sur ses 1RM à lui.
@@ -724,6 +767,79 @@ matériel et la durée avant d'écrire la moindre séance.
   HDS à trancher d'abord). Le client Supabase est un chunk à part
   (`supabase-*.js`), hors pré-cache. Tests : `cloud/regles.test.ts`,
   `cloud/sauvegarde.test.ts`, `components/compteCloud.test.tsx`.
+- **Premier lancement — lot 1 FAIT** (Guillaume, 4 décembre : « le but de
+  l'appli c'est que l'utilisateur soit complètement autonome », plus d'image
+  de coaching ; maquettes validées). Source de vérité :
+  `regles-premier-lancement.md` (VALIDÉ point par point, le point 3 compris :
+  le bilan long est RETIRÉ).
+  Une seule fois, à l'ouverture sur l'Accueil, quand le téléphone n'a AUCUN
+  cycle et que l'écran n'a jamais été vu ni passé (`state/premierLancement.ts`,
+  `localStorage`, jamais en base). Route `#/bienvenue` (écran de la
+  plateforme, SANS menu du bas) : bienvenue → six questions à un choix →
+  question des trois barres seulement si POWER peut correspondre → sécurité
+  (cases à cocher) → « Ton programme ». `screens/PremierLancementScreen.tsx`,
+  textes mot pour mot dans `data/premierLancement.ts`. **Aucune seconde table
+  de conditions** : `engine/premierLancement.ts` TRADUIT les réponses courtes
+  au format du bilan (`versBilan`) et les fait juger par `raisonsDe`
+  (`engine/orientation.ts`) — les règles restent celles de
+  `regles-orientation-programmes.md`. Une case de sécurité cochée = AUCUNE
+  recommandation. « Perdre du poids » = « pas encore de programme », SANS
+  aucune promesse (Guillaume : « une diète seule ne suffit pas et un
+  programme sportif seul non plus ») — le programme de perte de poids est À
+  CRÉER, avec des études. Les RÉPONSES ne sont rangées NULLE PART (sécurité
+  comprise) ; seul « vu » est noté, au résultat et à chaque sortie.
+  « Commencer ce programme » = le geste du catalogue (`actionPour`) : jamais
+  de doublon, un programme déjà terminé passe par le catalogue. Les « séances
+  par semaine » de la carte sont lues dans le PROGRAMME (`seancesParSemaine` :
+  LADIES « 3 à 4 »), pas dans le minimum de la règle. On le refait depuis
+  Programmes (« Pas sûr de ton choix ? Trouve ton programme »,
+  `#/bienvenue/questions`). **« Deux réglages »** (§6) REMPLACE le parcours
+  d'accueil en trois étapes (`OnboardingScreen`) : date PRÉ-REMPLIE au
+  prochain lundi (`prochainLundi`), enregistrée seulement à « C'est parti » ;
+  POWER : « Je les mesurerai la première semaine » par défaut, « Je les
+  connais déjà » ouvre les cinq maxima (des maxima déjà en base les ouvrent
+  d'office) ; MASS : « Un réglage », la date seule. Poids de corps, référence
+  de saut et objectif de poids : dans Réglages seulement.
+  `engine/premierLancement.test.ts`, `screens/premierLancement.test.tsx`,
+  `screens/OnboardingScreen.test.tsx`.
+  **Lot 2 — FAIT** (§7) : carte « Bien démarrer » de l'Accueil
+  (`components/BienDemarrer.tsx`, avant « Mes programmes »), dès qu'un
+  programme est démarré. Trois étapes cochées par ce que le téléphone SAIT
+  (`engine/bienDemarrer.ts`, pur) : une séance terminée (tous programmes,
+  `uneSeanceEstTerminee`), une cible posée (`cibleSaisie`), un export fait
+  ou une sauvegarde en ligne RÉUSSIE. Une étape faite est barrée et ne se
+  touche plus. Les trois faites : elle disparaît et NE REVIENT PAS
+  (`state/bienDemarrer.ts`, `localStorage`, jamais en base), même si la
+  cible est effacée ensuite. **LADIES n'a pas d'écran Sauvegarde** (seul
+  `SettingsScreen` exporte) : sous LADIES la 3e étape lance l'export
+  directement. `engine/bienDemarrer.test.ts`,
+  `components/bienDemarrer.test.tsx`.
+  **Lot 3 — FAIT** (« je valide » le point 3, 4 décembre) : **plus de coach,
+  plus de bilan long.** Retirés : l'écran `#/bilan`, ses données, son moteur,
+  son état, sa copie du site, ses liens (catalogue, Réglages) — l'adresse
+  retombe sur l'Accueil ; ses réponses de santé, restées en `localStorage`,
+  sont effacées au lancement (`state/ancienBilan.ts`). Les règles
+  d'orientation n'ont PAS changé : `engine/orientation.ts` ne garde que
+  `raisonsDe` et son type `Reponses` (les noms `q3`, `q9`… sont le
+  vocabulaire du .md) ; `orienter`, `TEXTES_ORIENTATION` et l'encart « Les
+  programmes qui te correspondent » n'existent plus. Un test vérifie que
+  chaque règle reste ATTEIGNABLE par les sept questions. Nutrition : le cas
+  sans chiffre s'appelle `avis-professionnel` (ex-`coach`), textes du §8 dans
+  `data/avisProfessionnel.ts` (« Dans ta situation, MAJK ne calcule pas de
+  cible automatique. » / « MAJK
+  ne descend pas plus bas. ») ; le questionnaire nutrition n'ENVOIE plus rien
+  (ni WhatsApp ni e-mail, `ENVOI` supprimé), « Mon résumé » reste replié, à
+  copier, dans tous les cas ; sa mention de sécurité est le SEUL écart au
+  résumé du site (`MENTION_SECURITE`, le test des 400 profils la remplace
+  avant de comparer). La tendance du poids n'est plus jugée que sur la cible
+  acceptée (plus de question 16 du bilan). Les quatre consignes « (décision
+  de Guillaume) » sont dégagées de leur parenthèse. **Le numéro et l'e-mail
+  de Guillaume ne sont plus dans l'arbre du dépôt** (appli et copie du
+  script du site), mais restent dans son HISTORIQUE, public. Pas touché :
+  `#/admin` (aucun lien ne l'ouvre) et l'échange de fiches des Réglages.
+  `screens/sansCoach.test.tsx` garde le tout (aucun texte affiché ne nomme
+  Guillaume, un coach, une adresse ou un numéro),
+  `screens/resumeEnvoi.test.tsx`, `data/orientationProgrammes.test.ts`.
 - **« Recommencer à zéro » — FAIT** (Guillaume, 1er décembre, maquettes
   validées, « go nouveau parcours »). Dans Parcours, sous un cycle EN COURS
   qui porte déjà quelque chose (un cycle vierge garde « Supprimer ») : un
@@ -1373,8 +1489,10 @@ matériel et la durée avant d'écrire la moindre séance.
   `alimentPour`) ; une liste existante est annoncée avant d'être remplacée ;
   les aliments ajoutés à la main restent dans le résumé seulement.
   Aucun calcul de cibles : le questionnaire recueille, Guillaume décide.
-- **Bilan sportif et nutrition dans l'appli** (Guillaume, 23 novembre, « go
-  bilan sportif »). Route `#/bilan`, ouverte par la carte « Pas sûr de ton
+- **Bilan sportif et nutrition dans l'appli — RETIRÉ le 4 décembre** (voir
+  « Premier lancement, lot 3 » ; seules les CONDITIONS d'orientation
+  survivent, lues par les sept questions). Ce qui suit décrit ce qui
+  existait (Guillaume, 23 novembre, « go bilan sportif »). Route `#/bilan`, ouverte par la carte « Pas sûr de ton
   choix ? Fais ton bilan sportif » du catalogue et par Réglages → Partager une
   fiche. Source FIGÉE : `docs/questionnaires/bilan-sportif/bilan.js` (script
   du site, copie exacte). Transcription mot pour mot (« tu », apostrophes
@@ -1445,8 +1563,8 @@ matériel et la durée avant d'écrire la moindre séance.
   d'un jour de S0 et à « Enregistrer le combine » (phase initiale), JAMAIS
   pendant le test (les paliers bougeraient) ni au combine final. Avant, rien
   ne recopiait : sans retaper ses 1RM dans Réglages, on gardait son
-  estimation douze semaines. Parcours d'accueil : « Je les connais, ou je
-  peux les estimer ». **Champ de charge d'un test 1RM** : un seul champ,
+  estimation douze semaines. Parcours d'accueil : « Je les connais déjà »
+  (« Deux réglages », 4 décembre). **Champ de charge d'un test 1RM** : un seul champ,
   vide « — » (`chargeTestee`, `measureOf`) — il y avait « PDC » + un second
   champ kg à 0. `db/maximaCombine.test.ts`,
   `components/champChargeTest.test.ts`.
@@ -1612,9 +1730,9 @@ matériel et la durée avant d'écrire la moindre séance.
      en cours de validation » (Guillaume, « déploie avec la phrase »).
   8. **Le parcours d'accueil et l'écran Aujourd'hui dépendent du programme**
      (régression signalée par Guillaume : MASS FORCE ouvrait le parcours de
-     POWER avec ses 1RM de septembre). `OnboardingScreen` ne montre les
-     maxima et la référence de saut que si `reglages.force` ; sinon, la date
-     seule (« Lundi de la semaine 1 »). Les textes hors séance (combine
+     POWER avec ses 1RM de septembre). `OnboardingScreen` (« Deux réglages »
+     depuis le 4 décembre) ne montre les maxima que si `reglages.force` ;
+     sinon, la date seule (« Un réglage »). Les textes hors séance (combine
      initial, « N semaines bouclées », raccourci Nutrition) passent par
      `programmes/textesCycle.ts`. POWER ne change pas d'un mot — des tests
      (`OnboardingScreen.test.tsx`, `textesCycle.test.ts`) le figent.
