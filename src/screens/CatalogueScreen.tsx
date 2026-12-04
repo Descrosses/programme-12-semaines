@@ -168,12 +168,25 @@ export function CatalogueScreen({
       </div>
 
       {/*
-        Le bilan sportif part chez Guillaume, qui oriente : l'appli ne choisit
-        aucun programme à partir des réponses.
+        « Trouver mon programme » (`regles-premier-lancement.md` §1) : les sept
+        questions du premier lancement, refaites quand on veut.
+      */}
+      <a className={local.bilan} href="#/bienvenue/questions" data-trouver-programme>
+        <span className={local.bilanTexte}>
+          <span className={local.bilanTitre}>Pas sûr de ton choix ? Trouve ton programme</span>
+          <span className={local.bilanAide}>7 questions, 2 minutes.</span>
+        </span>
+        <Icon name="arrow-right" size="18px" />
+      </a>
+
+      {/*
+        Le bilan sportif complet reste en place tant que son sort n'est pas
+        tranché (§9, point 3) : il part chez Guillaume, l'appli n'en tire que
+        l'encart d'orientation.
       */}
       <a className={local.bilan} href="#/bilan">
         <span className={local.bilanTexte}>
-          <span className={local.bilanTitre}>Pas sûr de ton choix ? Fais ton bilan sportif</span>
+          <span className={local.bilanTitre}>Ou fais le bilan sportif complet</span>
           <span className={local.bilanAide}>10 à 15 minutes, envoyé à ton coach.</span>
         </span>
         <Icon name="arrow-right" size="18px" />

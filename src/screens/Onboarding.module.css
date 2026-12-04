@@ -1,35 +1,12 @@
 /*
- * Le parcours d'accueil — trois écrans avant la première séance.
+ * « Deux réglages » — l'écran avant la première séance
+ * (`regles-premier-lancement.md` §6).
  *
  * Il réutilise les cartes et les boutons de `Screens.module.css` : ce n'est
- * pas un autre univers graphique, c'est le même, avec en plus un compteur
- * d'étapes et une barre de pied qui ne bouge pas d'une étape à l'autre.
+ * pas un autre univers graphique, c'est le même.
  */
 
-/* --- le compteur d'étapes, sous l'en-tête ------------------------------- */
-
-.etapes {
-  display: flex;
-  gap: 8px;
-  margin: 14px var(--pad) 0;
-}
-
-.etape {
-  flex: 1;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--surface-3);
-}
-
-/* L'étape en cours : le rouge de l'identité, en graphique et jamais en texte. */
-.etapeOn {
-  background: var(--accent);
-}
-
-/* Une étape déjà passée reste marquée, en plus sombre. */
-.etapePassee {
-  background: var(--accent-deep);
-}
+/* --- la note sous le bouton -------------------------------------------- */
 
 .compteur {
   margin: 10px var(--pad) 0;
@@ -51,17 +28,6 @@
 .pied {
   margin-top: auto;
   padding-bottom: 8px;
-}
-
-.retour {
-  display: block;
-  width: 100%;
-  min-height: var(--tap);
-  margin-top: 4px;
-  background: none;
-  color: var(--ink-3);
-  font-size: var(--fs-small);
-  font-weight: 600;
 }
 
 /* --- le choix « je connais mes maxima » / « je les testerai » ------------ */
@@ -124,33 +90,16 @@
   color: var(--ink-3);
 }
 
-/* --- le récapitulatif de fin -------------------------------------------- */
+/* --- la date, redite en toutes lettres ---------------------------------- */
 
-.recap {
-  display: grid;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.ligne {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: var(--fs-small);
-}
-
-.ligneNom {
-  color: var(--ink-3);
-}
-
-.ligneValeur {
+/* Le champ natif écrit « 07/12/2026 » : le jour de la semaine se lit ici. */
+.dateLue {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-/* « à mesurer » n'est pas une valeur : il ne doit pas en avoir l'air. */
-.ligneVide {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--ink-3);
+.dateLue::first-letter {
+  text-transform: uppercase;
 }

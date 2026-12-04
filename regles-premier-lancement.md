@@ -31,7 +31,8 @@ raccourcies.
   revient pas.
 - Vu ou passé : noté sur le téléphone seulement (`localStorage`), jamais en
   base, ni dans l'export.
-- On peut le refaire : Programmes → « Trouver mon programme ».
+- On peut le refaire : Programmes → « Pas sûr de ton choix ? Trouve ton
+  programme » (les questions, sans l'écran de bienvenue).
 
 ## 2. Écran « Bienvenue »
 
@@ -122,10 +123,15 @@ ni dans `localStorage`.
 
 ## 6. Écran « Deux réglages »
 
-| Réglage                                 | Règle                                                                                                         |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Je commence le                          | Pré-rempli : le prochain lundi (aujourd'hui si on est lundi). « Changer » ouvre le calendrier.                |
-| Mes charges maximales (POWER seulement) | « Je les mesurerai la première semaine » choisi par défaut ; « Je les connais déjà » ouvre les quatre champs. |
+| Réglage                                 | Règle                                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Je commence le                          | Pré-rempli : le prochain lundi (aujourd'hui si on est lundi). Toucher la date ouvre le calendrier.     |
+| Mes charges maximales (POWER seulement) | « Je les mesurerai la première semaine » choisi par défaut ; « Je les connais déjà » ouvre les champs. |
+
+La date proposée n'est enregistrée qu'à « C'est parti ». Les champs des
+maxima sont les cinq que mesure le combine initial (squat, tractions lestées,
+push press, soulevé de terre, développé couché). Des maxima déjà en base (un
+cycle recommencé les garde) ouvrent les champs d'office.
 
 Le poids de corps, la référence de saut et l'objectif de poids ne sont plus
 demandés ici : ils restent dans Réglages. LADIES garde son écran de niveau,

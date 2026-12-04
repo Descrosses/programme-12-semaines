@@ -40,6 +40,11 @@ export type Route =
   | { name: 'bilan' }
   /** « Bibliothèque des mouvements » : les planches de MAJK, par muscle. */
   | { name: 'bibliotheque' }
+  /**
+   * Le premier lancement (`regles-premier-lancement.md`). `questions` : refait
+   * depuis le catalogue, sans l'écran de bienvenue.
+   */
+  | { name: 'bienvenue'; questions?: boolean }
   /** « Mes exercices » : le questionnaire de fin de cycle POWER (remplacements). */
   | { name: 'remplacements'; finDeCycle?: boolean }
   /*
@@ -108,6 +113,10 @@ export function parseRoute(hash: string): Route {
       return { name: 'bilan' };
     case 'bibliotheque':
       return { name: 'bibliotheque' };
+    case 'bienvenue':
+      return parts[1] === 'questions'
+        ? { name: 'bienvenue', questions: true }
+        : { name: 'bienvenue' };
     case 'remplacements':
       // `#/remplacements/fin` : ouvert depuis la carte de fin de cycle.
       return parts[1] === 'fin'
@@ -142,6 +151,8 @@ export function routeToHash(route: Route): string {
       return route.famille ? `#/catalogue/${route.famille}` : '#/catalogue';
     case 'remplacements':
       return route.finDeCycle ? '#/remplacements/fin' : '#/remplacements';
+    case 'bienvenue':
+      return route.questions ? '#/bienvenue/questions' : '#/bienvenue';
     default:
       return `#/${route.name}`;
   }

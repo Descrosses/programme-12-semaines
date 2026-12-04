@@ -749,6 +749,43 @@ matériel et la durée avant d'écrire la moindre séance.
   HDS à trancher d'abord). Le client Supabase est un chunk à part
   (`supabase-*.js`), hors pré-cache. Tests : `cloud/regles.test.ts`,
   `cloud/sauvegarde.test.ts`, `components/compteCloud.test.tsx`.
+- **Premier lancement — lot 1 FAIT** (Guillaume, 4 décembre : « le but de
+  l'appli c'est que l'utilisateur soit complètement autonome », plus d'image
+  de coaching ; maquettes validées). Source de vérité :
+  `regles-premier-lancement.md` (VALIDÉ point par point ; le point 3, garder
+  ou non le bilan long, reste EN DISCUSSION et ne concerne que le lot 3).
+  Une seule fois, à l'ouverture sur l'Accueil, quand le téléphone n'a AUCUN
+  cycle et que l'écran n'a jamais été vu ni passé (`state/premierLancement.ts`,
+  `localStorage`, jamais en base). Route `#/bienvenue` (écran de la
+  plateforme, SANS menu du bas) : bienvenue → six questions à un choix →
+  question des trois barres seulement si POWER peut correspondre → sécurité
+  (cases à cocher) → « Ton programme ». `screens/PremierLancementScreen.tsx`,
+  textes mot pour mot dans `data/premierLancement.ts`. **Aucune seconde table
+  de conditions** : `engine/premierLancement.ts` TRADUIT les réponses courtes
+  au format du bilan (`versBilan`) et les fait juger par `raisonsDe`
+  (`engine/orientation.ts`) — les règles restent celles de
+  `regles-orientation-programmes.md`. Une case de sécurité cochée = AUCUNE
+  recommandation. « Perdre du poids » = « pas encore de programme », SANS
+  aucune promesse (Guillaume : « une diète seule ne suffit pas et un
+  programme sportif seul non plus ») — le programme de perte de poids est À
+  CRÉER, avec des études. Les RÉPONSES ne sont rangées NULLE PART (sécurité
+  comprise) ; seul « vu » est noté, au résultat et à chaque sortie.
+  « Commencer ce programme » = le geste du catalogue (`actionPour`) : jamais
+  de doublon, un programme déjà terminé passe par le catalogue. Les « séances
+  par semaine » de la carte sont lues dans le PROGRAMME (`seancesParSemaine` :
+  LADIES « 3 à 4 »), pas dans le minimum de la règle. On le refait depuis
+  Programmes (« Pas sûr de ton choix ? Trouve ton programme »,
+  `#/bienvenue/questions`) ; la carte du bilan long reste dessous tant que le
+  point 3 n'est pas tranché. **« Deux réglages »** (§6) REMPLACE le parcours
+  d'accueil en trois étapes (`OnboardingScreen`) : date PRÉ-REMPLIE au
+  prochain lundi (`prochainLundi`), enregistrée seulement à « C'est parti » ;
+  POWER : « Je les mesurerai la première semaine » par défaut, « Je les
+  connais déjà » ouvre les cinq maxima (des maxima déjà en base les ouvrent
+  d'office) ; MASS : « Un réglage », la date seule. Poids de corps, référence
+  de saut et objectif de poids : dans Réglages seulement. Pas fait : lot 2
+  (carte « Bien démarrer » de l'Accueil), lot 3 (retrait des mentions de
+  coach du §8). `engine/premierLancement.test.ts`,
+  `screens/premierLancement.test.tsx`, `screens/OnboardingScreen.test.tsx`.
 - **« Recommencer à zéro » — FAIT** (Guillaume, 1er décembre, maquettes
   validées, « go nouveau parcours »). Dans Parcours, sous un cycle EN COURS
   qui porte déjà quelque chose (un cycle vierge garde « Supprimer ») : un
@@ -1470,8 +1507,8 @@ matériel et la durée avant d'écrire la moindre séance.
   d'un jour de S0 et à « Enregistrer le combine » (phase initiale), JAMAIS
   pendant le test (les paliers bougeraient) ni au combine final. Avant, rien
   ne recopiait : sans retaper ses 1RM dans Réglages, on gardait son
-  estimation douze semaines. Parcours d'accueil : « Je les connais, ou je
-  peux les estimer ». **Champ de charge d'un test 1RM** : un seul champ,
+  estimation douze semaines. Parcours d'accueil : « Je les connais déjà »
+  (« Deux réglages », 4 décembre). **Champ de charge d'un test 1RM** : un seul champ,
   vide « — » (`chargeTestee`, `measureOf`) — il y avait « PDC » + un second
   champ kg à 0. `db/maximaCombine.test.ts`,
   `components/champChargeTest.test.ts`.
@@ -1637,9 +1674,9 @@ matériel et la durée avant d'écrire la moindre séance.
      en cours de validation » (Guillaume, « déploie avec la phrase »).
   8. **Le parcours d'accueil et l'écran Aujourd'hui dépendent du programme**
      (régression signalée par Guillaume : MASS FORCE ouvrait le parcours de
-     POWER avec ses 1RM de septembre). `OnboardingScreen` ne montre les
-     maxima et la référence de saut que si `reglages.force` ; sinon, la date
-     seule (« Lundi de la semaine 1 »). Les textes hors séance (combine
+     POWER avec ses 1RM de septembre). `OnboardingScreen` (« Deux réglages »
+     depuis le 4 décembre) ne montre les maxima que si `reglages.force` ;
+     sinon, la date seule (« Un réglage »). Les textes hors séance (combine
      initial, « N semaines bouclées », raccourci Nutrition) passent par
      `programmes/textesCycle.ts`. POWER ne change pas d'un mot — des tests
      (`OnboardingScreen.test.tsx`, `textesCycle.test.ts`) le figent.
