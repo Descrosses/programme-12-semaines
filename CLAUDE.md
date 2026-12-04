@@ -763,6 +763,15 @@ matériel et la durée avant d'écrire la moindre séance.
   sauvegarde HORS du téléphone (allumer le compte Supabase déjà codé —
   `docs/compte-en-ligne.md` — ou autre), et le dépôt en privé.
   `state/stockagePersistant.test.ts`, `components/gardeErreurs.test.tsx`.
+  **Corrections rapides de l'audit (4 décembre, « on enchaîne »)** : LADIES
+  n'a plus d'onglets Progrès / Mesures (ils ramenaient en silence à
+  Aujourd'hui ; ils reviendront avec leur écran) ; le badge du 1er cycle dit
+  « Disponible » (pas d'inscription dans l'appli) ; un saut (cm) ou un chrono
+  au dixième (s) sans historique s'ouvre VIDE (`mesureSansDefaut`) et la
+  validation est refusée tant qu'il l'est (« Saisis la distance avant de
+  valider. ») — avant, le minimum du curseur (50 cm, 0,5 s) s'enregistrait
+  comme une mesure. Portés, tenues et reps gardent leur valeur de départ.
+  `components/correctionsAudit.test.tsx`.
 - Le Zercher March est **déprogrammé mais conservé au catalogue** : « on ne
   supprime pas d'exercices existants ».
 - Le Bear Crawl est **déprogrammé dès la semaine 1 mais conservé au catalogue**,

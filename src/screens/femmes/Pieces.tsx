@@ -249,8 +249,11 @@ const ONGLETS: { id: OngletFemmes; label: string; ico: string }[] = [
   { id: 'aujourdhui', label: 'Aujourd’hui', ico: 'play' },
   { id: 'semaine', label: 'Semaine', ico: 'calendrier' },
   { id: 'nutrition', label: 'Nutrition', ico: 'fourchette' },
-  { id: 'progres', label: 'Progrès', ico: 'graphe' },
-  { id: 'mesures', label: 'Mesures', ico: 'regle' },
+  /*
+   * Progrès et Mesures n'ont pas d'écran LADIES (décision de Guillaume) : leurs
+   * onglets ramenaient en silence à Aujourd'hui (bouton mort, audit du 4
+   * décembre). Ils reviendront avec leur écran.
+   */
   { id: 'reglages', label: 'Réglages', ico: 'reglages' },
 ];
 

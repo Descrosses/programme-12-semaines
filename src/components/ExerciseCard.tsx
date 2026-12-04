@@ -950,8 +950,16 @@ export function SetEntry({
    * curseur enregistrait donc 5 m au lieu des 30 m du plan — et l'encart de
    * comparaison répétait ensuite ce 5 m semaine après semaine.
    */
-  const [value, setValue] = useState<number>(
-    saved?.measureValue ?? plannedMeasureOf(ex, index) ?? ex.lastMeasure ?? measure?.min ?? 0,
+  const [value, setValue] = useState<number | null>(
+    saved?.measureValue ??
+      plannedMeasureOf(ex, index) ??
+      ex.lastMeasure ??
+      /*
+       * Un saut (cm) ou un chrono (s) sans rien derrière s'ouvre VIDE : le
+       * minimum du curseur (50 cm, 0,5 s) n'est pas une mesure, et valider
+       * sans y toucher l'enregistrait comme telle (audit du 4 décembre).
+       */
+      (mesureSansDefaut(measureBase) ? null : (measure?.min ?? 0)),
   );
   const [failed, setFailed] = useState<boolean>(saved?.failed ?? false);
   /*
@@ -1004,6 +1012,12 @@ export function SetEntry({
   async function validate() {
     timer.prime();
     setErreur(null);
+    if (measure && value === null) {
+      setErreur(
+        `Saisis ${measure.label === 'Temps' ? 'le temps' : 'la distance'} avant de valider.`,
+      );
+      return;
+    }
     const echec = await enregistrerOuSignaler(() =>
       onSave(ex, {
         setIndex: index,
@@ -1182,7 +1196,7 @@ export function SetEntry({
               unit={measure.unit}
               tone="accent"
               onStep={(d) => setValue((v) => stepValue(v, d, measure.min, measure.max))}
-              onCommit={(v) => setValue(v ?? measure.min)}
+              onCommit={(v) => setValue(v)}
             />
           ) : (
             <Stepper
@@ -1351,6 +1365,15 @@ function plannedRepsOf(ex: ResolvedExercise, index = 0): number | null {
  * une deuxième fois à côté.
  */
 const MESURE_CHIFFREE = new Set(['cm', 'm', 's']);
+
+/**
+ * Sauts (cm) et chronos (s) : aucune valeur par défaut. Les portés (m) ont la
+ * distance du plan, les tenues leur durée, les reps un 0 qui est une valeur.
+ */
+export function mesureSansDefaut(m: { unit: string; step: number } | null): boolean {
+  if (m === null) return false;
+  return m.unit === 'cm' || (m.unit === 's' && m.step < 1);
+}
 
 export function measureOf(ex: ResolvedExercise): (typeof MEASURE)[keyof typeof MEASURE] | null {
   if (ex.work.kind === 'distance') return MEASURE.m;
