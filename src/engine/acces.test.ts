@@ -46,7 +46,7 @@ describe('le parcours POWER', () => {
   it('le cycle 1 est disponible dès l’inscription', () => {
     const a = accesProgramme(p('power12'), []);
     expect(a.ouvert).toBe(true);
-    expect(a.badge).toBe('Disponible dès l’inscription');
+    expect(a.badge).toBe('Disponible');
   });
 
   it('chaque étape s’ouvre quand la précédente est TERMINÉE — pas commencée', () => {
@@ -135,7 +135,7 @@ describe('le parcours FEMMES', () => {
   it('le cycle 1 s’ouvre dès l’inscription', () => {
     expect(accesProgramme(p('femmes8'), [])).toEqual({
       ouvert: true,
-      badge: 'Disponible dès l’inscription',
+      badge: 'Disponible',
     });
   });
 

@@ -17,7 +17,7 @@ import { programmeParId, type ProgrammeDefinition } from '../data/catalogue';
 
 export interface Acces {
   ouvert: boolean;
-  /** La phrase du badge : « Disponible dès l'inscription », « Se débloque après… ». */
+  /** La phrase du badge : « Disponible », « Se débloque après… ». */
   badge: string;
 }
 
@@ -46,7 +46,7 @@ export function accesProgramme(
   cycles: readonly CycleMinimal[],
 ): Acces {
   const regle = programme.deblocage;
-  if (!regle) return { ouvert: true, badge: 'Disponible dès l’inscription' };
+  if (!regle) return { ouvert: true, badge: 'Disponible' };
   const fait = cycles.some((c) => c.programmeId === regle.apres && c.statut === 'termine');
   return fait
     ? { ouvert: true, badge: `Débloqué : ${designation(regle.apres)} est terminé` }
