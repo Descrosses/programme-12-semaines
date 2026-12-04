@@ -437,8 +437,8 @@ réinterprète pas.**
   commun) et 3 (volume par groupe musculaire) : à venir.
   `engine/progres.test.ts`, `components/bilanDeSeance.test.tsx`.
 
-- `programme-perte-de-poids.md` — **BROUILLON v1 de Claude (4 décembre),
-  RIEN de validé, RIEN à coder.** Guillaume (4 décembre) : « écris-le et on
+- `programme-perte-de-poids.md` — **BROUILLON v2 de Claude (4 décembre),
+  RIEN à coder : seule la synthèse du §14.4 est validée.** Guillaume (4 décembre) : « écris-le et on
   étoffera ensuite […] pas un programme généraliste » ; il enverra son
   programme de sèche (homme), Claude en fera la CRITIQUE, puis synthèse des
   deux. Contenu : adulte débutant ou intermédiaire, salle, 12 semaines, 3
@@ -454,9 +454,13 @@ réinterprète pas.**
   reproduit ni versé au dépôt, ni nommé : idées générales seulement. Verdict
   de Claude : un affûtage avant échéance, pas une perte de poids durable
   (cardio jusqu'à 105 min/jour, séries de 7 à 35 reps, sudation, mégadoses).
-  Synthèse PROPOSÉE, pas validée : charges lourdes gardées, marche PRESCRITE
-  les jours sans séance (30 → 45 min), rien repris de la nutrition, une
-  « sèche » pour entraînés = un autre programme, plus tard.
+  Synthèse VALIDÉE (« go synthèse ») et reportée dans le texte (v2) :
+  charges lourdes gardées, marche PRESCRITE les trois jours sans séance (30,
+  40 puis 45 min — donc six jours d'activité sur sept, 290 à 370 min par
+  semaine), marche inclinée conseillée, liste de ce que le programme ne
+  prescrit pas, rien repris de la nutrition, une « sèche » pour entraînés =
+  un AUTRE programme, plus tard. Restent à valider avant tout code : les
+  séances (§5) et les choix du §11.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

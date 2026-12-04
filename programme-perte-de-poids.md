@@ -1,10 +1,19 @@
-# Programme de perte de poids — brouillon v1 + critique
+# Programme de perte de poids — brouillon v2
 
-> **BROUILLON de Claude, 4 décembre 2026 — RIEN n'est validé, rien n'est codé.**
-> Demande de Guillaume : « écris-le et on étoffera ensuite. Sois le plus
-> précis possible, pas un programme généraliste. » Étape suivante prévue : il
-> envoie son programme de sèche (homme), Claude en fait la critique, puis on
-> fait la synthèse des deux.
+> **BROUILLON de Claude, 4 décembre 2026 — rien n'est codé.** Demande de
+> Guillaume : « écris-le et on étoffera ensuite. Sois le plus précis
+> possible, pas un programme généraliste. »
+>
+> **v2 (« go synthèse », 4 décembre)** : Guillaume a fourni un programme de
+> sèche qu'il avait suivi ; Claude en a fait la critique (§14) et les six
+> décisions de la synthèse (§14.4) sont VALIDÉES et reportées dans le texte.
+> Ce qui change par rapport à la v1 : la marche est PRESCRITE les jours sans
+> séance, la marche inclinée est la machine conseillée, et le programme écrit
+> ce qu'il ne prescrit pas. Le reste (séances, charges, nutrition) ne bouge
+> pas.
+>
+> **Ce qui reste à valider avant tout code :** les séances elles-mêmes (§5),
+> et les choix du §11.
 >
 > Chaque règle dit **d'où elle vient** : une **étude** (citée au §13) ou un
 > **choix de Claude** (à valider, à corriger). Ne jamais présenter un choix
@@ -26,7 +35,8 @@
    beaucoup de répétitions ». Les charges ne baissent pas parce qu'on mange
    moins : la force tenue est le signe que le muscle reste.
 4. **Le cardio et la marche ajoutent de la dépense**, sans gêner la
-   musculation à ces doses. Ils ne remplacent pas le déficit.
+   musculation à ces doses. Ils ne remplacent pas le déficit. La marche est
+   prescrite trois jours par semaine, pas laissée au bon vouloir.
 5. **Lent vaut mieux que vite** : 0,5 à 1 % du poids par semaine. C'est déjà
    la fourchette du point des deux semaines de l'appli.
 
@@ -34,15 +44,15 @@
 
 ## 1. À qui il s'adresse
 
-|               | Règle                                                        | Source                                                                                          |
-| ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| Objectif      | Perdre de la masse grasse en gardant le muscle               | —                                                                                               |
-| Âge           | Adulte, 18 ans ou plus                                       | question de sécurité de l'appli                                                                 |
-| Sexe          | Tous : la prescription est la même                           | choix de Claude (les femmes gardent en moyenne mieux leur masse maigre en déficit : Roth 2022a) |
-| Niveau        | Débutant ou intermédiaire en musculation                     | choix de Claude                                                                                 |
-| Lieu          | Salle : machines guidées, poulies, haltères, Smith           | choix de Claude (§11, question 3)                                                               |
-| Disponibilité | 3 séances par semaine, 65 à 80 minutes cardio compris        | choix de Claude (§4, §5.4)                                                                      |
-| Sécurité      | Aucune situation cochée à la question de sécurité de l'appli | règle existante                                                                                 |
+|               | Règle                                                                                                                                     | Source                                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Objectif      | Perdre de la masse grasse en gardant le muscle                                                                                            | —                                                                                               |
+| Âge           | Adulte, 18 ans ou plus                                                                                                                    | question de sécurité de l'appli                                                                 |
+| Sexe          | Tous : la prescription est la même                                                                                                        | choix de Claude (les femmes gardent en moyenne mieux leur masse maigre en déficit : Roth 2022a) |
+| Niveau        | Débutant ou intermédiaire en musculation                                                                                                  | choix de Claude                                                                                 |
+| Lieu          | Salle : machines guidées, poulies, haltères, Smith                                                                                        | choix de Claude (§11, question 3)                                                               |
+| Disponibilité | 3 séances par semaine de 65 à 80 minutes cardio compris, et 3 marches de 30 à 45 minutes les autres jours : six jours d'activité sur sept | choix de Claude (§4, §5.4) ; synthèse (§14.4)                                                   |
+| Sécurité      | Aucune situation cochée à la question de sécurité de l'appli                                                                              | règle existante                                                                                 |
 
 **Il n'est PAS fait pour :**
 
@@ -98,16 +108,16 @@ testé. C'est un assemblage de règles sourcées.
 
 ## 3. Les huit règles du programme
 
-| N°  | Règle                                                                                                    | Vient de                                                      |
-| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| 1   | Trois séances de musculation « corps entier » par semaine, jamais deux jours de suite                    | Sardeli 2018 (3 par semaine) ; Iversen 2021 ; choix de Claude |
-| 2   | 9 à 14 séries par grand groupe musculaire et par semaine ; le volume ne BAISSE jamais pendant le déficit | Roth 2022a et b ; Schoenfeld 2017                             |
-| 3   | Charges de construction : 8 à 12 répétitions sur les gros mouvements, 12 à 15 sur les petits             | Iversen 2021 (6 à 15 RM) ; choix de Claude                    |
-| 4   | On s'arrête 1 à 2 répétitions avant l'échec                                                              | Refalo 2023                                                   |
-| 5   | Repos de 2 min à 2 min 30 sur les gros mouvements ; supersets sur les petits                             | Schoenfeld 2016 ; Iversen 2021                                |
-| 6   | 10 à 15 minutes de cardio à la fin de chaque séance, sur machine sans choc ; jamais avant la musculation | Schumann 2022 ; Lundberg 2022 ; Poon 2024                     |
-| 7   | La marche de tous les jours monte par paliers                                                            | Trexler 2014 ; choix de Claude                                |
-| 8   | La réussite se juge sur trois mesures : le rythme de perte, la force tenue, le tour de taille            | Garthe 2011 ; Murphy & Koehler 2022 ; choix de Claude         |
+| N°  | Règle                                                                                                                                  | Vient de                                                          |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1   | Trois séances de musculation « corps entier » par semaine, jamais deux jours de suite                                                  | Sardeli 2018 (3 par semaine) ; Iversen 2021 ; choix de Claude     |
+| 2   | 9 à 14 séries par grand groupe musculaire et par semaine ; le volume ne BAISSE jamais pendant le déficit                               | Roth 2022a et b ; Schoenfeld 2017                                 |
+| 3   | Charges de construction : 8 à 12 répétitions sur les gros mouvements, 12 à 15 sur les petits                                           | Iversen 2021 (6 à 15 RM) ; choix de Claude                        |
+| 4   | On s'arrête 1 à 2 répétitions avant l'échec                                                                                            | Refalo 2023                                                       |
+| 5   | Repos de 2 min à 2 min 30 sur les gros mouvements ; supersets sur les petits                                                           | Schoenfeld 2016 ; Iversen 2021                                    |
+| 6   | 10 à 17 minutes de cardio à la fin de chaque séance, sans choc, marche inclinée conseillée ; jamais avant la musculation               | Schumann 2022 ; Lundberg 2022 ; Poon 2024 ; synthèse (§14.4)      |
+| 7   | Trois marches PRESCRITES par semaine, les jours sans séance (30, puis 40, puis 45 min) ; les pas de tous les jours montent par paliers | Donnelly 2009 ; Trexler 2014 ; synthèse (§14.4) ; choix de Claude |
+| 8   | La réussite se juge sur trois mesures : le rythme de perte, la force tenue, le tour de taille                                          | Garthe 2011 ; Murphy & Koehler 2022 ; choix de Claude             |
 
 ---
 
@@ -118,12 +128,12 @@ départ. C'est la durée des essais de musculation en déficit (12 à 24
 semaines, Sardeli 2018) et celle où le fractionné montre son avantage (Poon
 2024). **Choix de Claude.**
 
-| Bloc           | Semaines | Musculation                                                                                        | Cardio de fin de séance                         | Marche                                    |
-| -------------- | -------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
-| Entrée         | 1        | 2 séries par exercice, 3 à 4 répétitions de marge : on apprend les gestes et on trouve ses charges | 10 min continu                                  | on MESURE ses pas habituels               |
-| 1 — Installer  | 2 à 4    | 3 séries par exercice (21 séries par séance)                                                       | 10 puis 12 min continu                          | +1 000 pas par jour                       |
-| 2 — Construire | 5 à 8    | 4 séries sur les deux premiers exercices (23 séries par séance)                                    | fractionné sur A et B, continu sur C            | +1 000 pas par jour toutes les 2 semaines |
-| 3 — Tenir      | 9 à 12   | même volume qu'au bloc 2 : on défend ses charges                                                   | fractionné plus dense sur A et B, continu sur C | on tient son palier                       |
+| Bloc           | Semaines | Musculation                                                                                        | Cardio de fin de séance                         | Marches prescrites | Pas de tous les jours                     |
+| -------------- | -------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------ | ----------------------------------------- |
+| Entrée         | 1        | 2 séries par exercice, 3 à 4 répétitions de marge : on apprend les gestes et on trouve ses charges | 10 min continu                                  | 3 × 30 min         | on MESURE ses pas habituels               |
+| 1 — Installer  | 2 à 4    | 3 séries par exercice (21 séries par séance)                                                       | 10 puis 12 min continu                          | 3 × 30 min         | +1 000 pas par jour                       |
+| 2 — Construire | 5 à 8    | 4 séries sur les deux premiers exercices (23 séries par séance)                                    | fractionné sur A et B, continu sur C            | 3 × 40 min         | +1 000 pas par jour toutes les 2 semaines |
+| 3 — Tenir      | 9 à 12   | même volume qu'au bloc 2 : on défend ses charges                                                   | fractionné plus dense sur A et B, continu sur C | 3 × 45 min         | on tient son palier                       |
 
 **Pas de semaine allégée programmée, pas de pause de régime programmée.** La
 pause de régime n'a pas montré d'avantage (Peos 2021). La semaine allégée se
@@ -132,18 +142,29 @@ question 5.**
 
 ### Semaine type
 
-| Jour     | Contenu                                          |
-| -------- | ------------------------------------------------ |
-| Lundi    | Séance A                                         |
-| Mardi    | Marche                                           |
-| Mercredi | Séance B                                         |
-| Jeudi    | Marche                                           |
-| Vendredi | Séance C                                         |
-| Samedi   | Marche, ou 20 à 30 min de cardio libre et facile |
-| Dimanche | Repos                                            |
+| Jour     | Contenu          |
+| -------- | ---------------- |
+| Lundi    | Séance A         |
+| Mardi    | Marche prescrite |
+| Mercredi | Séance B         |
+| Jeudi    | Marche prescrite |
+| Vendredi | Séance C         |
+| Samedi   | Marche prescrite |
+| Dimanche | Repos            |
 
-Les jours peuvent glisser. La seule règle : **un jour sans musculation entre
-deux séances.**
+Les jours peuvent glisser. Deux règles : **un jour sans musculation entre
+deux séances**, et **trois marches dans la semaine**.
+
+**Le volume d'activité de la semaine**, séances et marches comprises :
+
+| Bloc             | Trois séances | Trois marches | Total           |
+| ---------------- | ------------- | ------------- | --------------- |
+| Entrée et bloc 1 | 198 à 204 min | 90 min        | environ 290 min |
+| Bloc 2           | 222 à 237 min | 120 min       | 340 à 360 min   |
+| Bloc 3           | 222 à 237 min | 135 min       | 355 à 370 min   |
+
+C'est au-dessus des 250 minutes par semaine que l'ACSM associe à une perte
+de poids nette (Donnelly 2009, chiffre à revérifier : §12).
 
 ---
 
@@ -248,11 +269,13 @@ long pour qui a « une heure » : §11, question 2.**
 
 ### 6.1 À la fin de chaque séance
 
-**Machine sans choc :** vélo, elliptique, rameur ou tapis en marche inclinée.
-Pas de course à pied dans le programme : elle gêne plus le muscle que le vélo
-(Lundberg 2022) et charge les articulations d'une personne en surpoids
-(**choix de Claude** pour la seconde raison). **Toujours APRÈS la
-musculation** : la séance sert d'abord à garder le muscle.
+**Sans choc. Machine conseillée : le tapis en marche inclinée** (synthèse,
+§14.4). Vélo, elliptique et rameur conviennent aussi ; c'est d'ailleurs sur
+vélo que le fractionné a été le plus étudié (Poon 2024). Pas de course à
+pied dans le programme : elle gêne plus le muscle que le vélo (Lundberg 2022)
+et charge les articulations d'une personne en surpoids (**choix de Claude**
+pour la seconde raison). **Toujours APRÈS la musculation** : la séance sert
+d'abord à garder le muscle.
 
 L'effort se règle au ressenti, sur 10 : **5-6** = on parle par phrases
 courtes ; **8** = on ne peut dire que quelques mots.
@@ -273,15 +296,39 @@ semaines, moins de 15 min d'effort dur par séance (Poon 2024). On commence en
 continu parce qu'un débutant ne sait pas encore doser un effort à 8. **Les
 durées et le nombre de répétitions sont des choix de Claude.**
 
-### 6.2 La marche, tous les jours
+### 6.2 Les trois marches prescrites
 
-| Étape                 | Règle                                                                 |
-| --------------------- | --------------------------------------------------------------------- |
-| Semaine 1             | On ne change rien : on relève ses pas chaque jour, on fait la moyenne |
-| Semaines 2 à 4        | Moyenne de la semaine 1 + 1 000 pas par jour                          |
-| Ensuite               | + 1 000 pas par jour toutes les 2 semaines                            |
-| Plafond               | 10 000 pas par jour : on n'en demande pas plus                        |
-| Déjà à 10 000 ou plus | On tient son niveau, rien à ajouter                                   |
+**Validé à la synthèse (§14.4).** Les trois jours sans séance, une marche
+rapide, dehors ou sur tapis incliné, à effort 5-6 (on parle par phrases
+courtes) :
+
+| Semaines | Durée de chaque marche |
+| -------- | ---------------------- |
+| 1 à 4    | 30 min                 |
+| 5 à 8    | 40 min                 |
+| 9 à 12   | 45 min                 |
+
+- Elle fait partie du programme au même titre qu'une séance : elle se coche.
+- Elle ne se fait pas à jeun par principe : aucun avantage montré (Schoenfeld
+  2014). Le moment de la journée est libre.
+- Aucune tenue de sudation : on y perd de l'eau, pas de la graisse (§10).
+- Une marche manquée ne se rattrape pas en doublant la suivante.
+
+Pourquoi ces durées : le principe du cardio qui monte par paliers vient du
+programme critiqué au §14, ramené à une dose qu'on tient douze semaines avec
+un travail et une famille. **Les durées sont des choix de Claude.**
+
+### 6.3 Les pas de tous les jours
+
+Les marches prescrites comptent dans les pas.
+
+| Étape                 | Règle                                             |
+| --------------------- | ------------------------------------------------- |
+| Semaine 1             | On relève ses pas chaque jour, on fait la moyenne |
+| Semaines 2 à 4        | Moyenne de la semaine 1 + 1 000 pas par jour      |
+| Ensuite               | + 1 000 pas par jour toutes les 2 semaines        |
+| Plafond               | 10 000 pas par jour : on n'en demande pas plus    |
+| Déjà à 10 000 ou plus | On tient son niveau, rien à ajouter               |
 
 Pourquoi : quand on mange moins, le corps dépense moins, en partie parce
 qu'on bouge moins sans s'en rendre compte (Trexler 2014). Compter ses pas
@@ -359,12 +406,13 @@ le même régime » (Nedeltcheva 2010 ; le « 7 heures » est un choix de Claude
 
 ## 10. Le suivi
 
-| Mesure         | Fréquence                                           | Dans l'appli                        | Ce qu'on en attend                              |
-| -------------- | --------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
-| Poids          | Chaque matin, moyenne de 7 jours                    | existe (pesée)                      | −0,5 à −1 % par semaine                         |
-| Force          | Chaque séance                                       | existe (records et bilan de séance) | Charges des exercices 1 à 3 tenues ou en hausse |
-| Tour de taille | Une fois par semaine, même jour, à jeun, au nombril | **à créer**                         | En baisse                                       |
-| Pas par jour   | Chaque jour                                         | **à créer** (saisie)                | Au palier du §6.2                               |
+| Mesure             | Fréquence                                           | Dans l'appli                        | Ce qu'on en attend                              |
+| ------------------ | --------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
+| Poids              | Chaque matin, moyenne de 7 jours                    | existe (pesée)                      | −0,5 à −1 % par semaine                         |
+| Force              | Chaque séance                                       | existe (records et bilan de séance) | Charges des exercices 1 à 3 tenues ou en hausse |
+| Tour de taille     | Une fois par semaine, même jour, à jeun, au nombril | **à créer**                         | En baisse                                       |
+| Marches prescrites | Trois par semaine                                   | **à créer** (une case à cocher)     | Les trois faites                                |
+| Pas par jour       | Chaque jour                                         | **à créer** (saisie)                | Au palier du §6.3                               |
 
 **Le programme est réussi à la semaine 12 si** le poids a baissé de 6 à 12 %,
 les charges des exercices 1 à 3 de chaque séance sont au moins celles de la
@@ -387,12 +435,13 @@ effet prouvé sur l'apparence : Helms 2014), compléments « brûle-graisse ».
 
 ## 11. Choix à trancher
 
-1. **Nom, famille, place au catalogue.** Trois possibilités : une nouvelle
-   ligne à part (ma recommandation : le public « perdre du poids » n'est ni
-   celui de POWER, ni celui de MASS) ; une quatrième étape de MASS (« sèche »
-   après CONGESTION), pour des pratiquants déjà formés ; LADIES CYCLE 3, déjà
-   annoncé « perte de poids » au catalogue, qui resterait un programme
-   séparé.
+1. **Nom et place au catalogue.** Tranché à la synthèse : ce programme
+   s'adresse à la personne qui répond « Perdre du poids », et une « sèche »
+   pour pratiquants entraînés sera un AUTRE programme, plus tard (§14.4,
+   point 6). Reste à choisir : son nom, et s'il ouvre une nouvelle famille
+   (ma recommandation : oui, son public n'est ni celui de POWER ni celui de
+   MASS). LADIES CYCLE 3, annoncé « perte de poids » au catalogue, reste un
+   programme séparé.
 2. **Trois séances de 65 à 80 minutes, ou quatre plus courtes ?** Ma
    recommandation : trois. C'est ce que les essais ont testé, et une personne
    qui débute tient mieux trois rendez-vous que quatre. Le prix : des séances
@@ -406,9 +455,9 @@ effet prouvé sur l'apparence : Helms 2014), compléments « brûle-graisse ».
    simple à coder et à comprendre.
 6. **IMC de 35 ou plus : un message « demande un avis médical avant de
    commencer » ?** Ma recommandation : oui, non bloquant.
-7. **Les pas et le tour de taille : les saisir dans l'appli ?** Ma
-   recommandation : oui pour le tour de taille (une saisie par semaine) ; les
-   pas en consigne seulement au début.
+7. **Les marches, les pas et le tour de taille : les suivre dans l'appli ?**
+   Ma recommandation : une case à cocher par marche prescrite et une saisie
+   du tour de taille par semaine ; les pas en consigne seulement au début.
 8. **La proposition de rythme selon l'IMC (§9) ?**
 
 ---
@@ -432,6 +481,9 @@ effet prouvé sur l'apparence : Helms 2014), compléments « brûle-graisse ».
 - **Roth 2022a** dit lui-même que ses données sont incomplètes (4 études sur
   15 permettaient de calculer le volume).
 - **Les durées de séance** sont calculées, pas chronométrées.
+- **Avec les marches, le programme demande six jours d'activité sur sept.**
+  C'est plus que « 3 séances par semaine » : la fiche du programme devra le
+  dire clairement avant qu'on le démarre.
 - **Une planche manque** (presse à cuisses), et deux viennent de la
   bibliothèque POWER (RDL haltères, hip thrust), à l'identité visuelle
   différente.
@@ -479,7 +531,7 @@ l'article.
 
 ---
 
-## 14. Critique d'un programme de sèche tiers, et synthèse proposée
+## 14. Critique d'un programme de sèche tiers, et synthèse
 
 > Guillaume a fourni (4 décembre) un programme de sèche pour homme qu'il a
 > suivi : 5 semaines, vendu par un préparateur. **Il n'est ni reproduit ni
@@ -487,8 +539,8 @@ l'article.
 > idées générales en sont discutées ici. Il manque des pages, et Guillaume
 > précise que les séances évoluaient d'une semaine à l'autre.
 >
-> **Rien dans cette section n'est validé** : c'est la critique de Claude et sa
-> proposition de synthèse.
+> La critique est celle de Claude. **La synthèse (§14.4) est VALIDÉE par
+> Guillaume le 4 décembre (« go synthèse »)** et reportée dans le texte.
 
 ### 14.1 Ce que c'est
 
@@ -529,13 +581,13 @@ abdominaux en très longues séries. Un petit essai trouve plus de graisse
 perdue au tronc avec ce type de travail (Brobakken 2023). Preuve faible :
 je ne change rien, mais je ne l'écarte pas.
 
-### 14.4 Synthèse proposée (à valider)
+### 14.4 Synthèse — VALIDÉE le 4 décembre
 
-| N°  | Décision proposée                                                                                                                                                                                                                                                        | Vient de                                                                             |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| 1   | **On garde les trois séances corps entier et les charges lourdes** du brouillon ; pas de séries de 7 à 35 répétitions                                                                                                                                                    | §14.3                                                                                |
-| 2   | **La marche devient une prescription, plus une option** : les trois jours sans séance, 30 min (semaines 1 à 4), 40 min (5 à 8), 45 min (9 à 12), marche rapide ou tapis incliné, effort 5-6. Total hebdomadaire : 300 à 345 min d'activité, au-dessus du seuil de l'ACSM | le principe du cardio par paliers du programme tiers, à dose tenable ; Donnelly 2009 |
-| 3   | **La marche inclinée est la machine conseillée** du cardio de fin de séance                                                                                                                                                                                              | programme tiers ; Lundberg 2022                                                      |
-| 4   | **Une liste écrite de ce que le programme ne prescrit pas**, avec la raison                                                                                                                                                                                              | §10, ajoutée                                                                         |
-| 5   | **Rien n'est repris de la nutrition** : l'appli calcule déjà par personne, avec les mêmes protéines                                                                                                                                                                      | §14.2 et §14.3                                                                       |
-| 6   | **Une « sèche » pour pratiquants entraînés est un AUTRE programme**, à écrire plus tard : 4 à 5 séances, 6 à 8 semaines, découpage par groupes musculaires possible, sans aucune pratique de perte d'eau                                                                 | question 1 du §11                                                                    |
+| N°  | Décision                                                                                                                                                                                                                                                                      | Vient de                                                                             | Reportée au     |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
+| 1   | **On garde les trois séances corps entier et les charges lourdes** du brouillon ; pas de séries de 7 à 35 répétitions                                                                                                                                                         | §14.3                                                                                | §3, §5, §7      |
+| 2   | **La marche devient une prescription, plus une option** : les trois jours sans séance, 30 min (semaines 1 à 4), 40 min (5 à 8), 45 min (9 à 12), marche rapide ou tapis incliné, effort 5-6. Total hebdomadaire : 290 à 370 min d'activité (§4), au-dessus du seuil de l'ACSM | le principe du cardio par paliers du programme tiers, à dose tenable ; Donnelly 2009 | §3, §4, §6.2    |
+| 3   | **La marche inclinée est la machine conseillée** du cardio de fin de séance                                                                                                                                                                                                   | programme tiers ; Lundberg 2022                                                      | §6.1            |
+| 4   | **Une liste écrite de ce que le programme ne prescrit pas**, avec la raison                                                                                                                                                                                                   | §10, ajoutée                                                                         | §10             |
+| 5   | **Rien n'est repris de la nutrition** : l'appli calcule déjà par personne, avec les mêmes protéines                                                                                                                                                                           | §14.2 et §14.3                                                                       | §9              |
+| 6   | **Une « sèche » pour pratiquants entraînés est un AUTRE programme**, à écrire plus tard : 4 à 5 séances, 6 à 8 semaines, découpage par groupes musculaires possible, sans aucune pratique de perte d'eau                                                                      | question 1 du §11                                                                    | §11, question 1 |
