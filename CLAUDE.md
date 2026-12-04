@@ -408,6 +408,31 @@ réinterprète pas.**
   .md (validée) AVANT le code — le test relit §2 à §5 case par case.
   `engine/bibliothequeMouvements.test.ts`, `screens/bibliotheque.test.tsx`.
 
+- `regles-progres.md` — le **progrès** (VALIDÉ le 4 décembre, « progrès
+  validé », P1 de l'audit) : records et bilan pour TOUS les univers, lecture
+  seule sur les séries réelles, AUCUNE formule (pas de 1RM estimé, pas de
+  score), un identifiant = un historique (rien ne fusionne), tout
+  l'historique du téléphone (`toutesLesSeries`, cycles terminés et arrêtés
+  compris). **Lot 1 — FAIT** (« go les deux », 4 décembre) : moteur pur
+  `engine/progres.ts`. Record chargé / poids du corps (0 kg) = aucune série
+  précédente ne fait autant de kilos ET autant de reps ou plus ; saut = plus
+  loin ; sprint = plus court ; JAMAIS au premier passage (il faut une série
+  d'une autre séance), jamais pour une série ratée, un porté, une tenue.
+  Ligne « Record » sous la série validée (`RecordsSeanceContext`,
+  `state/recordsSeance.ts` : un contexte, pas une propriété de plus ; la
+  ligne prend toute la largeur de la grille) ; seul le meilleur de la séance
+  par exercice la porte. **Bilan de fin de séance** (`BilanDeSeance`, dans
+  `body`) entre « Séance terminée » et la Semaine : durée, séries validées /
+  prévues, tonnage (séries chargées, deuxième partie comprise ; poids du
+  corps exclu et dit), records, écart avec la séance PRÉCÉDENTE du même
+  exercice (« +2,5 kg », « +1 rep », « = », « −5 kg »). Recul en encre
+  discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
+  qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
+  `SessionScreen`) ; PAS ENCORE LADIES (ses séances vivent dans
+  `femmesSeances` : lot 2, avec son onglet Progrès). Lots 2 (écran Progrès
+  commun) et 3 (volume par groupe musculaire) : à venir.
+  `engine/progres.test.ts`, `components/bilanDeSeance.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

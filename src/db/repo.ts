@@ -856,6 +856,14 @@ export async function allSets(): Promise<SetRow[]> {
   return db.sets.where('cycleId').equals(cycleId).toArray();
 }
 
+/**
+ * TOUTES les séries du téléphone, cycles terminés et arrêtés compris : la
+ * matière des records (`regles-progres.md` §1). Lecture seule.
+ */
+export async function toutesLesSeries(): Promise<SetRow[]> {
+  return db.sets.toArray();
+}
+
 // -------------------------------------------------------------- readiness --
 
 export async function saveReadiness(row: Omit<ReadinessRow, 'cycleId'>): Promise<void> {
