@@ -119,7 +119,6 @@ import { reposDeLaSemaine } from '../engine/semaineRepas';
 import type { EmploiDuTemps } from '../engine/emploiDuTemps';
 import { profilDeCalcul } from '../engine/reajustement';
 import { objectifDuPoids, phraseTendance } from '../engine/tendancePoids';
-import { lireBilan } from '../state/questionnaireBilan';
 import styles from './Screens.module.css';
 
 /**
@@ -320,11 +319,7 @@ export function NutritionScreen({
     const verdictPoids =
       tendance.average7 === null || tendance.deltaKg === null
         ? null
-        : phraseTendance(
-            tendance.deltaKg,
-            tendance.average7,
-            objectifDuPoids(profil, lireBilan().A['q16']),
-          );
+        : phraseTendance(tendance.deltaKg, tendance.average7, objectifDuPoids(profil));
     const jourAujourdhui = jourDeSemaine(aujourdhuiLocal());
     const faits = semaine === null ? new Set<RepasId>() : repasFaits(pris);
     const journeeAujourdhui = semaine?.jours[jourAujourdhui] ?? {};

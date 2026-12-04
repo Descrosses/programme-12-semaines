@@ -6,10 +6,9 @@
  * kg plutôt que forcer jusqu'à 84 »). Retirée le 30 novembre (Guillaume :
  * « c'était un choix lorsque POWER était mon programme »).
  *
- * L'objectif vient, dans l'ordre :
- * 1. de la cible acceptée (`profilNutrition.objectif`) : c'est elle qu'on mange ;
- * 2. sinon du bilan sportif, question 16 « objectif alimentaire principal » ;
- * 3. sinon de rien : la tendance s'affiche, sans verdict.
+ * L'objectif vient de la cible acceptée (`profilNutrition.objectif`) : c'est
+ * elle qu'on mange. Sans elle : la tendance s'affiche, sans verdict. (Le
+ * bilan sportif long, second recours jusqu'au 4 décembre, est retiré.)
  *
  * La fourchette est celle des règles VALIDÉES du point des deux semaines
  * (`REAJUSTEMENT`, §7 de `regles-cibles-nutrition.md`), en % du poids moyen
@@ -18,22 +17,10 @@
 
 import { REAJUSTEMENT, type Objectif } from '../data/reglesCiblesNutrition';
 
-/** Q16 du bilan sportif → objectif. Les autres réponses ne disent pas de sens au poids. */
-const DU_BILAN: Readonly<Record<string, Objectif>> = {
-  'Perte de graisse': 'perte',
-  'Maintien du poids / recomposition': 'maintien',
-  'Prise de poids / muscle': 'prise',
-};
-
-export type SourceObjectif = 'cible' | 'bilan';
-
 export function objectifDuPoids(
   profil: { objectif: Objectif } | null,
-  reponseBilanQ16: unknown,
-): { objectif: Objectif; source: SourceObjectif } | null {
-  if (profil !== null) return { objectif: profil.objectif, source: 'cible' };
-  const o = typeof reponseBilanQ16 === 'string' ? DU_BILAN[reponseBilanQ16] : undefined;
-  return o === undefined ? null : { objectif: o, source: 'bilan' };
+): { objectif: Objectif } | null {
+  return profil === null ? null : { objectif: profil.objectif };
 }
 
 /** Variation hebdomadaire visée, en kg (négatif = perte), pour un poids moyen. */
@@ -65,12 +52,12 @@ const kgSigne = (v: number) =>
 export function phraseTendance(
   deltaKg: number,
   poidsMoyenKg: number,
-  objectif: { objectif: Objectif; source: SourceObjectif } | null,
+  objectif: { objectif: Objectif } | null,
 ): { texte: string; dansLaFourchette: boolean } | null {
   if (objectif === null) return null;
   const f = fourchetteHebdo(objectif.objectif, poidsMoyenKg);
   const dedans = deltaKg >= f.min && deltaKg <= f.max;
-  const origine = objectif.source === 'cible' ? 'ta cible' : 'ton bilan sportif';
+  const origine = 'ta cible';
   const fourchette = `${kgSigne(f.min)} à ${kgSigne(f.max)} kg par semaine`;
   return {
     dansLaFourchette: dedans,

@@ -11,8 +11,8 @@
  * Quatre issues, et une seule montre des chiffres :
  * - `sans-objet` : aucune famille (pas de cycle en cours) ;
  * - `incomplet` : une donnée manque, rien n'est deviné ;
- * - `coach` : un cas du §6 (exclusion ou plancher) — « Ta cible sera posée
- *   par Guillaume », SANS aucun chiffre ;
+ * - `avis-professionnel` : un cas du §6 (exclusion ou plancher) — « MAJK ne
+ *   te propose pas de cible », SANS aucun chiffre ;
  * - `proposee` : la cible et le détail du calcul.
  *
  * MASS (Guillaume, 27 novembre, « go MASS lot 1 ») : le même calcul, lu avec
@@ -32,7 +32,7 @@ import { resume, type EtatQuestionnaire } from './questionnairePlanAlimentaire';
 export type PropositionCible =
   | { cas: 'sans-objet' }
   | { cas: 'incomplet'; manquants: string[] }
-  | { cas: 'coach' }
+  | { cas: 'avis-professionnel' }
   | { cas: 'proposee'; resultat: ResultatCibles; profil: ProfilCalcul; regard: Regard };
 
 /** §0 — les familles à qui l'appli propose une cible calculée. */
@@ -52,8 +52,8 @@ export function proposerCible(
   if (lecture.profil === null) return { cas: 'incomplet', manquants: lecture.manquants };
   const regard = regardDe(famille);
   const resultat = calculerCibles(lecture.profil, regard);
-  // §6 : exclusion ou sous un plancher → c'est Guillaume qui pose la cible.
-  if (!resultat.proposable) return { cas: 'coach' };
+  // §6 : exclusion ou sous un plancher → aucune cible, avis d'un professionnel.
+  if (!resultat.proposable) return { cas: 'avis-professionnel' };
   return { cas: 'proposee', resultat, profil: lecture.profil, regard };
 }
 

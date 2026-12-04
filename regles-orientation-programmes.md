@@ -1,6 +1,14 @@
-# Orienter vers un programme à partir du bilan sportif
+# Orienter vers un programme
 
 > **Statut : VALIDÉ par Guillaume le 23 novembre 2026 — source de vérité.**
+> **Révision du 4 décembre (Guillaume, « je valide » le point 3 de
+> `regles-premier-lancement.md`) :** le bilan sportif long est RETIRÉ de
+> l'appli, et MAJK ne s'associe plus à une image de coaching. Les réponses
+> viennent désormais des **sept questions du premier lancement**, traduites
+> dans le vocabulaire de ce fichier (§3 de `regles-premier-lancement.md`).
+> **Les conditions de chaque programme (§3) n'ont pas changé.** Ce que
+> l'écran montre (sécurité, résultat, « aucun programme ») est écrit aux §4
+> et §5 de `regles-premier-lancement.md`.
 > **Renommage (23 novembre, « go ladies ») :** la famille FEMMES s'appelle
 > désormais **LADIES** ; seuls les noms changent, pas les règles.
 > Le code le transcrit (`src/data/orientationProgrammes.ts`,
@@ -16,51 +24,43 @@
 
 ## 0. Ce que l'orientation fait, et ce qu'elle ne fait pas
 
-- À la fin du bilan, dans l'appli, un encart **« Les programmes qui te
-  correspondent »** montre **au plus deux** programmes, chacun avec ses
-  raisons (« objectif : devenir plus fort · 5 séances possibles · salle »).
-- C'est une **indication**. La phrase de l'écran : *« Selon tes réponses.
-  Guillaume confirme après avoir lu ton bilan. »*
-- Le bouton ouvre la fiche du programme au catalogue (**« Voir le
-  programme »**). Il ne **démarre** rien et ne **verrouille** rien : tous les
-  programmes disponibles restent démarrables, suggérés ou non.
-- Le **résumé envoyé au coach ne change pas** : il reste identique au site,
-  au caractère près (il a déjà sa ligne « bases candidates »).
-- Rien n'est enregistré en base : l'orientation se recalcule à partir des
-  réponses du bilan, gardées sur le téléphone.
+- À la fin des sept questions, l'écran « Ton programme » recommande **au plus
+  deux** programmes : un recommandé, et une « autre possibilité », chacun avec
+  ses raisons.
+- C'est une **indication** : tous les programmes disponibles restent
+  démarrables au catalogue, recommandés ou non. Rien n'est verrouillé.
+- Rien n'est enregistré : ni en base, ni sur le téléphone. Les réponses ne
+  font que passer.
 
 ---
 
 ## 1. Les réponses utilisées
 
-| Réponse du bilan | Question | Usage |
-|---|---|---|
-| Niveau de vigilance (rouge / orange / vert) | S1 à S6, 6, 7, 8, situations | §2 — avant tout |
-| Objectif principal | 3 | correspondance |
-| Méthodes souhaitées | 3b | correspondance |
-| Niveau | 9 | prérequis |
-| Exercices maîtrisés | 11 | prérequis (technique des barres) |
-| Séances par semaine | 12 | prérequis |
-| Disponibilités jour par jour | 13 | prérequis (durée des séances) |
-| Lieu | 14 | prérequis (matériel) |
-| Sexe | 2 | LADIES seulement (§5) |
+Les libellés entre guillemets des tableaux du §3 sont le **vocabulaire des
+règles** (ceux de l'ancien bilan). Le premier lancement y traduit ses
+réponses courtes.
 
-**Non utilisés, volontairement :** le matériel (question 15) et l'objectif
-chiffré (4) sont du texte libre ; l'appli ne les interprète pas. Les repères
-de force (30 à 33) non plus : aucune formule n'est validée (règle de MASS
-FORCE). Guillaume les lit dans le résumé.
+| Réponse | Nom dans le code | Usage |
+|---|---|---|
+| Objectif principal | `q3` | correspondance |
+| Niveau | `q9` | prérequis |
+| Exercices maîtrisés | `q11` | prérequis (technique des barres) |
+| Séances par semaine | `q12` | prérequis |
+| Disponibilités (minutes par jour) | `q13` | prérequis (durée des séances) |
+| Lieu | `q14` | prérequis (matériel) |
+| Sexe | `q2` | LADIES seulement (§5) |
+
+Des objectifs cités au §3 ne sont plus proposés par les sept questions
+(« Préparation à un sport ou une épreuve », « Santé / bien-être »…) : ils
+restent écrits, sans effet tant qu'aucune question ne les produit.
 
 ---
 
 ## 2. Avant tout : la sécurité
 
-| Niveau | Ce que l'écran montre |
-|---|---|
-| ROUGE | Rien : le questionnaire s'est déjà arrêté (écran « Avant de poursuivre »). |
-| Hors périmètre (grossesse, moins de 18 ans, post-partum, reprise après blessure, senior) | Rien : le questionnaire s'est déjà arrêté. |
-| **ORANGE** | **Aucune suggestion** (Guillaume, réponse A). À la place : *« Une de tes réponses demande l'avis de Guillaume avant de choisir un programme. Il te répondra après avoir lu ton bilan. »* |
-| VERT | Les suggestions du §3. |
-
+Une situation cochée à la question de sécurité : **aucun programme n'est
+recommandé** (réponse A de Guillaume, étendue le 4 décembre). Le détail est
+au §4 de `regles-premier-lancement.md`.
 
 ---
 
@@ -94,9 +94,9 @@ déjà écrit au catalogue. Le point de départ du chemin MASS, et le programme
 des débutants, est **MASS HYPERTROPHIE 1.0** (`mass8`, pas encore créé).
 MASS FORCE peut être suggéré même en version de travail.
 
-**Tant que HYPERTROPHIE n'existe pas (réponse H) :** l'écran affiche
-*« MASS HYPERTROPHIE — le point de départ conseillé, bientôt disponible »*
-(une mention, pas une suggestion : elle ne compte pas dans les deux), et
+**Tant que HYPERTROPHIE n'existe pas (réponse H) :** l'écran le mentionne
+comme point de départ conseillé, bientôt disponible (une mention, pas une
+suggestion : elle ne compte pas dans les deux), et
 suggère en attendant le programme disponible qui suit sur le chemin :
 **MASS FORCE**. MASS CONGESTION, troisième étape, n'est pas suggéré au
 départ.
@@ -153,15 +153,12 @@ Jamais suggéré : il accueille un programme que la personne apporte.
 
 ## 4. Quand rien ne correspond
 
-*« Aucun programme de l'appli ne correspond encore à tes réponses.
-Guillaume te proposera un programme adapté après avoir lu ton bilan. »*
+L'écran le dit sans rien promettre (§5 de `regles-premier-lancement.md`).
 
-**Ce sera fréquent, et il faut le savoir :** les objectifs **« Perdre du
-poids / de la masse grasse »** et **« Améliorer ma mobilité / ma posture »**,
-et la méthode **Pilates**, n'ont **aucun programme** dans l'appli aujourd'hui.
-Ton site les prévoit pourtant comme « bases » (Perte de poids homme/femme,
-Pilates). Le seul cycle de perte de poids écrit au catalogue est LADIES
-CYCLE 3, « à venir ».
+**Ce sera fréquent, et il faut le savoir :** l'objectif **« Perdre du
+poids / de la masse grasse »** n'a **aucun programme** dans l'appli
+aujourd'hui (il est à créer). Le seul cycle de perte de poids écrit au
+catalogue est LADIES CYCLE 3, « à venir ».
 
 ---
 
@@ -171,11 +168,9 @@ CYCLE 3, « à venir ».
 qu'à une personne qui a répondu « Femme ». Pour POWER et MASS, le sexe ne
 compte jamais.
 
-C'est un écart assumé à la phrase du site (« sexe : information, ne décide
-jamais seul ») : ici il ne décide pas seul non plus, puisque l'objectif, les
-séances et les disponibilités doivent aussi correspondre. « Autre » et
-« Préfère ne pas répondre » ne reçoivent pas LADIES (lecture stricte de « si
-c'est une femme »).
+Il ne décide pas seul : l'objectif, les séances et les disponibilités
+doivent aussi correspondre. « Je préfère ne pas répondre » ne reçoit pas
+LADIES (lecture stricte de « si c'est une femme »).
 
 ---
 

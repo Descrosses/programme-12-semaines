@@ -43,6 +43,7 @@ import {
   alimentsPourMonPlan,
   type EtatQuestionnaire,
 } from '../engine/questionnairePlanAlimentaire';
+import { AVIS_PROFESSIONNEL } from '../data/avisProfessionnel';
 import styles from './CibleCalculee.module.css';
 
 const kcalFr = (n: number) => n.toLocaleString('fr-FR');
@@ -127,20 +128,17 @@ export function CibleCalculee({
         <h2 className={styles.titre}>Ta cible</h2>
         <p className={styles.texte}>
           Le calcul n’est pas possible : il manque {proposition.manquants.join(', ')}. Complète tes
-          réponses, ou envoie ton résumé à Guillaume.
+          réponses pour obtenir ta cible.
         </p>
       </section>
     );
   }
 
-  if (proposition.cas === 'coach') {
+  if (proposition.cas === 'avis-professionnel') {
     return (
-      <section className={styles.carte} aria-label="Ta cible" data-cible="coach">
-        <h2 className={styles.titre}>Ta cible sera posée par Guillaume</h2>
-        <p className={styles.texte}>
-          Certaines de tes réponses demandent un avis personnel plutôt qu’un calcul automatique.
-          Envoie-lui ton résumé ci-dessous : il te répondra avec ta cible.
-        </p>
+      <section className={styles.carte} aria-label="Ta cible" data-cible="avis-professionnel">
+        <h2 className={styles.titre}>{AVIS_PROFESSIONNEL.cibleTitre}</h2>
+        <p className={styles.texte}>{AVIS_PROFESSIONNEL.cibleTexte}</p>
       </section>
     );
   }

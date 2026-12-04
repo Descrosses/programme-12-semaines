@@ -89,7 +89,7 @@ export const CHAPEAUX_PROFIL: Readonly<Record<EtapeProfil, string>> = {
   p0: "Ces informations servent uniquement à estimer votre dépense d'énergie.",
   p1: 'Votre activité de tous les jours compte autant que le sport.',
   p2: 'Le plus utile pour nous : savoir si votre poids bouge en ce moment.',
-  p3: 'Quelques questions pour votre sécurité. Vos réponses restent entre vous et Guillaume.',
+  p3: 'Quelques questions pour votre sécurité. Vos réponses restent sur votre téléphone.',
 };
 
 /** Les réponses proposées : [valeur enregistrée, libellé affiché]. */
@@ -210,8 +210,15 @@ export const AIDES_NOMBRES: Readonly<Partial<Record<CleNombre, string>>> = {
 
 export const EXEMPLE_ALLERGIES = 'Ex. lactose, arachide';
 
+/**
+ * La mention ajoutée au titre « SÉCURITÉ » du résumé quand une réponse la
+ * déclenche. Le site écrivait « À VOIR AVEC GUILLAUME » : plus de coach
+ * (4 décembre), le résumé ne s'envoie plus à personne.
+ */
+export const MENTION_SECURITE = ' — AVIS D’UN PROFESSIONNEL DE SANTÉ AVANT TOUTE PROPOSITION';
+
 export const NOTE_SECURITE =
-  'Merci pour votre réponse. Guillaume en parlera avec vous avant toute proposition. Vous pouvez continuer le questionnaire.';
+  'Merci pour votre réponse. Votre situation demande l’avis d’un professionnel de santé : MAJK ne vous proposera pas de cible. Vous pouvez continuer le questionnaire.';
 
 export const TEXTES = {
   introTitre: 'Votre plan alimentaire',
@@ -242,11 +249,8 @@ export const TEXTES = {
   recommencer: 'Recommencer',
   recommencerConfirmer: 'Effacer toutes vos sélections et recommencer ?',
   finTitre: 'Merci, vos réponses sont notées',
-  fin2: 'Relisez le résumé. En appuyant sur WhatsApp ou e-mail, il est copié automatiquement : il vous reste à le coller dans le message (appui long, puis « Coller ») et à envoyer.',
-  envoyerWhatsapp: 'Envoyer par WhatsApp',
-  envoyerEmail: 'Envoyer par e-mail',
   copierSeulement: 'Copier le résumé seulement',
-  copie: 'Résumé copié. Collez-le dans le message, puis envoyez.',
+  copie: 'Résumé copié.',
   copieManuelle: 'Sélectionnez le texte et copiez-le à la main.',
   modifierReponses: 'Modifier mes réponses',
 } as const;
@@ -331,12 +335,3 @@ export const ALIMENTS: readonly AlimentQuestionnaire[] = [
   { id: 'petits-pois', name: 'Petits pois', category: 'legumes' },
   { id: 'salade', name: 'Salade verte', category: 'legumes' },
 ];
-
-/** À qui le résumé s'envoie : les coordonnées écrites dans le questionnaire. */
-export const ENVOI = {
-  whatsapp: '33699906737',
-  email: 'g.descrosses@hotmail.fr',
-  sujet: 'Mon plan alimentaire : profil et aliments',
-  message:
-    "Bonjour, voici mon profil et ma sélection d'aliments. Je colle le résumé ci-dessous :\n\n",
-} as const;

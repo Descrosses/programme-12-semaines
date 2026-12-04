@@ -20,7 +20,6 @@ import {
   CATEGORIES,
   CHAPEAUX_PROFIL,
   CONSIGNE_ALIMENTS,
-  ENVOI,
   ETAPES_PROFIL,
   EXEMPLE_ALLERGIES,
   NOMBRES,
@@ -586,18 +585,18 @@ function Fin({
       <h1 className={q.titre}>{TEXTES.finTitre}</h1>
       <p className={q.chapeau}>{phraseRetenus(etat.selected.length)}</p>
       <CibleDuQuestionnaire etat={etat} onCas={setCas} />
-      {cas === 'proposee' ? (
+      {cas !== null && (
         /*
-          LA CIBLE EST CALCULÉE (Guillaume, 30 novembre, « go résumé ») :
-          l'appli a fait la cible et la semaine, l'envoyer ne déclencherait
-          rien — et ce sont des données de santé. Le résumé reste, replié,
-          à copier pour qui veut le montrer à un professionnel.
+          RIEN NE S'ENVOIE (Guillaume, 4 décembre : l'utilisateur est
+          autonome, plus de coach). Le résumé reste, replié, à copier pour qui
+          veut le montrer à un professionnel de santé. Avant, une cible non
+          calculée ouvrait WhatsApp et l'e-mail vers Guillaume.
         */
         <details className={q.resumeReplie} data-resume="replie">
           <summary>Mon résumé</summary>
           <p className={q.chapeau}>
-            Ta cible est calculée : rien à envoyer. Tu peux copier ce résumé pour le montrer à un
-            professionnel de santé, si tu le souhaites.
+            Rien n’est envoyé : tes réponses restent sur ton téléphone. Tu peux copier ce résumé
+            pour le montrer à un professionnel de santé, si tu le souhaites.
           </p>
           <textarea
             className={q.resume}
@@ -614,8 +613,6 @@ function Fin({
             </p>
           </div>
         </details>
-      ) : (
-        cas !== null && <EnvoiDuResume texte={texte} statut={statut} copier={copier} />
       )}
       <DansMonPlan etat={etat} />
       <div className={q.nav}>
@@ -625,54 +622,6 @@ function Fin({
         <button type="button" className={q.fantome} onClick={onRetour}>
           Retour à Nutrition
         </button>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Cible NON calculée (posée par Guillaume, réponses incomplètes, programme
- * sans calcul) : le résumé est la seule suite possible, envoyé comme sur le
- * site.
- */
-function EnvoiDuResume({
-  texte,
-  statut,
-  copier,
-}: {
-  texte: string;
-  statut: string;
-  copier: () => Promise<void>;
-}) {
-  return (
-    <div data-resume="envoi">
-      <p className={q.chapeau}>{TEXTES.fin2}</p>
-      <textarea className={q.resume} readOnly aria-label="Résumé de vos réponses" value={texte} />
-      <div className={q.actions}>
-        <a
-          className={q.principal}
-          href={`https://wa.me/${ENVOI.whatsapp}?text=${encodeURIComponent(ENVOI.message)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => void copier()}
-        >
-          {TEXTES.envoyerWhatsapp}
-        </a>
-        <a
-          className={q.secondaire}
-          href={`mailto:${ENVOI.email}?subject=${encodeURIComponent(ENVOI.sujet)}&body=${encodeURIComponent(ENVOI.message)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => void copier()}
-        >
-          {TEXTES.envoyerEmail}
-        </a>
-        <button type="button" className={q.secondaire} onClick={() => void copier()}>
-          {TEXTES.copierSeulement}
-        </button>
-        <p className={q.statut} role="status" aria-live="polite">
-          {statut}
-        </p>
       </div>
     </div>
   );

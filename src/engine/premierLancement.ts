@@ -13,14 +13,14 @@
 import { FAMILLES, programmeParId } from '../data/catalogue';
 import {
   MASS_POINT_DE_DEPART,
+  MAX_SUGGESTIONS,
   REGLES_ORIENTATION,
   type RegleOrientation,
 } from '../data/orientationProgrammes';
 import { SECURITE } from '../data/premierLancement';
 import { WEEK_DAYS } from '../data/femmes/programme';
 import { moduleParId } from '../programmes/registre';
-import { raisonsDe } from './orientation';
-import type { Reponses } from './questionnaireBilanSportif';
+import { raisonsDe, type Reponses } from './orientation';
 
 /** L'indice de la réponse choisie à chaque question (`QUESTIONS`). */
 export interface ReponsesCourtes {
@@ -60,7 +60,7 @@ const Q14 = ['Salle', 'Domicile', 'Plusieurs lieux'];
 const BARRES = ['Squat avec barre', 'Développé couché', 'Soulevé de terre'];
 
 /** Les réponses courtes, dans le format que lisent les règles d'orientation. */
-export function versBilan(r: ReponsesCourtes): Reponses {
+export function versReponses(r: ReponsesCourtes): Reponses {
   const seances = SEANCES[r.seances] ?? 0;
   const minutes = MINUTES[r.duree] ?? 0;
   // « N séances de M minutes » = N jours disponibles à M minutes.
@@ -75,7 +75,7 @@ export function versBilan(r: ReponsesCourtes): Reponses {
     q12: String(seances),
     q13,
     q14: Q14[r.lieu] ?? '',
-  } as Reponses;
+  };
 }
 
 const regleDe = (programme: string) =>
@@ -83,7 +83,7 @@ const regleDe = (programme: string) =>
 
 /** §3 — faut-il poser la question des trois barres ? (POWER peut correspondre.) */
 export function demandeLesBarres(r: Omit<ReponsesCourtes, 'barres'>): boolean {
-  return raisonsDe(regleDe('power12'), versBilan({ ...r, barres: true })) !== null;
+  return raisonsDe(regleDe('power12'), versReponses({ ...r, barres: true })) !== null;
 }
 
 export interface ProgrammeRecommande {
@@ -168,7 +168,7 @@ export function recommander(r: ReponsesCourtes): Recommandation {
   if (r.objectif === OBJECTIF.programme) return { type: 'programme' };
   if (r.objectif === OBJECTIF.poids) return { type: 'poids' };
 
-  const A = versBilan(r);
+  const A = versReponses(r);
   const trouves: ProgrammeRecommande[] = [];
   let massBientot = false;
   // L'ordre de REGLES_ORIENTATION est celui du §5 : POWER, MASS, LADIES.
@@ -187,7 +187,8 @@ export function recommander(r: ReponsesCourtes): Recommandation {
   return {
     type: 'recommande',
     principal,
-    autre: trouves[1] ?? null,
+    // Au plus deux programmes (réponse G des règles d'orientation).
+    autre: (MAX_SUGGESTIONS > 1 ? trouves[1] : undefined) ?? null,
     massBientot: massBientot && principal.programme === 'mass-force',
   };
 }

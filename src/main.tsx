@@ -5,6 +5,7 @@ import { demarrerSauvegardeAuto } from './cloud/sauvegarde';
 import { GardeErreurs } from './components/GardeErreurs';
 import { db } from './db/db';
 import { hydraterProgrammesImportes } from './db/programmesImportes';
+import { effacerAncienBilan } from './state/ancienBilan';
 import { protegerSiDonnees } from './state/stockagePersistant';
 import './styles/global.css';
 
@@ -35,6 +36,8 @@ async function demarrer(): Promise<void> {
   demarrerSauvegardeAuto();
   // Demande au navigateur de ne pas vider le stockage, dès qu'un cycle existe.
   void protegerSiDonnees(async () => (await db.cycles.count()) > 0);
+  // Le bilan sportif long est retiré : ses réponses de santé ne restent pas.
+  effacerAncienBilan();
 }
 
 void demarrer();

@@ -860,8 +860,8 @@ export function CartesNutrition({
         <p className={styles.cardSub}>
           <b>Facultatif, et vide par défaut.</b> Le questionnaire « Votre plan alimentaire » peut te
           proposer une cible calculée ; rien n’est imposé. Si tu as des chiffres — d’un diététicien,
-          d’un coach, ou les tiens — pose-les ici : l’onglet Nutrition affichera tes barres de
-          macros et l’écart du jour.
+          ou les tiens — pose-les ici : l’onglet Nutrition affichera tes barres de macros et l’écart
+          du jour.
         </p>
         {avecPlanHistorique && planHistoriqueAffiche(row) && (
           <p className={styles.fieldHint}>
@@ -984,20 +984,6 @@ function CarteFiche({
         href="#/questionnaire"
       >
         Remplir le questionnaire alimentaire
-      </a>
-      <a
-        className={styles.secondary}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '100%',
-          margin: '10px 0 0',
-          textDecoration: 'none',
-        }}
-        href="#/bilan"
-      >
-        Remplir le bilan sportif
       </a>
 
       <h3 className={styles.sectionTitle}>Coller une fiche reçue</h3>

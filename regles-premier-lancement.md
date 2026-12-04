@@ -2,9 +2,9 @@
 
 > **VALIDÉ par Guillaume le 4 décembre**, point par point (maquettes du 4
 > décembre) : 1 oui, AMENDÉ (aucune promesse de perte de poids par la seule
-> nutrition) ; 2, 4 et 5 validés ; **3 en discussion** (garder ou non le bilan
-> complet en option) — il ne concerne que le lot 3. Les textes ci-dessous sont
-> ceux qui s'affichent, mot pour mot.
+> nutrition) ; 2, 3, 4 et 5 validés (le 3 — retirer le bilan complet — après
+> discussion : « je valide »). Les textes ci-dessous sont ceux qui
+> s'affichent, mot pour mot.
 >
 > Décision de Guillaume (4 décembre) : **l'utilisateur est autonome.** MAJK ne
 > s'associe plus à une image de coaching : plus de « ton coach », plus de
@@ -166,18 +166,42 @@ MASS FORCE son choix de matériel et son combiné.
 | Questionnaire nutrition         | Envoi du résumé par WhatsApp ou e-mail ; « Vos réponses restent entre vous et Guillaume » | Plus d'envoi ; « Vos réponses restent sur votre téléphone. »                                                           |
 | Consignes de séance             | « … (décision de Guillaume) »                                                             | La parenthèse est retirée, la consigne reste                                                                           |
 
+**Ce que le lot 3 a retiré en plus, dans le même esprit** (textes écrits par
+Claude, à corriger si un mot ne va pas) :
+
+- Questionnaire nutrition, réponse de sécurité : « Merci pour votre réponse.
+  Votre situation demande l'avis d'un professionnel de santé : MAJK ne vous
+  proposera pas de cible. Vous pouvez continuer le questionnaire. » (avant :
+  « Guillaume en parlera avec vous avant toute proposition »).
+- Résumé du questionnaire, cas de sécurité : « SÉCURITÉ — AVIS D'UN
+  PROFESSIONNEL DE SANTÉ AVANT TOUTE PROPOSITION » (avant : « À VOIR AVEC
+  GUILLAUME »). Le résumé ne s'envoie plus ; il reste replié, à copier.
+- Cible impossible faute de réponses : « Complète tes réponses pour obtenir ta
+  cible. » (avant : « … ou envoie ton résumé à Guillaume »).
+- Import d'un programme : « préparé à partir du PDF de ton programme » (avant :
+  « du PDF de ton coach »). Réglages, cibles : « d'un diététicien, ou les
+  tiens » (avant : « d'un diététicien, d'un coach, ou les tiens »).
+- Le numéro de téléphone et l'adresse e-mail de l'auteur ne figurent plus
+  nulle part dans l'appli, ni dans la copie du script du site
+  (`docs/questionnaires/plan-alimentaire/app.js`). Ils restent dans
+  l'HISTORIQUE du dépôt, public : seul le passage en privé les en retire.
+- Les réponses de l'ancien bilan, gardées sur le téléphone, sont effacées au
+  lancement.
+
+**Pas touché :** `#/admin` (outil « Préparer une fiche pour quelqu'un »,
+qu'aucun lien n'ouvre) et l'échange de fiches des Réglages.
+
 ## 9. Choix tranchés (Guillaume, 4 décembre)
 
 1. **« Perdre du poids » parmi les objectifs : OUI**, sans aucune promesse
    (§5). Le programme de perte de poids est À CRÉER : il sera recherché, et
    Guillaume ne veut pas l'écrire sans s'appuyer sur des études.
 2. **La question de sécurité bloque toute recommandation : VALIDÉ.**
-3. **Le bilan sportif long : EN DISCUSSION.** Guillaume propose de le garder
-   en option (« le bilan simple, ou si l'utilisateur en ressent le besoin, le
-   bilan plus complet »). Constat du code (`engine/orientation.ts`) : la
-   recommandation ne lit que huit réponses, les mêmes que les 7 questions ;
-   le bilan complet donnerait donc le même programme en 10 à 15 minutes.
-   Rien n'est retiré tant que ce n'est pas tranché.
+3. **Le bilan sportif long est RETIRÉ : VALIDÉ** (« je valide », après
+   discussion — Guillaume proposait d'abord de le garder en option). Raison :
+   la recommandation ne lisait que huit de ses réponses, les mêmes que les 7
+   questions ; 10 à 15 minutes de plus donnaient le même programme, et son
+   seul autre usage était un résumé « envoyé à ton coach ».
 4. **Le questionnaire nutrition garde son vouvoiement pour ce lot : VALIDÉ.**
 5. **Ordre des lots : VALIDÉ.** Lot 1 : bienvenue, questions, résultat,
    réglages. Lot 2 : carte « Bien démarrer ». Lot 3 : retrait des mentions de

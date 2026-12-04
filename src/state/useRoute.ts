@@ -36,8 +36,6 @@ export type Route =
   /** Outils de coach, sans aucun lien dans l'app (voir `AdminScreen`). */
   | { name: 'admin' }
   | { name: 'questionnaire' }
-  /** Le « Bilan sportif et nutrition » (questionnaire du site, dans l'appli). */
-  | { name: 'bilan' }
   /** « Bibliothèque des mouvements » : les planches de MAJK, par muscle. */
   | { name: 'bibliotheque' }
   /**
@@ -109,8 +107,6 @@ export function parseRoute(hash: string): Route {
       return { name: 'admin' };
     case 'questionnaire':
       return { name: 'questionnaire' };
-    case 'bilan':
-      return { name: 'bilan' };
     case 'bibliotheque':
       return { name: 'bibliotheque' };
     case 'bienvenue':

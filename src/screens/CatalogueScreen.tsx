@@ -179,19 +179,6 @@ export function CatalogueScreen({
         <Icon name="arrow-right" size="18px" />
       </a>
 
-      {/*
-        Le bilan sportif complet reste en place tant que son sort n'est pas
-        tranché (§9, point 3) : il part chez Guillaume, l'appli n'en tire que
-        l'encart d'orientation.
-      */}
-      <a className={local.bilan} href="#/bilan">
-        <span className={local.bilanTexte}>
-          <span className={local.bilanTitre}>Ou fais le bilan sportif complet</span>
-          <span className={local.bilanAide}>10 à 15 minutes, envoyé à ton coach.</span>
-        </span>
-        <Icon name="arrow-right" size="18px" />
-      </a>
-
       {FAMILLES.map((famille) => {
         const programmes = programmesDe(famille);
         const perso = famille.id === 'perso';

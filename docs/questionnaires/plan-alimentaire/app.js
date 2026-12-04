@@ -415,8 +415,8 @@ function summaryText(){
   return lines.join("\n");
 }
 /* Envoi du résumé : mêmes boutons que le questionnaire (WhatsApp / e-mail pré-remplis, résumé copié automatiquement) */
-const WHATSAPP_NUMBER = "33699906737";
-const EMAIL_TO = "g.descrosses@hotmail.fr";
+const WHATSAPP_NUMBER = ""; /* coordonnées retirées de cette copie (4 décembre) */
+const EMAIL_TO = "";
 
 function renderDone(){
   const n = state.selected.length, text = summaryText();

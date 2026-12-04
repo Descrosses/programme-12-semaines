@@ -46,7 +46,8 @@ réinterprète pas.**
   lecture que le coach (`lireResume(resume(etat))`), donc même chiffre.
   POWER, LADIES, importés, et MASS depuis le 27 novembre
   (`regles-nutrition-mass.md`). Cas du §6
-  (exclusion OU plancher) : « Ta cible sera posée par Guillaume », AUCUN
+  (exclusion OU plancher) : « MAJK ne te propose pas de cible. » + avis d'un
+  professionnel de santé (4 décembre ; avant : « posée par Guillaume »), AUCUN
   chiffre ni raison détaillée. Chiffre d'abord, calcul REPLIÉ, UN bouton
   « Utiliser cette cible » → `ciblesNutrition` les deux jours ; cible en
   place annoncée, plan historique masqué annoncé (même règle que la fiche).
@@ -114,8 +115,8 @@ réinterprète pas.**
   derniers jours contre les 7 d'avant, 4 pesées au moins dans CHACUNE ;
   bornes comprises = on ne change rien ; nouvelle cible = calories ± 100
   puis répartition du §5 refaite (`repartir`, `calculCibles.ts`) sur le
-  poids moyen récent ; plancher ou IMC < 18,5 en perte → « vu avec
-  Guillaume », sans chiffre. Moteur pur `engine/reajustement.ts`, valeurs
+  poids moyen récent ; plancher ou IMC < 18,5 en perte → « MAJK ne descend
+  pas plus bas » (4 décembre ; avant : « vu avec Guillaume »), sans chiffre. Moteur pur `engine/reajustement.ts`, valeurs
   `REAJUSTEMENT` (`data/reglesCiblesNutrition.ts`, relues dans le .md).
   Réglage `profilNutrition` (non indexé, pas de migration) : enregistré à
   « Utiliser cette cible », JAMAIS les réponses de sécurité ; il porte la
@@ -292,8 +293,9 @@ réinterprète pas.**
   CONGESTION en prise, 78 kg : protéines 140 → 155 g, glucides 395 → 380 g,
   2 850 kcal gardées. `engine/adaptationProgramme.test.ts`,
   `components/adaptationCible.test.tsx`.
-  **Résumé du questionnaire : l'envoyer seulement s'il sert** (« go
-  résumé », 30 novembre). Cible CALCULÉE par l'appli (`proposee`) : plus
+  **Résumé du questionnaire — PÉRIMÉ depuis le 4 décembre : plus AUCUN
+  envoi, dans aucun cas (voir « Premier lancement, lot 3 »).** Ce qui suit
+  décrit l'état du 30 novembre (« go résumé »). Cible CALCULÉE par l'appli (`proposee`) : plus
   de WhatsApp ni d'e-mail (rien à déclencher, données de santé) ; « Mon
   résumé » replié, « Copier le résumé seulement ». Cible NON calculée
   (posée par Guillaume, incomplète, programme sans calcul) :
@@ -384,8 +386,9 @@ réinterprète pas.**
   `regles-repas-automatiques.md`. Ne pas ajouter de règle « une seule fois
   la même source de protéines ». SEULE exception : le tofu (un repas par
   jour, voir « Grille de la bibliothèque »).
-- `regles-orientation-programmes.md` — orienter vers un programme à partir du
-  bilan sportif (validé le 23 novembre, codé : voir « Bilan sportif » plus bas).
+- `regles-orientation-programmes.md` — les conditions de chaque programme
+  (validé le 23 novembre, révisé le 4 décembre : lues par les sept questions
+  du premier lancement, le bilan sportif long est retiré).
 - `regles-bibliotheque-mouvements.md` — la **bibliothèque des mouvements**
   (VALIDÉ le 4 décembre, « go bibliothèque », maquettes du 4 décembre). Carte
   de l'Accueil (avant « Mon parcours ») → `#/bibliotheque`
@@ -701,8 +704,9 @@ vendredi en levier court) sont **gardées telles quelles**. Des tests
    lot dédié (`data/nutrition.ts`, branche `legacyPlan` de
    `NutritionScreen`). **Pesée** : plus de fourchette de prise de l'auteur
    (« viser 80-81 kg… 84 ») ; la moyenne de 7 jours est jugée sur l'objectif
-   de la personne — cible acceptée (`profilNutrition`), sinon question 16 du
-   bilan sportif, sinon aucun verdict — avec les bornes VALIDÉES du point des
+   de la personne — cible acceptée (`profilNutrition`), sinon aucun verdict
+   (la question 16 du bilan sportif, second recours, a disparu avec lui le 4
+   décembre) — avec les bornes VALIDÉES du point des
    deux semaines (`REAJUSTEMENT`) : `engine/tendancePoids.ts`,
    `engine/planEtPoids.test.ts`.
 3. **Les objectifs du §13**, calculés sur ses 1RM à lui.
@@ -752,8 +756,8 @@ matériel et la durée avant d'écrire la moindre séance.
 - **Premier lancement — lot 1 FAIT** (Guillaume, 4 décembre : « le but de
   l'appli c'est que l'utilisateur soit complètement autonome », plus d'image
   de coaching ; maquettes validées). Source de vérité :
-  `regles-premier-lancement.md` (VALIDÉ point par point ; le point 3, garder
-  ou non le bilan long, reste EN DISCUSSION et ne concerne que le lot 3).
+  `regles-premier-lancement.md` (VALIDÉ point par point, le point 3 compris :
+  le bilan long est RETIRÉ).
   Une seule fois, à l'ouverture sur l'Accueil, quand le téléphone n'a AUCUN
   cycle et que l'écran n'a jamais été vu ni passé (`state/premierLancement.ts`,
   `localStorage`, jamais en base). Route `#/bienvenue` (écran de la
@@ -775,8 +779,7 @@ matériel et la durée avant d'écrire la moindre séance.
   par semaine » de la carte sont lues dans le PROGRAMME (`seancesParSemaine` :
   LADIES « 3 à 4 »), pas dans le minimum de la règle. On le refait depuis
   Programmes (« Pas sûr de ton choix ? Trouve ton programme »,
-  `#/bienvenue/questions`) ; la carte du bilan long reste dessous tant que le
-  point 3 n'est pas tranché. **« Deux réglages »** (§6) REMPLACE le parcours
+  `#/bienvenue/questions`). **« Deux réglages »** (§6) REMPLACE le parcours
   d'accueil en trois étapes (`OnboardingScreen`) : date PRÉ-REMPLIE au
   prochain lundi (`prochainLundi`), enregistrée seulement à « C'est parti » ;
   POWER : « Je les mesurerai la première semaine » par défaut, « Je les
@@ -796,8 +799,32 @@ matériel et la durée avant d'écrire la moindre séance.
   cible est effacée ensuite. **LADIES n'a pas d'écran Sauvegarde** (seul
   `SettingsScreen` exporte) : sous LADIES la 3e étape lance l'export
   directement. `engine/bienDemarrer.test.ts`,
-  `components/bienDemarrer.test.tsx`. Pas fait : lot 3 (retrait des mentions
-  de coach du §8), qui attend le point 3.
+  `components/bienDemarrer.test.tsx`.
+  **Lot 3 — FAIT** (« je valide » le point 3, 4 décembre) : **plus de coach,
+  plus de bilan long.** Retirés : l'écran `#/bilan`, ses données, son moteur,
+  son état, sa copie du site, ses liens (catalogue, Réglages) — l'adresse
+  retombe sur l'Accueil ; ses réponses de santé, restées en `localStorage`,
+  sont effacées au lancement (`state/ancienBilan.ts`). Les règles
+  d'orientation n'ont PAS changé : `engine/orientation.ts` ne garde que
+  `raisonsDe` et son type `Reponses` (les noms `q3`, `q9`… sont le
+  vocabulaire du .md) ; `orienter`, `TEXTES_ORIENTATION` et l'encart « Les
+  programmes qui te correspondent » n'existent plus. Un test vérifie que
+  chaque règle reste ATTEIGNABLE par les sept questions. Nutrition : le cas
+  sans chiffre s'appelle `avis-professionnel` (ex-`coach`), textes du §8 dans
+  `data/avisProfessionnel.ts` (« MAJK ne te propose pas de cible. » / « MAJK
+  ne descend pas plus bas. ») ; le questionnaire nutrition n'ENVOIE plus rien
+  (ni WhatsApp ni e-mail, `ENVOI` supprimé), « Mon résumé » reste replié, à
+  copier, dans tous les cas ; sa mention de sécurité est le SEUL écart au
+  résumé du site (`MENTION_SECURITE`, le test des 400 profils la remplace
+  avant de comparer). La tendance du poids n'est plus jugée que sur la cible
+  acceptée (plus de question 16 du bilan). Les quatre consignes « (décision
+  de Guillaume) » sont dégagées de leur parenthèse. **Le numéro et l'e-mail
+  de Guillaume ne sont plus dans l'arbre du dépôt** (appli et copie du
+  script du site), mais restent dans son HISTORIQUE, public. Pas touché :
+  `#/admin` (aucun lien ne l'ouvre) et l'échange de fiches des Réglages.
+  `screens/sansCoach.test.tsx` garde le tout (aucun texte affiché ne nomme
+  Guillaume, un coach, une adresse ou un numéro),
+  `screens/resumeEnvoi.test.tsx`, `data/orientationProgrammes.test.ts`.
 - **« Recommencer à zéro » — FAIT** (Guillaume, 1er décembre, maquettes
   validées, « go nouveau parcours »). Dans Parcours, sous un cycle EN COURS
   qui porte déjà quelque chose (un cycle vierge garde « Supprimer ») : un
@@ -1447,8 +1474,10 @@ matériel et la durée avant d'écrire la moindre séance.
   `alimentPour`) ; une liste existante est annoncée avant d'être remplacée ;
   les aliments ajoutés à la main restent dans le résumé seulement.
   Aucun calcul de cibles : le questionnaire recueille, Guillaume décide.
-- **Bilan sportif et nutrition dans l'appli** (Guillaume, 23 novembre, « go
-  bilan sportif »). Route `#/bilan`, ouverte par la carte « Pas sûr de ton
+- **Bilan sportif et nutrition dans l'appli — RETIRÉ le 4 décembre** (voir
+  « Premier lancement, lot 3 » ; seules les CONDITIONS d'orientation
+  survivent, lues par les sept questions). Ce qui suit décrit ce qui
+  existait (Guillaume, 23 novembre, « go bilan sportif »). Route `#/bilan`, ouverte par la carte « Pas sûr de ton
   choix ? Fais ton bilan sportif » du catalogue et par Réglages → Partager une
   fiche. Source FIGÉE : `docs/questionnaires/bilan-sportif/bilan.js` (script
   du site, copie exacte). Transcription mot pour mot (« tu », apostrophes

@@ -9,7 +9,6 @@ import { premierLancementVu } from './state/premierLancement';
 import { EcransFemmes } from './screens/femmes/EcransFemmes';
 import { AdminScreen } from './screens/AdminScreen';
 import { RemplacementsScreen } from './screens/RemplacementsScreen';
-import { QuestionnaireBilanScreen } from './screens/QuestionnaireBilanScreen';
 import { QuestionnairePlanScreen } from './screens/QuestionnairePlanScreen';
 import { EvaluationScreen } from './screens/EvaluationScreen';
 import { ParcoursScreen } from './screens/ParcoursScreen';
@@ -638,9 +637,6 @@ function renderScreen(
           }}
         />
       );
-
-    case 'bilan':
-      return <QuestionnaireBilanScreen onRetour={() => navigate({ name: 'catalogue' })} />;
 
     case 'remplacements':
       // Ouvert depuis Aujourd'hui (fin de cycle) ou les Réglages : on y revient.

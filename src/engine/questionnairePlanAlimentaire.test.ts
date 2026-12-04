@@ -19,7 +19,7 @@ import {
   CATEGORIES,
   CHAPEAUX_PROFIL,
   CONSIGNE_ALIMENTS,
-  ENVOI,
+  MENTION_SECURITE,
   ERREURS,
   ETAPES_PROFIL,
   EXEMPLE_ALLERGIES,
@@ -87,6 +87,9 @@ function site(): Site {
 
 const S = site();
 
+/** La mention de sécurité du résumé du site, que l'appli remplace. */
+const MENTION_DU_SITE = ' — À VOIR AVEC GUILLAUME AVANT TOUTE PROPOSITION';
+
 /** Une chaîne écrite dans le code du site, telle quelle (guillemets doubles). */
 const dansLeSite = (t: string) => APP.includes(JSON.stringify(t).slice(1, -1));
 
@@ -107,21 +110,25 @@ describe('mot pour mot', () => {
 
   it('chaque texte affiché figure dans le site', () => {
     const textes = [
-      ...Object.values(CHAPEAUX_PROFIL),
+      ...Object.values(CHAPEAUX_PROFIL).filter((t) => t !== CHAPEAUX_PROFIL.p3),
       ...Object.values(QUESTIONS).flatMap((q) => [q.titre, q.aide ?? '']),
       ...Object.values(AIDES_NOMBRES),
       ...Object.values(TEXTES),
       ...Object.values(ERREURS),
-      NOTE_SECURITE,
       EXEMPLE_ALLERGIES,
       CONSIGNE_ALIMENTS,
-      ENVOI.sujet,
-      ENVOI.message,
-      ENVOI.whatsapp,
-      ENVOI.email,
       'Ils serviront de base à vos futurs menus, avec des quantités adaptées à votre profil.',
     ].filter((t) => t !== '');
     for (const t of textes) expect(dansLeSite(t), t).toBe(true);
+  });
+
+  it('les écarts VOULUS au site : plus de coach, plus d’envoi (4 décembre)', () => {
+    // Le site envoie le résumé à son auteur ; l'appli ne l'envoie à personne.
+    for (const t of [CHAPEAUX_PROFIL.p3, NOTE_SECURITE, MENTION_SECURITE]) {
+      expect(dansLeSite(t), t).toBe(false);
+      expect(t).not.toMatch(/Guillaume/i);
+    }
+    expect(dansLeSite(MENTION_DU_SITE)).toBe(true);
   });
 
   it('la seule phrase non reprise : les valeurs pour 100 g, qui ne sont pas affichées', () => {
@@ -183,7 +190,8 @@ describe('le même comportement que le site', () => {
       let e: EtatQuestionnaire = { ...etatVide(), profile: p, selected };
       if (r() < 0.3) e = ajouter(e, 'legumes', 'chou-fleur', 1_700_000_000_000);
       memeEtat(e);
-      expect(resume(e)).toBe(S.summaryText());
+      // À UNE mention près : celle qui renvoyait vers l'auteur du site.
+      expect(resume(e)).toBe(S.summaryText().replace(MENTION_DU_SITE, MENTION_SECURITE));
     }
   });
 
