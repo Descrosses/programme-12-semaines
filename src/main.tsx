@@ -2,7 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { demarrerSauvegardeAuto } from './cloud/sauvegarde';
+import { GardeErreurs } from './components/GardeErreurs';
+import { db } from './db/db';
 import { hydraterProgrammesImportes } from './db/programmesImportes';
+import { protegerSiDonnees } from './state/stockagePersistant';
 import './styles/global.css';
 
 /**
@@ -22,11 +25,16 @@ async function demarrer(): Promise<void> {
   ]);
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      {/* Écran de secours : une erreur d'affichage ne donne plus un écran blanc. */}
+      <GardeErreurs>
+        <App />
+      </GardeErreurs>
     </StrictMode>,
   );
   // Compte en ligne (facultatif) : envoi dû à l'ouverture, et au retour du réseau.
   demarrerSauvegardeAuto();
+  // Demande au navigateur de ne pas vider le stockage, dès qu'un cycle existe.
+  void protegerSiDonnees(async () => (await db.cycles.count()) > 0);
 }
 
 void demarrer();
