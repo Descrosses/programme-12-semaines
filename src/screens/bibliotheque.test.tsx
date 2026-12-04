@@ -56,6 +56,8 @@ describe('entrée sur l’Accueil et route', () => {
         onFamille={() => {}}
         onParcours={() => {}}
         onBibliotheque={() => {}}
+        onQuestionnaire={() => {}}
+        onReglages={() => {}}
       />,
     );
     expect(html).toContain('Bibliothèque des mouvements');

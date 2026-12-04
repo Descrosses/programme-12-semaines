@@ -594,6 +594,8 @@ function renderScreen(
           onFamille={(famille) => navigate({ name: 'catalogue', famille })}
           onParcours={() => navigate({ name: 'parcours' })}
           onBibliotheque={() => navigate({ name: 'bibliotheque' })}
+          onQuestionnaire={() => navigate({ name: 'questionnaire' })}
+          onReglages={() => navigate({ name: 'settings' })}
         />
       );
 

@@ -782,10 +782,22 @@ matériel et la durée avant d'écrire la moindre séance.
   POWER : « Je les mesurerai la première semaine » par défaut, « Je les
   connais déjà » ouvre les cinq maxima (des maxima déjà en base les ouvrent
   d'office) ; MASS : « Un réglage », la date seule. Poids de corps, référence
-  de saut et objectif de poids : dans Réglages seulement. Pas fait : lot 2
-  (carte « Bien démarrer » de l'Accueil), lot 3 (retrait des mentions de
-  coach du §8). `engine/premierLancement.test.ts`,
-  `screens/premierLancement.test.tsx`, `screens/OnboardingScreen.test.tsx`.
+  de saut et objectif de poids : dans Réglages seulement.
+  `engine/premierLancement.test.ts`, `screens/premierLancement.test.tsx`,
+  `screens/OnboardingScreen.test.tsx`.
+  **Lot 2 — FAIT** (§7) : carte « Bien démarrer » de l'Accueil
+  (`components/BienDemarrer.tsx`, avant « Mes programmes »), dès qu'un
+  programme est démarré. Trois étapes cochées par ce que le téléphone SAIT
+  (`engine/bienDemarrer.ts`, pur) : une séance terminée (tous programmes,
+  `uneSeanceEstTerminee`), une cible posée (`cibleSaisie`), un export fait
+  ou une sauvegarde en ligne RÉUSSIE. Une étape faite est barrée et ne se
+  touche plus. Les trois faites : elle disparaît et NE REVIENT PAS
+  (`state/bienDemarrer.ts`, `localStorage`, jamais en base), même si la
+  cible est effacée ensuite. **LADIES n'a pas d'écran Sauvegarde** (seul
+  `SettingsScreen` exporte) : sous LADIES la 3e étape lance l'export
+  directement. `engine/bienDemarrer.test.ts`,
+  `components/bienDemarrer.test.tsx`. Pas fait : lot 3 (retrait des mentions
+  de coach du §8), qui attend le point 3.
 - **« Recommencer à zéro » — FAIT** (Guillaume, 1er décembre, maquettes
   validées, « go nouveau parcours »). Dans Parcours, sous un cycle EN COURS
   qui porte déjà quelque chose (un cycle vierge garde « Supprimer ») : un

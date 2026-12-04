@@ -139,14 +139,21 @@ MASS FORCE son choix de matériel et son combiné.
 
 ## 7. Carte « Bien démarrer » (Accueil)
 
-| Étape                        | Cochée quand                                          | Toucher mène à             |
-| ---------------------------- | ----------------------------------------------------- | -------------------------- |
-| Faire ma première séance     | Une séance est terminée                               | La prochaine séance        |
-| Poser ma cible nutrition     | Une cible est posée                                   | Le questionnaire nutrition |
-| Faire ma première sauvegarde | Un export a été fait, ou le compte en ligne est actif | Réglages → Sauvegarde      |
+| Étape                        | Précision affichée                     | Cochée quand                                              | Toucher mène à             |
+| ---------------------------- | -------------------------------------- | --------------------------------------------------------- | -------------------------- |
+| Faire ma première séance     | Elle t'attend dans ton programme       | Une séance est terminée                                   | La prochaine séance        |
+| Poser ma cible nutrition     | 5 minutes · calories et repas calculés | Une cible est posée                                       | Le questionnaire nutrition |
+| Faire ma première sauvegarde | Un fichier à garder hors du téléphone  | Un export a été fait, ou une sauvegarde en ligne a réussi | Réglages → Sauvegarde      |
 
-La carte s'affiche dès qu'un programme est démarré et disparaît quand les
-trois étapes sont cochées. Elle ne revient pas.
+- La carte s'affiche sur l'Accueil dès qu'un programme est démarré, avant
+  « Mes programmes », avec son compte (« 1 sur 3 ») et une barre.
+- Une étape cochée est barrée et ne se touche plus ; sa précision disparaît.
+- Elle disparaît quand les trois étapes sont cochées, et **ne revient pas**
+  (noté sur le téléphone, `localStorage`, jamais en base) — même si la cible
+  est effacée plus tard.
+- « Une séance est terminée » vaut pour tous les programmes du téléphone.
+- **LADIES n'a pas d'écran Sauvegarde** : sous LADIES, toucher la troisième
+  étape lance directement l'export.
 
 ## 8. Les mentions de coach retirées
 

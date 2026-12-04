@@ -42,7 +42,19 @@ import { getSession as getSessionFemmes } from '../engine/femmes/getSession';
 import { EMPTY_CONTEXT as EMPTY_FEMMES } from '../engine/femmes/types';
 import { phaseOf } from '../data/femmes/phases';
 import { DAY_OFFSET, WEEKS as WEEKS_FEMMES } from '../data/femmes/types';
-import { allSessions, cycleActif, getSettingsRow } from '../db/repo';
+import { allSessions, cycleActif, getSettingsRow, uneSeanceEstTerminee } from '../db/repo';
+import { BienDemarrer } from '../components/BienDemarrer';
+import type { IdEtape } from '../data/bienDemarrer';
+import { cibleSaisie } from '../data/ciblesNutrition';
+import { downloadExport } from '../db/export';
+import {
+  montrerBienDemarrer,
+  sauvegardeFaite,
+  type FaitsBienDemarrer,
+} from '../engine/bienDemarrer';
+import { bienDemarrerTermine, noterBienDemarrerTermine } from '../state/bienDemarrer';
+import { lireEtatCloud } from '../state/cloudEtat';
+import { lireDernierExport } from '../state/dernierExport';
 import type { CycleRow } from '../db/db';
 import { EMPTY_CONTEXT } from '../engine/types';
 import styles from './Accueil.module.css';
@@ -81,6 +93,8 @@ export function AccueilScreen({
   onFamille,
   onParcours,
   onBibliotheque,
+  onQuestionnaire,
+  onReglages,
 }: {
   onReprendre: () => void;
   onCatalogue: () => void;
@@ -93,9 +107,15 @@ export function AccueilScreen({
   onParcours: () => void;
   /** « Bibliothèque des mouvements » (`regles-bibliotheque-mouvements.md`). */
   onBibliotheque: () => void;
+  /** Carte « Bien démarrer » : le questionnaire nutrition, et Réglages. */
+  onQuestionnaire: () => void;
+  onReglages: () => void;
 }) {
   const [etat, setEtat] = useState<Etat>(VIDE);
   const [pret, setPret] = useState(false);
+  /* Carte « Bien démarrer » (§7) : `null` tant que les faits ne sont pas lus. */
+  const [faits, setFaits] = useState<FaitsBienDemarrer | null>(null);
+  const [messageDemarrer, setMessageDemarrer] = useState<string | undefined>(undefined);
   /* La famille dont la carte est retournée, et la tuile d'où elle part. */
   const [retournee, setRetournee] = useState<{ famille: Famille; depart: Rectangle } | null>(null);
 
@@ -108,6 +128,26 @@ export function AccueilScreen({
         allSessions(),
       ]);
       if (!vivant) return;
+
+      // Carte « Bien démarrer » : inutile de lire quoi que ce soit une fois
+      // terminée, ou sans programme.
+      if (cycle !== null && !bienDemarrerTermine()) {
+        const seance = await uneSeanceEstTerminee();
+        if (!vivant) return;
+        const lus: FaitsBienDemarrer = {
+          seance,
+          cible:
+            cibleSaisie(reglages.ciblesNutrition?.train) !== null ||
+            cibleSaisie(reglages.ciblesNutrition?.rest) !== null,
+          sauvegarde: sauvegardeFaite({
+            dernierExport: lireDernierExport(),
+            derniereReussiteEnLigne: lireEtatCloud().derniereReussite,
+          }),
+        };
+        // Les trois sont faites : elle s'efface, et ne reviendra pas.
+        if (lus.seance && lus.cible && lus.sauvegarde) noterBienDemarrerTermine();
+        setFaits(lus);
+      }
 
       const programme = cycle === null ? null : programmeParId(cycle.programmeId);
 
@@ -199,6 +239,34 @@ export function AccueilScreen({
       vivant = false;
     };
   }, []);
+
+  /*
+   * Toucher une étape de « Bien démarrer ». LADIES n'a pas d'écran
+   * Sauvegarde : l'export s'y lance directement (§7).
+   */
+  const etapeDemarrer = (id: IdEtape) => {
+    if (id === 'seance') onReprendre();
+    else if (id === 'cible') onQuestionnaire();
+    else if (etat.cycle?.programmeId !== FEMMES_PROGRAMME_ID) onReglages();
+    else {
+      void downloadExport().then(
+        () => {
+          setFaits((f) => {
+            if (f === null) return f;
+            const suivants = { ...f, sauvegarde: true };
+            if (suivants.seance && suivants.cible) noterBienDemarrerTermine();
+            return suivants;
+          });
+          setMessageDemarrer('Sauvegarde faite. Range le fichier hors du téléphone (mail, cloud).');
+        },
+        () => setMessageDemarrer('L’export n’a pas pu se faire. Réessaie.'),
+      );
+    }
+  };
+  const carteDemarrer =
+    faits !== null &&
+    (messageDemarrer !== undefined ||
+      montrerBienDemarrer({ programmeDemarre: etat.cycle !== null, dejaTerminee: false, faits }));
 
   const pourcent = etat.total === 0 ? 0 : Math.round((etat.faites / etat.total) * 100);
   const photoDuCycle =
@@ -335,6 +403,11 @@ export function AccueilScreen({
               <Icon name="arrow-right" size="18px" />
             </span>
           </button>
+        )}
+
+        {/* ------------------------------------------- bien démarrer ------ */}
+        {pret && carteDemarrer && faits !== null && (
+          <BienDemarrer faits={faits} onEtape={etapeDemarrer} message={messageDemarrer} />
         )}
 
         {/* ----------------------------------------------- familles -------- */}

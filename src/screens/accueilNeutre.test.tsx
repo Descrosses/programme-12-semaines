@@ -17,6 +17,8 @@ const html = renderToStaticMarkup(
     onFamille={() => {}}
     onParcours={() => {}}
     onBibliotheque={() => {}}
+    onQuestionnaire={() => {}}
+    onReglages={() => {}}
   />,
 );
 
