@@ -567,8 +567,32 @@ réinterprète pas.**
   l'assistant. L'exemple du §4 n'est PAS dans la consigne copiée (risque de
   recopie). **Toute clé ajoutée au validateur doit entrer dans la consigne**
   (le test lit les listes d'`objetStrict`). Limite écrite : la consigne n'a
-  été essayée avec AUCUN assistant ; le validateur attrape une forme fausse,
-  pas un chiffre mal lu. `data/gabaritProgramme.test.ts`.
+  été essayée qu'UNE fois (Guillaume, 5 décembre, son PDF « Training 1 » :
+  « Suivi complet », 5 séances) ; le validateur attrape une forme fausse, pas
+  un chiffre mal lu. `data/gabaritProgramme.test.ts`.
+  **Révision après cet essai (5 décembre, deux retours de Guillaume).**
+  (1) **Orthographe** : la consigne fait corriger l'orthographe, les accents
+  et la ponctuation PARTOUT SAUF dans « texteOriginal » (la preuve, verbatim),
+  sans jamais changer un mouvement, un chiffre ni le sens, et fait écrire la
+  décision « Orthographe corrigée… » — l'ancien « verbatim, fautes
+  comprises » ne vaut plus que pour `texteOriginal`. (2) **Fiches proches**
+  (§7 du .md) : l'import ne proposait une fiche qu'à nom strictement
+  identique et planche unique (« Squat » trouvait la fiche d'un autre
+  programme, « Barre au front » rien). Désormais `choixDeFiches`
+  (`engine/perso/illustrations.ts`) : l'EXACTE reste retenue d'office (règle
+  du 25 novembre) ; les PROCHES sont PROPOSÉES, JAMAIS retenues d'office
+  (`fichesProches` : au moins DEUX mots du mouvement en commun, un seul si le
+  nom n'en a qu'un ; matériel, position et prise ne comptent pas —
+  `MOTS_SANS_MOUVEMENT` — mais départagent le classement ; pluriel et accord
+  simples ignorés ; huit au plus, une planche une fois). Deux planches au
+  même nom : aucune d'office, les deux proposées. Écran `ChoixDesFiches`
+  (remplace `FichesProposees`) : une ligne par mouvement, « Changer de
+  fiche » / « Choisir une fiche », « Aucune fiche » en dernier ; l'import
+  enregistre la fiche RETENUE. Mesuré sur Training 1 : 24 mouvements sur 30
+  ont au moins une fiche à choisir (5 avant), 4 retenues d'office. Pas fait :
+  chercher dans toute la bibliothèque, choisir une fiche de la bibliothèque
+  APRÈS l'import (en séance). `engine/perso/fichesProches.test.ts`,
+  `components/perso/importIllustre.test.tsx`.
 
 - `regles-editeur-programme.md` — **BROUILLON de Claude (5 décembre), RIEN à
   coder avant validation** (suite de la consigne ; Guillaume vise la version
@@ -1131,10 +1155,12 @@ matériel et la durée avant d'écrire la moindre séance.
     voile. La prescription ne bouge pas ;
   - **fiches retrouvées « peu importe le programme »** (`db/fichesRetrouvees.ts`)
     : fiches livrées, illustrations des autres programmes importés, fiches
-    ajoutées à la main (LADIES compris). PROPOSÉES dans l'aperçu, cases
-    COCHÉES avec l'image, à décocher : nom STRICTEMENT identique (accents et
-    casse mis à part) et une seule planche possible, sinon rien. Un exercice
-    que le fichier de liens mentionne (même `null`) n'est jamais proposé ;
+    ajoutées à la main (LADIES compris). Dans l'aperçu : la fiche au nom
+    STRICTEMENT identique (accents et casse mis à part, une seule planche
+    possible) est retenue d'office ; depuis le 5 décembre les fiches PROCHES
+    sont offertes à côté, jamais retenues d'office (voir
+    `regles-gabarit-programme.md` §7). Un exercice que le fichier de liens
+    mentionne (même `null`) n'est jamais proposé ;
   - sauvegarde : images dans le fichier de PHOTOS (relues avant tout
     effacement ; un ancien fichier n'y touche pas), JAMAIS dans le fichier de
     données qui part en ligne ;

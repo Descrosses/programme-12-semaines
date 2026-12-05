@@ -3,15 +3,16 @@
  *
  * - `ApercuIllustrations` : les images d'une archive, comptées, avec les
  *   exercices qui resteront sans illustration ;
- * - `FichesProposees` : les fiches déjà dans MAJK au nom identique. Cochées
- *   par défaut, chacune décochable : la personne voit l'image et décide que
- *   c'est le même mouvement (décision de Guillaume, 25 novembre). Rien n'est
- *   rattaché sans être passé sous ses yeux.
+ * - `ChoixDesFiches` : les fiches déjà dans MAJK, mouvement par mouvement.
+ *   Celle au nom identique est retenue d'office (décision de Guillaume, 25
+ *   novembre) ; les fiches PROCHES sont offertes sans être retenues (5
+ *   décembre). La personne voit l'image et décide : rien n'est rattaché sans
+ *   être passé sous ses yeux.
  */
 
 import { useEffect, useMemo, useState } from 'react';
 import { illustration } from '../../db/programmesImportes';
-import type { FicheProposee } from '../../engine/perso/illustrations';
+import { nomNormalise, type ChoixDeFiche } from '../../engine/perso/illustrations';
 import type { ProgrammeNormalise } from '../../engine/perso/types';
 import type { ArchiveAnalysee } from '../../programmes/perso/archiveIllustree';
 import { useObjectUrl } from '../PhotoCapture';
@@ -90,44 +91,116 @@ export function ApercuIllustrations({ analyse }: { analyse: ArchiveAnalysee }) {
   );
 }
 
-/** Une proposition se désigne par le nom normalisé de son exercice. */
-export const cleProposition = (p: FicheProposee) => p.nom.toLowerCase();
+/* ───────────────────────── le choix de la fiche d'un mouvement (5 décembre) ── */
 
-export function FichesProposees({
-  propositions,
-  choisies,
+export type ChoixAvecCandidates = ChoixDeFiche & {
+  exacte: Candidate | null;
+  proches: Candidate[];
+};
+
+/** Un groupe d'exercices de même nom se désigne par ce nom, normalisé. */
+export const cleChoix = (c: { nom: string }) => nomNormalise(c.nom);
+
+/** Toutes les fiches offertes à un groupe : l'exacte d'abord, puis les proches. */
+export const candidatesDe = (c: ChoixAvecCandidates): Candidate[] =>
+  c.exacte === null ? c.proches : [c.exacte, ...c.proches];
+
+/** Le choix de départ : la fiche exacte quand il y en a une, sinon RIEN. */
+export function selectionDeDepart(
+  choix: readonly ChoixAvecCandidates[],
+): Map<string, string | null> {
+  return new Map(choix.map((c) => [cleChoix(c), c.exacte?.image ?? null]));
+}
+
+/**
+ * Une ligne par mouvement : la fiche retenue en grand, et « Changer de
+ * fiche » qui montre l'exacte, les proches et « Aucune fiche ». Une fiche
+ * proche n'est JAMAIS retenue d'office (`regles-gabarit-programme.md` §7).
+ */
+export function ChoixDesFiches({
+  choix,
+  selection,
   onChoix,
 }: {
-  propositions: readonly (FicheProposee & { candidate: Candidate })[];
-  choisies: ReadonlySet<string>;
-  onChoix: (cle: string, oui: boolean) => void;
+  choix: readonly ChoixAvecCandidates[];
+  selection: ReadonlyMap<string, string | null>;
+  onChoix: (cle: string, image: string | null) => void;
 }) {
-  if (propositions.length === 0) return null;
+  if (choix.length === 0) return null;
   return (
-    <div className={local.illustrations}>
+    <div className={local.illustrations} data-choix-fiches>
       <p className={local.sous}>
-        Fiches déjà dans MAJK ({propositions.length}) — décoche celles qui ne montrent pas le même
-        mouvement
+        Fiches déjà dans MAJK ({choix.length}) — vérifie chaque image : change-la ou retire-la si
+        elle ne montre pas le même mouvement
       </p>
       <ul className={local.propositions}>
-        {propositions.map((p) => {
-          const cle = cleProposition(p);
+        {choix.map((c) => {
+          const cle = cleChoix(c);
+          const toutes = candidatesDe(c);
+          const retenue = toutes.find((x) => x.image === selection.get(cle)) ?? null;
           return (
-            <li key={cle}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={choisies.has(cle)}
-                  onChange={(e) => onChoix(cle, e.target.checked)}
-                />
-                <Vignette source={sourceDe(p.candidate)} alt={`Fiche : ${p.candidate.nom}`} />
+            <li key={cle} data-fiche={retenue === null ? 'aucune' : 'retenue'}>
+              <div className={local.ficheRetenue}>
+                {retenue === null ? (
+                  <span className={`${local.vignette} ${local.vignetteVide}`} aria-hidden="true" />
+                ) : (
+                  <Vignette source={sourceDe(retenue)} alt={`Fiche : ${retenue.nom}`} />
+                )}
                 <span>
-                  <b>{p.nom}</b>
-                  {p.exercices.length > 1 ? ` (${pluriel(p.exercices.length, 'exercice')})` : ''}
+                  <b>{c.nom}</b>
+                  {c.exercices.length > 1 ? ` (${pluriel(c.exercices.length, 'exercice')})` : ''}
                   <br />
-                  fiche de {p.candidate.origine} « {p.candidate.nom} »
+                  {retenue === null
+                    ? 'Aucune fiche retenue'
+                    : `fiche de ${retenue.origine} « ${retenue.nom} »`}
                 </span>
-              </label>
+              </div>
+              <details className={local.autresFiches}>
+                <summary>
+                  {retenue === null ? 'Choisir une fiche' : 'Changer de fiche'} (
+                  {pluriel(toutes.length, 'fiche')})
+                </summary>
+                <ul>
+                  {toutes.map((x) => (
+                    <li key={x.image}>
+                      <label>
+                        <input
+                          type="radio"
+                          name={`fiche-${cle}`}
+                          checked={retenue?.image === x.image}
+                          onChange={() => onChoix(cle, x.image)}
+                        />
+                        <Vignette source={sourceDe(x)} alt={`Fiche : ${x.nom}`} />
+                        <span>
+                          <b>{x.nom}</b>
+                          <br />
+                          {x.origine}
+                          {x === c.exacte ? ' · même nom' : ''}
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name={`fiche-${cle}`}
+                        checked={retenue === null}
+                        onChange={() => onChoix(cle, null)}
+                      />
+                      <span
+                        className={`${local.vignette} ${local.vignetteVide}`}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <b>Aucune fiche</b>
+                        <br />
+                        Tu pourras en ajouter une plus tard, en séance.
+                      </span>
+                    </label>
+                  </li>
+                </ul>
+              </details>
             </li>
           );
         })}

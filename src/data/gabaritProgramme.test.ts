@@ -72,6 +72,10 @@ describe('le gabarit de programme', () => {
       '"jours", "exclusion", "identite", "convention", "texte"',
       "N'invente rien",
       'POSE-MOI la question',
+      // 5 décembre, après l'essai réel : l'orthographe est corrigée hors de « texteOriginal ».
+      "corrige l'orthographe, les accents, les majuscules et la ponctuation",
+      'Ne change JAMAIS un mouvement, un chiffre ni le sens',
+      "c'est la preuve",
     ]) {
       expect(CONSIGNE, phrase).toContain(phrase);
     }

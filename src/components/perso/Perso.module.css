@@ -399,3 +399,47 @@
 .copierErreurs {
   margin-top: 10px;
 }
+
+/* ── Le choix de la fiche d'un mouvement (regles-gabarit-programme.md §7) ── */
+
+.ficheRetenue {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.ficheRetenue b {
+  color: var(--ink);
+}
+
+.autresFiches > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.autresFiches ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.autresFiches li + li {
+  border-top: 1px dashed var(--line);
+}
+
+/* Pas de fiche : un cadre vide, pas un carré blanc. */
+.vignetteVide {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+}
