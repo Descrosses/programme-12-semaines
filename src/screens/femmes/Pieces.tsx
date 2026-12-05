@@ -250,10 +250,11 @@ const ONGLETS: { id: OngletFemmes; label: string; ico: string }[] = [
   { id: 'semaine', label: 'Semaine', ico: 'calendrier' },
   { id: 'nutrition', label: 'Nutrition', ico: 'fourchette' },
   /*
-   * Progrès et Mesures n'ont pas d'écran LADIES (décision de Guillaume) : leurs
-   * onglets ramenaient en silence à Aujourd'hui (bouton mort, audit du 4
-   * décembre). Ils reviendront avec leur écran.
+   * Progrès est revenu AVEC son écran (`regles-progres.md` §4, lot 2). Mesures
+   * n'a toujours pas d'écran LADIES : son onglet ramenait en silence à
+   * Aujourd'hui (bouton mort, audit du 4 décembre) ; il reviendra avec lui.
    */
+  { id: 'progres', label: 'Progrès', ico: 'graphe' },
   { id: 'reglages', label: 'Réglages', ico: 'reglages' },
 ];
 

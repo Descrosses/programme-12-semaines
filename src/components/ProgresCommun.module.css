@@ -1,0 +1,177 @@
+/*
+ * Le Progrès commun (`regles-progres.md` §4). Jetons seulement : il vit sous
+ * le thème de chaque programme, et aucune règle ici ne nomme un thème.
+ */
+
+.carte {
+  composes: carte from '../styles/cartes.module.css';
+  margin: var(--gap) var(--pad);
+  padding: 16px var(--pad);
+}
+
+.titre {
+  composes: carteTitre from '../styles/cartes.module.css';
+}
+
+.attente,
+.vide {
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+.attente {
+  margin: var(--gap) var(--pad);
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------- régularité -- */
+
+.chiffre {
+  margin: 6px 0 12px;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+}
+
+.chiffre b {
+  font-family: var(--font-cond);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.semaines {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 96px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semaines li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  min-width: 0;
+  height: 100%;
+}
+
+/* La colonne : sa hauteur = séances prévues, sa partie pleine = faites. */
+.colonne {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.colonne i {
+  display: block;
+  width: 100%;
+  background: var(--vert);
+}
+
+.semaineNom {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------- records -- */
+
+.records,
+.seances {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.records li,
+.seances li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.records li:first-child,
+.seances li:first-child {
+  border-top: 0;
+}
+
+.records b {
+  display: block;
+  font-weight: 700;
+}
+
+.records time,
+.seances time {
+  flex: none;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+.groupe h3 {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lien {
+  min-height: var(--tap);
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------ exercice -- */
+
+.choix select {
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* sous 16 px, Safari zoome sur le champ */
+  font-weight: 600;
+}
+
+.seances span {
+  font-weight: 600;
+}
+
+.horsEcran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

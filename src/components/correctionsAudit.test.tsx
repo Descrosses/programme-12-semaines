@@ -28,13 +28,16 @@ describe('QW7 — un saut ou un chrono sans historique s’ouvre VIDE', () => {
 });
 
 describe('QW3 — LADIES : plus d’onglet qui ne mène nulle part', () => {
-  it('Progrès et Mesures ne sont plus dans le menu LADIES', () => {
+  it('Mesures n’est pas dans le menu LADIES ; Progrès y est, avec son écran', () => {
     const src = lire('../screens/femmes/Pieces.tsx');
     const menu = src.slice(src.indexOf('const ONGLETS'), src.indexOf('export function NavFemmes'));
-    expect(menu).not.toMatch(/id: 'progres'/);
     expect(menu).not.toMatch(/id: 'mesures'/);
-    for (const id of ['majk', 'aujourdhui', 'semaine', 'nutrition', 'reglages'])
+    for (const id of ['majk', 'aujourdhui', 'semaine', 'nutrition', 'progres', 'reglages'])
       expect(menu).toContain(`id: '${id}'`);
+    // Un onglet du menu mène TOUJOURS à un écran : c'était le défaut de l'audit.
+    const ecrans = lire('../screens/femmes/EcransFemmes.tsx');
+    expect(ecrans).toMatch(/else if \(o === 'progres'\) onNaviguer\('progres'\)/);
+    expect(ecrans).toMatch(/if \(vue === 'progres'\) \{\s*return <FemmesProgres/);
   });
 });
 

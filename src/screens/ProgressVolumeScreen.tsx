@@ -43,11 +43,13 @@ import { EXERCICES_MASS4 } from '../programmes/mass4/exercices';
 import { MOUVEMENTS_SUIVIS } from '../programmes/mass4/suivi';
 import { SEMAINES_MASS4 } from '../programmes/mass4/types';
 import type { ModuleProgramme } from '../programmes/types';
+import { ProgresCommun } from '../components/ProgresCommun';
 import styles from './Progress.module.css';
 
-type Vue = 'charges' | 'poids' | 'remarques' | 'photos';
+type Vue = 'bilan' | 'charges' | 'poids' | 'remarques' | 'photos';
 
 const SOUS_TITRES: Record<Vue, string> = {
+  bilan: 'Régularité, records, tonnage',
   charges: 'Ce que tu as réellement soulevé',
   poids: 'Poids de corps depuis la semaine 1',
   remarques: 'Tes notes, de la plus récente',
@@ -58,7 +60,8 @@ const SOUS_TITRES: Record<Vue, string> = {
 const RPE_LIMITE = 9;
 
 export function ProgressVolumeScreen({ programme }: { programme: ModuleProgramme }) {
-  const [vue, setVue] = useState<Vue>('charges');
+  // « Bilan » d'abord, comme sous POWER (`regles-progres.md` §4).
+  const [vue, setVue] = useState<Vue>('bilan');
   const bandeau = enteteDe(programme.id, 'progres');
   const [mouvement, setMouvement] = useState<string>('developpe-incline-smith');
   const [data, setData] = useState<{
@@ -147,9 +150,10 @@ export function ProgressVolumeScreen({ programme }: { programme: ModuleProgramme
       <div className={styles.segment} role="group" aria-label="Vue">
         {(
           [
+            ['bilan', 'Bilan'],
             ['charges', 'Charges'],
             ['poids', 'Poids'],
-            ['remarques', 'Remarques'],
+            ['remarques', 'Notes'],
             ['photos', 'Photos'],
           ] as const
         ).map(([id, label]) => (
@@ -165,6 +169,7 @@ export function ProgressVolumeScreen({ programme }: { programme: ModuleProgramme
         ))}
       </div>
 
+      {vue === 'bilan' && <ProgresCommun programme={programme} />}
       {vue === 'poids' && <WeightOverview />}
       {vue === 'remarques' && <NotesBrowser />}
       {vue === 'photos' && <VisualTracking />}

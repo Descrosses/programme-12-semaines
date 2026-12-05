@@ -433,12 +433,39 @@ réinterprète pas.**
   discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
   qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
   `SessionScreen`) ; PAS ENCORE LADIES (ses séances vivent dans
-  `femmesSeances` : lot 2, avec son onglet Progrès). Lots 2 (écran Progrès
-  commun) et 3 (volume par groupe musculaire) : à venir.
-  `engine/progres.test.ts`, `components/bilanDeSeance.test.tsx`.
+  `femmesSeances`). `engine/progres.test.ts`,
+  `components/bilanDeSeance.test.tsx`.
+  **Lot 2 — FAIT** (5 décembre, « on continue sur la suite de l'audit » ;
+  §4 et §4 bis du .md) : **le Progrès commun**, quatre blocs dans l'ordre du
+  .md (`components/ProgresCommun.tsx` ; `BlocsProgres` = le rendu, sur des
+  données déjà lues). Moteur pur `engine/progresCommun.ts` : `regularite`
+  (faites / prévues par semaine, JAMAIS de série de jours d'affilée, jamais
+  plus de faites que de prévues), `tousLesRecords` (ceux du lot 1, séance par
+  séance, exercice par exercice : rien ne fusionne), `historiqueExercice`
+  (meilleure série de chaque séance ; kilos, ou répétitions si rien n'a jamais
+  été lesté, cm, s), `tonnageParSemaine`. Données : `state/progresCommun.ts`
+  (régularité et tonnage = cycle ACTIF ; records et historique = TOUT le
+  téléphone ; tonnage jusqu'à la dernière semaine travaillée). Noms :
+  `programmes/nomsExercices.ts` (nom figé d'un exercice tapé à la main >
+  séances des programmes suivis > noms livrés ; un identifiant inconnu
+  s'affiche TEL QUEL, jamais deviné). **Où** : POWER et MASS CONGESTION =
+  onglet « Bilan », PREMIER et ouvert par défaut (« Remarques » s'appelle
+  « Notes » pour tenir à cinq) ; MASS FORCE = sous ses quatre cartes ; ME,
+  MYSELF & I = vue `progress-commun` (plus de « À venir ») ; **LADIES =
+  onglet Progrès revenu** (`#/femmes/progres`, `screens/femmes/ProgresFemmes.tsx`,
+  bandeau `femmesProgres`, sous-titre « Mes évolutions » choisi par Claude),
+  ses séances traduites par `engine/femmes/progres.ts` (un tour validé = une
+  série ; gainage et cardio exclus ; maison et salle = deux exercices).
+  Lecture seule partout (un test refuse toute écriture). Pas fait : record et
+  bilan de fin de séance sous LADIES ; lot 3 (volume par groupe musculaire).
+  `engine/progresCommun.test.ts`, `engine/femmes/progres.test.ts`,
+  `components/progresCommun.test.tsx`.
 
-- `programme-perte-de-poids.md` — **BROUILLON v1 de Claude (4 décembre),
-  RIEN de validé, RIEN à coder.** Guillaume (4 décembre) : « écris-le et on
+- `programme-perte-de-poids.md` — **BROUILLON v2 de Claude (4 décembre),
+  RIEN à coder : seule la synthèse du §14.4 est validée.** **EN PAUSE
+  depuis le 5 décembre** (Guillaume : « on reprendra ici quand j'aurai décidé
+  d'écrire tous les programmes ») : ne pas le rouvrir de soi-même ; à la
+  reprise, il relit le §5 (séances) puis tranche le §11. Guillaume (4 décembre) : « écris-le et on
   étoffera ensuite […] pas un programme généraliste » ; il enverra son
   programme de sèche (homme), Claude en fera la CRITIQUE, puis synthèse des
   deux. Contenu : adulte débutant ou intermédiaire, salle, 12 semaines, 3
@@ -449,6 +476,18 @@ réinterprète pas.**
   relus) ou « choix de Claude ». Huit choix à trancher (§11), dont le nom et
   la famille. Limites écrites (§12) : assemblage jamais testé, quatre points
   cités de mémoire.
+  **§14 (4 décembre) : critique d'un programme de sèche TIERS** fourni par
+  Guillaume en captures (5 semaines, vendu par un préparateur) — JAMAIS
+  reproduit ni versé au dépôt, ni nommé : idées générales seulement. Verdict
+  de Claude : un affûtage avant échéance, pas une perte de poids durable
+  (cardio jusqu'à 105 min/jour, séries de 7 à 35 reps, sudation, mégadoses).
+  Synthèse VALIDÉE (« go synthèse ») et reportée dans le texte (v2) :
+  charges lourdes gardées, marche PRESCRITE les trois jours sans séance (30,
+  40 puis 45 min — donc six jours d'activité sur sept, 290 à 370 min par
+  semaine), marche inclinée conseillée, liste de ce que le programme ne
+  prescrit pas, rien repris de la nutrition, une « sèche » pour entraînés =
+  un AUTRE programme, plus tard. Restent à valider avant tout code : les
+  séances (§5) et les choix du §11.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
@@ -641,7 +680,7 @@ est transparente en haut d'un écran à photo et revient au défilement
 (`data-bandeau-photo` / `data-defile`, posés par `Bandeau`). Sur iOS 26
 l'heure est NOIRE sur un voile clair posé par le système (captures de
 Guillaume) : ne pas compter sur `black-translucent`. Jamais hors des
-écrans FEMMES. Pas de Progrès FEMMES pour l'instant (décision de Guillaume) ;
+écrans FEMMES. Progrès FEMMES : depuis le 5 décembre (Progrès commun, lot 2) ;
 le menu dit « Mesures », pas « Combiné ».
 **Nutrition FEMMES** (`#/femmes/nutrition`, `NutritionFemmes.tsx`) : l'écran
 « Mon plan » de l'appli sous le bandeau et le menu FEMMES, JAMAIS le plan
@@ -880,8 +919,9 @@ matériel et la durée avant d'écrire la moindre séance.
   `docs/compte-en-ligne.md` — ou autre), et le dépôt en privé.
   `state/stockagePersistant.test.ts`, `components/gardeErreurs.test.tsx`.
   **Corrections rapides de l'audit (4 décembre, « on enchaîne »)** : LADIES
-  n'a plus d'onglets Progrès / Mesures (ils ramenaient en silence à
-  Aujourd'hui ; ils reviendront avec leur écran) ; le badge du 1er cycle dit
+  n'a plus d'onglet Mesures (il ramenait en silence à Aujourd'hui ; il
+  reviendra avec son écran — Progrès, lui, est revenu le 5 décembre avec le
+  sien) ; le badge du 1er cycle dit
   « Disponible » (pas d'inscription dans l'appli) ; un saut (cm) ou un chrono
   au dixième (s) sans historique s'ouvre VIDE (`mesureSansDefaut`) et la
   validation est refusée tant qu'il l'est (« Saisis la distance avant de

@@ -20,6 +20,8 @@ import {
   type ResultatSeance,
   type SeanceProgres,
 } from '../../programmes/massforce/progres';
+import { ProgresCommun } from '../../components/ProgresCommun';
+import type { ModuleProgramme } from '../../programmes/types';
 import styles from './ProgresForce.module.css';
 
 const nombre = (x: number) => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
@@ -214,8 +216,8 @@ export function ProgresForce({ mouvements }: { mouvements: readonly MouvementPro
   );
 }
 
-export function ProgresForceScreen({ programmeId }: { programmeId: string }) {
-  const bandeau = enteteDe(programmeId, 'progres');
+export function ProgresForceScreen({ programme }: { programme: ModuleProgramme }) {
+  const bandeau = enteteDe(programme.id, 'progres');
   const [mouvements, setMouvements] = useState<MouvementProgres[] | null>(null);
   useEffect(() => {
     void (async () => {
@@ -240,6 +242,8 @@ export function ProgresForceScreen({ programmeId }: { programmeId: string }) {
       ) : (
         <ProgresForce mouvements={mouvements} />
       )}
+      {/* Le Progrès commun (`regles-progres.md` §4) s'AJOUTE aux quatre cartes. */}
+      <ProgresCommun programme={programme} />
     </div>
   );
 }

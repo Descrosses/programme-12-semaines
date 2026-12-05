@@ -17,6 +17,7 @@ import { MesuresScreen } from './screens/MesuresScreen';
 import { NutritionPrincipesScreen } from './screens/NutritionPrincipesScreen';
 import { ProgresForceScreen } from './screens/massforce/ProgresForce';
 import { ProgressVolumeScreen } from './screens/ProgressVolumeScreen';
+import { ProgresCommunScreen } from './screens/ProgresCommunScreen';
 import { NutritionScreen } from './screens/NutritionScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { SessionScreen } from './screens/SessionScreen';
@@ -725,13 +726,16 @@ function renderScreen(
    */
   switch (onglet?.vue) {
     case 'progress':
-      return <ProgressScreen key={dataVersion} />;
+      return <ProgressScreen key={dataVersion} programme={programme} />;
 
     case 'progress-volume':
       return <ProgressVolumeScreen key={dataVersion} programme={programme} />;
 
     case 'progress-force':
-      return <ProgresForceScreen key={dataVersion} programmeId={programme.id} />;
+      return <ProgresForceScreen key={dataVersion} programme={programme} />;
+
+    case 'progress-commun':
+      return <ProgresCommunScreen key={dataVersion} programme={programme} />;
 
     case 'nutrition':
       /*
