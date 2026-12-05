@@ -43,6 +43,9 @@ import styles from '../../screens/Screens.module.css';
 import local from './Perso.module.css';
 import { phraseSuivi } from './suivi';
 import { ThemeProgramme } from './ThemeProgramme';
+import { TEXTES_GABARIT } from '../../data/gabaritProgramme';
+import { extraireJson, texteDesErreurs } from '../../engine/perso/reponseCollee';
+import { CollerReponse, copier, GabaritProgramme } from './GabaritProgramme';
 
 /** Les sujets des décisions, dits en français. */
 export const SUJETS: Record<string, string> = {
@@ -78,6 +81,7 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
   const [propositions, setPropositions] = useState<Proposition[]>([]);
   const [choisies, setChoisies] = useState<ReadonlySet<string>>(new Set());
   const [enCours, setEnCours] = useState(false);
+  const [erreursCopiees, setErreursCopiees] = useState(false);
   /*
    * Le programme qu'on vient d'importer, et son thème. Guillaume (26
    * novembre) : « annoncer la possibilité de choisir son thème dès le début,
@@ -123,6 +127,7 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
   }, [lecture]);
 
   async function lire(fichier: File) {
+    setErreursCopiees(false);
     setResultat(null);
     setDuree(null);
     setMessage(null);
@@ -134,6 +139,27 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
       const texte = new TextDecoder().decode(octets);
       setLu({ genre: 'json', texte, validation: validerProgramme(texte) });
     }
+  }
+
+  /*
+   * La réponse d'un assistant, collée (`regles-gabarit-programme.md` §2) :
+   * le bloc entre la première « { » et la dernière « } », puis le MÊME
+   * validateur que pour un fichier. Rien n'est réparé.
+   */
+  function lireTexte(colle: string) {
+    setResultat(null);
+    setDuree(null);
+    setMessage(null);
+    setErreursCopiees(false);
+    setImporte(null);
+    const texte = extraireJson(colle);
+    if (texte === null) {
+      setLu(null);
+      setErreurs([{ code: 'json-invalide', chemin: 'racine', message: TEXTES_GABARIT.sansJson }]);
+      return;
+    }
+    setErreurs(null);
+    setLu({ genre: 'json', texte, validation: validerProgramme(texte) });
   }
 
   async function importer(confirmer: boolean, remplacer = false) {
@@ -288,6 +314,8 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
         Un fichier .json au format MAJK, préparé à partir du PDF de ton programme — ou une archive
         .zip qui y joint ses illustrations. Rien n’est enregistré avant ta confirmation.
       </p>
+      {/* Ouvert tant qu'aucun programme n'est importé : c'est là qu'on en a besoin. */}
+      <GabaritProgramme ouvert={lireMemoire().programmes.length === 0} />
       <label className={local.fichier}>
         Choisir un fichier
         <input
@@ -301,6 +329,7 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
           }}
         />
       </label>
+      <CollerReponse onLire={lireTexte} />
 
       {message && (
         <p className={local.ok} role="status">
@@ -339,6 +368,23 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
               </li>
             ))}
           </ul>
+          {/* À recoller à l'assistant : sans ce bouton, on reste bloqué au premier refus. */}
+          <button
+            type="button"
+            className={`${styles.secondary} ${local.copierErreurs}`}
+            onClick={() =>
+              void copier(texteDesErreurs(TEXTES_GABARIT.enteteErreurs, refus)).then(
+                setErreursCopiees,
+              )
+            }
+          >
+            {TEXTES_GABARIT.copierErreurs}
+          </button>
+          {erreursCopiees && (
+            <p className={local.ok} role="status">
+              {TEXTES_GABARIT.erreursCopiees}
+            </p>
+          )}
         </div>
       )}
 

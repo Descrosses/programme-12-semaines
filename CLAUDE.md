@@ -432,8 +432,8 @@ réinterprète pas.**
   exercice (« +2,5 kg », « +1 rep », « = », « −5 kg »). Recul en encre
   discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
   qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
-  `SessionScreen`) ; PAS ENCORE LADIES (ses séances vivent dans
-  `femmesSeances`). `engine/progres.test.ts`,
+  `SessionScreen`) ; LADIES depuis le 5 décembre (ses séances vivent dans
+  `femmesSeances`, voir plus bas). `engine/progres.test.ts`,
   `components/bilanDeSeance.test.tsx`.
   **Lot 2 — FAIT** (5 décembre, « on continue sur la suite de l'audit » ;
   §4 et §4 bis du .md) : **le Progrès commun**, quatre blocs dans l'ordre du
@@ -456,8 +456,20 @@ réinterprète pas.**
   bandeau `femmesProgres`, sous-titre « Mes évolutions » choisi par Claude),
   ses séances traduites par `engine/femmes/progres.ts` (un tour validé = une
   série ; gainage et cardio exclus ; maison et salle = deux exercices).
-  Lecture seule partout (un test refuse toute écriture). Pas fait : record et
-  bilan de fin de séance sous LADIES ; lot 3 (volume par groupe musculaire).
+  Lecture seule partout (un test refuse toute écriture). Pas fait : lot 3
+  (volume par groupe musculaire).
+  **LADIES : records et bilan — FAITS** (5 décembre, suite de l'audit ; §4 bis
+  du .md). Ligne « Record » sous le TOUR validé (`recordsParTour`, clé
+  `cleTour(exercice, rang)` : jamais une heure), bilan entre « Séance
+  terminée » et Aujourd'hui (`bilanSeanceFemmes`, `BilanDeSeance` rendu par
+  `EcransFemmes` ; `onTerminer` reçoit le résumé de la séance, la navigation
+  n'a lieu qu'à « Continuer »). Le bilan compte TOUS les tours validés,
+  gainage compris (le compteur de l'écran) ; tonnage, records et écarts : les
+  exercices en répétitions seulement. Les séances LADIES des AUTRES cycles
+  comptent (`seancesFemmesDesAutresCycles`, `DonneesFemmes.anciennes`). Une
+  séance se range à son heure de début (`debut`), sinon à midi de sa date :
+  deux séances du même jour sans heure n'annoncent AUCUN record (jamais un
+  faux). `engine/femmes/recordsEtBilan.test.ts`.
   `engine/progresCommun.test.ts`, `engine/femmes/progres.test.ts`,
   `components/progresCommun.test.tsx`.
 
@@ -534,6 +546,46 @@ réinterprète pas.**
   `humanDate` / `humanDateShort` (`engine/calendar.ts`) et les huit écrans
   qui passent par `toLocaleDateString` (`day: '2-digit'`, plus aucun
   `day: 'numeric'`). `engine/calendar.test.ts` le fige, fichier par fichier.
+
+- `regles-gabarit-programme.md` — **créer son fichier ME, MYSELF & I sans
+  aide** (VALIDÉ le 5 décembre, « go consigne », les cinq recommandations du
+  §6 retenues ; audit : « inutilisable sans toi »). **FAIT.** Sur la page
+  d'import, au-dessus du fichier : bloc « Tu as ton programme en PDF ou en
+  photo ? » (`components/perso/GabaritProgramme.tsx`, ouvert tant qu'aucun
+  programme n'est importé), trois étapes, « Copier la consigne », phrase de
+  prudence, « Voir la consigne » (s'ouvre seule si le presse-papiers est
+  refusé). La CONSIGNE (`CONSIGNE_PROGRAMME`, `data/gabaritProgramme.ts`,
+  ≈ 5 000 caractères) est écrite champ par champ depuis
+  `engine/perso/valider.ts` : la personne la donne, avec son document, à
+  l'assistant IA de SON choix. **MAJK n'envoie rien et ne nomme AUCUN
+  assistant** (ni marque ni lien ni appel réseau : le test le refuse).
+  « Coller la réponse » (`CollerReponse`) : le bloc entre la première « { »
+  et la dernière « } » (`extraireJson`, `engine/perso/reponseCollee.ts`),
+  rien de réparé, puis le MÊME validateur que pour un fichier ; rien n'est
+  enregistré à la lecture. Fichier refusé : « Copier les erreurs » (phrase
+  d'en-tête + une ligne par erreur avec son chemin), à recoller à
+  l'assistant. L'exemple du §4 n'est PAS dans la consigne copiée (risque de
+  recopie). **Toute clé ajoutée au validateur doit entrer dans la consigne**
+  (le test lit les listes d'`objetStrict`). Limite écrite : la consigne n'a
+  été essayée avec AUCUN assistant ; le validateur attrape une forme fausse,
+  pas un chiffre mal lu. `data/gabaritProgramme.test.ts`.
+
+- `regles-editeur-programme.md` — **BROUILLON de Claude (5 décembre), RIEN à
+  coder avant validation** (suite de la consigne ; Guillaume vise la version
+  aboutie de ME, MYSELF & I, par étapes). Le fait qui commande tout : chaque
+  exercice importé est rangé sous la clé de VERSION (`perso-<uid>-<rev>`) —
+  importer un fichier corrigé crée une version 2 et l'historique repart de
+  zéro. Proposé : **lot A « Modifier mon programme »** = des corrections
+  POSÉES SUR le document (rangées à côté, appliquées à la lecture, comme
+  `applyCustom` pour une séance) : même version, mêmes identifiants, tout
+  se défait, « Modifié par toi » + le texte du document dessous ; six gestes
+  (chiffres, prescription d'une ligne « à lire », titre ou jour, retirer,
+  ajouter, remplacer) ; PAS la structure des supersets et circuits. **Lot B
+  « Créer un programme »** = l'éditeur fabrique le même document que la
+  consigne et passe par le MÊME validateur ; mouvements de la bibliothèque
+  ou nom tapé. Inchangé : aucune charge proposée, aucune progression
+  calculée (la « progression choisie » est une décision à part). Sept choix
+  à trancher (§7), TROIS MAQUETTES avant le code (§6).
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

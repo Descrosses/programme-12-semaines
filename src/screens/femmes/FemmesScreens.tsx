@@ -60,6 +60,11 @@ export interface EtatFemmes {
 export interface DonneesFemmes {
   ctx: SessionContext;
   seances: readonly FemmesSeanceRow[];
+  /**
+   * Les séances LADIES des AUTRES cycles du téléphone : avec celles du cycle,
+   * la matière des records (`regles-progres.md` §1). Absent : aucune.
+   */
+  anciennes?: readonly FemmesSeanceRow[];
   avance: Avancement;
   /** `YYYY-MM-DD` du démarrage du cycle. */
   depuis: string;

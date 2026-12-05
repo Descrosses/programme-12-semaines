@@ -115,8 +115,18 @@ Quatre blocs, dans cet ordre :
 - **LADIES** : un tour validé compte pour une série. Les exercices en
   secondes (gainage) et en minutes (cardio) n'entrent pas. Maison et salle
   restent deux exercices. Ses records ne portent que sur ses séances LADIES.
-- **Pas fait** : les séances LADIES n'ont toujours ni ligne « Record » ni
-  bilan de fin de séance (lot 1) ; le volume par groupe musculaire (lot 3).
+- **LADIES, records et bilan — FAIT (5 décembre).** La ligne « Record »
+  s'écrit sous le TOUR validé, le bilan s'affiche entre « Séance terminée »
+  et Aujourd'hui. Mêmes règles que POWER et MASS (§2, §3), avec trois
+  précisions propres aux circuits :
+  - le bilan compte TOUS les tours validés, gainage compris (le compteur
+    « 8 / 8 séries » de l'écran) ; le tonnage, les records et les écarts ne
+    portent que sur les exercices en répétitions ;
+  - les séances LADIES des autres cycles du téléphone comptent ;
+  - deux séances faites le même jour sont rangées par leur heure de début ;
+    sans heure, aucune n'est « avant » l'autre et aucun record n'est annoncé
+    (jamais un faux record).
+- **Pas fait** : le volume par groupe musculaire (lot 3).
 
 ## 5. Ce que l'appli ne fait pas
 

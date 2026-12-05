@@ -34,6 +34,7 @@ import type { Warmup } from '../../data/types';
 import { getSession } from '../../engine/femmes/getSession';
 import { restLabel, workLabel } from '../../engine/femmes/format';
 import { targetForWeek } from '../../engine/femmes/progression';
+import { cleTour, recordsParTour, seriesFemmes } from '../../engine/femmes/progres';
 import { toursValides, tourValide } from '../../engine/femmes/tours';
 import type { ExerciseRecord, Ressenti, TourFait } from '../../engine/femmes/types';
 import type { RestTimer } from '../../state/useRestTimer';
@@ -61,9 +62,17 @@ export interface ActionsSeanceFemmes {
     planned: number,
     patch: { ressenti?: Ressenti | null; remarque?: string | null },
   ) => Promise<void>;
-  onTerminer: () => Promise<void>;
+  onTerminer: (resume: ResumeSeanceFemmes) => Promise<void>;
   onRouvrir: () => Promise<void>;
   onNonFaite: (oui: boolean) => void;
+}
+
+/** Ce que la séance dit d'elle-même à « Séance terminée », pour son bilan. */
+export interface ResumeSeanceFemmes {
+  titre: string;
+  /** Tous les tours validés, gainage compris : le compteur de l'écran. */
+  toursValides: number;
+  toursPrevus: number;
 }
 
 export function SeanceFemmes({
@@ -87,6 +96,16 @@ export function SeanceFemmes({
     donnees.seances.find((x) => x.semaine === etat.semaine && x.jour === etat.jour) ?? null;
   const record = (exId: string): ExerciseRecord | null =>
     ligne?.exercices.find((r) => r.exerciseId === exId) ?? null;
+
+  /*
+   * Les records de la séance ouverte (`regles-progres.md` §2.2), sur toutes
+   * les séances LADIES du téléphone. Lecture seule : rien n'est rangé.
+   */
+  const records = useMemo(
+    () =>
+      recordsParTour(seriesFemmes([...(donnees.anciennes ?? []), ...donnees.seances]), ligne?.id),
+    [donnees.anciennes, donnees.seances, ligne?.id],
+  );
 
   const tours = seance.tours;
   const terminee = ligne?.terminee === true;
@@ -301,6 +320,7 @@ export function SeanceFemmes({
                     courante={i === tourActif}
                     fait={tourValide(record(sl.exercise.id), i)}
                     precedent={i > 0 ? tourValide(record(sl.exercise.id), i - 1) : null}
+                    record={records.get(cleTour(sl.exercise.id, i))}
                     onValider={(t) => valider(sl, i, t)}
                   />
                 </div>
@@ -332,7 +352,15 @@ export function SeanceFemmes({
       <button
         type="button"
         className={`${styles.finish} ${terminee ? styles.finishDone : ''}`}
-        onClick={() => void (terminee ? actions.onRouvrir() : actions.onTerminer())}
+        onClick={() =>
+          void (terminee
+            ? actions.onRouvrir()
+            : actions.onTerminer({
+                titre: `Séance ${String(rang + 1)}`,
+                toursValides: seriesFaites,
+                toursPrevus: tours * seance.slots.length,
+              }))
+        }
       >
         {terminee ? 'Séance terminée — annuler' : 'Séance terminée'}
       </button>
@@ -363,6 +391,7 @@ function LigneTour({
   courante,
   fait,
   precedent,
+  record,
   onValider,
 }: {
   slot: ResolvedSlot;
@@ -372,6 +401,8 @@ function LigneTour({
   fait: TourFait | null;
   /** Le tour d'avant : on repart de ce qu'on vient de faire. */
   precedent: TourFait | null;
+  /** La phrase du record de ce tour, s'il en est un. */
+  record?: string | undefined;
   onValider: (t: TourFait) => Promise<void>;
 }) {
   const cible = targetForWeek(slot.work, semaine);
@@ -402,6 +433,12 @@ function LigneTour({
             {fait.reps} <span className={styles.setSummaryUnit}>{enSecondes ? 's' : 'reps'}</span>
           </span>
         </button>
+        {record !== undefined && (
+          /* regles-progres.md §2.2 : une ligne, sans animation ni son. */
+          <p className={styles.recordSerie} data-record>
+            <b>Record</b> {record}
+          </p>
+        )}
       </div>
     );
   }
