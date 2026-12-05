@@ -570,6 +570,23 @@ réinterprète pas.**
   été essayée avec AUCUN assistant ; le validateur attrape une forme fausse,
   pas un chiffre mal lu. `data/gabaritProgramme.test.ts`.
 
+- `regles-editeur-programme.md` — **BROUILLON de Claude (5 décembre), RIEN à
+  coder avant validation** (suite de la consigne ; Guillaume vise la version
+  aboutie de ME, MYSELF & I, par étapes). Le fait qui commande tout : chaque
+  exercice importé est rangé sous la clé de VERSION (`perso-<uid>-<rev>`) —
+  importer un fichier corrigé crée une version 2 et l'historique repart de
+  zéro. Proposé : **lot A « Modifier mon programme »** = des corrections
+  POSÉES SUR le document (rangées à côté, appliquées à la lecture, comme
+  `applyCustom` pour une séance) : même version, mêmes identifiants, tout
+  se défait, « Modifié par toi » + le texte du document dessous ; six gestes
+  (chiffres, prescription d'une ligne « à lire », titre ou jour, retirer,
+  ajouter, remplacer) ; PAS la structure des supersets et circuits. **Lot B
+  « Créer un programme »** = l'éditeur fabrique le même document que la
+  consigne et passe par le MÊME validateur ; mouvements de la bibliothèque
+  ou nom tapé. Inchangé : aucune charge proposée, aucune progression
+  calculée (la « progression choisie » est une décision à part). Sept choix
+  à trancher (§7), TROIS MAQUETTES avant le code (§6).
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
