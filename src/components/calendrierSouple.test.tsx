@@ -90,7 +90,10 @@ describe('la carte « Tu reprends ? »', () => {
     const trois = carte('2026-12-28');
     expect(trois).toContain('data-prudence');
     const phrase = md
-      .slice(md.indexOf('> Après plus de 2 semaines sans séance'), md.indexOf('Le nombre suit la pause'))
+      .slice(
+        md.indexOf('> Après plus de 2 semaines sans séance'),
+        md.indexOf('Le nombre suit la pause'),
+      )
       .replace(/^\s*>\s?/gm, '')
       .replace(/\s+/g, ' ')
       .trim();
