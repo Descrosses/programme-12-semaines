@@ -611,6 +611,21 @@ réinterprète pas.**
   calculée (la « progression choisie » est une décision à part). Sept choix
   à trancher (§7), TROIS MAQUETTES avant le code (§6).
 
+- `regles-seance-allegee.md` — **BROUILLON de Claude (5 décembre), RIEN à
+  coder avant validation ET choix d'une variante** (audit, axe 4). Mesuré
+  sur POWER S1 lundi (402 × 874) : page de 6 970 px (8 écrans), 118
+  boutons, 594 mots, premier « Valider la série » à 1 081 px, cartes de 730
+  à 1 045 px et 13 à 24 boutons. Proposé : UNE carte ouverte (celle en
+  cours = premier exercice avec une série à valider) ; exercices finis et à
+  venir repliés en une ligne qui se rouvre ; Remarque / Documenter /
+  Remplacer dans « Plus » (une remarque écrite ou un remplacement restent
+  dits sur la carte) ; échauffement replié après « Démarrer ». Inchangés :
+  questions avant les séries, consignes en avant de MASS CONGESTION, montée
+  en charge repliée, tempo, supersets, readiness. Planche de 3 variantes (A
+  cartes faites repliées, B une carte ouverte — recommandée, C une carte à
+  l'écran), maquettes HTML hors dépôt. Visé : 3 écrans au plus, moins de 50
+  boutons, toujours 1 geste par série.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
