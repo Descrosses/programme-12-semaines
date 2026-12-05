@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import type { Candidate } from '../../db/fichesRetrouvees';
 import { pngFactice } from '../../media/imagesFactices';
 import { analyserArchive } from '../../programmes/perso/archiveIllustree';
-import { ApercuIllustrations, cleProposition, FichesProposees } from './Illustrations';
+import { ApercuIllustrations, ChoixDesFiches, cleChoix, selectionDeDepart } from './Illustrations';
 import { ImportProgramme } from './ImportProgramme';
 
 const T1 = readFileSync(
@@ -60,39 +60,80 @@ describe('l’aperçu des illustrations', () => {
 });
 
 describe('les fiches retrouvées', () => {
-  const candidate: Candidate = {
+  const exacte: Candidate = {
     image: 'fiches/curl-barre-ez.webp',
     nom: 'Curl barre EZ',
     origine: 'MASS CONGESTION',
     lien: { majk: 'mass4:curl-barre-ez' },
   };
-  const proposition = { nom: 'Curl barre Ez', exercices: ['curl-ez', 'curl-ez-2'], candidate };
+  const proche: Candidate = {
+    image: 'fiches/curl-barre.webp',
+    nom: 'Curl barre',
+    origine: 'MASS FORCE',
+    lien: { majk: 'mass-force:curl-barre' },
+  };
+  const choix = {
+    nom: 'Curl barre Ez',
+    exercices: ['curl-ez', 'curl-ez-2'],
+    exacte,
+    proches: [proche],
+  };
 
-  it('une case par mouvement, cochée, qui dit d’où vient la fiche', () => {
+  it('une ligne par mouvement : la fiche au même nom est retenue, et dit d’où elle vient', () => {
     const html = renderToStaticMarkup(
-      <FichesProposees
-        propositions={[proposition]}
-        choisies={new Set([cleProposition(proposition)])}
-        onChoix={() => {}}
-      />,
+      <ChoixDesFiches choix={[choix]} selection={selectionDeDepart([choix])} onChoix={() => {}} />,
     );
-    expect(html).toContain('décoche celles qui ne montrent pas le même mouvement');
-    expect(html).toContain('type="checkbox" checked=""');
+    expect(html).toContain('change-la ou retire-la si elle ne montre pas le même mouvement');
     expect(html).toContain('<b>Curl barre Ez</b> (2 exercices)');
     expect(html).toContain('fiche de MASS CONGESTION « Curl barre EZ »');
     expect(html).toMatch(/src="[^"]*\/fiches\/curl-barre-ez\.webp"/);
+    // « Changer de fiche » : l'exacte (cochée), la proche, puis « Aucune fiche ».
+    expect(html).toContain('Changer de fiche (2 fiches)');
+    expect(html.match(/type="radio"/g)).toHaveLength(3);
+    expect(html.match(/type="radio"[^>]*checked=""/g)).toHaveLength(1);
+    expect(html.indexOf('MASS CONGESTION · même nom')).toBeLessThan(
+      html.indexOf('<b>Curl barre</b>'),
+    );
+    expect(html.indexOf('<b>Curl barre</b>')).toBeLessThan(html.indexOf('<b>Aucune fiche</b>'));
   });
 
-  it('décochée, elle le reste ; sans proposition, rien ne s’affiche', () => {
+  it('une fiche PROCHE n’est jamais retenue d’office ; « Aucune fiche » se choisit', () => {
+    const sansExacte = { ...choix, exacte: null };
+    const depart = selectionDeDepart([sansExacte]);
+    expect(depart.get(cleChoix(sansExacte))).toBeNull();
     const html = renderToStaticMarkup(
-      <FichesProposees propositions={[proposition]} choisies={new Set()} onChoix={() => {}} />,
+      <ChoixDesFiches choix={[sansExacte]} selection={depart} onChoix={() => {}} />,
     );
-    expect(html).not.toContain('checked');
+    expect(html).toContain('data-fiche="aucune"');
+    expect(html).toContain('Aucune fiche retenue');
+    expect(html).toContain('Choisir une fiche (1 fiche)');
+    // Seule la case « Aucune fiche » est cochée.
+    expect(html.match(/type="radio"[^>]*checked=""/g)).toHaveLength(1);
+    expect(html.lastIndexOf('checked=""')).toBeGreaterThan(html.indexOf('<b>Curl barre</b>'));
+    // La proche choisie : c'est elle qui est retenue.
+    const choisie = renderToStaticMarkup(
+      <ChoixDesFiches
+        choix={[sansExacte]}
+        selection={new Map([[cleChoix(sansExacte), proche.image]])}
+        onChoix={() => {}}
+      />,
+    );
+    expect(choisie).toContain('fiche de MASS FORCE « Curl barre »');
+    expect(choisie).toContain('data-fiche="retenue"');
     expect(
-      renderToStaticMarkup(
-        <FichesProposees propositions={[]} choisies={new Set()} onChoix={() => {}} />,
-      ),
+      renderToStaticMarkup(<ChoixDesFiches choix={[]} selection={new Map()} onChoix={() => {}} />),
     ).toBe('');
+  });
+
+  it('l’import enregistre la fiche RETENUE, pas la première venue', () => {
+    const page = readFileSync(new URL('./ImportProgramme.tsx', import.meta.url), 'utf8');
+    expect(page).toContain(
+      'choixDeFiches(exercicesDe(lecture.programme), lecture.lies, candidates)',
+    );
+    expect(page).toContain('setSelection(selectionDeDepart(c));');
+    expect(page).toMatch(
+      /const image = selection\.get\(cleChoix\(c\)\) \?\? null;\s*const retenue = candidatesDe\(c\)\.find\(\(x\) => x\.image === image\);\s*if \(retenue === undefined\) continue;/,
+    );
   });
 });
 

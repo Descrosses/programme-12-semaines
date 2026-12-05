@@ -13,7 +13,9 @@ Je te donne le document (PDF, photo ou texte). Réponds par UN SEUL bloc JSON, s
 
 RÈGLES QUI PRIMENT
 - N'invente rien. Une charge, un repos, une durée ou un jour qui n'est pas écrit dans le document : n'écris pas le champ. Jamais 0, jamais null pour combler un vide.
-- Recopie le texte du document tel qu'il est, fautes comprises, dans « texteOriginal ».
+- Dans « texteOriginal », recopie la ligne du document telle qu'elle est, fautes comprises : c'est la preuve.
+- PARTOUT AILLEURS (noms des exercices, titres des séances, consignes, notes, sections), corrige l'orthographe, les accents, les majuscules et la ponctuation. Ne change JAMAIS un mouvement, un chiffre ni le sens. Un mot illisible ou qui peut désigner deux mouvements : pose-moi la question.
+- Si tu as corrigé des fautes, ajoute cette décision : { "sujet": "texte", "texte": "Orthographe corrigée dans les noms, titres et consignes ; « texteOriginal » garde le texte du document." }
 - Si le document ne dit pas quel jour se fait chaque séance, ou si un passage a deux lectures possibles, POSE-MOI la question avant de répondre.
 - Chaque choix que tu as dû faire s'écrit dans « decisions ».
 - N'utilise aucune clé qui n'est pas dans cette consigne : le fichier serait refusé.
@@ -38,7 +40,7 @@ FORME DU FICHIER
 
 « exercices » : la liste de tous les mouvements du programme
 - "id" (obligatoire) : minuscules, chiffres et tirets, 40 caractères au plus. Exemple : "developpe-couche".
-- "nom" (obligatoire) : le nom écrit dans le document.
+- "nom" (obligatoire) : le nom du mouvement, orthographe corrigée (« Relevé de buste », pas « Releve de bust »). Garde le mouvement que le document écrit : n'en fais pas un autre, même plus courant.
 - "consignes" (facultatif) : liste de textes, la technique écrite pour ce mouvement.
 Un même mouvement = un seul exercice, même s'il revient dans plusieurs séances.
 

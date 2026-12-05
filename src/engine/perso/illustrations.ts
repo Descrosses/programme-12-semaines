@@ -430,3 +430,140 @@ export function proposerFiches(
   }
   return [...groupes.values()];
 }
+
+// ------------------------------------------------- fiches proches (5 décembre) --
+
+/**
+ * Le choix de la fiche d'un mouvement à l'import
+ * (`regles-gabarit-programme.md` §7, Guillaume, 5 décembre : « Squat » avait
+ * trouvé UNE fiche du même nom alors que le programme voulait un back squat,
+ * et « Barre au front » n'en trouvait aucune alors que « Barre au front EZ »
+ * existe).
+ *
+ * Deux listes, jamais confondues :
+ * - `exacte` : la fiche au nom STRICTEMENT identique, quand ce nom ne désigne
+ *   qu'une planche. Elle seule est choisie d'office (règle du 25 novembre) ;
+ * - `proches` : les planches dont le nom partage des mots avec celui de
+ *   l'exercice. PROPOSÉES, jamais choisies d'office : MAJK ne devine pas.
+ */
+export interface ChoixDeFiche {
+  /** Le nom de l'exercice importé, tel que le programme l'écrit. */
+  nom: string;
+  /** Tous les exercices du programme qui portent ce nom. */
+  exercices: string[];
+  exacte: FicheCandidate | null;
+  proches: FicheCandidate[];
+}
+
+/** Les petits mots qui ne disent rien du mouvement. */
+const MOTS_VIDES = new Set(
+  'a au aux avec d de des du en et l la le les ou par pour sans sur sous un une the with to of and'.split(
+    ' ',
+  ),
+);
+
+/** Combien de fiches proches on montre, au plus. */
+export const FICHES_PROCHES_MAX = 8;
+
+/** Accord et pluriel simples : « verticale » = « vertical », « haltères » = « haltère ». */
+const racine = (mot: string) => {
+  let m = mot;
+  if (m.length > 3 && m.endsWith('s')) m = m.slice(0, -1);
+  if (m.length > 3 && m.endsWith('e')) m = m.slice(0, -1);
+  return m;
+};
+
+/** Les mots d'un nom : sans accents, sans petits mots, ramenés à leur racine. */
+export function motsDuNom(nom: string): string[] {
+  const mots = nomNormalise(nom)
+    .split(/[^a-z0-9]+/)
+    .filter((m) => m.length >= 2 && !MOTS_VIDES.has(m))
+    .map(racine);
+  return [...new Set(mots)];
+}
+
+/**
+ * Ce qui ne dit PAS le mouvement : le matériel, la position, la prise. Deux
+ * noms qui ne partagent que ces mots-là ne sont pas proches (« Curl barre »
+ * et « Barre au front », « Écarté couché » et « Développé couché »). Ils
+ * servent seulement à classer les fiches proches entre elles.
+ */
+const MOTS_SANS_MOUVEMENT = new Set(
+  [
+    // le matériel
+    'barre haltere poulie machine smith banc kettlebell elastique ez disque corde cable',
+    'landmine swiss ball medecine',
+    // la position et la prise
+    'couche incline decline assis debout allonge penche haut haute bas basse avant arriere',
+    'prise large serre serree neutre pronation supination unilateral alterne strict libre',
+    'sol bras tendu',
+  ]
+    .join(' ')
+    .split(' ')
+    .map(racine),
+);
+
+const ditLeMouvement = (mot: string) => !MOTS_SANS_MOUVEMENT.has(mot);
+
+/**
+ * Les planches proches d'un nom : au moins DEUX mots du mouvement en commun
+ * — un seul quand le nom de l'exercice n'en a qu'un (« Squat »). Les plus
+ * proches d'abord (mots partagés, matériel et position compris, puis nom le
+ * plus court), une planche une seule fois.
+ */
+export function fichesProches<T extends FicheCandidate>(
+  nom: string,
+  candidates: readonly T[],
+  max = FICHES_PROCHES_MAX,
+): T[] {
+  const mots = motsDuNom(nom);
+  const duMouvement = mots.filter(ditLeMouvement);
+  if (duMouvement.length === 0) return [];
+  const seuil = Math.min(2, duMouvement.length);
+  const vues = new Set<string>();
+  const notees: { c: T; partages: number; taille: number }[] = [];
+  for (const c of candidates) {
+    if (vues.has(c.image)) continue;
+    const siens = new Set(motsDuNom(c.nom));
+    if (duMouvement.filter((m) => siens.has(m)).length < seuil) continue;
+    vues.add(c.image);
+    notees.push({ c, partages: mots.filter((m) => siens.has(m)).length, taille: siens.size });
+  }
+  return notees
+    .sort(
+      (a, b) => b.partages - a.partages || a.taille - b.taille || a.c.nom.localeCompare(b.c.nom),
+    )
+    .slice(0, max)
+    .map((n) => n.c);
+}
+
+/**
+ * Pour chaque exercice encore sans illustration : sa fiche exacte (s'il y en
+ * a une, et une seule) et ses fiches proches. Un exercice sans aucune des
+ * deux n'est pas listé. Un exercice que le fichier de liens mentionne (même
+ * avec `null`) n'est jamais proposé.
+ */
+export function choixDeFiches<T extends FicheCandidate>(
+  exercices: readonly { id: string; nom: string }[],
+  dejaLies: ReadonlySet<string>,
+  candidates: readonly T[],
+): (ChoixDeFiche & { exacte: T | null; proches: T[] })[] {
+  const exactes = new Map(
+    proposerFiches(exercices, dejaLies, candidates).map((p) => [nomNormalise(p.nom), p.candidate]),
+  );
+  const groupes = new Map<string, ChoixDeFiche & { exacte: T | null; proches: T[] }>();
+  for (const e of exercices) {
+    if (dejaLies.has(e.id)) continue;
+    const cle = nomNormalise(e.nom);
+    const g = groupes.get(cle);
+    if (g !== undefined) {
+      g.exercices.push(e.id);
+      continue;
+    }
+    const exacte = (exactes.get(cle) as T | undefined) ?? null;
+    const proches = fichesProches(e.nom, candidates).filter((c) => c.image !== exacte?.image);
+    if (exacte === null && proches.length === 0) continue;
+    groupes.set(cle, { nom: e.nom, exercices: [e.id], exacte, proches });
+  }
+  return [...groupes.values()];
+}

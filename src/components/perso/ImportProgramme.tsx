@@ -21,11 +21,7 @@ import {
   type ImageAEnregistrer,
   type ResultatImport,
 } from '../../db/programmesImportes';
-import {
-  proposerFiches,
-  type FicheProposee,
-  type LienStocke,
-} from '../../engine/perso/illustrations';
+import { choixDeFiches, type LienStocke } from '../../engine/perso/illustrations';
 import {
   LIMITES,
   type ErreurValidation,
@@ -38,7 +34,15 @@ import { preparerIllustration } from '../../media/illustration';
 import { analyserArchive, type ResultatAnalyse } from '../../programmes/perso/archiveIllustree';
 import { lireMemoire, programmeEnMemoire } from '../../programmes/perso/memoire';
 import { THEME_IMPORTE_DEFAUT, type ThemeImporte } from '../../data/themesImportes';
-import { ApercuIllustrations, cleProposition, exercicesDe, FichesProposees } from './Illustrations';
+import {
+  ApercuIllustrations,
+  candidatesDe,
+  ChoixDesFiches,
+  cleChoix,
+  exercicesDe,
+  selectionDeDepart,
+  type ChoixAvecCandidates,
+} from './Illustrations';
 import styles from '../../screens/Screens.module.css';
 import local from './Perso.module.css';
 import { phraseSuivi } from './suivi';
@@ -60,8 +64,6 @@ type Lu =
   | { genre: 'json'; texte: string; validation: ResultatValidation }
   | { genre: 'archive'; analyse: ResultatAnalyse };
 
-type Proposition = FicheProposee & { candidate: Candidate };
-
 /** Le programme déjà importé (version la plus récente) que désigne un uid. */
 function programmeDeja(uid: string): ProgrammeNormalise | null {
   const versions = lireMemoire().programmes.filter((r) => r.uid === uid);
@@ -78,8 +80,9 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
   const [resultat, setResultat] = useState<ResultatImport | { statut: 'introuvable' } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [erreurs, setErreurs] = useState<ErreurValidation[] | null>(null);
-  const [propositions, setPropositions] = useState<Proposition[]>([]);
-  const [choisies, setChoisies] = useState<ReadonlySet<string>>(new Set());
+  /* Les fiches offertes à chaque mouvement, et celle retenue (ou aucune). */
+  const [choix, setChoix] = useState<ChoixAvecCandidates[]>([]);
+  const [selection, setSelection] = useState<ReadonlyMap<string, string | null>>(new Map());
   const [enCours, setEnCours] = useState(false);
   const [erreursCopiees, setErreursCopiees] = useState(false);
   /*
@@ -105,21 +108,18 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
     return { programme: a.programme, lies: new Set(Object.keys(a.manifeste.liens)) };
   }, [lu]);
 
-  // Les fiches déjà dans MAJK, au nom identique : proposées, cochées.
+  // Les fiches déjà dans MAJK : celle au nom identique est retenue d'office,
+  // les fiches PROCHES sont offertes sans être retenues (§7 du gabarit).
   useEffect(() => {
-    setPropositions([]);
-    setChoisies(new Set());
+    setChoix([]);
+    setSelection(new Map());
     if (lecture === null) return;
     let vivant = true;
-    void candidatesDisponibles().then((candidates) => {
+    void candidatesDisponibles().then((candidates: Candidate[]) => {
       if (!vivant) return;
-      const p = proposerFiches(
-        exercicesDe(lecture.programme),
-        lecture.lies,
-        candidates,
-      ) as Proposition[];
-      setPropositions(p);
-      setChoisies(new Set(p.map(cleProposition)));
+      const c = choixDeFiches(exercicesDe(lecture.programme), lecture.lies, candidates);
+      setChoix(c);
+      setSelection(selectionDeDepart(c));
     });
     return () => {
       vivant = false;
@@ -194,11 +194,12 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
           }
         }
       }
-      for (const p of propositions) {
-        if (!choisies.has(cleProposition(p))) continue;
-        for (const id of p.exercices) liens[id] = p.candidate.lien;
-        if (p.candidate.copie !== undefined)
-          images.set(p.candidate.copie.empreinte, p.candidate.copie);
+      for (const c of choix) {
+        const image = selection.get(cleChoix(c)) ?? null;
+        const retenue = candidatesDe(c).find((x) => x.image === image);
+        if (retenue === undefined) continue;
+        for (const id of c.exercices) liens[id] = retenue.lien;
+        if (retenue.copie !== undefined) images.set(retenue.copie.empreinte, retenue.copie);
       }
       const options = {
         liens,
@@ -271,17 +272,10 @@ export function ImportProgramme({ onImporte }: { onImporte: (cle: string) => voi
   const extra = (
     <>
       {archive !== null && <ApercuIllustrations analyse={archive} />}
-      <FichesProposees
-        propositions={propositions}
-        choisies={choisies}
-        onChoix={(cle, oui) =>
-          setChoisies((avant) => {
-            const apres = new Set(avant);
-            if (oui) apres.add(cle);
-            else apres.delete(cle);
-            return apres;
-          })
-        }
+      <ChoixDesFiches
+        choix={choix}
+        selection={selection}
+        onChoix={(cle, image) => setSelection((avant) => new Map(avant).set(cle, image))}
       />
     </>
   );

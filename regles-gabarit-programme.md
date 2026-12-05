@@ -10,7 +10,10 @@
 > `src/data/gabaritProgramme.ts`. `gabaritProgramme.test.ts` compare la
 > consigne au caractère près, vérifie qu'elle nomme chaque champ du
 > validateur et aucun autre, et que l'exemple du §4 est accepté.
-> **La consigne n'a encore été essayée avec aucun assistant** (§5).
+> **Révision du 5 décembre, après le premier essai réel** (Guillaume, son
+> PDF « Training 1 », un assistant : « Suivi complet », 5 séances) : la
+> consigne fait désormais corriger l'orthographe hors de « texteOriginal »
+> (§3), et l'import propose plusieurs fiches quand un nom est ambigu (§7).
 
 ---
 
@@ -102,7 +105,9 @@ Je te donne le document (PDF, photo ou texte). Réponds par UN SEUL bloc JSON, s
 
 RÈGLES QUI PRIMENT
 - N'invente rien. Une charge, un repos, une durée ou un jour qui n'est pas écrit dans le document : n'écris pas le champ. Jamais 0, jamais null pour combler un vide.
-- Recopie le texte du document tel qu'il est, fautes comprises, dans « texteOriginal ».
+- Dans « texteOriginal », recopie la ligne du document telle qu'elle est, fautes comprises : c'est la preuve.
+- PARTOUT AILLEURS (noms des exercices, titres des séances, consignes, notes, sections), corrige l'orthographe, les accents, les majuscules et la ponctuation. Ne change JAMAIS un mouvement, un chiffre ni le sens. Un mot illisible ou qui peut désigner deux mouvements : pose-moi la question.
+- Si tu as corrigé des fautes, ajoute cette décision : { "sujet": "texte", "texte": "Orthographe corrigée dans les noms, titres et consignes ; « texteOriginal » garde le texte du document." }
 - Si le document ne dit pas quel jour se fait chaque séance, ou si un passage a deux lectures possibles, POSE-MOI la question avant de répondre.
 - Chaque choix que tu as dû faire s'écrit dans « decisions ».
 - N'utilise aucune clé qui n'est pas dans cette consigne : le fichier serait refusé.
@@ -127,7 +132,7 @@ FORME DU FICHIER
 
 « exercices » : la liste de tous les mouvements du programme
 - "id" (obligatoire) : minuscules, chiffres et tirets, 40 caractères au plus. Exemple : "developpe-couche".
-- "nom" (obligatoire) : le nom écrit dans le document.
+- "nom" (obligatoire) : le nom du mouvement, orthographe corrigée (« Relevé de buste », pas « Releve de bust »). Garde le mouvement que le document écrit : n'en fais pas un autre, même plus courant.
 - "consignes" (facultatif) : liste de textes, la technique écrite pour ce mouvement.
 Un même mouvement = un seul exercice, même s'il revient dans plusieurs séances.
 
@@ -285,9 +290,9 @@ point 4).
 
 ## 5. Ce qui n'est pas prouvé
 
-- **La consigne n'a été essayée avec aucun assistant.** Elle est écrite à
-  partir du validateur, champ par champ. Seul un essai sur de vrais
-  documents dira si elle tient.
+- **Un seul essai réel** (5 décembre : un PDF, un assistant). Il a donné un
+  fichier accepté du premier coup. Ce n'est pas une preuve pour d'autres
+  documents, d'autres assistants, une photo ou une écriture manuscrite.
 - **Le résultat dépend de l'assistant.** Un PDF en images, un tableau mal
   lu, une écriture manuscrite : l'assistant peut se tromper. Le validateur
   attrape une forme fausse, **pas un chiffre faux** (un « 8 » lu « 3 »).
@@ -313,3 +318,49 @@ point 4).
 PDF à l'assistant de ton choix, puis coller le résultat dans l'import
 actuel (en fichier .json). C'est le seul test qui compte, et il te prend
 dix minutes.
+
+---
+
+## 7. Choisir la fiche d'un mouvement (5 décembre)
+
+**Constat, sur l'essai de Guillaume.** L'import ne proposait une fiche qu'à
+nom **strictement** identique, et seulement si ce nom ne désignait qu'une
+planche :
+
+- « Squat » trouvait la seule fiche nommée « Squat » (celle d'un autre
+  programme importé), alors que le programme voulait un back squat ;
+- « Barre au front » ne trouvait rien, alors que « Barre au front EZ »
+  existe.
+
+**Règle (demande de Guillaume : « proposer différentes variantes s'il y a
+un doute » ; précisions de Claude).**
+
+1. **La fiche au même nom reste retenue d'office**, quand ce nom ne désigne
+   qu'une planche. C'est la règle du 25 novembre, inchangée.
+2. **Les fiches proches sont PROPOSÉES, jamais retenues d'office.** MAJK ne
+   devine pas quel squat le programme veut : il montre les candidates, la
+   personne choisit.
+3. **Une fiche est proche** quand son nom partage **au moins deux mots du
+   mouvement** avec celui de l'exercice — **un seul** quand le nom de
+   l'exercice n'en a qu'un (« Squat »). Ne comptent pas comme mots du
+   mouvement : **le matériel** (barre, haltères, poulie, machine, Smith,
+   banc, EZ…) et **la position ou la prise** (couché, incliné, assis,
+   debout, prise large, supination…). « Curl barre » et « Barre au front »,
+   « Écarté couché » et « Développé couché » ne sont donc pas proches.
+   Accents, casse, petits mots (de, au, avec…), pluriel et accord simples
+   (« verticale » = « vertical ») sont ignorés.
+4. Les plus proches d'abord (mots partagés, matériel et position compris,
+   puis nom le plus court), **huit au plus**. Une même planche n'apparaît
+   qu'une fois.
+5. Chaque mouvement a sa ligne : la fiche retenue (ou « Aucune fiche
+   retenue »), et **« Changer de fiche » / « Choisir une fiche »** qui ouvre
+   la liste, avec **« Aucune fiche »** en dernier.
+6. Deux planches au même nom (« Leg curl allongé » existe chez POWER et
+   chez MASS) : aucune n'est retenue d'office, les deux sont proposées.
+7. Les sources ne changent pas : les fiches livrées, les illustrations des
+   autres programmes importés, les fiches ajoutées à la main. Un exercice
+   que le fichier de liens d'une archive mentionne n'est jamais proposé.
+
+**Pas fait** : chercher dans toute la bibliothèque depuis l'import, et
+choisir une fiche de la bibliothèque **après** l'import, depuis la séance
+(« Ajouter la fiche technique » ne sait que déposer une image).
