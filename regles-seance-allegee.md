@@ -69,17 +69,16 @@ Ces décisions de Guillaume restent telles quelles :
 
 ## 3. Les actions secondaires dans un menu
 
-**Choix de Claude.** Les quatre boutons du bas de carte (Consignes,
-Remarque, Documenter, Remplacer cet exercice) deviennent **un seul bouton
-« Plus »**, qui ouvre une feuille avec les quatre.
+**Choix de Claude.** Sur les quatre boutons du bas de carte, **« Consignes »
+reste** (c'est l'aide qu'on cherche en salle, comme la fiche technique) ;
+Remarque, Documenter et Remplacer cet exercice passent dans **un bouton
+« Plus »**, qui ouvre une feuille avec les trois.
 
 - Une remarque déjà écrite ou un exercice remplacé restent **dits sur la
   carte** (« 1 remarque », « Remplace : Back Squat »), pour ne pas cacher
   une information.
-- La fiche technique garde son bouton : c'est l'aide qu'on cherche en
-  salle.
-
----
+- La ligne « Ensuite » disparaît de la carte ouverte : l'exercice suivant
+  est la ligne juste dessous.
 
 ## 4. L'échauffement replié une fois commencé
 
@@ -104,6 +103,20 @@ Ces chiffres sont des objectifs, pas des promesses : ils seront mesurés sur
 la même séance qu'au §0.
 
 ---
+
+### Le comparatif sur la vraie appli (5 décembre)
+
+Même séance, même moment (échauffement et readiness faits, Pogo Jumps et
+Box Jump faits, Back Squat série 1 faite) : la page réelle d'aujourd'hui,
+puis la même page repliée comme le dit B (simulation sur l'appli, pas une
+maquette dessinée).
+
+| Mesure                 | Aujourd'hui             | B                      |
+| ---------------------- | ----------------------- | ---------------------- |
+| Hauteur de la page     | 6 924 px (7,9 écrans)   | 2 303 px (2,6 écrans)  |
+| « Valider la série 2 » | à 3 166 px (3,6 écrans) | à 1 067 px (1,2 écran) |
+| Boutons                | 105                     | 21                     |
+| Mots                   | 592                     | 215                    |
 
 ## 6. Les choix à trancher
 
