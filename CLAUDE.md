@@ -652,6 +652,15 @@ réinterprète pas.**
   MASS CONGESTION et un importé ; pas sur iPhone.
   `engine/seanceAllegee.test.ts`, `components/seanceAllegee.test.tsx`.
 
+- `regles-mesures-usage.md` — **BROUILLON de Claude (5 décembre), RIEN à
+  coder avant validation** (audit, P1 « mesures d'usage locales », condition
+  des tests avec 8 à 10 personnes). Les huit indicateurs du §15 de l'audit,
+  six calculés sur la base (sessions, femmesSeances, cycles), deux notés en
+  plus en `localStorage` (écart ouverture → « Démarrer », ouvertures des
+  écrans Progrès). RIEN n'est envoyé : carte « Mes statistiques d'usage »
+  dans Réglages → Sauvegarde, « Copier mes statistiques » (compteurs
+  seulement, texte montré avant). Cinq choix à trancher (§7).
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
