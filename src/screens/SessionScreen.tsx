@@ -1,4 +1,12 @@
-import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import { PropositionsExercice } from '../components/PropositionsExercice';
 import { RappelSauvegarde } from '../components/RappelSauvegarde';
 import {
@@ -13,6 +21,7 @@ import { Icon } from '../components/Icon';
 import { ExerciseNote } from '../components/ExerciseNote';
 import { ExercisePanel } from '../components/ExercisePanel';
 import { SupersetCard } from '../components/SupersetCard';
+import { LigneBloc } from '../components/LigneBloc';
 import { Visuel } from '../components/Visuel';
 import { ReadinessSection } from '../components/ReadinessSection';
 import { WarmupSection } from '../components/WarmupSection';
@@ -54,6 +63,15 @@ import {
 } from '../engine/customExercise';
 import { EXERCISES } from '../data/exercises';
 import { groupSupersets, type Bloc } from '../engine/superset';
+import {
+  avancementDuBloc,
+  blocEnCours,
+  blocOuvert,
+  echauffementReplie,
+  exercicesDuBloc,
+  idDuBloc,
+  ligneRepliee,
+} from '../engine/seanceAllegee';
 import type { Work } from '../data/types';
 import { useNow } from '../state/useNow';
 import type { RestTimer } from '../state/useRestTimer';
@@ -121,6 +139,61 @@ export function SessionScreen({
   const idSeance = data.row?.id;
   const records = useMemo(() => recordsParSerie(historique, idSeance), [historique, idSeance]);
 
+  /*
+   * La séance allégée (`regles-seance-allegee.md`, variante B) : UN bloc
+   * ouvert, celui en cours ; les autres sur une ligne.
+   *
+   * - `ouvertsALaMain` : les lignes que la personne a rouvertes elle-même
+   *   (corriger une série faite, faire un exercice avant son tour) ;
+   * - `enAttente` : les contrastes dont le saut reste à faire — leur carte ne
+   *   se replie pas en emportant le bouton du saut ;
+   * - l'échauffement et le readiness se replient une fois faits (§4).
+   *
+   * Rien de tout cela n'est enregistré : c'est de l'affichage.
+   */
+  const [ouvertsALaMain, setOuvertsALaMain] = useState<ReadonlySet<string>>(() => new Set());
+  const [enAttente, setEnAttente] = useState<ReadonlySet<string>>(() => new Set());
+  const [echauffementChoix, setEchauffementChoix] = useState<boolean | null>(null);
+  const [readinessOuvert, setReadinessOuvert] = useState(false);
+  /*
+   * Les exercices, regroupés : les paires marquées par le programme tombent
+   * dans un seul encadré, le reste s'affiche carte par carte. Le regroupement
+   * se fait ICI, sur la liste déjà résolue — donc après les règles de bloc, le
+   * deload, les suspensions et les remplacements. Une paire dont une moitié a
+   * disparu en chemin ne forme plus de paire, et l'autre moitié s'affiche
+   * seule, normalement.
+   */
+  const blocs = useMemo(
+    () => (data.session ? groupSupersets(data.session.exercises) : []),
+    [data.session],
+  );
+  const enCoursId = data.loading ? null : blocEnCours(blocs, data.savedSets, enAttente);
+  /*
+   * Un bloc vient d'être fini : sa carte se replie, celle du suivant s'ouvre.
+   * Sans recalage, la page raccourcit SOUS le doigt et l'écran tombe au
+   * milieu de la carte suivante (Safari ne retient pas la position). On cale
+   * donc l'écran sur la ligne de l'exercice fini : la carte suivante est juste
+   * dessous. Un saut net, pas un défilement animé — et jamais à l'ouverture.
+   */
+  const blocPrecedent = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const avant = blocPrecedent.current;
+    blocPrecedent.current = enCoursId;
+    if (avant === null || avant === enCoursId) return;
+    const fini = blocs.find((b) => idDuBloc(b) === avant);
+    if (fini === undefined || avancementDuBloc(fini, data.savedSets, enAttente).etat !== 'fait') {
+      return;
+    }
+    // Ouvert à la main avant de devenir « en cours » : fini, il se replie quand même.
+    setOuvertsALaMain((s) => {
+      if (!s.has(avant)) return s;
+      const n = new Set(s);
+      n.delete(avant);
+      return n;
+    });
+    document.getElementById(`bloc-${avant}`)?.scrollIntoView({ block: 'start' });
+  }, [enCoursId, blocs, data.savedSets, enAttente]);
+
   if (data.loading) {
     return <div className={styles.loading}>Chargement…</div>;
   }
@@ -149,14 +222,37 @@ export function SessionScreen({
   const plannedSets = session.exercises.reduce((n, e) => n + e.sets, 0);
   const recap = recapAjustements(session.exercises, overrides);
   const avancement = progressionSeance(session.exercises, data.savedSets);
-  /** Le mouvement qui suit, pour l'encart « Ensuite » en bas de la carte. */
-  const ensuiteDe = (ex: ResolvedExercise) => {
-    const i = session.exercises.findIndex((e) => e.id === ex.id);
-    const suivant = i < 0 ? undefined : session.exercises[i + 1];
-    return suivant === undefined
-      ? null
-      : { id: suivant.id, nom: suivant.name, prescription: suivant.loadLine };
+  /** « 03 » : la place d'un bloc replié, celle de son premier exercice. */
+  const numeroDe = (bloc: Bloc): string => {
+    const premier = exercicesDuBloc(bloc)[0];
+    const i = session.exercises.findIndex((e) => e.id === premier?.id);
+    return String(i + 1).padStart(2, '0');
   };
+  /** Le record de la séance sur un bloc : il reste dit sur sa ligne repliée. */
+  const recordDe = (bloc: Bloc): string | null => {
+    for (const ex of exercicesDuBloc(bloc)) {
+      for (const serie of data.savedSets[ex.id] ?? []) {
+        const record = serie.id === undefined ? undefined : records.get(serie.id);
+        if (record !== undefined) return record;
+      }
+    }
+    return null;
+  };
+  const basculerBloc = (id: string, ouvrir: boolean) =>
+    setOuvertsALaMain((s) => {
+      const n = new Set(s);
+      if (ouvrir) n.add(id);
+      else n.delete(id);
+      return n;
+    });
+  const signalerAttente = (exId: string, attend: boolean) =>
+    setEnAttente((s) => {
+      if (s.has(exId) === attend) return s;
+      const n = new Set(s);
+      if (attend) n.add(exId);
+      else n.delete(exId);
+      return n;
+    });
   /** La place d'un exercice dans la séance, comme l'annonce l'écran Aujourd'hui. */
   const repereDe = (ex: ResolvedExercise): string | null => {
     const i = session.exercises.findIndex((e) => e.id === ex.id);
@@ -185,15 +281,6 @@ export function SessionScreen({
     at: r.at,
   }));
   const ajoutsPasses = previousAdditions(tousRows, { week, day });
-  /*
-   * Les exercices, regroupés : les paires marquées par le programme tombent
-   * dans un seul encadré, le reste s'affiche carte par carte. Le regroupement
-   * se fait ICI, sur la liste déjà résolue — donc après les règles de bloc, le
-   * deload, les suspensions et les remplacements. Une paire dont une moitié a
-   * disparu en chemin ne forme plus de paire, et l'autre moitié s'affiche
-   * seule, normalement.
-   */
-  const blocs = groupSupersets(session.exercises);
   const chrono = row ? clockLabel(row, now) : null;
   const reel = row ? elapsedMin(row, now) : null;
   const verdict = reel === null ? null : durationVerdict(reel, session.plannedMin);
@@ -556,7 +643,7 @@ export function SessionScreen({
           hideSets={sansSeries}
           repere={repereDe(ex)}
           {...(data.ambiance === null ? {} : { ambiance: data.ambiance })}
-          ensuite={ensuiteDe(ex)}
+          onAttenteExplosif={(attend) => signalerAttente(ex.id, attend)}
           custom={
             custom
               ? {
@@ -720,20 +807,38 @@ export function SessionScreen({
           </button>
         )}
 
-        {session.warmup && (
-          <WarmupSection
-            warmup={session.warmup}
-            checked={row?.warmupChecked ?? []}
-            onToggle={(id) => void handleWarmup(id)}
-          />
-        )}
+        {session.warmup &&
+          (() => {
+            const coches = row?.warmupChecked ?? [];
+            const replie = echauffementReplie({
+              coches: session.warmup.items.filter((i) => coches.includes(i.id)).length,
+              total: session.warmup.items.length,
+              seriesValidees: doneSets,
+              terminee: row?.status === 'done',
+              choix: echauffementChoix,
+            });
+            return (
+              <WarmupSection
+                warmup={session.warmup}
+                checked={coches}
+                onToggle={(id) => void handleWarmup(id)}
+                replie={replie}
+                onBasculer={() => setEchauffementChoix(replie)}
+              />
+            );
+          })()}
 
         {session.readinessTest && (
           <ReadinessSection
             baselineCm={data.baselineCm}
             attempts={data.readinessRow?.attempts ?? [null, null, null]}
             result={data.readiness}
-            onSave={(a) => void handleReadiness(a)}
+            onSave={(a) => {
+              setReadinessOuvert(false);
+              void handleReadiness(a);
+            }}
+            replie={!readinessOuvert}
+            onBasculer={() => setReadinessOuvert((v) => !v)}
           />
         )}
 
@@ -750,7 +855,15 @@ export function SessionScreen({
                 {section}
               </h2>
             ) : null;
-          const contenu =
+          /*
+           * Un seul bloc ouvert : celui en cours (`regles-seance-allegee.md`
+           * §2). Les autres tiennent sur une ligne qui se rouvre au toucher.
+           * L'enveloppe garde le même identifiant ouverte ou repliée : c'est
+           * sur elle que l'écran se cale quand un bloc vient d'être fini.
+           */
+          const av = avancementDuBloc(bloc, data.savedSets, enAttente);
+          const ouvert = blocOuvert(av.id, enCoursId, ouvertsALaMain);
+          const carteDuBloc = () =>
             bloc.kind === 'circuit' ? (
               /*
                * Deux mouvements menés ensemble : un seul encadré, les séries dans
@@ -773,6 +886,39 @@ export function SessionScreen({
             ) : (
               carte(bloc.ex, false)
             );
+          const contenu = (
+            <div
+              key={`bloc-${av.id}`}
+              id={`bloc-${av.id}`}
+              className={styles.blocSeance}
+              data-bloc={ouvert ? 'ouvert' : 'replie'}
+              data-etat={av.etat}
+            >
+              {ouvert ? (
+                <>
+                  {av.id !== enCoursId && (
+                    <button
+                      type="button"
+                      className={styles.replierBloc}
+                      onClick={() => basculerBloc(av.id, false)}
+                    >
+                      <Icon name="chevron-up" size="16px" />
+                      Replier
+                    </button>
+                  )}
+                  {carteDuBloc()}
+                </>
+              ) : (
+                <LigneBloc
+                  numero={numeroDe(bloc)}
+                  ligne={ligneRepliee(bloc, av, overrides)}
+                  etat={av.etat}
+                  record={recordDe(bloc)}
+                  onOuvrir={() => basculerBloc(av.id, true)}
+                />
+              )}
+            </div>
+          );
           return intertitre === null ? (
             contenu
           ) : (

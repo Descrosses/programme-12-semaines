@@ -1,9 +1,15 @@
 # Alléger l'écran de séance
 
-> **Statut : BROUILLON de Claude (5 décembre 2026) — RIEN à coder avant la
-> validation de Guillaume ET le choix d'une variante sur la planche.**
+> **Statut : VALIDÉ par Guillaume le 5 décembre 2026 (« go B », après le
+> comparatif d'écrans) — variante B, « une carte ouverte », les cinq
+> recommandations du §6 retenues. CODÉ le même jour pour POWER, MASS et les
+> programmes importés.**
 > Suite de l'audit du 4 décembre (axe 4, « Simplicité et fluidité », 6/10 :
 > « à une main, en salle, c'est beaucoup »).
+>
+> Deux phrases du brouillon ont été CORRIGÉES en codant, parce qu'elles
+> auraient gêné en salle (§2, le recalage de l'écran ; §4, le moment où
+> l'échauffement se replie). Elles sont signalées à leur place.
 >
 > Chaque règle dit d'où elle vient : **mesure** (au navigateur, sur la
 > séance réelle) ou **choix de Claude** (à valider). Les choix à trancher
@@ -55,15 +61,25 @@ Ces décisions de Guillaume restent telles quelles :
   valider. Elle est ouverte, comme aujourd'hui.
 - **Un exercice fini** se replie en une ligne :
   « ✓ Pogo Jumps · 3 × 10 · fait ». La toucher la rouvre (pour corriger une
-  série).
-- **Un exercice à venir** se replie en une ligne : son nom et sa
-  prescription (« Back Squat · 5 × 5 × 97,5 kg »). Le toucher l'ouvre :
-  on peut toujours faire les exercices dans un autre ordre.
-- Quand la dernière série d'un exercice est validée, la carte suivante
-  s'ouvre **après le repos lancé**, sans faire défiler l'écran tout seul
-  pendant qu'on lit.
+  série). Un record battu dans la séance reste écrit sur cette ligne.
+- **Un exercice à venir** se replie en une ligne : son numéro, son nom, sa
+  prescription et « à venir » (« 03 · Back Squat · 5 × 5 × 97,5 kg »). Le
+  toucher l'ouvre : on peut toujours faire les exercices dans un autre
+  ordre. Commencé hors de son tour, il dit « 1 / 3 séries ».
+- Une carte rouverte à la main porte un bouton « Replier ». La carte en
+  cours, elle, ne se replie pas.
+- Quand la dernière série d'un exercice est validée, le repos est lancé, la
+  carte se replie et la suivante s'ouvre. **Corrigé en codant** : le
+  brouillon disait « sans faire défiler l'écran ». Or la page raccourcit à
+  ce moment-là : sans rien faire, l'écran tombait au milieu de la carte
+  suivante. L'écran se **cale** donc sur la ligne de l'exercice fini — un
+  saut net, sans animation ; la carte suivante est juste dessous.
 - Un superset compte comme UN exercice : il reste ouvert tant qu'un de ses
   tours n'est pas fait.
+- **Contraste (S9-11)** : la carte du lourd reste ouverte tant que le saut
+  de la dernière série n'est pas validé.
+- Une consigne « à lire, hors suivi » d'un programme importé n'a aucune
+  série : sa ligne dit « à lire », elle n'est jamais « en cours ».
 
 ---
 
@@ -74,17 +90,28 @@ reste** (c'est l'aide qu'on cherche en salle, comme la fiche technique) ;
 Remarque, Documenter et Remplacer cet exercice passent dans **un bouton
 « Plus »**, qui ouvre une feuille avec les trois.
 
-- Une remarque déjà écrite ou un exercice remplacé restent **dits sur la
-  carte** (« 1 remarque », « Remplace : Back Squat »), pour ne pas cacher
-  une information.
+- Une remarque déjà écrite reste **dite sur la carte** : un bouton
+  « 1 remarque » à côté de « Consignes », qui l'ouvre en un geste (les
+  remarques des semaines passées comptent : c'est avant de charger la barre
+  qu'on les relit). Un exercice remplacé garde son bandeau « À la place
+  de… ».
 - La ligne « Ensuite » disparaît de la carte ouverte : l'exercice suivant
   est la ligne juste dessous.
 
 ## 4. L'échauffement replié une fois commencé
 
-**Choix de Claude.** Après « Démarrer la séance », l'échauffement se replie
-en une ligne « Échauffement · 2 / 6 cochés » ; le toucher le rouvre. Le
-readiness reste ouvert tant qu'il n'est pas validé.
+**Choix de Claude.** L'échauffement se replie en une ligne
+« Échauffement · 2 / 6 cochés » ; le toucher le rouvre.
+
+**Corrigé en codant** : le brouillon le repliait dès « Démarrer la
+séance ». Or c'est juste après ce bouton qu'on lit la liste pour
+s'échauffer. Il se replie donc quand **tout est coché**, ou à la **première
+série validée**, ou quand la séance est terminée — jamais au seul appui sur
+« Démarrer ».
+
+Le readiness reste ouvert tant qu'il n'est pas validé. Validé, il tient sur
+une ligne (« Readiness · VERT (+2 %) ») ; **ce qu'il change à la séance
+reste écrit dessous**, et le toucher rouvre les trois sauts.
 
 ---
 
@@ -118,9 +145,25 @@ maquette dessinée).
 | Boutons                | 105                     | 21                     |
 | Mots                   | 592                     | 215                    |
 
-## 6. Les choix à trancher
+### Mesuré sur le code livré (5 décembre)
 
-| #   | Question                                                           | Recommandation de Claude                                                           |
+Même séance, même moment que le comparatif ci-dessus.
+
+| Mesure                 | Aujourd'hui | Simulation de B | B, codé                |
+| ---------------------- | ----------- | --------------- | ---------------------- |
+| Hauteur de la page     | 6 924 px    | 2 303 px        | 2 397 px (2,7 écrans)  |
+| « Valider la série 2 » | à 3 166 px  | à 1 067 px      | à 1 133 px (1,3 écran) |
+| Boutons                | 105         | 21              | 28                     |
+| Mots                   | 592         | 215             | 209                    |
+
+Les objectifs du §5 sont tenus en cours de séance. **À l'ouverture, avant
+tout geste, la page fait encore 2 760 px (3,2 écrans)** : l'échauffement et
+le readiness sont alors ouverts, c'est voulu. Un superset rouvert reste
+long (deux fiches et ses tours) : son intérieur n'a pas été touché.
+
+## 6. Les choix tranchés (« go B »)
+
+| #   | Question                                                           | Retenu                                                                             |
 | --- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | 1   | Laquelle des trois variantes de la planche ?                       | B, « une carte ouverte »                                                           |
 | 2   | Un exercice fini se replie seul ?                                  | Oui, en une ligne qui se rouvre                                                    |

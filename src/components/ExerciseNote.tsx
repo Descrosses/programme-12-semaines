@@ -59,12 +59,15 @@ export function ExerciseNote({
   context,
   label,
   placeholder,
+  onNombre,
 }: {
   /** `null` = remarque de séance, celle du bas de l'écran. */
   exerciseId: string | null;
   context: NoteContext;
   label?: string;
   placeholder?: string;
+  /** Le nombre de remarques écrites, redit à chaque ajout ou suppression. */
+  onNombre?: (n: number) => void;
 }) {
   const slot = exerciseId ?? SESSION_NOTE_SLOT;
   const [rows, setRows] = useState<NoteRow[]>([]);
@@ -97,6 +100,11 @@ export function ExerciseNote({
 
   const historique = noteHistory(rows as never, exerciseId);
   const montrees = deplie ? historique : historique.slice(0, VISIBLES);
+  const nombre = historique.length;
+  useEffect(() => {
+    if (charge) onNombre?.(nombre);
+    // `onNombre` change à chaque rendu de la carte : seul le nombre compte.
+  }, [charge, nombre]);
 
   async function ecrire(valeur: string) {
     setText(valeur);
