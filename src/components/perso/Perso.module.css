@@ -329,3 +329,73 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ── Créer son fichier sans aide (regles-gabarit-programme.md) ─────────── */
+
+.gabarit,
+.coller {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.gabarit > summary,
+.coller > summary,
+.consigne > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.etapes {
+  margin: 4px 0 12px;
+  padding-left: 22px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.etapes li + li {
+  margin-top: 4px;
+}
+
+.prudence {
+  margin: 10px 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.consigne {
+  margin-top: 6px;
+}
+
+.consigne > summary {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.gabarit textarea,
+.coller textarea {
+  display: block;
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.copierErreurs {
+  margin-top: 10px;
+}

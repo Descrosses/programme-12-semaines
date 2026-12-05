@@ -547,20 +547,28 @@ réinterprète pas.**
   qui passent par `toLocaleDateString` (`day: '2-digit'`, plus aucun
   `day: 'numeric'`). `engine/calendar.test.ts` le fige, fichier par fichier.
 
-- `regles-gabarit-programme.md` — **BROUILLON de Claude (5 décembre), RIEN à
-  coder avant validation** (audit : ME, MYSELF & I « inutilisable sans
-  toi »). Proposé : une CONSIGNE à copier et à donner, avec son PDF, à
-  l'assistant IA de son choix (§3, écrite champ par champ depuis
-  `engine/perso/valider.ts`) plutôt qu'un éditeur (≈ 40 h) ; sur la page
-  d'import, « Coller la réponse » (le .json est pénible à créer sur iPhone)
-  et « Copier les erreurs » quand le fichier est refusé. MAJK n'envoie rien
-  et ne recommande AUCUN assistant (ni marque ni lien : le test le refuse).
-  `data/gabaritProgramme.test.ts` vérifie déjà que l'exemple du §4 passe le
-  validateur et que la consigne nomme chaque champ admis, aucun autre.
-  Limite écrite : la consigne n'a été essayée avec AUCUN assistant ; le
-  validateur attrape une forme fausse, pas un chiffre mal lu. Cinq choix à
-  trancher (§6) ; avant tout code, Guillaume essaie la consigne sur un vrai
-  PDF.
+- `regles-gabarit-programme.md` — **créer son fichier ME, MYSELF & I sans
+  aide** (VALIDÉ le 5 décembre, « go consigne », les cinq recommandations du
+  §6 retenues ; audit : « inutilisable sans toi »). **FAIT.** Sur la page
+  d'import, au-dessus du fichier : bloc « Tu as ton programme en PDF ou en
+  photo ? » (`components/perso/GabaritProgramme.tsx`, ouvert tant qu'aucun
+  programme n'est importé), trois étapes, « Copier la consigne », phrase de
+  prudence, « Voir la consigne » (s'ouvre seule si le presse-papiers est
+  refusé). La CONSIGNE (`CONSIGNE_PROGRAMME`, `data/gabaritProgramme.ts`,
+  ≈ 5 000 caractères) est écrite champ par champ depuis
+  `engine/perso/valider.ts` : la personne la donne, avec son document, à
+  l'assistant IA de SON choix. **MAJK n'envoie rien et ne nomme AUCUN
+  assistant** (ni marque ni lien ni appel réseau : le test le refuse).
+  « Coller la réponse » (`CollerReponse`) : le bloc entre la première « { »
+  et la dernière « } » (`extraireJson`, `engine/perso/reponseCollee.ts`),
+  rien de réparé, puis le MÊME validateur que pour un fichier ; rien n'est
+  enregistré à la lecture. Fichier refusé : « Copier les erreurs » (phrase
+  d'en-tête + une ligne par erreur avec son chemin), à recoller à
+  l'assistant. L'exemple du §4 n'est PAS dans la consigne copiée (risque de
+  recopie). **Toute clé ajoutée au validateur doit entrer dans la consigne**
+  (le test lit les listes d'`objetStrict`). Limite écrite : la consigne n'a
+  été essayée avec AUCUN assistant ; le validateur attrape une forme fausse,
+  pas un chiffre mal lu. `data/gabaritProgramme.test.ts`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

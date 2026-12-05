@@ -1,13 +1,16 @@
 # Créer son fichier de programme sans aide
 
-> **Statut : BROUILLON de Claude (5 décembre 2026) — RIEN à coder avant la
-> validation de Guillaume.** Suite de l'audit du 4 décembre (ME, MYSELF & I,
-> 3/10 : « inutilisable sans toi »).
+> **Statut : VALIDÉ par Guillaume le 5 décembre 2026 (« go consigne »,
+> les cinq recommandations du §6 retenues) — source de vérité, FAIT.**
+> Suite de l'audit du 4 décembre (ME, MYSELF & I, 3/10 : « inutilisable
+> sans toi »). L'éditeur (« Modifier mon programme », puis « Créer de
+> zéro ») a son propre fichier : `regles-editeur-programme.md`.
 >
-> Ce fichier contient deux textes à valider mot pour mot : ce que l'écran
-> dit (§2) et la **consigne** qu'on donne à un assistant IA (§3). Un test
-> vérifie déjà que l'exemple du §4 passe le validateur de MAJK, et que la
-> consigne nomme chaque champ du format.
+> Le code transcrit la consigne (§3) et les textes de l'écran (§2) dans
+> `src/data/gabaritProgramme.ts`. `gabaritProgramme.test.ts` compare la
+> consigne au caractère près, vérifie qu'elle nomme chaque champ du
+> validateur et aucun autre, et que l'exemple du §4 est accepté.
+> **La consigne n'a encore été essayée avec aucun assistant** (§5).
 
 ---
 
@@ -73,6 +76,16 @@ Deux gestes nouveaux sur cette page :
 - **« Copier les erreurs »** : quand le fichier est refusé, un bouton copie
   la liste des erreurs, précédée de la phrase « Corrige ces erreurs et
   redonne le fichier complet : ». La personne la recolle à l'assistant.
+
+Précisions d'écran (choix de Claude) :
+
+- sous « Copier la consigne », un lien **« Voir la consigne »** l'affiche
+  en entier. Si le téléphone refuse la copie, elle s'ouvre toute seule :
+  « Copie impossible ici : sélectionne le texte de la consigne
+  ci-dessous. » ;
+- la zone « Coller la réponse » a son bouton **« Lire la réponse »** ;
+- une réponse sans accolade : « Cette réponse ne contient pas de fichier :
+  il manque le bloc entre { et }. ».
 
 Rien d'autre ne change : aperçu, durée demandée si elle manque, thème,
 illustrations.

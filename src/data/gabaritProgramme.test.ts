@@ -1,16 +1,26 @@
 /**
- * Le gabarit de ME, MYSELF & I (`regles-gabarit-programme.md`, BROUILLON).
+ * Le gabarit de ME, MYSELF & I (`regles-gabarit-programme.md`, VALIDÉ le 5
+ * décembre, « go consigne »).
  *
- * Tant que le texte n'est pas validé, rien n'est codé. Mais deux choses se
- * vérifient déjà, pour que le brouillon ne mente pas :
+ * Ce que ces tests figent :
+ * - la consigne copiée est celle du §3, au caractère près, et les textes de
+ *   l'écran ceux du §2 ;
  * - l'exemple du §4 est ACCEPTÉ par le validateur, en suivi partiel (une
  *   ligne laissée sans prescription), sans durée ;
- * - la consigne du §3 nomme CHAQUE champ que le validateur accepte, et
- *   aucun qu'il refuserait — sinon l'assistant écrirait un fichier refusé.
+ * - la consigne nomme CHAQUE champ que le validateur accepte, et aucun qu'il
+ *   refuserait — sinon l'assistant écrirait un fichier refusé ;
+ * - une réponse collée : le bloc entre la première « { » et la dernière
+ *   « } », rien de réparé ; le MÊME validateur que pour un fichier ;
+ * - MAJK n'envoie rien : aucun appel réseau, aucune marque, aucun lien.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createElement } from 'react';
+import { CollerReponse, GabaritProgramme } from '../components/perso/GabaritProgramme';
+import { extraireJson, texteDesErreurs } from '../engine/perso/reponseCollee';
 import { validerProgramme } from '../engine/perso/valider';
+import { CONSIGNE_PROGRAMME, TEXTES_GABARIT } from './gabaritProgramme';
 
 const md = readFileSync(new URL('../../regles-gabarit-programme.md', import.meta.url), 'utf8');
 const bloc = (langue: string) => {
@@ -83,5 +93,107 @@ describe('le gabarit de programme', () => {
     expect(casse((o) => (o.semaines[0].seances[1].jour = 0))).toBe(false);
     expect(casse((o) => (o.programme.uid = 'avec-tiret'))).toBe(false);
     expect(casse((o) => (o.semaines[0].numeros = [1]))).toBe(false);
+  });
+});
+
+describe('la consigne et l’écran, transcrits du .md', () => {
+  const plat = md.replace(/^>\s?/gm, '').replace(/\s+/g, ' ');
+  const droit = (t: string) => t.replace(/’/g, "'");
+
+  it('la consigne copiée est celle du §3, au caractère près', () => {
+    expect(CONSIGNE_PROGRAMME).toBe(CONSIGNE);
+    expect(CONSIGNE_PROGRAMME.length).toBeGreaterThan(4000);
+  });
+
+  it('les textes de l’écran sont ceux du §2', () => {
+    for (const t of [
+      TEXTES_GABARIT.titre,
+      ...TEXTES_GABARIT.etapes,
+      TEXTES_GABARIT.copier,
+      TEXTES_GABARIT.prudence,
+      TEXTES_GABARIT.coller,
+      TEXTES_GABARIT.lire,
+      TEXTES_GABARIT.voir,
+      TEXTES_GABARIT.copierErreurs,
+      TEXTES_GABARIT.enteteErreurs,
+      TEXTES_GABARIT.copieImpossible,
+      TEXTES_GABARIT.sansJson,
+    ]) {
+      expect(plat, t).toContain(droit(t));
+    }
+  });
+
+  it('le bloc : trois étapes, un bouton, la prudence, la consigne à lire', () => {
+    const h = renderToStaticMarkup(createElement(GabaritProgramme, { ouvert: true }));
+    expect(h).toMatch(
+      /<details[^>]*open=""[^>]*data-gabarit|<details[^>]*data-gabarit[^>]*open=""/,
+    );
+    expect(h.match(/<li>/g)).toHaveLength(3);
+    expect(h).toContain('>Copier la consigne<');
+    expect(h).toContain('Ton document part chez l’assistant que tu choisis, pas chez MAJK.');
+    expect(h).toContain('<textarea readOnly=""');
+    // Replié une fois un programme importé ; la zone de collage, elle, est toujours là.
+    const ferme = renderToStaticMarkup(createElement(GabaritProgramme, { ouvert: false }));
+    expect(ferme).not.toMatch(/<details[^>]*data-gabarit[^>]*open=""|open=""[^>]*data-gabarit/);
+    const coller = renderToStaticMarkup(createElement(CollerReponse, { onLire: () => {} }));
+    expect(coller).toContain('>Coller la réponse<');
+    expect(coller).toMatch(/<button[^>]*disabled=""[^>]*>Lire la réponse</);
+  });
+});
+
+describe('une réponse collée', () => {
+  it('le bloc entre la première « { » et la dernière « } », le reste est écarté', () => {
+    const entouree = `Voici ton fichier :\n\`\`\`json\n${EXEMPLE}\n\`\`\`\nBonne séance !`;
+    const extrait = extraireJson(entouree)!;
+    expect(extrait).toBe(EXEMPLE.trim());
+    expect(validerProgramme(extrait).ok).toBe(true);
+  });
+
+  it('sans accolade : rien ; un texte abîmé n’est pas réparé', () => {
+    expect(extraireJson('Je ne peux pas lire ce PDF.')).toBeNull();
+    expect(extraireJson('} à l’envers {')).toBeNull();
+    // Une virgule en trop : extrait tel quel, et refusé par le validateur.
+    const abime = EXEMPLE.replace('"schemaVersion": 1,', '"schemaVersion": 1,,');
+    expect(validerProgramme(extraireJson(abime)!).ok).toBe(false);
+  });
+
+  it('« Copier les erreurs » : la phrase, puis une ligne par erreur avec son chemin', () => {
+    const v = validerProgramme(EXEMPLE.replace('"exemplegabarit01"', '"avec-tiret"'));
+    if (v.ok) throw new Error('attendu : refus');
+    const t = texteDesErreurs(TEXTES_GABARIT.enteteErreurs, v.erreurs);
+    expect(t.split('\n')[0]).toBe('Corrige ces erreurs et redonne le fichier complet :');
+    expect(t).toContain('- L’uid compte 8 à 24 minuscules ou chiffres. (programme.uid)');
+  });
+});
+
+describe('le branchement, et ce que MAJK ne fait pas', () => {
+  const lire = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  const page = lire('../components/perso/ImportProgramme.tsx');
+
+  it('la page d’import : le bloc au-dessus du fichier, la réponse collée, les erreurs à copier', () => {
+    expect(page.indexOf('<GabaritProgramme')).toBeGreaterThan(-1);
+    expect(page.indexOf('<GabaritProgramme')).toBeLessThan(page.indexOf('type="file"'));
+    expect(page).toContain('<GabaritProgramme ouvert={lireMemoire().programmes.length === 0} />');
+    expect(page).toContain('<CollerReponse onLire={lireTexte} />');
+    // Le texte collé passe par le MÊME validateur, et rien n'est enregistré à la lecture.
+    const lireTexte = page.slice(
+      page.indexOf('function lireTexte('),
+      page.indexOf('async function importer('),
+    );
+    expect(lireTexte).toContain('validerProgramme(texte)');
+    expect(lireTexte).not.toMatch(/importerProgramme|completerIllustrations/);
+    expect(page).toContain('texteDesErreurs(TEXTES_GABARIT.enteteErreurs, refus)');
+  });
+
+  it('MAJK n’envoie rien : ni réseau, ni marque, ni lien', () => {
+    for (const f of [
+      '../components/perso/GabaritProgramme.tsx',
+      '../engine/perso/reponseCollee.ts',
+      './gabaritProgramme.ts',
+    ]) {
+      const src = lire(f);
+      expect(src, f).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|https?:\/\//);
+      expect(src, f).not.toMatch(/chatgpt|openai|gemini|copilot|mistral|claude/i);
+    }
   });
 });
