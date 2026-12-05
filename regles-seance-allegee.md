@@ -120,13 +120,13 @@ maquette dessinée).
 
 ## 6. Les choix à trancher
 
-| #   | Question                                       | Recommandation de Claude                                                           |
-| --- | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
-| 1   | Laquelle des trois variantes de la planche ?   | B, « une carte ouverte »                                                           |
-| 2   | Un exercice fini se replie seul ?              | Oui, en une ligne qui se rouvre                                                    |
-| 3   | Les quatre boutons secondaires dans « Plus » ? | Oui                                                                                |
-| 4   | L'échauffement replié après « Démarrer » ?     | Oui                                                                                |
-| 5   | Pour quels programmes ?                        | POWER, MASS, importés. LADIES dans un second temps (ses tours sont déjà regroupés) |
+| #   | Question                                                           | Recommandation de Claude                                                           |
+| --- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 1   | Laquelle des trois variantes de la planche ?                       | B, « une carte ouverte »                                                           |
+| 2   | Un exercice fini se replie seul ?                                  | Oui, en une ligne qui se rouvre                                                    |
+| 3   | Remarque, Documenter et Remplacer dans « Plus », Consignes gardé ? | Oui                                                                                |
+| 4   | L'échauffement replié après « Démarrer » ?                         | Oui                                                                                |
+| 5   | Pour quels programmes ?                                            | POWER, MASS, importés. LADIES dans un second temps (ses tours sont déjà regroupés) |
 
 ---
 
