@@ -438,7 +438,10 @@ réinterprète pas.**
   `engine/progres.test.ts`, `components/bilanDeSeance.test.tsx`.
 
 - `programme-perte-de-poids.md` — **BROUILLON v2 de Claude (4 décembre),
-  RIEN à coder : seule la synthèse du §14.4 est validée.** Guillaume (4 décembre) : « écris-le et on
+  RIEN à coder : seule la synthèse du §14.4 est validée.** **EN PAUSE
+  depuis le 5 décembre** (Guillaume : « on reprendra ici quand j'aurai décidé
+  d'écrire tous les programmes ») : ne pas le rouvrir de soi-même ; à la
+  reprise, il relit le §5 (séances) puis tranche le §11. Guillaume (4 décembre) : « écris-le et on
   étoffera ensuite […] pas un programme généraliste » ; il enverra son
   programme de sèche (homme), Claude en fera la CRITIQUE, puis synthèse des
   deux. Contenu : adulte débutant ou intermédiaire, salle, 12 semaines, 3

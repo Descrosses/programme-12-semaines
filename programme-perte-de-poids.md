@@ -12,6 +12,12 @@
 > ce qu'il ne prescrit pas. Le reste (séances, charges, nutrition) ne bouge
 > pas.
 >
+> **EN PAUSE depuis le 5 décembre** (Guillaume : « sauvegarde ce travail et
+> on reprendra ici quand j'aurai décidé d'écrire tous les programmes »). **Où
+> reprendre :** 1) Guillaume relit les trois séances (§5) et dit ce qu'il
+> change, exercice par exercice ; 2) il tranche les huit choix du §11 ; 3) seulement alors, le fichier passe « validé » et se code. La « sèche »
+> pour pratiquants entraînés (§14.4, point 6) reste à écrire.
+>
 > **Ce qui reste à valider avant tout code :** les séances elles-mêmes (§5),
 > et les choix du §11.
 >
