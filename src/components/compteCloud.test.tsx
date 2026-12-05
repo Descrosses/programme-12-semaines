@@ -54,7 +54,8 @@ describe('« Séance terminée » déclenche la sauvegarde', () => {
 
   it('FEMMES : après avoir terminé la séance', () => {
     expect(source('../screens/femmes/EcransFemmes.tsx')).toMatch(
-      /onTerminer: async \(\) => \{[^}]*await terminer\(\);[^}]*sauvegardeAuto\(\);/,
+      // La séance passe son résumé au bilan (5 décembre) ; la sauvegarde part toujours après.
+      /onTerminer: async \(resume\) => \{[^}]*await terminer\(resume\);[^}]*sauvegardeAuto\(\);/,
     );
   });
 

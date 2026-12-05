@@ -15,7 +15,13 @@
  * fusionne.
  */
 import { PHASES } from '../../data/femmes/phases';
-import type { SerieProgres } from '../progres';
+import {
+  bilanDeSeance,
+  libelleRecord,
+  recordsDeLaSeance,
+  type BilanSeance,
+  type SerieProgres,
+} from '../progres';
 import type { ExerciseRecord } from './types';
 
 /** Ce que l'adaptateur lit d'une séance LADIES enregistrée. */
@@ -23,8 +29,17 @@ export interface SeanceFemmesLue {
   id?: number;
   semaine: number;
   date: string;
+  /**
+   * L'heure du premier tour validé, quand la ligne la porte. Elle range dans
+   * le bon ordre deux séances du MÊME jour (sans elle, elles tombent à la
+   * même heure et aucune n'est « avant » l'autre). Absente : midi de `date`.
+   */
+  debut?: number;
   exercices: readonly ExerciseRecord[];
 }
+
+/** Une série LADIES : un tour validé, avec sa place dans la séance. */
+export type SerieFemmes = SerieProgres & { week: number; tour: number };
 
 /** Les exercices LADIES qui se comptent en répétitions, dans TOUTES leurs lignes. */
 export function exercicesEnRepetitions(): ReadonlySet<string> {
@@ -43,11 +58,11 @@ export function exercicesEnRepetitions(): ReadonlySet<string> {
 export function seriesFemmes(
   seances: readonly SeanceFemmesLue[],
   enRepetitions: ReadonlySet<string> = exercicesEnRepetitions(),
-): (SerieProgres & { week: number })[] {
-  const out: (SerieProgres & { week: number })[] = [];
+): SerieFemmes[] {
+  const out: SerieFemmes[] = [];
   for (const seance of seances) {
     if (seance.id === undefined) continue;
-    const base = Date.parse(`${seance.date}T12:00:00`);
+    const base = seance.debut ?? Date.parse(`${seance.date}T12:00:00`);
     if (!Number.isFinite(base)) continue;
     seance.exercices.forEach((ex, place) => {
       if (!enRepetitions.has(ex.exerciseId)) return;
@@ -70,9 +85,49 @@ export function seriesFemmes(
           measureValue: null,
           failed: false,
           week: seance.semaine,
+          tour: i,
         });
       });
     });
   }
   return out;
+}
+
+/** La clé d'un tour à l'écran : l'exercice et le rang du tour. */
+export const cleTour = (exerciseId: string, tour: number) => `${exerciseId}#${String(tour)}`;
+
+/**
+ * La ligne « Record » sous un tour validé (`regles-progres.md` §2.2), pour la
+ * séance ouverte : tour → phrase du record. Les mêmes règles que partout —
+ * jamais au premier passage, seul le meilleur de la séance par exercice.
+ */
+export function recordsParTour(
+  toutes: readonly SerieFemmes[],
+  seanceId: number | undefined,
+): ReadonlyMap<string, string> {
+  const out = new Map<string, string>();
+  if (seanceId === undefined) return out;
+  for (const r of recordsDeLaSeance(toutes, seanceId)) {
+    out.set(cleTour(r.exerciseId, (r.serie as SerieFemmes).tour), libelleRecord(r));
+  }
+  return out;
+}
+
+/**
+ * Le bilan de fin d'une séance LADIES (§3). Records, écarts et tonnage ne
+ * portent que sur les exercices en répétitions ; les SÉRIES, elles, comptent
+ * tous les tours validés, gainage compris — c'est ce que la séance affiche
+ * (« 9 / 12 séries »), et le bilan ne doit pas dire un autre chiffre.
+ */
+export function bilanSeanceFemmes(
+  toutes: readonly SerieFemmes[],
+  seance: { id: number; debut?: number; fin: number; toursValides: number; toursPrevus: number },
+): BilanSeance {
+  const bilan = bilanDeSeance(toutes, {
+    id: seance.id,
+    ...(seance.debut !== undefined ? { startedAt: seance.debut } : {}),
+    finishedAt: seance.fin,
+    seriesPrevues: seance.toursPrevus > 0 ? seance.toursPrevus : null,
+  });
+  return { ...bilan, seriesValidees: seance.toursValides };
 }

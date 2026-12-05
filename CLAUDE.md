@@ -432,8 +432,8 @@ réinterprète pas.**
   exercice (« +2,5 kg », « +1 rep », « = », « −5 kg »). Recul en encre
   discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
   qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
-  `SessionScreen`) ; PAS ENCORE LADIES (ses séances vivent dans
-  `femmesSeances`). `engine/progres.test.ts`,
+  `SessionScreen`) ; LADIES depuis le 5 décembre (ses séances vivent dans
+  `femmesSeances`, voir plus bas). `engine/progres.test.ts`,
   `components/bilanDeSeance.test.tsx`.
   **Lot 2 — FAIT** (5 décembre, « on continue sur la suite de l'audit » ;
   §4 et §4 bis du .md) : **le Progrès commun**, quatre blocs dans l'ordre du
@@ -456,8 +456,20 @@ réinterprète pas.**
   bandeau `femmesProgres`, sous-titre « Mes évolutions » choisi par Claude),
   ses séances traduites par `engine/femmes/progres.ts` (un tour validé = une
   série ; gainage et cardio exclus ; maison et salle = deux exercices).
-  Lecture seule partout (un test refuse toute écriture). Pas fait : record et
-  bilan de fin de séance sous LADIES ; lot 3 (volume par groupe musculaire).
+  Lecture seule partout (un test refuse toute écriture). Pas fait : lot 3
+  (volume par groupe musculaire).
+  **LADIES : records et bilan — FAITS** (5 décembre, suite de l'audit ; §4 bis
+  du .md). Ligne « Record » sous le TOUR validé (`recordsParTour`, clé
+  `cleTour(exercice, rang)` : jamais une heure), bilan entre « Séance
+  terminée » et Aujourd'hui (`bilanSeanceFemmes`, `BilanDeSeance` rendu par
+  `EcransFemmes` ; `onTerminer` reçoit le résumé de la séance, la navigation
+  n'a lieu qu'à « Continuer »). Le bilan compte TOUS les tours validés,
+  gainage compris (le compteur de l'écran) ; tonnage, records et écarts : les
+  exercices en répétitions seulement. Les séances LADIES des AUTRES cycles
+  comptent (`seancesFemmesDesAutresCycles`, `DonneesFemmes.anciennes`). Une
+  séance se range à son heure de début (`debut`), sinon à midi de sa date :
+  deux séances du même jour sans heure n'annoncent AUCUN record (jamais un
+  faux). `engine/femmes/recordsEtBilan.test.ts`.
   `engine/progresCommun.test.ts`, `engine/femmes/progres.test.ts`,
   `components/progresCommun.test.tsx`.
 

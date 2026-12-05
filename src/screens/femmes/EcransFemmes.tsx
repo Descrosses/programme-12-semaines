@@ -31,7 +31,7 @@ import { DEFAULT_SETTINGS, type SessionContext } from '../../engine/femmes/types
 import { appliquerNote, appliquerTour, type ContexteTour } from '../../engine/femmes/tours';
 import type { ResolvedSlot } from '../../data/femmes/types';
 import type { RestTimer } from '../../state/useRestTimer';
-import { SeanceFemmes } from './SeanceFemmes';
+import { SeanceFemmes, type ResumeSeanceFemmes } from './SeanceFemmes';
 import { applique } from './etat';
 import {
   ETAT_INITIAL,
@@ -46,6 +46,11 @@ import type { OngletFemmes } from './Pieces';
 import { FemmesNutrition } from './NutritionFemmes';
 import { FemmesProgres } from './ProgresFemmes';
 import { sauvegardeAuto } from '../../cloud/sauvegarde';
+import { BilanDeSeance } from '../../components/BilanDeSeance';
+import { EXERCISES as EXERCICES_FEMMES } from '../../data/femmes/exercises';
+import { seancesFemmesDesAutresCycles } from '../../db/femmesRepo';
+import { bilanSeanceFemmes, seriesFemmes } from '../../engine/femmes/progres';
+import type { BilanSeance } from '../../engine/progres';
 import s from './Femmes.module.css';
 
 export type VueFemmes =
@@ -79,7 +84,19 @@ export function EcransFemmes({
   /* `undefined` : pas encore lu. `null` : pas de cycle FEMMES actif. */
   const [cycle, setCycle] = useState<CycleRow | null | undefined>(undefined);
   const [seances, setSeances] = useState<FemmesSeanceRow[]>([]);
+  /* Les séances LADIES des autres cycles : lues une fois, pour les records. */
+  const [anciennes, setAnciennes] = useState<FemmesSeanceRow[]>([]);
   const [etat, setEtat] = useState<EtatFemmes>(ETAT_INITIAL);
+  /*
+   * Le bilan de fin de séance (`regles-progres.md` §3), entre « Séance
+   * terminée » et Aujourd'hui. `suite` : ce que « Séance terminée » faisait
+   * avant lui, remis à « Continuer ».
+   */
+  const [bilan, setBilan] = useState<{
+    titre: string;
+    bilan: BilanSeance;
+    suite: () => void;
+  } | null>(null);
 
   const relire = useCallback(async () => {
     const c = await cycleActif();
@@ -97,6 +114,11 @@ export function EcransFemmes({
   useEffect(() => {
     void relire().then((lu) => {
       if (!lu) return;
+      if (lu.c.id !== undefined) {
+        void seancesFemmesDesAutresCycles(lu.c.id)
+          .then(setAnciennes)
+          .catch(() => setAnciennes([]));
+      }
       const p = avancement(lu.lignes).prochaine;
       setEtat((e) => ({
         ...e,
@@ -115,8 +137,8 @@ export function EcransFemmes({
       },
       history: historique(seances),
     };
-    return { ctx, seances, avance: avancement(seances), depuis: cycle.createdAt };
-  }, [cycle, seances]);
+    return { ctx, seances, anciennes, avance: avancement(seances), depuis: cycle.createdAt };
+  }, [cycle, seances, anciennes]);
 
   /* Les onglets du bas ne mènent qu'aux écrans qui existent ; les autres
      ramènent à Aujourd'hui plutôt que d'ouvrir une page vide. */
@@ -169,19 +191,41 @@ export function EcransFemmes({
   });
   const ligneOuverte = seances.find((x) => x.semaine === etat.semaine && x.jour === etat.jour);
 
-  async function terminer() {
-    const fin = await terminerSeanceFemmes({
-      cycleId,
-      semaine: etat.semaine,
-      jour: etat.jour,
-      version: etat.version,
-    });
+  async function terminer(resume: ResumeSeanceFemmes) {
+    const debut = ligneOuverte?.debut;
+    const { semaine, jour } = etat;
+    const fin = await terminerSeanceFemmes({ cycleId, semaine, jour, version: etat.version });
     const lu = await relire();
-    // On passe à la séance suivante : c'est elle que montre Aujourd'hui.
-    const p = lu ? avancement(lu.lignes).prochaine : null;
-    if (p) setEtat((e) => applique(e, { semaine: p.semaine, jour: p.jour }));
-    if (fin) onDataChanged();
-    onNaviguer('aujourdhui');
+    const suite = () => {
+      setBilan(null);
+      // On passe à la séance suivante : c'est elle que montre Aujourd'hui.
+      const p = lu ? avancement(lu.lignes).prochaine : null;
+      if (p) setEtat((e) => applique(e, { semaine: p.semaine, jour: p.jour }));
+      if (fin) onDataChanged();
+      onNaviguer('aujourdhui');
+    };
+    /*
+     * Le bilan avant de revenir à Aujourd'hui. S'il ne peut pas être calculé,
+     * on y revient comme avant : un bilan raté ne retient personne sur une
+     * séance finie.
+     */
+    try {
+      const id = lu?.lignes.find((x) => x.semaine === semaine && x.jour === jour)?.id;
+      if (lu === null || id === undefined) return suite();
+      setBilan({
+        titre: resume.titre,
+        bilan: bilanSeanceFemmes(seriesFemmes([...anciennes, ...lu.lignes]), {
+          id,
+          ...(debut !== undefined ? { debut } : {}),
+          fin: Date.now(),
+          toursValides: resume.toursValides,
+          toursPrevus: resume.toursPrevus,
+        }),
+        suite,
+      });
+    } catch {
+      suite();
+    }
   }
 
   /*
@@ -226,55 +270,65 @@ export function EcransFemmes({
    */
   if (vue === 'seance' || vue === 'exercice') {
     return (
-      <SeanceFemmes
-        etat={etat}
-        donnees={donnees}
-        timer={timer}
-        actions={{
-          onRetour: () => onNaviguer('semaine'),
-          onVersion: (v) => setEtat(applique(etat, { version: v })),
-          onDemarrer: async () => {
-            await majSeanceFemmes({ ...cible, patch: { debut: Date.now() } });
-            await relire();
-          },
-          onEchauffement: async (ids) => {
-            await majSeanceFemmes({ ...cible, patch: { echauffement: ids } });
-            await relire();
-          },
-          onTour: async (slot, i, tour, planned) => {
-            // Le premier tour validé démarre la séance, comme la première
-            // série validée démarre le chrono de POWER.
-            if (ligneOuverte?.debut === undefined) {
+      <>
+        <SeanceFemmes
+          etat={etat}
+          donnees={donnees}
+          timer={timer}
+          actions={{
+            onRetour: () => onNaviguer('semaine'),
+            onVersion: (v) => setEtat(applique(etat, { version: v })),
+            onDemarrer: async () => {
               await majSeanceFemmes({ ...cible, patch: { debut: Date.now() } });
-            }
-            await modifierExerciceFemmes({
-              ...cible,
-              exerciseId: slot.exercise.id,
-              modifier: (ancien) => appliquerTour(ancien, ctxTour(slot, planned), i, tour),
-            });
-            await relire();
-          },
-          onNote: async (slot, planned, patch) => {
-            await modifierExerciceFemmes({
-              ...cible,
-              exerciseId: slot.exercise.id,
-              modifier: (ancien) => appliquerNote(ancien, ctxTour(slot, planned), patch),
-            });
-            await relire();
-          },
-          onTerminer: async () => {
-            timer.skip();
-            await terminer();
-            // Compte en ligne : la séance part en sauvegarde, sans rien attendre.
-            sauvegardeAuto();
-          },
-          onRouvrir: async () => {
-            await rouvrirSeanceFemmes(cible);
-            await relire();
-          },
-          onNonFaite: (oui) => void nonFaite(etat.semaine, etat.jour, oui),
-        }}
-      />
+              await relire();
+            },
+            onEchauffement: async (ids) => {
+              await majSeanceFemmes({ ...cible, patch: { echauffement: ids } });
+              await relire();
+            },
+            onTour: async (slot, i, tour, planned) => {
+              // Le premier tour validé démarre la séance, comme la première
+              // série validée démarre le chrono de POWER.
+              if (ligneOuverte?.debut === undefined) {
+                await majSeanceFemmes({ ...cible, patch: { debut: Date.now() } });
+              }
+              await modifierExerciceFemmes({
+                ...cible,
+                exerciseId: slot.exercise.id,
+                modifier: (ancien) => appliquerTour(ancien, ctxTour(slot, planned), i, tour),
+              });
+              await relire();
+            },
+            onNote: async (slot, planned, patch) => {
+              await modifierExerciceFemmes({
+                ...cible,
+                exerciseId: slot.exercise.id,
+                modifier: (ancien) => appliquerNote(ancien, ctxTour(slot, planned), patch),
+              });
+              await relire();
+            },
+            onTerminer: async (resume) => {
+              timer.skip();
+              await terminer(resume);
+              // Compte en ligne : la séance part en sauvegarde, sans rien attendre.
+              sauvegardeAuto();
+            },
+            onRouvrir: async () => {
+              await rouvrirSeanceFemmes(cible);
+              await relire();
+            },
+            onNonFaite: (oui) => void nonFaite(etat.semaine, etat.jour, oui),
+          }}
+        />
+        {bilan !== null && (
+          <BilanDeSeance
+            titre={bilan.titre}
+            bilan={bilan.bilan}
+            nomDe={(id) => EXERCICES_FEMMES[id]?.name ?? id}
+            onContinuer={bilan.suite}
+          />
+        )}
+      </>
     );
   }
   if (vue === 'nutrition') {

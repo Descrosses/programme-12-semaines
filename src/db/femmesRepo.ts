@@ -30,6 +30,14 @@ export async function avancementFemmes(cycleId: number) {
 }
 
 /** Les séances enregistrées d'un cycle, dans l'ordre de la table. */
+/**
+ * Les séances LADIES des AUTRES cycles du téléphone : la matière des records
+ * (`regles-progres.md` §1, tout l'historique). Lecture seule.
+ */
+export async function seancesFemmesDesAutresCycles(cycleId: number): Promise<FemmesSeanceRow[]> {
+  return db.femmesSeances.filter((s) => s.cycleId !== cycleId).toArray();
+}
+
 export async function seancesFemmes(cycleId: number): Promise<FemmesSeanceRow[]> {
   return db.femmesSeances.where('cycleId').equals(cycleId).toArray();
 }
