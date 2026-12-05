@@ -1548,22 +1548,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.replaceButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: calc(100% - 2 * var(--pad));
-  min-height: 48px;
-  margin: 8px var(--pad) 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--ink-2);
-  font-size: var(--fs-small);
-  font-weight: 700;
-}
-
 /* --- La zone d'ajout, tout en bas de la liste ----------------------------- */
 
 .addZone {
@@ -2471,33 +2455,140 @@
   background: var(--surface-3);
 }
 
-/* « Ensuite » : le mouvement suivant, en pied de carte. */
-.ensuite {
-  display: flex;
+/*
+ * La séance allégée (regles-seance-allegee.md, variante B) : un bloc ouvert,
+ * les autres sur une ligne. Jetons seulement : chaque thème suit sans règle
+ * à lui.
+ */
+
+/* L'enveloppe d'un bloc, ouvert ou replié : c'est sur elle que l'écran se
+   cale quand un exercice vient d'être fini, SOUS la barre d'avancement. */
+.blocSeance {
+  scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 68px);
+}
+
+.ligneBloc {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: var(--tap);
-  padding: 10px var(--pad);
-  border-top: 1px solid var(--line);
+  gap: 10px;
+  width: calc(100% - 2 * var(--pad));
+  min-height: 56px;
+  margin: 8px var(--pad);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--grad-surface, var(--surface));
   color: var(--ink-3);
   text-align: left;
 }
 
-.ensuiteLabel {
-  flex: none;
+.ligneBlocRepere {
+  display: grid;
+  place-items: center;
   font-family: var(--font-cond);
   font-size: var(--fs-small);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
-.ensuiteNom {
-  flex: 1;
+.ligneBlocFaite .ligneBlocRepere {
+  color: var(--vert);
+}
+
+.ligneBlocTexte {
+  display: grid;
+  gap: 2px;
   min-width: 0;
+}
+
+.ligneBlocTitre {
   color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ligneBlocFaite .ligneBlocTitre {
+  color: var(--ink-2);
+}
+
+.ligneBlocPrescription {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.ligneBlocRecord {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.ligneBlocEtat {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+/* « Replier » : au-dessus d'une carte rouverte à la main, et du readiness. */
+.replierBloc {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: calc(100% - 2 * var(--pad));
+  min-height: var(--tap);
+  margin: 0 var(--pad) calc(-1 * var(--gap));
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.ready .replierBloc {
+  width: 100%;
+  margin: 0;
+}
+
+/* L'en-tête de l'échauffement, quand il ouvre ou replie la liste. */
+.sectionHeadBouton {
+  min-height: var(--tap);
+  color: var(--ink);
+}
+
+/* Le readiness validé, sur une ligne ; ce qu'il change reste écrit dessous. */
+.readyReplie {
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+
+.readyLigne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+}
+
+.readyEffet {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+/* « Plus » : Remarque, Documenter, Remplacer — une feuille sous les tiroirs. */
+.plusFeuille {
+  display: grid;
+  gap: 8px;
+  margin: -4px var(--pad) 12px;
+}
+
+.plusFeuille .tiroir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  text-align: left;
 }
 
 /* « Dernière fois » tient sur une ligne ; le détail s'ouvre au toucher. */
@@ -3336,7 +3427,6 @@
 }
 
 :global([data-theme='mass']) .ecranSeance .tiroir,
-:global([data-theme='mass']) .ecranSeance .replaceButton,
 :global([data-theme='mass']) .ecranSeance .failToggle,
 :global([data-theme='mass']) .ecranSeance .mediaAction {
   border: 1px solid var(--mass-sombre-bord);

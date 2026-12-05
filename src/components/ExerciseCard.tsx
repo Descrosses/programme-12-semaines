@@ -11,6 +11,8 @@ import type { RestTimer } from '../state/useRestTimer';
 import { ExerciseMediaButton, type MediaContext } from './ExerciseMedia';
 import { annoncerFicheChangee, FicheTechnique } from './FicheTechnique';
 import { ExerciseNote, type NoteContext } from './ExerciseNote';
+import { notesFor } from '../db/repo';
+import { noteHistory } from '../engine/exerciseNotes';
 import { Icon } from './Icon';
 import { Stepper, stepValue } from './Stepper';
 import { aideChargeVide, KG_MAX, KG_MIN, loadEntryFor, parseKg } from '../engine/loadEntry';
@@ -145,7 +147,6 @@ export function ExerciseCard({
   hideSets = false,
   repere = null,
   ambiance,
-  ensuite = null,
   custom = null,
   prevReplacement = null,
   onReplace,
@@ -153,6 +154,7 @@ export function ExerciseCard({
   onSaveSet,
   onOverride,
   alignement,
+  onAttenteExplosif,
 }: {
   ex: ResolvedExercise;
   savedSets: SetRow[];
@@ -192,8 +194,6 @@ export function ExerciseCard({
   repere?: string | null;
   /** La photo d'ambiance du programme, pour le bloc fiche technique sans fiche. */
   ambiance?: VisuelNom;
-  /** Le mouvement suivant de la séance, quand il y en a un. */
-  ensuite?: { id: string; nom: string; prescription: string } | null;
   /**
    * La ligne qui a mis cet exercice là, quand il n'est pas au programme :
    * un remplacement ou un ajout. `null` pour un exercice prescrit.
@@ -218,9 +218,39 @@ export function ExerciseCard({
     decision: DecisionAlignement | undefined;
     onDecider: (d: DecisionAlignement) => void;
   };
+  /**
+   * Contraste : prévient l'écran que le mouvement explosif reste à faire (ou
+   * vient d'être fait). L'écran n'a qu'une carte ouverte : sans ça, la carte
+   * du lourd se replierait à sa dernière série en emportant le bouton du saut.
+   */
+  onAttenteExplosif?: (enAttente: boolean) => void;
 }) {
   const [openCues, setOpenCues] = useState(false);
   const [explosifEnAttente, setExplosifEnAttente] = useState(false);
+  const attendreExplosif = (enAttente: boolean) => {
+    setExplosifEnAttente(enAttente);
+    onAttenteExplosif?.(enAttente);
+  };
+  /*
+   * « Plus » (`regles-seance-allegee.md` §3) : Remarque, Documenter et
+   * Remplacer derrière UN bouton. « Consignes » reste dehors : c'est l'aide
+   * qu'on cherche en salle. Une remarque déjà écrite reste DITE sur la carte
+   * (`remarques`) : ranger un bouton ne doit pas cacher une information.
+   */
+  const [openPlus, setOpenPlus] = useState(false);
+  const [remarques, setRemarques] = useState(0);
+  useEffect(() => {
+    let vivant = true;
+    void notesFor(ex.id).then(
+      (lignes) => {
+        if (vivant) setRemarques(noteHistory(lignes as never, ex.id).length);
+      },
+      () => undefined,
+    );
+    return () => {
+      vivant = false;
+    };
+  }, [ex.id]);
   const explosifContraste = ex.contrast ? EXERCISES[ex.contrast.explosive] : undefined;
   const [openNote, setOpenNote] = useState(false);
   const [openMedia, setOpenMedia] = useState(false);
@@ -554,7 +584,7 @@ export function ExerciseCard({
                 lastInUnit={choixUnite ? lastMeasureIn(history, unite) : null}
                 timer={timer}
                 onSave={onSaveSet}
-                onAttenteExplosif={setExplosifEnAttente}
+                onAttenteExplosif={attendreExplosif}
               />
             );
           })}
@@ -619,25 +649,59 @@ export function ExerciseCard({
             Consignes
           </button>
         )}
-        <button
-          type="button"
-          className={`${styles.tiroir} ${openNote ? styles.tiroirOuvert : ''}`}
-          onClick={() => setOpenNote((v) => !v)}
-          aria-expanded={openNote}
-        >
-          Remarque
-        </button>
-        {media && (
+        {remarques > 0 && (
+          /* Une remarque déjà écrite reste dite, et se lit en un geste. */
           <button
             type="button"
-            className={`${styles.tiroir} ${openMedia ? styles.tiroirOuvert : ''}`}
-            onClick={() => setOpenMedia((v) => !v)}
-            aria-expanded={openMedia}
+            className={`${styles.tiroir} ${openNote ? styles.tiroirOuvert : ''}`}
+            onClick={() => setOpenNote((v) => !v)}
+            aria-expanded={openNote}
+            data-remarques={remarques}
           >
-            Documenter
+            {remarques} remarque{remarques > 1 ? 's' : ''}
           </button>
         )}
+        <button
+          type="button"
+          className={`${styles.tiroir} ${openPlus ? styles.tiroirOuvert : ''}`}
+          onClick={() => setOpenPlus((v) => !v)}
+          aria-expanded={openPlus}
+          data-plus
+        >
+          Plus
+        </button>
       </div>
+
+      {openPlus && (
+        <div className={styles.plusFeuille} role="group" aria-label={`Plus — ${ex.name}`}>
+          <button
+            type="button"
+            className={`${styles.tiroir} ${openNote ? styles.tiroirOuvert : ''}`}
+            onClick={() => setOpenNote((v) => !v)}
+            aria-expanded={openNote}
+          >
+            <Icon name="note" size="18px" />
+            Remarque
+          </button>
+          {media && (
+            <button
+              type="button"
+              className={`${styles.tiroir} ${openMedia ? styles.tiroirOuvert : ''}`}
+              onClick={() => setOpenMedia((v) => !v)}
+              aria-expanded={openMedia}
+            >
+              <Icon name="camera" size="18px" />
+              Documenter
+            </button>
+          )}
+          {onReplace && (
+            <button type="button" className={styles.tiroir} onClick={onReplace}>
+              <Icon name="swap" size="18px" />
+              Remplacer cet exercice
+            </button>
+          )}
+        </div>
+      )}
 
       {openCues && (
         <div className={styles.cues}>
@@ -683,7 +747,9 @@ export function ExerciseCard({
 
       {/* Remarque libre sur ce mouvement — derrière son bouton, jamais perdue :
           le brouillon est enregistré à chaque frappe et repris à la réouverture. */}
-      {openNote && <ExerciseNote exerciseId={ex.id} context={note} />}
+      {openNote && (
+        <ExerciseNote exerciseId={ex.id} context={note} onNombre={(n) => setRemarques(n)} />
+      )}
 
       {media && (
         <ExerciseMediaButton
@@ -697,32 +763,6 @@ export function ExerciseCard({
             annoncerFicheChangee(ex.def.id);
           }}
         />
-      )}
-
-      {onReplace && (
-        <button type="button" className={styles.replaceButton} onClick={onReplace}>
-          <Icon name="swap" size="18px" />
-          Remplacer cet exercice
-        </button>
-      )}
-
-      {/* Le mouvement suivant : un appui y descend, sans chercher sa carte. */}
-      {ensuite && (
-        <button
-          type="button"
-          className={styles.ensuite}
-          onClick={() =>
-            document
-              .getElementById(`exercice-${ensuite.id}`)
-              ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }
-        >
-          <span className={styles.ensuiteLabel}>Ensuite</span>
-          <span className={styles.ensuiteNom}>
-            {ensuite.nom} · <span className="tnum">{ensuite.prescription}</span>
-          </span>
-          <Icon name="arrow-right" size="18px" />
-        </button>
       )}
     </article>
   );

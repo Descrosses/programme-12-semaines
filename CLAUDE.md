@@ -611,6 +611,39 @@ réinterprète pas.**
   calculée (la « progression choisie » est une décision à part). Sept choix
   à trancher (§7), TROIS MAQUETTES avant le code (§6).
 
+- `regles-seance-allegee.md` — **la séance allégée, variante B « une carte
+  ouverte »** (VALIDÉ le 5 décembre, « go B », après le comparatif d'écrans ;
+  audit, axe 4). **FAIT** pour POWER, MASS et les importés (`SessionScreen`) ;
+  LADIES plus tard (`SeanceFemmes` n'est pas touchée). La séance est une liste
+  de BLOCS (un exercice, ou un superset qui compte pour UN) ; **un seul est
+  ouvert : le premier où il reste une série à valider** (`blocEnCours`,
+  moteur pur `engine/seanceAllegee.ts`). Les autres tiennent sur une ligne
+  (`components/LigneBloc.tsx` : numéro ou coche, nom, prescription, « fait » /
+  « 1 / 3 séries » / « à venir » / « à lire », record de la séance s'il y en
+  a un) qui se rouvre au toucher ; une carte rouverte à la main porte
+  « Replier », la carte en cours jamais. Faire un exercice dans le désordre
+  ne déplace pas le bloc en cours. **Contraste S9-11** : la carte prévient
+  l'écran que le saut reste à faire (`onAttenteExplosif` → `enAttente`) —
+  sans ça elle se replierait à la dernière série lourde en emportant le
+  bouton du saut. **Un bloc fini : l'écran se CALE sur sa ligne**
+  (`scrollIntoView` net, jamais animé, `scroll-margin-top` sous la barre
+  d'avancement) : la page raccourcit à ce moment-là et Safari ne retient pas
+  la position. **« Plus »** (`ExerciseCard`) range Remarque, Documenter et
+  Remplacer ; « Consignes » reste dehors ; une remarque déjà écrite reste
+  DITE (bouton « n remarques », semaines passées comprises) ; la ligne
+  « Ensuite » n'existe plus. **Échauffement** replié (« Échauffement · 2 / 6
+  cochés ») quand tout est coché, à la première série validée ou séance
+  terminée — PAS au seul « Démarrer » (correction du brouillon : c'est là
+  qu'on lit la liste) ; **readiness** replié seulement une fois VALIDÉ, ce
+  qu'il change restant écrit dessous. Rien n'est enregistré (états d'écran).
+  Mesuré, même séance et même moment (POWER S1 lundi, 402 × 874) : 6 924 px
+  → 2 397 px (2,7 écrans), 105 → 28 boutons, 592 → 209 mots, « Valider la
+  série 2 » de 3 166 à 1 133 px. À l'ouverture, avant tout geste : 2 760 px
+  (échauffement et readiness ouverts, voulu). Pas touché : l'intérieur d'un
+  superset (rouvert, il reste long). Vu au navigateur sous POWER (S1 et S9),
+  MASS CONGESTION et un importé ; pas sur iPhone.
+  `engine/seanceAllegee.test.ts`, `components/seanceAllegee.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

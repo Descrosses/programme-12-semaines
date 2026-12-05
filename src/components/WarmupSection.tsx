@@ -11,21 +11,64 @@ export function WarmupSection({
   warmup,
   checked,
   onToggle,
+  replie = false,
+  onBasculer,
 }: {
   warmup: Warmup;
   checked: string[];
   onToggle: (itemId: string) => void;
+  /**
+   * Replié en une ligne (`regles-seance-allegee.md` §4) : une fois le travail
+   * commencé, la liste n'a plus à tenir un écran. Les coches restent en base.
+   */
+  replie?: boolean;
+  /** Ouvre ou replie la liste. Absent : la liste reste ouverte, comme avant. */
+  onBasculer?: () => void;
 }) {
   const done = warmup.items.filter((i) => checked.includes(i.id)).length;
+  const total = warmup.items.length;
+
+  if (replie && onBasculer !== undefined) {
+    return (
+      <section className={styles.section} aria-label="Échauffement" data-echauffement="replie">
+        <button
+          type="button"
+          className={`${styles.sectionHead} ${styles.sectionHeadBouton}`}
+          onClick={onBasculer}
+          aria-expanded={false}
+        >
+          <span>
+            Échauffement · {done} / {total} coché{total > 1 ? 's' : ''}
+          </span>
+          <Icon name="chevron-down" size="18px" />
+        </button>
+      </section>
+    );
+  }
 
   return (
-    <section className={styles.section} aria-label="Échauffement">
-      <div className={styles.sectionHead}>
-        <span>Échauffement · {warmup.durationLabel}</span>
-        <span className={styles.sectionCount}>
-          {done} / {warmup.items.length}
-        </span>
-      </div>
+    <section className={styles.section} aria-label="Échauffement" data-echauffement="ouvert">
+      {onBasculer === undefined ? (
+        <div className={styles.sectionHead}>
+          <span>Échauffement · {warmup.durationLabel}</span>
+          <span className={styles.sectionCount}>
+            {done} / {total}
+          </span>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className={`${styles.sectionHead} ${styles.sectionHeadBouton}`}
+          onClick={onBasculer}
+          aria-expanded
+          aria-label={`Échauffement, ${String(done)} sur ${String(total)} — replier`}
+        >
+          <span>Échauffement · {warmup.durationLabel}</span>
+          <span className={styles.sectionCount}>
+            {done} / {total}
+          </span>
+        </button>
+      )}
 
       {warmup.items.map((item) => {
         const on = checked.includes(item.id);
