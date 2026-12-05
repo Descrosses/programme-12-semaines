@@ -49,6 +49,7 @@ import {
   maximaDuCombineInitial,
   reporterAuCombine,
   saveSet,
+  marquerExplosifFait,
   startSession,
   toggleWarmupItem,
   updateSession,
@@ -69,6 +70,8 @@ import {
   blocOuvert,
   echauffementReplie,
   exercicesDuBloc,
+  explosifsEnAttente,
+  SANS_ATTENTE,
   idDuBloc,
   ligneRepliee,
 } from '../engine/seanceAllegee';
@@ -146,13 +149,13 @@ export function SessionScreen({
    * - `ouvertsALaMain` : les lignes que la personne a rouvertes elle-même
    *   (corriger une série faite, faire un exercice avant son tour) ;
    * - `enAttente` : les contrastes dont le saut reste à faire — leur carte ne
-   *   se replie pas en emportant le bouton du saut ;
+   *   se replie pas en emportant le bouton du saut. Lu dans les SÉRIES
+   *   (`explosifFait`), pas dans un état d'écran : il survit à un aller-retour ;
    * - l'échauffement et le readiness se replient une fois faits (§4).
    *
    * Rien de tout cela n'est enregistré : c'est de l'affichage.
    */
   const [ouvertsALaMain, setOuvertsALaMain] = useState<ReadonlySet<string>>(() => new Set());
-  const [enAttente, setEnAttente] = useState<ReadonlySet<string>>(() => new Set());
   const [echauffementChoix, setEchauffementChoix] = useState<boolean | null>(null);
   const [readinessOuvert, setReadinessOuvert] = useState(false);
   /*
@@ -166,6 +169,11 @@ export function SessionScreen({
   const blocs = useMemo(
     () => (data.session ? groupSupersets(data.session.exercises) : []),
     [data.session],
+  );
+  const enAttente = useMemo(
+    () =>
+      data.session ? explosifsEnAttente(data.session.exercises, data.savedSets) : SANS_ATTENTE,
+    [data.session, data.savedSets],
   );
   const enCoursId = data.loading ? null : blocEnCours(blocs, data.savedSets, enAttente);
   /*
@@ -243,14 +251,6 @@ export function SessionScreen({
       const n = new Set(s);
       if (ouvrir) n.add(id);
       else n.delete(id);
-      return n;
-    });
-  const signalerAttente = (exId: string, attend: boolean) =>
-    setEnAttente((s) => {
-      if (s.has(exId) === attend) return s;
-      const n = new Set(s);
-      if (attend) n.add(exId);
-      else n.delete(exId);
       return n;
     });
   /** La place d'un exercice dans la séance, comme l'annonce l'écran Aujourd'hui. */
@@ -385,10 +385,20 @@ export function SessionScreen({
         ? { pctPrescrit: ex.chargeCible.pctCible, kgCible: ex.chargeCible.kgCible }
         : {}),
       ...(payload.rirSaisi == null ? {} : { rirSaisi: payload.rirSaisi }),
+      // Contraste : le saut qui suit cette série lourde reste à faire.
+      ...(payload.explosifAFaire === true ? { explosifFait: false } : {}),
     });
     /* Un jour de combine, le résultat part aussi dans la fiche Combine :
        plus besoin de le ressaisir en face du test. */
     await reporterAuCombine(id, week, ex.id);
+    await data.reload();
+  }
+
+  /** Contraste : le mouvement explosif qui suit une série lourde est fait. */
+  async function handleExplosifFait(ex: ResolvedExercise, setIndex: number) {
+    const id = row?.id;
+    if (id === undefined) throw new Error('séance introuvable');
+    await marquerExplosifFait(id, ex.id, setIndex);
     await data.reload();
   }
 
@@ -643,7 +653,7 @@ export function SessionScreen({
           hideSets={sansSeries}
           repere={repereDe(ex)}
           {...(data.ambiance === null ? {} : { ambiance: data.ambiance })}
-          onAttenteExplosif={(attend) => signalerAttente(ex.id, attend)}
+          onExplosifFait={handleExplosifFait}
           custom={
             custom
               ? {

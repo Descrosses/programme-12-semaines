@@ -226,11 +226,19 @@ describe('l’écran de séance n’ouvre qu’un bloc', () => {
     expect(ecran).toMatch(/\{av\.id !== enCoursId && \(\s*<button[\s\S]*?Replier/);
   });
 
-  it('contraste : la carte prévient l’écran que le saut reste à faire', () => {
-    expect(ecran).toContain('onAttenteExplosif={(attend) => signalerAttente(ex.id, attend)}');
-    expect(lire('src/components/ExerciseCard.tsx')).toContain(
-      'onAttenteExplosif={attendreExplosif}',
+  it('contraste : l’attente du saut est LUE dans les séries, jamais un état d’écran', () => {
+    expect(ecran).toContain('explosifsEnAttente(data.session.exercises, data.savedSets)');
+    expect(ecran).not.toMatch(
+      /useState<ReadonlySet<string>>\(\(\) => new Set\(\)\);\s*const enCoursId/,
     );
+    expect(ecran).not.toMatch(/onAttenteExplosif|signalerAttente|setEnAttente/);
+    const source = lire('src/components/ExerciseCard.tsx');
+    expect(source).not.toMatch(/onAttenteExplosif|setAttenteExplosif|setExplosifEnAttente/);
+    expect(source).toContain('saved?.explosifFait === false');
+    // Une série NOUVELLE seulement : une correction garde l'état du saut.
+    expect(source).toContain('ex.contrast && saved === null ? { explosifAFaire: true as const }');
+    expect(ecran).toContain('payload.explosifAFaire === true ? { explosifFait: false }');
+    expect(ecran).toContain('await marquerExplosifFait(id, ex.id, setIndex);');
   });
 
   it('un bloc fini : l’écran se cale sur sa ligne, d’un saut net (jamais animé)', () => {

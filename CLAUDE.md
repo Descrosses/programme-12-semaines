@@ -625,7 +625,15 @@ réinterprète pas.**
   ne déplace pas le bloc en cours. **Contraste S9-11** : la carte prévient
   l'écran que le saut reste à faire (`onAttenteExplosif` → `enAttente`) —
   sans ça elle se replierait à la dernière série lourde en emportant le
-  bouton du saut. **Un bloc fini : l'écran se CALE sur sa ligne**
+  bouton du saut. **Le saut à faire est ÉCRIT sur la série lourde**
+  (`SetRow.explosifFait`, non indexé, sans migration, dans l'export ; 5
+  décembre, « règle ce problème ») : `false` à la validation d'une série
+  lourde NOUVELLE, `true` au bouton du saut (`marquerExplosifFait`) ; une
+  correction de la série garde l'état (le champ n'est pas réécrit) ; absent
+  (série d'avant) = rien n'attend. L'écran et la carte le LISENT
+  (`explosifsEnAttente`, dernière série seulement) : quitter la séance entre
+  la série lourde et le saut retrouve le bouton au retour (vu au navigateur,
+  aller-retour et rechargement). `db/explosifEnAttente.test.ts`. **Un bloc fini : l'écran se CALE sur sa ligne**
   (`scrollIntoView` net, jamais animé, `scroll-margin-top` sous la barre
   d'avancement) : la page raccourcit à ce moment-là et Safari ne retient pas
   la position. **« Plus »** (`ExerciseCard`) range Remarque, Documenter et

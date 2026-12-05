@@ -37,6 +37,35 @@ type Series = Readonly<Record<string, readonly { setIndex: number }[]>>;
 /** Aucun mouvement explosif en attente : le cas ordinaire. */
 export const SANS_ATTENTE: ReadonlySet<string> = new Set();
 
+/**
+ * Contraste (POWER S9-11) : les exercices dont le mouvement explosif reste à
+ * faire après la DERNIÈRE série lourde notée.
+ *
+ * Lu dans les séries enregistrées (`explosifFait: false`), jamais dans un
+ * état d'écran : quitter la séance entre la série lourde et le saut, puis y
+ * revenir, retrouve l'attente — et le bouton du saut. Une série d'avant ce
+ * champ (absent) n'attend rien.
+ */
+export function explosifsEnAttente(
+  exercises: readonly ResolvedExercise[],
+  series: Readonly<Record<string, readonly { setIndex: number; explosifFait?: boolean }[]>>,
+): ReadonlySet<string> {
+  const attente = new Set<string>();
+  for (const ex of exercises) {
+    if (ex.contrast === undefined) continue;
+    const derniere = derniereSerie(series[ex.id] ?? []);
+    if (derniere?.explosifFait === false) attente.add(ex.id);
+  }
+  return attente;
+}
+
+/** La série lourde de rang le plus haut : c'est elle que le saut suit. */
+export function derniereSerie<T extends { setIndex: number }>(series: readonly T[]): T | undefined {
+  let d: T | undefined;
+  for (const s of series) if (d === undefined || s.setIndex > d.setIndex) d = s;
+  return d;
+}
+
 export function idDuBloc(bloc: Bloc): string {
   return bloc.kind === 'circuit' ? `circuit:${bloc.id}` : bloc.ex.id;
 }
