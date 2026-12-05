@@ -2,8 +2,8 @@
 
 > **VALIDÉ par Guillaume le 4 décembre** (« progrès validé » : les six
 > recommandations du §6 sont retenues telles quelles). Source de vérité du
-> progrès ; un test le relira. Rien n'est codé tant que le lot n'a pas son
-> « go ».
+> progrès ; des tests le relisent. **Lot 1 FAIT et en ligne ; lot 2 (§4) FAIT
+> le 5 décembre** (« on continue sur la suite de l'audit ») ; lot 3 à venir.
 >
 > Chaque règle est un **choix de l'appli**, pas une recommandation
 > scientifique, sauf mention contraire.
@@ -94,6 +94,29 @@ Quatre blocs, dans cet ordre :
    la liste des séances.
 4. **Tonnage par semaine.** Une barre par semaine (exercices chargés
    seulement).
+
+### 4 bis. Précisions du lot 2 (choix de Claude en codant, à corriger si besoin)
+
+- **Où il s'affiche.** POWER et MASS CONGESTION : un onglet « Bilan », placé
+  et ouvert en PREMIER dans l'écran Progrès ; leurs onglets (Charges, Poids,
+  Notes, Photos) ne changent pas. MASS FORCE : sous ses quatre cartes. ME,
+  MYSELF & I et LADIES : c'est tout leur écran Progrès.
+- **Régularité et tonnage** portent sur le cycle EN COURS ; **records et
+  historique d'un exercice** sur tout l'historique du téléphone (§1).
+- **Tonnage** : une barre par semaine jusqu'à la dernière semaine travaillée.
+  Une semaine à venir n'a pas de barre ; une semaine passée sans série
+  chargée en a une, à zéro.
+- **Un exercice** : celui montré à l'ouverture est celui qui a le plus de
+  séances. Sa courbe est en kilos, en répétitions si aucune série n'a jamais
+  été lestée, en centimètres ou en secondes pour un saut ou un sprint.
+- **Le nom d'un exercice** vient du programme qui l'a prescrit, ou du nom
+  tapé à la main. Un identifiant inconnu s'affiche tel quel : aucun nom n'est
+  deviné.
+- **LADIES** : un tour validé compte pour une série. Les exercices en
+  secondes (gainage) et en minutes (cardio) n'entrent pas. Maison et salle
+  restent deux exercices. Ses records ne portent que sur ses séances LADIES.
+- **Pas fait** : les séances LADIES n'ont toujours ni ligne « Record » ni
+  bilan de fin de séance (lot 1) ; le volume par groupe musculaire (lot 3).
 
 ## 5. Ce que l'appli ne fait pas
 

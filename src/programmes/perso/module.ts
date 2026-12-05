@@ -182,14 +182,14 @@ export function creerModuleImporte(row: ProgrammeImporteRow): ModuleProgramme {
     id: row.cle,
     /*
      * Ce que le programme sait servir. Pas de Nutrition ni de Mesures : le
-     * document n'en prescrit pas. Progrès reste « à venir » tant que l'écran
-     * Progrès n'est pas vérifié sur des exercices qui ne sont pas ceux de
-     * POWER (incertitude de l'ADR).
+     * document n'en prescrit pas. Progrès = le Progrès COMMUN
+     * (`regles-progres.md` §4, lot 2) : il ne lit que les séries réelles,
+     * sans rien savoir des exercices de POWER.
      */
     onglets: [
       { route: 'today', label: 'Aujourd’hui', icon: 'play', vue: 'today' },
       { route: 'week', label: 'Semaine', icon: 'calendar', vue: 'week' },
-      { route: 'progress', label: 'Progrès', icon: 'chart', vue: 'a-venir' },
+      { route: 'progress', label: 'Progrès', icon: 'chart', vue: 'progress-commun' },
       { route: 'settings', label: 'Réglages', icon: 'settings', vue: 'settings' },
     ],
     reglages: {

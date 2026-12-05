@@ -66,6 +66,8 @@ export type VueProgramme =
   | 'progress'
   | 'progress-volume'
   | 'progress-force'
+  /** Le Progrès commun seul : un programme sans écran Progrès à lui. */
+  | 'progress-commun'
   | 'combine'
   | 'evaluation'
   | 'mesures'

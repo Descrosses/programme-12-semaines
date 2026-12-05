@@ -59,7 +59,7 @@ export type Route =
    */
   | {
       name: 'femmes';
-      vue: 'aujourdhui' | 'semaine' | 'seance' | 'exercice' | 'securite' | 'nutrition';
+      vue: 'aujourdhui' | 'semaine' | 'seance' | 'exercice' | 'securite' | 'nutrition' | 'progres';
     };
 
 export function parseRoute(hash: string): Route {
@@ -96,7 +96,8 @@ export function parseRoute(hash: string): Route {
         v === 'seance' ||
         v === 'exercice' ||
         v === 'securite' ||
-        v === 'nutrition'
+        v === 'nutrition' ||
+        v === 'progres'
           ? v
           : ('aujourdhui' as const);
       return { name: 'femmes', vue };

@@ -24,6 +24,8 @@ import {
 import type { ReadinessRow, SessionRow, SetRow } from '../db/db';
 import { Icon } from '../components/Icon';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { ProgresCommun } from '../components/ProgresCommun';
+import type { ModuleProgramme } from '../programmes/types';
 import styles from './Progress.module.css';
 
 /** Les cinq lifts que le programme teste et suit (§13). */
@@ -46,18 +48,24 @@ const LIFTS: Array<{ id: MainLiftId; label: string }> = [
  * son propre sélecteur de période, deux graphiques et un tableau de treize
  * lignes. Empilé sous le reste, on ne l'aurait jamais atteint au pouce.
  */
-type Vue = 'chiffres' | 'poids' | 'remarques' | 'photos';
+type Vue = 'bilan' | 'chiffres' | 'poids' | 'remarques' | 'photos';
 
 /** Le sous-titre de l'en-tête suit la vue choisie. */
 const SOUS_TITRES: Record<Vue, string> = {
+  bilan: 'Régularité, records, tonnage',
   chiffres: 'Charges réelles contre plan',
   poids: 'Poids de corps depuis le combine',
   remarques: 'Tes notes, de la plus récente',
   photos: 'Une photo par semaine',
 };
 
-export function ProgressScreen() {
-  const [vue, setVue] = useState<Vue>('chiffres');
+export function ProgressScreen({ programme }: { programme: ModuleProgramme }) {
+  /*
+   * « Bilan » (`regles-progres.md` §4) s'ouvre en premier : c'est lui qui
+   * répond en dix secondes à « est-ce que je progresse ? ». Les courbes
+   * contre le plan restent à un toucher, inchangées.
+   */
+  const [vue, setVue] = useState<Vue>('bilan');
   const [data, setData] = useState<{
     history: HistoryIndex;
     readiness: ReadinessRow[];
@@ -229,9 +237,10 @@ export function ProgressScreen() {
       <div className={styles.segment} role="group" aria-label="Vue">
         {(
           [
+            ['bilan', 'Bilan'],
             ['chiffres', 'Charges'],
             ['poids', 'Poids'],
-            ['remarques', 'Remarques'],
+            ['remarques', 'Notes'],
             ['photos', 'Photos'],
           ] as const
         ).map(([id, label]) => (
@@ -246,6 +255,8 @@ export function ProgressScreen() {
           </button>
         ))}
       </div>
+
+      {vue === 'bilan' && <ProgresCommun programme={programme} />}
 
       {vue === 'poids' && <WeightOverview />}
 
