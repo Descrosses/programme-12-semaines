@@ -139,6 +139,16 @@ export interface SetRow {
    * sélecteur est pré-rempli et dont les écrans Progrès font la moyenne.
    */
   rirSaisi?: number | null;
+  /**
+   * Contraste (POWER S9-11) : le mouvement explosif qui suit CETTE série
+   * lourde. `false` = noté en attente à la validation de la série, `true` =
+   * fait. Absent = série d'avant ce champ, ou pas de contraste : rien
+   * n'attend. Non indexé, sans migration ; l'export le copie avec la ligne.
+   *
+   * Avant, l'attente vivait dans l'écran : quitter la séance entre la série
+   * lourde et le saut perdait le bouton du saut.
+   */
+  explosifFait?: boolean;
 }
 
 export interface ReadinessRow {

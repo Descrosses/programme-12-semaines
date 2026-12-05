@@ -15,6 +15,7 @@ import {
   blocEnCours,
   blocOuvert,
   echauffementReplie,
+  explosifsEnAttente,
   idDuBloc,
   ligneRepliee,
 } from './seanceAllegee';
@@ -139,6 +140,38 @@ describe('contraste S9-11 : la carte du lourd attend le saut', () => {
     >;
     expect(blocEnCours(s9, avant, new Set([id]))).toBe(id);
     expect(blocEnCours(s9, avant)).not.toBe(id);
+  });
+});
+
+describe('contraste : l’attente du saut se lit dans les séries', () => {
+  const s9 = moduleParId('power12')!.getSession(9, 0, EMPTY_CONTEXT)!.exercises;
+  const lourd = s9.find((e) => e.contrast !== undefined)!;
+
+  it('dernière série lourde en attente : attendu ; faite : rien', () => {
+    expect(
+      explosifsEnAttente(s9, {
+        [lourd.id]: [
+          { setIndex: 0, explosifFait: true },
+          { setIndex: 1, explosifFait: false },
+        ],
+      }).has(lourd.id),
+    ).toBe(true);
+    expect(
+      explosifsEnAttente(s9, {
+        [lourd.id]: [
+          { setIndex: 1, explosifFait: true },
+          { setIndex: 0, explosifFait: false },
+        ],
+      }).has(lourd.id),
+    ).toBe(false);
+  });
+
+  it('une série sans le champ (d’avant), ou un exercice sans contraste : rien', () => {
+    expect(explosifsEnAttente(s9, { [lourd.id]: [{ setIndex: 0 }] }).size).toBe(0);
+    const sans = s9.find((e) => e.contrast === undefined)!;
+    expect(explosifsEnAttente(s9, { [sans.id]: [{ setIndex: 0, explosifFait: false }] }).size).toBe(
+      0,
+    );
   });
 });
 

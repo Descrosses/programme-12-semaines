@@ -18,6 +18,7 @@ import { Stepper, stepValue } from './Stepper';
 import { aideChargeVide, KG_MAX, KG_MIN, loadEntryFor, parseKg } from '../engine/loadEntry';
 import { lastPerformance } from '../engine/lastPerformance';
 import { premierePhrase } from '../engine/apercuSeance';
+import { explosifsEnAttente } from '../engine/seanceAllegee';
 import { replacementChip, type CustomRow } from '../engine/customExercise';
 import {
   hasUnitChoice,
@@ -60,6 +61,11 @@ export interface SetPayload {
   secondKg: number | null;
   /** MASS FORCE : RIR de la dernière série, `null` = non renseigné. */
   rirSaisi?: number | null;
+  /**
+   * Contraste : une série lourde NOUVELLE, dont le mouvement explosif reste à
+   * faire. Absent sur une correction : la série garde l'état de son saut.
+   */
+  explosifAFaire?: true;
 }
 
 /**
@@ -154,7 +160,7 @@ export function ExerciseCard({
   onSaveSet,
   onOverride,
   alignement,
-  onAttenteExplosif,
+  onExplosifFait,
 }: {
   ex: ResolvedExercise;
   savedSets: SetRow[];
@@ -219,18 +225,19 @@ export function ExerciseCard({
     onDecider: (d: DecisionAlignement) => void;
   };
   /**
-   * Contraste : prévient l'écran que le mouvement explosif reste à faire (ou
-   * vient d'être fait). L'écran n'a qu'une carte ouverte : sans ça, la carte
-   * du lourd se replierait à sa dernière série en emportant le bouton du saut.
+   * Contraste : enregistre que le mouvement explosif qui suit une série
+   * lourde est fait. L'attente est écrite sur la série (`explosifFait`) :
+   * quitter la séance entre la série lourde et le saut la retrouve au retour.
    */
-  onAttenteExplosif?: (enAttente: boolean) => void;
+  onExplosifFait?: (ex: ResolvedExercise, setIndex: number) => Promise<void>;
 }) {
   const [openCues, setOpenCues] = useState(false);
-  const [explosifEnAttente, setExplosifEnAttente] = useState(false);
-  const attendreExplosif = (enAttente: boolean) => {
-    setExplosifEnAttente(enAttente);
-    onAttenteExplosif?.(enAttente);
-  };
+  /*
+   * Contraste : la carte ne se grise pas tant que le saut qui suit la
+   * DERNIÈRE série lourde notée reste à faire. Lu dans les séries, jamais
+   * dans un état d'écran.
+   */
+  const explosifEnAttente = explosifsEnAttente([ex], { [ex.id]: savedSets }).has(ex.id);
   /*
    * « Plus » (`regles-seance-allegee.md` §3) : Remarque, Documenter et
    * Remplacer derrière UN bouton. « Consignes » reste dehors : c'est l'aide
@@ -584,7 +591,7 @@ export function ExerciseCard({
                 lastInUnit={choixUnite ? lastMeasureIn(history, unite) : null}
                 timer={timer}
                 onSave={onSaveSet}
-                onAttenteExplosif={attendreExplosif}
+                {...(onExplosifFait === undefined ? {} : { onExplosifFait })}
               />
             );
           })}
@@ -889,17 +896,13 @@ export function SetEntry({
   onSave,
   libelleRepos,
   reposSec,
-  onAttenteExplosif,
+  onExplosifFait,
 }: {
   ex: ResolvedExercise;
   index: number;
   plannedKg: number | null;
-  /**
-   * Contraste : prévient la carte qu'un saut reste à valider après cette
-   * série lourde (`true`), puis qu'il est fait (`false`). La carte ne se grise
-   * pas tant que le saut de la DERNIÈRE série attend.
-   */
-  onAttenteExplosif?: (enAttente: boolean) => void;
+  /** Contraste : enregistre que le saut qui suit cette série lourde est fait. */
+  onExplosifFait?: (ex: ResolvedExercise, setIndex: number) => Promise<void>;
   /** Le libellé du chrono, quand ce n'est pas un repos (transition de superset). */
   libelleRepos?: string;
   /**
@@ -956,10 +959,13 @@ export function SetEntry({
    * disparaissait avec lui dès qu'on la validait : au moment précis où l'on
    * venait de sauter, il n'y avait plus rien à toucher pour lancer le repos.
    *
-   * État d'écran, pas de base : ce qui s'enregistre, c'est la série lourde.
-   * Le saut ne porte ni charge ni mesure, il ne fait que rythmer le repos.
+   * L'attente est ÉCRITE sur la série (`explosifFait: false`, puis `true`) :
+   * quand elle n'était qu'un état d'écran, quitter la séance entre la série
+   * lourde et le saut perdait ce bouton. Le saut ne porte ni charge ni
+   * mesure : seul son « fait » s'enregistre.
    */
-  const [attenteExplosif, setAttenteExplosif] = useState(false);
+  const attenteExplosif = ex.contrast !== undefined && saved?.explosifFait === false;
+  const [envoiExplosif, setEnvoiExplosif] = useState(false);
   const nomExplosif = ex.contrast
     ? (EXERCISES[ex.contrast.explosive]?.name ?? ex.contrast.explosive)
     : null;
@@ -1079,6 +1085,9 @@ export function SetEntry({
         // que la première partie » et non « aucune charge ».
         secondKg: seconde?.withLoad ? secondKg : null,
         ...(demandeRir ? { rirSaisi: rir } : {}),
+        // Une série lourde NOUVELLE : son saut reste à faire. Une correction
+        // garde l'état du saut déjà noté.
+        ...(ex.contrast && saved === null ? { explosifAFaire: true as const } : {}),
       }),
     );
     // Pas de confirmation d'écriture : le formulaire reste ouvert, aucun repos
@@ -1094,10 +1103,6 @@ export function SetEntry({
         ? `→ ${nomExplosif} × ${ex.contrast.explosiveReps}`
         : (libelleRepos ?? `${ex.name} — série ${index + 1}`);
       timer.start(ex.contrast?.restAfterHeavySec ?? repos, label);
-    }
-    if (ex.contrast) {
-      setAttenteExplosif(true);
-      onAttenteExplosif?.(true);
     }
   }
 
@@ -1174,17 +1179,31 @@ export function SetEntry({
           <button
             type="button"
             className={`${styles.validate} ${styles.validateContraste}`}
-            onClick={() => {
-              timer.start(
-                ex.contrast!.restAfterExplosiveSec,
-                `${nomExplosif} fait → série suivante`,
-              );
-              setAttenteExplosif(false);
-              onAttenteExplosif?.(false);
-            }}
+            disabled={envoiExplosif}
+            onClick={() =>
+              void (async () => {
+                setEnvoiExplosif(true);
+                setErreur(null);
+                timer.start(
+                  ex.contrast!.restAfterExplosiveSec,
+                  `${nomExplosif} fait → série suivante`,
+                );
+                const echec =
+                  onExplosifFait === undefined
+                    ? null
+                    : await enregistrerOuSignaler(() => onExplosifFait(ex, index));
+                setEnvoiExplosif(false);
+                if (echec !== null) setErreur(echec);
+              })()
+            }
           >
             {nomExplosif} × {ex.contrast.explosiveReps} fait — valider la série {index + 1}
           </button>
+        )}
+        {erreur !== null && (
+          <p className={styles.erreurSerie} role="alert">
+            {erreur}
+          </p>
         )}
       </div>
     );

@@ -77,7 +77,10 @@ Ces décisions de Guillaume restent telles quelles :
 - Un superset compte comme UN exercice : il reste ouvert tant qu'un de ses
   tours n'est pas fait.
 - **Contraste (S9-11)** : la carte du lourd reste ouverte tant que le saut
-  de la dernière série n'est pas validé.
+  de la dernière série n'est pas validé. Ce « saut à faire » est **écrit sur
+  la série lourde** (Guillaume, 5 décembre : « règle ce problème ») : quitter
+  la séance entre la série lourde et le saut, puis revenir, retrouve le
+  bouton du saut. Une série notée avant ce changement n'attend rien.
 - Une consigne « à lire, hors suivi » d'un programme importé n'a aucune
   série : sa ligne dit « à lire », elle n'est jamais « en cours ».
 

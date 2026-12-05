@@ -800,6 +800,8 @@ export interface SetInput {
   pctPrescrit?: number | null;
   kgCible?: number | null;
   rirSaisi?: number | null;
+  /** Contraste : voir `SetRow.explosifFait`. Absent = la ligne garde le sien. */
+  explosifFait?: boolean;
 }
 
 /**
@@ -831,6 +833,8 @@ export async function saveSet(input: SetInput): Promise<number> {
     ...(input.pctPrescrit == null ? {} : { pctPrescrit: input.pctPrescrit }),
     ...(input.kgCible == null ? {} : { kgCible: input.kgCible }),
     ...(input.rirSaisi == null ? {} : { rirSaisi: input.rirSaisi }),
+    /* Absent : une correction de la série garde l'état du saut (`update` fusionne). */
+    ...(input.explosifFait === undefined ? {} : { explosifFait: input.explosifFait }),
     doneAt: Date.now(),
   };
 
@@ -852,6 +856,30 @@ export async function saveSet(input: SetInput): Promise<number> {
       return existing.id;
     }
     return db.sets.add(row);
+  });
+}
+
+/**
+ * Contraste : le mouvement explosif qui suit une série lourde est fait.
+ *
+ * Seule une ligne notée en attente (`explosifFait: false`) change : une série
+ * d'avant ce champ, ou d'un exercice sans contraste, n'en reçoit pas.
+ * Renvoie `true` si une ligne a changé.
+ */
+export async function marquerExplosifFait(
+  sessionId: number,
+  exerciseId: string,
+  setIndex: number,
+): Promise<boolean> {
+  return db.transaction('rw', db.sets, async () => {
+    const ligne = await db.sets
+      .where('[sessionId+exerciseId]')
+      .equals([sessionId, exerciseId])
+      .and((s) => s.setIndex === setIndex)
+      .first();
+    if (ligne?.id === undefined || ligne.explosifFait !== false) return false;
+    await db.sets.update(ligne.id, { explosifFait: true });
+    return true;
   });
 }
 
