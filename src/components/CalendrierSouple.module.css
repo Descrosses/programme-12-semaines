@@ -1,0 +1,197 @@
+/* Le calendrier souple (`regles-calendrier-souple.md`). Jetons seulement :
+   la carte vit sous POWER, MASS et ME, MYSELF & I, sombres ou clairs. */
+
+.carte {
+  margin: var(--gap) var(--pad) 0;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.titre {
+  margin: 0 0 6px;
+  font-family: var(--font-cond);
+  font-size: 1.19rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.carte p {
+  margin: 0 0 8px;
+}
+
+.choix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.bouton {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: left;
+}
+
+.bouton b {
+  display: block;
+  font-size: 1rem;
+}
+
+.bouton span {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+/* Le choix mis en avant porte un contour d'accent, pas un aplat : le texte
+   de détail doit rester lisible sous tous les thèmes. */
+.bouton[data-premier] {
+  border: 2px solid var(--accent);
+}
+
+.bouton:disabled {
+  opacity: 0.55;
+}
+
+.prudence {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* « En retard cette semaine ». */
+.retard {
+  margin: var(--gap) var(--pad) 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.retardTitre {
+  margin: 0 0 4px;
+  font-family: var(--font-cond);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.retardListe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.retardListe > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.retardListe > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.retardNom {
+  flex: 1 1 150px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.retardNom b {
+  display: block;
+}
+
+.retardGeste {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+.retardGeste[data-premier] {
+  border-color: var(--accent);
+}
+
+/* La ligne « Pause de 3 semaines » de l'écran Semaine. */
+.pauseSemaine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pauseSemaine::before,
+.pauseSemaine::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--line-strong);
+}
+
+/* Réglages : la liste des pauses, sous la date de début. */
+.pauses {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pauses > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--fs-small);
+}
+
+.pauses > li > span {
+  flex: 1 1 180px;
+}
+
+.pauses small {
+  display: block;
+  color: var(--ink-3);
+}

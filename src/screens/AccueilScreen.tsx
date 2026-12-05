@@ -186,7 +186,7 @@ export function AccueilScreen({
       // pour MASS 4, treize pour POWER 12.
       const module = modulePourCycle(cycle?.programmeId ?? null);
       const debut = cycle?.startDate ?? reglages.startDate;
-      const planifiees = debut === '' ? [] : schedule(debut, module);
+      const planifiees = debut === '' ? [] : schedule(debut, module, cycle?.pauses);
       const faites = seances.filter((s) => s.status === 'done').length;
 
       /*

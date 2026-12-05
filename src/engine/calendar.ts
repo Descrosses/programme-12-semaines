@@ -100,14 +100,54 @@ function premiereSemaineDe(prog: StructureProgramme): number {
   return prog.semaines[0] ?? 0;
 }
 
+/**
+ * Une PAUSE du calendrier (`regles-calendrier-souple.md`, §3) : N semaines
+ * entières insérées juste AVANT une séance.
+ *
+ * La séance désignée et toutes celles qui la suivent glissent de N semaines ;
+ * celles d'avant gardent leur date. Par semaines entières : un lundi reste un
+ * lundi, l'ordre et l'écart entre les séances, écrits par le programme, sont
+ * gardés.
+ */
+export interface PauseCalendrier {
+  /** La case de la séance de reprise. */
+  semaine: number;
+  jour: DayIndex;
+  /** Nombre de semaines insérées, au moins 1. */
+  semaines: number;
+  /** `YYYY-MM-DD` — le jour où la pause a été posée. */
+  poseLe: string;
+}
+
+/** Aucune pause : le calendrier d'avant, au jour près. */
+export const SANS_PAUSE: readonly PauseCalendrier[] = [];
+
+/** Jours de glissement d'une case : 7 × les semaines des pauses qui la précèdent. */
+export function glissement(
+  week: number,
+  day: DayIndex,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
+): number {
+  let semaines = 0;
+  for (const p of pauses) {
+    const apres = week > p.semaine || (week === p.semaine && day >= p.jour);
+    if (apres && p.semaines > 0) semaines += Math.floor(p.semaines);
+  }
+  return semaines * 7;
+}
+
 /** Date d'une séance. */
 export function dateFor(
   startDate: string,
   week: WeekIndex,
   day: DayIndex,
   prog: StructureProgramme = STRUCTURE_PAR_DEFAUT,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
 ): string {
-  return addDays(startDate, offsetFor(week, day, premiereSemaineDe(prog)));
+  return addDays(
+    startDate,
+    offsetFor(week, day, premiereSemaineDe(prog)) + glissement(week, day, pauses),
+  );
 }
 
 export interface ScheduledSession {
@@ -121,6 +161,7 @@ export interface ScheduledSession {
 export function schedule(
   startDate: string,
   prog: StructureProgramme = STRUCTURE_PAR_DEFAUT,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
 ): ScheduledSession[] {
   const out: ScheduledSession[] = [];
   for (const week of prog.semaines) {
@@ -128,7 +169,7 @@ export function schedule(
       out.push({
         week,
         day,
-        date: dateFor(startDate, week, day, prog),
+        date: dateFor(startDate, week, day, prog, pauses),
         label: DAY_LABELS[day],
       });
     }
@@ -154,9 +195,10 @@ export function locateToday(
   startDate: string,
   todayIso: string,
   prog: StructureProgramme = STRUCTURE_PAR_DEFAUT,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
 ): TodayState | null {
   if (!startDate) return null;
-  const all = schedule(startDate, prog);
+  const all = schedule(startDate, prog, pauses);
   if (all.length === 0) return null;
   const first = all[0]!;
   const last = all[all.length - 1]!;
@@ -206,8 +248,9 @@ export function previousSession(
   week: WeekIndex,
   day: DayIndex,
   prog: StructureProgramme = STRUCTURE_PAR_DEFAUT,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
 ): ScheduledSession | null {
-  const all = schedule(startDate, prog);
+  const all = schedule(startDate, prog, pauses);
   const i = all.findIndex((s) => s.week === week && s.day === day);
   return i > 0 ? all[i - 1]! : null;
 }
@@ -217,8 +260,9 @@ export function nextSession(
   week: WeekIndex,
   day: DayIndex,
   prog: StructureProgramme = STRUCTURE_PAR_DEFAUT,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
 ): ScheduledSession | null {
-  const all = schedule(startDate, prog);
+  const all = schedule(startDate, prog, pauses);
   const i = all.findIndex((s) => s.week === week && s.day === day);
   return i >= 0 && i < all.length - 1 ? all[i + 1]! : null;
 }
@@ -235,9 +279,10 @@ export function currentWeek(
   startDate: string,
   todayIso: string,
   prog: StructureProgramme = STRUCTURE_PAR_DEFAUT,
+  pauses: readonly PauseCalendrier[] = SANS_PAUSE,
 ): WeekIndex | null {
   if (!startDate) return null;
-  const all = schedule(startDate, prog);
+  const all = schedule(startDate, prog, pauses);
   /*
    * Un programme sans aucune séance — le module « indisponible » d'un cycle
    * dont le programme est inconnu — n'a pas de semaine en cours. Lire

@@ -25,7 +25,10 @@ const CHEMIN = fileURLToPath(new URL('./__fixtures__/dates-programmes.txt', impo
 const DEBUT = '2026-11-02';
 
 function training1(): StructureProgramme & { id: string } {
-  const texte = readFileSync(new URL('./perso/__fixtures__/training1.json', import.meta.url), 'utf8');
+  const texte = readFileSync(
+    new URL('./perso/__fixtures__/training1.json', import.meta.url),
+    'utf8',
+  );
   const v = validerProgramme(texte);
   if (!v.ok) throw new Error(JSON.stringify(v.erreurs));
   const row: ProgrammeImporteRow = {

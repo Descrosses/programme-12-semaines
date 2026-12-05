@@ -156,7 +156,8 @@ export function ParcoursScreen({
             total:
               r.cycle.startDate === ''
                 ? 0
-                : schedule(r.cycle.startDate, modulePourCycle(r.cycle.programmeId)).length,
+                : schedule(r.cycle.startDate, modulePourCycle(r.cycle.programmeId), r.cycle.pauses)
+                    .length,
             /*
              * La semaine où en est ce cycle, et le nombre qu'il en compte.
              * Calculés AVEC son propre programme : quatre semaines pour MASS 4,
@@ -169,6 +170,7 @@ export function ParcoursScreen({
                     r.cycle.startDate,
                     new Date().toISOString().slice(0, 10),
                     modulePourCycle(r.cycle.programmeId),
+                    r.cycle.pauses,
                   ),
             semaines: modulePourCycle(r.cycle.programmeId).dureeSemaines,
             combines: r.cycle.id === undefined ? [] : await combinesDuCycle(r.cycle.id),
@@ -178,6 +180,7 @@ export function ParcoursScreen({
                     r.cycle.startDate,
                     r.cycle.endedAt,
                     modulePourCycle(r.cycle.programmeId),
+                    r.cycle.pauses,
                   )
                 : null,
           };

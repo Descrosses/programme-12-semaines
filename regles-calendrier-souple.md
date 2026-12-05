@@ -1,12 +1,15 @@
 # Le calendrier souple
 
-> **Statut : BROUILLON de Claude (5 décembre 2026) — RIEN à coder avant la
-> validation de Guillaume.** Suite de l'audit du 4 décembre (axe 6,
-> « Flexibilité et autonomie », 5/10).
+> **Statut : VALIDÉ par Guillaume le 5 décembre 2026 (« go calendrier »,
+> les six recommandations du §9 retenues telles quelles) — source de
+> vérité.** Suite de l'audit du 4 décembre (axe 6, « Flexibilité et
+> autonomie », 5/10). Le code le transcrit (`src/engine/calendar.ts`,
+> `src/engine/calendrierSouple.ts`) et `calendrierSouple.test.ts` relit ses
+> seuils. Pour changer une règle : changer ce fichier ET le code.
 >
 > Chaque règle dit d'où elle vient : **constat** (lu dans le code),
-> **étude** (résumé relu, référence au §11) ou **choix de Claude** (à
-> valider). Les six choix à trancher sont au §9.
+> **étude** (résumé relu, référence au §11) ou **choix de Claude**, validé
+> avec le reste.
 
 ---
 
@@ -19,7 +22,7 @@ jour, sans regarder ce qui a été fait.
 
 Exemple. Tu fais le mercredi de la semaine 5, puis tu pars trois semaines.
 À ton retour, l'appli t'ouvre la semaine 8. Les semaines 5 (fin), 6 et 7
-sont derrière toi, « Non faites ». Le programme a avancé sans toi.
+sont derrière toi. Le programme a avancé sans toi.
 
 Le seul levier aujourd'hui : changer la date de début dans Réglages. Il
 décale **tout**, y compris les dates des séances déjà faites, qui
@@ -58,8 +61,12 @@ aujourd'hui, ni commencées ni marquées « non faites » :
 
 - « Ouvrir » ouvre la séance telle qu'elle est.
 - « Non faite » est le geste qui existe déjà dans la séance.
-- La semaine suivante, elles sortent de la liste : elles restent « Non
-  faites » à l'écran Semaine, comme aujourd'hui.
+- La semaine suivante, elles sortent de la liste : l'écran Semaine les
+  montre toujours, comme aujourd'hui.
+- « De la semaine en cours » se lit deux fois : la semaine du programme où
+  l'on est, et les six jours qui précèdent aujourd'hui. Sans cette seconde
+  borne, après une reprise, une séance sautée trois semaines plus tôt
+  reviendrait dans la liste.
 - Rien n'est écrit en base par cette liste.
 
 ---
@@ -82,14 +89,17 @@ continue ne voit **jamais** cette carte. Elle ne vise que l'arrêt réel.
 
 ### Ce que la carte dit
 
-Le constat d'abord, puis deux boutons :
+Le constat d'abord, puis deux boutons. L'exemple du §0, pour un POWER
+commencé le lundi 2 novembre 2026 et un retour le lundi 28 décembre (le
+test le rejoue et compare mot pour mot) :
 
 > **Tu reprends ?**
 > Ta dernière séance : Mercredi, semaine 5. Depuis, 13 séances sont
 > passées au calendrier.
 >
-> **Reprendre où j'en étais** — Vendredi, semaine 5, le vendredi 1er
-> janvier. La fin du programme passe du 14 février au 7 mars.
+> **Reprendre où j'en étais** — Vendredi, semaine 5, le vendredi 1
+> janvier. La fin du programme passe du dimanche 31 janvier au dimanche 21
+> février.
 >
 > **Continuer au calendrier** — Semaine 8 dès aujourd'hui. Les 13 séances
 > passées sont marquées « non faites ».
@@ -102,7 +112,7 @@ Le constat d'abord, puis deux boutons :
 - La séance de reprise et **toutes celles qui la suivent** glissent de
   N semaines. Celles d'avant gardent leur date.
 - Si la reprise tombe dans quelques jours (retour un lundi, reprise un
-  vendredi), Aujourd'hui affiche « Reprise vendredi 1er janvier » ; la
+  vendredi), Aujourd'hui affiche « Reprise vendredi 1 janvier » ; la
   carte « Prochaine séance » de l'Accueil permet déjà de l'ouvrir avant.
 - L'écran Semaine montre une ligne « Pause de 3 semaines » à l'endroit
   de la coupure.
@@ -132,9 +142,14 @@ Travis 2020). Après 4 semaines d'arrêt complet, une revue rapporte 6 à
 - Pause de **3 semaines ou plus** : la carte ajoute une phrase, et un
   lien vers « Recommencer à zéro » (qui existe déjà dans Parcours) :
 
-  > Après 3 semaines sans séance, tes charges d'avant peuvent être trop
-  > lourdes. Baisse-les si besoin : la suite repart de ce que tu fais
+  > Après plus de 2 semaines sans séance, tes charges d'avant peuvent être
+  > trop lourdes. Baisse-les si besoin : la suite repart de ce que tu fais
   > réellement. Tu peux aussi recommencer le programme.
+
+  Le nombre suit la pause : une pause de N semaines entières correspond à
+  un retard de plus de N − 1 semaines (3 semaines de pause = 15 à 21 jours
+  de retard). La phrase dit donc « plus de 2 semaines », jamais « 3 » :
+  elle n'arrondit pas vers le haut.
 
 - **Aucune charge n'est baissée automatiquement.** Aucune formule de
   « perte par semaine d'arrêt » n'est validée, et les études ci-dessus ne
@@ -215,6 +230,10 @@ deux lots, pas un.
 
 - Lot 1 : moteur + dates figées + « En retard cette semaine ».
 - Lot 2 : carte « Tu reprends ? », pause dans Semaine et Réglages.
+
+**Les deux lots sont FAITS (5 décembre).** Les dates figées
+(`src/engine/__fixtures__/dates-programmes.txt`) ont été écrites avec le
+calendrier d'avant, et n'ont pas bougé d'un jour.
 
 ---
 

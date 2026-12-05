@@ -489,19 +489,45 @@ réinterprète pas.**
   un AUTRE programme, plus tard. Restent à valider avant tout code : les
   séances (§5) et les choix du §11.
 
-- `regles-calendrier-souple.md` — **BROUILLON de Claude (5 décembre), RIEN à
-  coder avant validation** (audit, axe 6). Constat : sous POWER, MASS et les
-  importés, la date d'une séance = date de début + semaine × 7 + jour ; après
-  trois semaines d'absence l'appli ouvre la semaine du calendrier, pas celle
-  qui reste à faire. Proposé : « En retard cette semaine » sur Aujourd'hui
-  (rien d'enregistré) ; carte « Tu reprends ? » quand la séance qui suit la
-  dernière séance COMMENCÉE a 7 jours de retard — « Reprendre où j'en étais »
-  (pause de N semaines ENTIÈRES insérée avant elle, les séances commencées
-  gardent leur date) ou « Continuer au calendrier » (les passées marquées
-  « non faites ») ; dès 3 semaines, une phrase et un lien vers « Recommencer
-  à zéro », AUCUNE charge baissée seule. LADIES non concernée. Six choix à
-  trancher (§9). Avant le code : figer les dates des 12 semaines de chaque
-  programme (l'empreinte ne voit pas les dates).
+- `regles-calendrier-souple.md` — **le calendrier souple** (VALIDÉ le 5
+  décembre, « go calendrier », les six recommandations du §9 retenues ;
+  audit, axe 6). **Lots 1 et 2 — FAITS.** Sous POWER, MASS et les importés,
+  la date d'une séance = date de début + semaine × 7 + jour : après trois
+  semaines d'absence l'appli ouvrait la semaine du calendrier, pas celle qui
+  restait à faire. **Une PAUSE** = N semaines ENTIÈRES insérées avant une
+  séance (`PauseCalendrier`, `glissement`, `engine/calendar.ts`) : elle et la
+  suite glissent, ce qui précède garde sa date, un lundi reste un lundi.
+  Rangées sur la ligne du cycle (`CycleRow.pauses`, non indexé, sans
+  migration, dans l'export ; un cycle recommencé n'en a aucune). `dateFor`,
+  `schedule`, `locateToday`, `currentWeek` prennent les pauses en DERNIER
+  argument : TOUT écran qui lit le calendrier doit les passer (un test lit
+  chaque appel) — sinon deux vérités pour la même séance. Moteur pur
+  `engine/calendrierSouple.ts`, gestes en base `db/calendrierSouple.ts` (ils
+  relisent la base avant d'écrire), textes `data/calendrierSouple.ts`, écran
+  `components/CalendrierSouple.tsx`. **Séance de reprise** = celle qui suit
+  la dernière séance COMMENCÉE (une série validée, ou terminée), les « non
+  faites » passées ; carte « Tu reprends ? » en tête d'Aujourd'hui quand
+  elle a 7 jours de retard — qui saute une séance de temps en temps ne la
+  voit JAMAIS. « Reprendre où j'en étais » pose la pause (N = le plus petit
+  nombre qui amène la reprise à aujourd'hui ou après) ; « Continuer au
+  calendrier » marque les séances passées « non faites ». Rien ne glisse
+  seul, une séance commencée ne change jamais de date. Dès 3 semaines de
+  pause : « Après plus de N − 1 semaines sans séance… » (jamais l'arrondi
+  vers le haut) + lien vers Parcours ; AUCUNE charge baissée seule (aucune
+  étude ne donne une règle au kilo). « En retard cette semaine » sous la
+  séance du jour (semaine du programme en cours ET six derniers jours ; rien
+  d'enregistré, « Ouvrir » / « Non faite »). Semaine : ligne « Pause de N
+  semaines » ; Réglages : seule la DERNIÈRE pause se retire, tant que sa
+  reprise n'est pas commencée. LADIES non concernée (aucune date).
+  `engine/__fixtures__/dates-programmes.txt` fige les dates des quatre
+  programmes SANS pause (l'empreinte ne voit pas les dates) : écrit avec le
+  calendrier d'avant, ne le régénérer (`DATES_MAJ=1`) que pour un changement
+  voulu des jours. Pas fait : prévoir une pause à l'avance, changer
+  durablement ses jours (il faut la règle d'écart de Guillaume), noter le
+  jour réel d'une séance faite en retard. Vu au navigateur sous POWER, MASS
+  CONGESTION et un importé ; MASS FORCE par les tests seulement.
+  `engine/calendrierSouple.test.ts`, `engine/datesFigees.test.ts`,
+  `db/calendrierSouple.test.ts`, `components/calendrierSouple.test.tsx`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

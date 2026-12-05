@@ -130,7 +130,9 @@ export function useSessionData(week: WeekIndex, day: DayIndex): SessionData {
      * première semaine, qui n'est la semaine 0 que pour POWER 12. Sans lui,
      * les séances d'un cycle MASS étaient datées d'une semaine trop tard.
      */
-    const date = settings.startDate ? dateFor(settings.startDate, week, day, programme) : '';
+    const date = settings.startDate
+      ? dateFor(settings.startDate, week, day, programme, cycle?.pauses)
+      : '';
 
     const history = buildHistoryIndex(sets);
     const trend = explosiveTrend(toReadinessRecords(readinessRows));

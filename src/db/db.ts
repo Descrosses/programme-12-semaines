@@ -6,6 +6,7 @@
  */
 
 import type { DecisionSauts } from '../engine/trends';
+import type { PauseCalendrier } from '../engine/calendar';
 import type { Niveau } from '../data/femmes/niveaux';
 import type { DayIndex as JourFemmes, Version as VersionFemmes } from '../data/femmes/types';
 import type { ExerciseRecord, SafetyAnswers } from '../engine/femmes/types';
@@ -612,6 +613,14 @@ export interface CycleRow {
    * `regles-remplacements.md`). Absent = aucun remplacement.
    */
   remplacementsPower?: Record<string, string>;
+  /**
+   * Les pauses du calendrier de CE cycle (`regles-calendrier-souple.md`) :
+   * des semaines entières insérées avant une séance, quand on reprend après
+   * un arrêt. Non indexé, sans migration ; absent = aucune pause, le
+   * calendrier d'avant au jour près. Sur la ligne du cycle : elles partent
+   * avec lui dans l'export, et un cycle recommencé n'en a aucune.
+   */
+  pauses?: PauseCalendrier[];
 }
 
 /**
