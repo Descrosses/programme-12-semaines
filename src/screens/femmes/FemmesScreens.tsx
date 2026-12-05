@@ -212,7 +212,7 @@ export function FemmesAujourdhui({
 function dateCourte(iso: string): string | null {
   const d = new Date(`${iso}T12:00:00`);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long' });
 }
 
 /** La couleur du trait d'une case de semaine : une par phase. */

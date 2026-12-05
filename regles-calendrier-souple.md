@@ -89,7 +89,8 @@ continue ne voit **jamais** cette carte. Elle ne vise que l'arrêt réel.
 
 ### Ce que la carte dit
 
-Le constat d'abord, puis deux boutons. L'exemple du §0, pour un POWER
+Le constat d'abord, puis deux boutons. Le jour s'écrit sur deux chiffres
+(01, 02, 03… : Guillaume, 5 décembre), ici comme dans toute l'appli. L'exemple du §0, pour un POWER
 commencé le lundi 2 novembre 2026 et un retour le lundi 28 décembre (le
 test le rejoue et compare mot pour mot) :
 
@@ -97,7 +98,7 @@ test le rejoue et compare mot pour mot) :
 > Ta dernière séance : Mercredi, semaine 5. Depuis, 13 séances sont
 > passées au calendrier.
 >
-> **Reprendre où j'en étais** — Vendredi, semaine 5, le vendredi 1
+> **Reprendre où j'en étais** — Vendredi, semaine 5, le vendredi 01
 > janvier. La fin du programme passe du dimanche 31 janvier au dimanche 21
 > février.
 >
@@ -112,7 +113,7 @@ test le rejoue et compare mot pour mot) :
 - La séance de reprise et **toutes celles qui la suivent** glissent de
   N semaines. Celles d'avant gardent leur date.
 - Si la reprise tombe dans quelques jours (retour un lundi, reprise un
-  vendredi), Aujourd'hui affiche « Reprise vendredi 1 janvier » ; la
+  vendredi), Aujourd'hui affiche « Reprise vendredi 01 janvier » ; la
   carte « Prochaine séance » de l'Accueil permet déjà de l'ouvrir avant.
 - L'écran Semaine montre une ligne « Pause de 3 semaines » à l'endroit
   de la coupure.

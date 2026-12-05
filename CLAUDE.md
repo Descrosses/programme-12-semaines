@@ -529,6 +529,12 @@ réinterprète pas.**
   `engine/calendrierSouple.test.ts`, `engine/datesFigees.test.ts`,
   `db/calendrierSouple.test.ts`, `components/calendrierSouple.test.tsx`.
 
+- **Le jour d'une date s'écrit sur DEUX chiffres : 01, 02, 03…** (Guillaume,
+  5 décembre : « on écrit 01,02,03,etc »), dans TOUTE l'appli, jamais « 1er ».
+  `humanDate` / `humanDateShort` (`engine/calendar.ts`) et les huit écrans
+  qui passent par `toLocaleDateString` (`day: '2-digit'`, plus aucun
+  `day: 'numeric'`). `engine/calendar.test.ts` le fige, fichier par fichier.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

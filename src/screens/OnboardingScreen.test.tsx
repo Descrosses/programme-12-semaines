@@ -35,7 +35,7 @@ describe('« Deux réglages »', () => {
     expect(REGLES).toContain('Pré-rempli : le prochain lundi');
     expect(html).toContain('Je commence le');
     expect(html).toContain('value="2026-12-07"');
-    expect(html).toContain('lundi 7 décembre');
+    expect(html).toContain('lundi 07 décembre');
     expect(html).toContain('Proposé : le prochain lundi');
     // Le bouton n'attend plus rien.
     expect(html).not.toMatch(/<button[^>]*disabled[^>]*>C’est parti/);

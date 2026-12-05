@@ -333,7 +333,7 @@ export function humanDate(iso: string): string {
     'novembre',
     'décembre',
   ];
-  return `${jours[d.getUTCDay()]} ${d.getUTCDate()} ${mois[d.getUTCMonth()]}`;
+  return `${jours[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2, '0')} ${mois[d.getUTCMonth()]}`;
 }
 
 /**
@@ -360,5 +360,5 @@ export function humanDateShort(iso: string): string {
     'novembre',
     'décembre',
   ];
-  return `${d.getUTCDate()} ${mois[d.getUTCMonth()]}`;
+  return `${String(d.getUTCDate()).padStart(2, '0')} ${mois[d.getUTCMonth()]}`;
 }

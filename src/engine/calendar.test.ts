@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
@@ -171,8 +172,35 @@ describe('utilitaires de date', () => {
   });
 
   it('écrit les dates en français', () => {
-    expect(humanDate('2026-01-03')).toBe('samedi 3 janvier');
+    expect(humanDate('2026-01-03')).toBe('samedi 03 janvier');
     expect(humanDate('2026-08-17')).toBe('lundi 17 août');
+  });
+
+  it('le jour s’écrit sur DEUX chiffres : 01, 02, 03… (Guillaume, 5 décembre)', () => {
+    for (let j = 1; j <= 9; j += 1) {
+      const iso = `2027-01-0${String(j)}`;
+      expect(humanDate(iso)).toMatch(new RegExp(` 0${String(j)} janvier$`));
+      expect(humanDateShort(iso)).toBe(`0${String(j)} janvier`);
+    }
+    // Jamais « 1er », et rien ne change à partir du 10.
+    expect(humanDate('2027-01-01')).toBe('vendredi 01 janvier');
+    expect(humanDateShort('2027-01-10')).toBe('10 janvier');
+    // Aucun autre écran ne garde l'ancienne écriture (« day: 'numeric' »).
+    const fichiers = [
+      '../components/ProgresCommun.tsx',
+      '../components/ListeCourses.tsx',
+      '../components/PointDeuxSemaines.tsx',
+      '../screens/femmes/FemmesScreens.tsx',
+      '../screens/NutritionScreen.tsx',
+      '../screens/massforce/ProgresForce.tsx',
+      '../screens/ParcoursScreen.tsx',
+      '../screens/AccueilScreen.tsx',
+    ];
+    for (const f of fichiers) {
+      const src = readFileSync(new URL(f, import.meta.url), 'utf8');
+      expect(src, f).toContain("day: '2-digit'");
+      expect(src, f).not.toContain("day: 'numeric'");
+    }
   });
 });
 
@@ -250,12 +278,12 @@ describe('semaine en cours', () => {
 describe('humanDateShort', () => {
   it('donne la date sans son jour de la semaine', () => {
     expect(humanDateShort('2026-10-19')).toBe('19 octobre');
-    expect(humanDateShort('2026-11-02')).toBe('2 novembre');
+    expect(humanDateShort('2026-11-02')).toBe('02 novembre');
   });
 
   it('couvre les mois accentués', () => {
     expect(humanDateShort('2026-02-14')).toBe('14 février');
-    expect(humanDateShort('2026-08-03')).toBe('3 août');
+    expect(humanDateShort('2026-08-03')).toBe('03 août');
     expect(humanDateShort('2026-12-25')).toBe('25 décembre');
   });
 

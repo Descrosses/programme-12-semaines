@@ -539,7 +539,7 @@ export function AccueilScreen({
 function jourLong(iso: string): string {
   const texte = new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', {
     weekday: 'long',
-    day: 'numeric',
+    day: '2-digit',
     month: 'long',
   });
   return texte.charAt(0).toUpperCase() + texte.slice(1);

@@ -121,7 +121,7 @@ describe('la carte « Tu reprends ? »', () => {
     );
     expect(h).toContain('Tu n’as pas encore commencé de séance.');
     expect(h).toContain('Depuis, 5 séances sont passées au calendrier.');
-    expect(h).toContain('Lundi, semaine de test, le lundi 9 novembre.');
+    expect(h).toContain('Lundi, semaine de test, le lundi 09 novembre.');
     expect(h).toContain('Semaine 1 dès aujourd’hui.');
 
     const fini = texte(carte('2027-03-01', [11, 6]));
@@ -136,7 +136,7 @@ describe('la carte « Tu reprends ? »', () => {
         <BlocPauseEnCours reprise={{ week: 5, day: 4, date: '2027-01-01', label: 'Vendredi' }} />,
       ),
     );
-    expect(h).toContain('Reprise vendredi 1 janvier');
+    expect(h).toContain('Reprise vendredi 01 janvier');
     expect(h).toContain('Vendredi, semaine 5.');
     expect(h).toContain('se retire dans Réglages');
   });
