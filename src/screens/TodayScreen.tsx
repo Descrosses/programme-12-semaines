@@ -14,6 +14,7 @@ import {
   nearestMonday,
   type TodayState,
 } from '../engine/calendar';
+import { CarteReprise, SeancesEnRetard } from '../components/CalendrierSouple';
 import { fr } from '../engine/format';
 
 import {
@@ -163,7 +164,7 @@ export function TodayScreen({
       // Avec le cycle : ses remplacements de fin de cycle viennent de sa ligne.
       const settings = toEngineSettings(settingsRow, cycle);
       const module = modulePourCycle(cycle?.programmeId ?? null);
-      const today = locateToday(settings.startDate, todayIso, module);
+      const today = locateToday(settings.startDate, todayIso, module, cycle?.pauses);
 
       const [sets, readinessRows, rows] = await Promise.all([
         allSets(),
@@ -377,6 +378,18 @@ export function TodayScreen({
           </p>
         )}
       </ScreenHeader>
+
+      {/*
+        Calendrier souple (`regles-calendrier-souple.md` §3) : « Tu reprends ? »
+        quand la séance de reprise a 7 jours de retard, ou la date de reprise
+        pendant une pause posée. Rien ne glisse sans son bouton.
+      */}
+      <CarteReprise
+        onChange={() => {
+          setVersion((v) => v + 1);
+          onDataChanged();
+        }}
+      />
 
       {/*
         Fin de cycle POWER : le questionnaire des remplacements
@@ -619,6 +632,9 @@ export function TodayScreen({
           </button>
         </>
       )}
+
+      {/* §2 du calendrier souple : les séances en retard de la semaine. */}
+      {today.kind !== 'finished' && <SeancesEnRetard onOpen={onOpen} version={version} />}
 
       {/*
         La séance annoncée, avant d'y entrer. Commune à tous les programmes :

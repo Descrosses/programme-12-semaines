@@ -64,7 +64,7 @@ describe('écran Semaine FEMMES — branché sur le programme, pas sur la planch
   it('les états sont les VRAIS : faite, non faite, prévue, à faire', () => {
     const s2 = ecran(2).lignes;
     expect(s2).toHaveLength(3);
-    expect(s2[0]).toMatch(/^LUN Séance 1 ≈ 20 min · 9 novembre Faite$/);
+    expect(s2[0]).toMatch(/^LUN Séance 1 ≈ 20 min · 09 novembre Faite$/);
     expect(s2[1]).toMatch(/^MER Séance 2 ≈ 20 min · 11 novembre Non faite$/);
     expect(s2[2]).toMatch(/^VEN Séance 3 ≈ 20 min Prévue$/);
     // Une semaine à venir : tout est « À faire », sans date.

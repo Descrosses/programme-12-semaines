@@ -25,7 +25,7 @@ import styles from './ProgresCommun.module.css';
 export const RECORDS_AFFICHES = 10;
 
 const jour = (ms: number) =>
-  new Date(ms).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  new Date(ms).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
 
 /** « 100 kg × 5 », « 12 reps », « 248 cm », « 1,78 s ». */
 function serieEnMots(s: SerieProgres, unite: UniteCourbe): string {

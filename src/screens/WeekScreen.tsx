@@ -4,6 +4,7 @@ import { modulePourCycle } from '../programmes/registre';
 import type { ModuleProgramme } from '../programmes/types';
 import { DAY_LABELS, DAY_LABELS_SHORT, type DayIndex, type WeekIndex } from '../data/types';
 import { dateFor, humanDateShort } from '../engine/calendar';
+import { LignePause } from '../components/CalendrierSouple';
 
 import {
   allReadiness,
@@ -33,6 +34,8 @@ interface DayLine {
   date: string;
   status: SessionRow['status'];
   isToday: boolean;
+  /** Semaines de pause insérées juste avant cette séance ; 0 le plus souvent. */
+  pauseAvant: number;
 }
 
 /** Vue de la semaine : les 5 jours, leur état, et le bloc en cours. */
@@ -112,9 +115,15 @@ export function WeekScreen({
           explosiveDecline: allegementAccepte(trend, settingsRow.decisionSauts),
         });
         if (!s) continue;
-        const date = settings.startDate ? dateFor(settings.startDate, week, day, programme) : '';
+        const date = settings.startDate
+          ? dateFor(settings.startDate, week, day, programme, cycle?.pauses)
+          : '';
         out.push({
           day,
+          // Une pause posée juste avant cette séance (calendrier souple).
+          pauseAvant: (cycle?.pauses ?? [])
+            .filter((p) => p.semaine === week && p.jour === day)
+            .reduce((n, p) => n + p.semaines, 0),
           title: s.title,
           intensity: s.intensity,
           // Programme importé sans durée écrite : la ligne n'en affiche pas.
@@ -226,7 +235,10 @@ export function WeekScreen({
         <div className={styles.loading}>Chargement…</div>
       ) : (
         <div className={styles.days}>
-          {lines.map((l) => (
+          {lines.flatMap((l) => [
+            ...(l.pauseAvant > 0
+              ? [<LignePause key={`pause-${String(l.day)}`} semaines={l.pauseAvant} />]
+              : []),
             <button
               key={l.day}
               type="button"
@@ -265,8 +277,8 @@ export function WeekScreen({
                       : 'À faire'}
               </span>
               <span className="visually-hidden">Ouvrir la séance du {DAY_LABELS[l.day]}</span>
-            </button>
-          ))}
+            </button>,
+          ])}
         </div>
       )}
 

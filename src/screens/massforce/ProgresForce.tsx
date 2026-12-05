@@ -30,7 +30,7 @@ function dateEnMots(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);
   if (!y || !m || !d) return iso;
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('fr-FR', {
-    day: 'numeric',
+    day: '2-digit',
     month: 'long',
     timeZone: 'UTC',
   });

@@ -186,7 +186,7 @@ export function AccueilScreen({
       // pour MASS 4, treize pour POWER 12.
       const module = modulePourCycle(cycle?.programmeId ?? null);
       const debut = cycle?.startDate ?? reglages.startDate;
-      const planifiees = debut === '' ? [] : schedule(debut, module);
+      const planifiees = debut === '' ? [] : schedule(debut, module, cycle?.pauses);
       const faites = seances.filter((s) => s.status === 'done').length;
 
       /*
@@ -539,7 +539,7 @@ export function AccueilScreen({
 function jourLong(iso: string): string {
   const texte = new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', {
     weekday: 'long',
-    day: 'numeric',
+    day: '2-digit',
     month: 'long',
   });
   return texte.charAt(0).toUpperCase() + texte.slice(1);

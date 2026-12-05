@@ -1,0 +1,348 @@
+# power12 — 65 séances
+power12 S0 J0 2026-11-02 Lundi
+power12 S0 J1 2026-11-03 Mardi
+power12 S0 J3 2026-11-05 Jeudi
+power12 S0 J4 2026-11-06 Vendredi
+power12 S0 J5 2026-11-07 Samedi
+power12 S1 J0 2026-11-09 Lundi
+power12 S1 J2 2026-11-11 Mercredi
+power12 S1 J4 2026-11-13 Vendredi
+power12 S1 J5 2026-11-14 Samedi
+power12 S1 J6 2026-11-15 Dimanche
+power12 S2 J0 2026-11-16 Lundi
+power12 S2 J2 2026-11-18 Mercredi
+power12 S2 J4 2026-11-20 Vendredi
+power12 S2 J5 2026-11-21 Samedi
+power12 S2 J6 2026-11-22 Dimanche
+power12 S3 J0 2026-11-23 Lundi
+power12 S3 J2 2026-11-25 Mercredi
+power12 S3 J4 2026-11-27 Vendredi
+power12 S3 J5 2026-11-28 Samedi
+power12 S3 J6 2026-11-29 Dimanche
+power12 S4 J0 2026-11-30 Lundi
+power12 S4 J2 2026-12-02 Mercredi
+power12 S4 J4 2026-12-04 Vendredi
+power12 S4 J5 2026-12-05 Samedi
+power12 S4 J6 2026-12-06 Dimanche
+power12 S5 J0 2026-12-07 Lundi
+power12 S5 J2 2026-12-09 Mercredi
+power12 S5 J4 2026-12-11 Vendredi
+power12 S5 J5 2026-12-12 Samedi
+power12 S5 J6 2026-12-13 Dimanche
+power12 S6 J0 2026-12-14 Lundi
+power12 S6 J2 2026-12-16 Mercredi
+power12 S6 J4 2026-12-18 Vendredi
+power12 S6 J5 2026-12-19 Samedi
+power12 S6 J6 2026-12-20 Dimanche
+power12 S7 J0 2026-12-21 Lundi
+power12 S7 J2 2026-12-23 Mercredi
+power12 S7 J4 2026-12-25 Vendredi
+power12 S7 J5 2026-12-26 Samedi
+power12 S7 J6 2026-12-27 Dimanche
+power12 S8 J0 2026-12-28 Lundi
+power12 S8 J2 2026-12-30 Mercredi
+power12 S8 J4 2027-01-01 Vendredi
+power12 S8 J5 2027-01-02 Samedi
+power12 S8 J6 2027-01-03 Dimanche
+power12 S9 J0 2027-01-04 Lundi
+power12 S9 J2 2027-01-06 Mercredi
+power12 S9 J4 2027-01-08 Vendredi
+power12 S9 J5 2027-01-09 Samedi
+power12 S9 J6 2027-01-10 Dimanche
+power12 S10 J0 2027-01-11 Lundi
+power12 S10 J2 2027-01-13 Mercredi
+power12 S10 J4 2027-01-15 Vendredi
+power12 S10 J5 2027-01-16 Samedi
+power12 S10 J6 2027-01-17 Dimanche
+power12 S11 J0 2027-01-18 Lundi
+power12 S11 J2 2027-01-20 Mercredi
+power12 S11 J4 2027-01-22 Vendredi
+power12 S11 J5 2027-01-23 Samedi
+power12 S11 J6 2027-01-24 Dimanche
+power12 S12 J0 2027-01-25 Lundi
+power12 S12 J2 2027-01-27 Mercredi
+power12 S12 J4 2027-01-29 Vendredi
+power12 S12 J5 2027-01-30 Samedi
+power12 S12 J6 2027-01-31 Dimanche
+power12 2026-10-31 before semaine=0
+power12 2026-11-01 before semaine=0
+power12 2026-11-02 S0J0 semaine=0
+power12 2026-11-03 S0J1 semaine=0
+power12 2026-11-04 repos→S0J3+1 semaine=0
+power12 2026-11-05 S0J3 semaine=0
+power12 2026-11-06 S0J4 semaine=0
+power12 2026-11-07 S0J5 semaine=0
+power12 2026-11-08 repos→S1J0+1 semaine=0
+power12 2026-11-09 S1J0 semaine=1
+power12 2026-11-10 repos→S1J2+1 semaine=1
+power12 2026-11-11 S1J2 semaine=1
+power12 2026-11-12 repos→S1J4+1 semaine=1
+power12 2026-11-13 S1J4 semaine=1
+power12 2026-11-14 S1J5 semaine=1
+power12 2026-11-15 S1J6 semaine=1
+power12 2026-11-16 S2J0 semaine=2
+power12 2026-11-17 repos→S2J2+1 semaine=2
+power12 2026-11-18 S2J2 semaine=2
+power12 2026-11-19 repos→S2J4+1 semaine=2
+power12 2026-11-20 S2J4 semaine=2
+power12 2026-11-21 S2J5 semaine=2
+power12 2026-11-22 S2J6 semaine=2
+power12 2026-11-23 S3J0 semaine=3
+power12 2026-11-24 repos→S3J2+1 semaine=3
+power12 2026-11-25 S3J2 semaine=3
+power12 2026-11-26 repos→S3J4+1 semaine=3
+power12 2026-11-27 S3J4 semaine=3
+power12 2026-11-28 S3J5 semaine=3
+power12 2026-11-29 S3J6 semaine=3
+power12 2026-11-30 S4J0 semaine=4
+power12 2026-12-01 repos→S4J2+1 semaine=4
+power12 2026-12-02 S4J2 semaine=4
+power12 2026-12-03 repos→S4J4+1 semaine=4
+power12 2026-12-04 S4J4 semaine=4
+power12 2026-12-05 S4J5 semaine=4
+power12 2026-12-06 S4J6 semaine=4
+power12 2026-12-07 S5J0 semaine=5
+power12 2026-12-08 repos→S5J2+1 semaine=5
+power12 2026-12-09 S5J2 semaine=5
+power12 2026-12-10 repos→S5J4+1 semaine=5
+power12 2026-12-11 S5J4 semaine=5
+power12 2026-12-12 S5J5 semaine=5
+power12 2026-12-13 S5J6 semaine=5
+power12 2026-12-14 S6J0 semaine=6
+power12 2026-12-15 repos→S6J2+1 semaine=6
+power12 2026-12-16 S6J2 semaine=6
+power12 2026-12-17 repos→S6J4+1 semaine=6
+power12 2026-12-18 S6J4 semaine=6
+power12 2026-12-19 S6J5 semaine=6
+power12 2026-12-20 S6J6 semaine=6
+power12 2026-12-21 S7J0 semaine=7
+power12 2026-12-22 repos→S7J2+1 semaine=7
+power12 2026-12-23 S7J2 semaine=7
+power12 2026-12-24 repos→S7J4+1 semaine=7
+power12 2026-12-25 S7J4 semaine=7
+power12 2026-12-26 S7J5 semaine=7
+power12 2026-12-27 S7J6 semaine=7
+power12 2026-12-28 S8J0 semaine=8
+power12 2026-12-29 repos→S8J2+1 semaine=8
+power12 2026-12-30 S8J2 semaine=8
+power12 2026-12-31 repos→S8J4+1 semaine=8
+power12 2027-01-01 S8J4 semaine=8
+power12 2027-01-02 S8J5 semaine=8
+power12 2027-01-03 S8J6 semaine=8
+power12 2027-01-04 S9J0 semaine=9
+power12 2027-01-05 repos→S9J2+1 semaine=9
+power12 2027-01-06 S9J2 semaine=9
+power12 2027-01-07 repos→S9J4+1 semaine=9
+power12 2027-01-08 S9J4 semaine=9
+power12 2027-01-09 S9J5 semaine=9
+power12 2027-01-10 S9J6 semaine=9
+power12 2027-01-11 S10J0 semaine=10
+power12 2027-01-12 repos→S10J2+1 semaine=10
+power12 2027-01-13 S10J2 semaine=10
+power12 2027-01-14 repos→S10J4+1 semaine=10
+power12 2027-01-15 S10J4 semaine=10
+power12 2027-01-16 S10J5 semaine=10
+power12 2027-01-17 S10J6 semaine=10
+power12 2027-01-18 S11J0 semaine=11
+power12 2027-01-19 repos→S11J2+1 semaine=11
+power12 2027-01-20 S11J2 semaine=11
+power12 2027-01-21 repos→S11J4+1 semaine=11
+power12 2027-01-22 S11J4 semaine=11
+power12 2027-01-23 S11J5 semaine=11
+power12 2027-01-24 S11J6 semaine=11
+power12 2027-01-25 S12J0 semaine=12
+power12 2027-01-26 repos→S12J2+1 semaine=12
+power12 2027-01-27 S12J2 semaine=12
+power12 2027-01-28 repos→S12J4+1 semaine=12
+power12 2027-01-29 S12J4 semaine=12
+power12 2027-01-30 S12J5 semaine=12
+power12 2027-01-31 S12J6 semaine=12
+# mass4 — 16 séances
+mass4 S1 J0 2026-11-02 Lundi
+mass4 S1 J1 2026-11-03 Mardi
+mass4 S1 J3 2026-11-05 Jeudi
+mass4 S1 J5 2026-11-07 Samedi
+mass4 S2 J0 2026-11-09 Lundi
+mass4 S2 J1 2026-11-10 Mardi
+mass4 S2 J3 2026-11-12 Jeudi
+mass4 S2 J5 2026-11-14 Samedi
+mass4 S3 J0 2026-11-16 Lundi
+mass4 S3 J1 2026-11-17 Mardi
+mass4 S3 J3 2026-11-19 Jeudi
+mass4 S3 J5 2026-11-21 Samedi
+mass4 S4 J0 2026-11-23 Lundi
+mass4 S4 J1 2026-11-24 Mardi
+mass4 S4 J3 2026-11-26 Jeudi
+mass4 S4 J5 2026-11-28 Samedi
+mass4 2026-10-31 before semaine=1
+mass4 2026-11-01 before semaine=1
+mass4 2026-11-02 S1J0 semaine=1
+mass4 2026-11-03 S1J1 semaine=1
+mass4 2026-11-04 repos→S1J3+1 semaine=1
+mass4 2026-11-05 S1J3 semaine=1
+mass4 2026-11-06 repos→S1J5+1 semaine=1
+mass4 2026-11-07 S1J5 semaine=1
+mass4 2026-11-08 repos→S2J0+1 semaine=1
+mass4 2026-11-09 S2J0 semaine=2
+mass4 2026-11-10 S2J1 semaine=2
+mass4 2026-11-11 repos→S2J3+1 semaine=2
+mass4 2026-11-12 S2J3 semaine=2
+mass4 2026-11-13 repos→S2J5+1 semaine=2
+mass4 2026-11-14 S2J5 semaine=2
+mass4 2026-11-15 repos→S3J0+1 semaine=2
+mass4 2026-11-16 S3J0 semaine=3
+mass4 2026-11-17 S3J1 semaine=3
+mass4 2026-11-18 repos→S3J3+1 semaine=3
+mass4 2026-11-19 S3J3 semaine=3
+mass4 2026-11-20 repos→S3J5+1 semaine=3
+mass4 2026-11-21 S3J5 semaine=3
+mass4 2026-11-22 repos→S4J0+1 semaine=3
+mass4 2026-11-23 S4J0 semaine=4
+mass4 2026-11-24 S4J1 semaine=4
+mass4 2026-11-25 repos→S4J3+1 semaine=4
+mass4 2026-11-26 S4J3 semaine=4
+mass4 2026-11-27 repos→S4J5+1 semaine=4
+mass4 2026-11-28 S4J5 semaine=4
+# mass-force — 16 séances
+mass-force S1 J0 2026-11-02 Lundi
+mass-force S1 J1 2026-11-03 Mardi
+mass-force S1 J3 2026-11-05 Jeudi
+mass-force S1 J4 2026-11-06 Vendredi
+mass-force S2 J0 2026-11-09 Lundi
+mass-force S2 J1 2026-11-10 Mardi
+mass-force S2 J3 2026-11-12 Jeudi
+mass-force S2 J4 2026-11-13 Vendredi
+mass-force S3 J0 2026-11-16 Lundi
+mass-force S3 J1 2026-11-17 Mardi
+mass-force S3 J3 2026-11-19 Jeudi
+mass-force S3 J4 2026-11-20 Vendredi
+mass-force S4 J0 2026-11-23 Lundi
+mass-force S4 J1 2026-11-24 Mardi
+mass-force S4 J3 2026-11-26 Jeudi
+mass-force S4 J4 2026-11-27 Vendredi
+mass-force 2026-10-31 before semaine=1
+mass-force 2026-11-01 before semaine=1
+mass-force 2026-11-02 S1J0 semaine=1
+mass-force 2026-11-03 S1J1 semaine=1
+mass-force 2026-11-04 repos→S1J3+1 semaine=1
+mass-force 2026-11-05 S1J3 semaine=1
+mass-force 2026-11-06 S1J4 semaine=1
+mass-force 2026-11-07 repos→S2J0+2 semaine=1
+mass-force 2026-11-08 repos→S2J0+1 semaine=1
+mass-force 2026-11-09 S2J0 semaine=2
+mass-force 2026-11-10 S2J1 semaine=2
+mass-force 2026-11-11 repos→S2J3+1 semaine=2
+mass-force 2026-11-12 S2J3 semaine=2
+mass-force 2026-11-13 S2J4 semaine=2
+mass-force 2026-11-14 repos→S3J0+2 semaine=2
+mass-force 2026-11-15 repos→S3J0+1 semaine=2
+mass-force 2026-11-16 S3J0 semaine=3
+mass-force 2026-11-17 S3J1 semaine=3
+mass-force 2026-11-18 repos→S3J3+1 semaine=3
+mass-force 2026-11-19 S3J3 semaine=3
+mass-force 2026-11-20 S3J4 semaine=3
+mass-force 2026-11-21 repos→S4J0+2 semaine=3
+mass-force 2026-11-22 repos→S4J0+1 semaine=3
+mass-force 2026-11-23 S4J0 semaine=4
+mass-force 2026-11-24 S4J1 semaine=4
+mass-force 2026-11-25 repos→S4J3+1 semaine=4
+mass-force 2026-11-26 S4J3 semaine=4
+mass-force 2026-11-27 S4J4 semaine=4
+# perso-training1guillaume201005-1 — 40 séances
+perso-training1guillaume201005-1 S1 J0 2026-11-02 Lundi
+perso-training1guillaume201005-1 S1 J1 2026-11-03 Mardi
+perso-training1guillaume201005-1 S1 J3 2026-11-05 Jeudi
+perso-training1guillaume201005-1 S1 J4 2026-11-06 Vendredi
+perso-training1guillaume201005-1 S1 J5 2026-11-07 Samedi
+perso-training1guillaume201005-1 S2 J0 2026-11-09 Lundi
+perso-training1guillaume201005-1 S2 J1 2026-11-10 Mardi
+perso-training1guillaume201005-1 S2 J3 2026-11-12 Jeudi
+perso-training1guillaume201005-1 S2 J4 2026-11-13 Vendredi
+perso-training1guillaume201005-1 S2 J5 2026-11-14 Samedi
+perso-training1guillaume201005-1 S3 J0 2026-11-16 Lundi
+perso-training1guillaume201005-1 S3 J1 2026-11-17 Mardi
+perso-training1guillaume201005-1 S3 J3 2026-11-19 Jeudi
+perso-training1guillaume201005-1 S3 J4 2026-11-20 Vendredi
+perso-training1guillaume201005-1 S3 J5 2026-11-21 Samedi
+perso-training1guillaume201005-1 S4 J0 2026-11-23 Lundi
+perso-training1guillaume201005-1 S4 J1 2026-11-24 Mardi
+perso-training1guillaume201005-1 S4 J3 2026-11-26 Jeudi
+perso-training1guillaume201005-1 S4 J4 2026-11-27 Vendredi
+perso-training1guillaume201005-1 S4 J5 2026-11-28 Samedi
+perso-training1guillaume201005-1 S5 J0 2026-11-30 Lundi
+perso-training1guillaume201005-1 S5 J1 2026-12-01 Mardi
+perso-training1guillaume201005-1 S5 J3 2026-12-03 Jeudi
+perso-training1guillaume201005-1 S5 J4 2026-12-04 Vendredi
+perso-training1guillaume201005-1 S5 J5 2026-12-05 Samedi
+perso-training1guillaume201005-1 S6 J0 2026-12-07 Lundi
+perso-training1guillaume201005-1 S6 J1 2026-12-08 Mardi
+perso-training1guillaume201005-1 S6 J3 2026-12-10 Jeudi
+perso-training1guillaume201005-1 S6 J4 2026-12-11 Vendredi
+perso-training1guillaume201005-1 S6 J5 2026-12-12 Samedi
+perso-training1guillaume201005-1 S7 J0 2026-12-14 Lundi
+perso-training1guillaume201005-1 S7 J1 2026-12-15 Mardi
+perso-training1guillaume201005-1 S7 J3 2026-12-17 Jeudi
+perso-training1guillaume201005-1 S7 J4 2026-12-18 Vendredi
+perso-training1guillaume201005-1 S7 J5 2026-12-19 Samedi
+perso-training1guillaume201005-1 S8 J0 2026-12-21 Lundi
+perso-training1guillaume201005-1 S8 J1 2026-12-22 Mardi
+perso-training1guillaume201005-1 S8 J3 2026-12-24 Jeudi
+perso-training1guillaume201005-1 S8 J4 2026-12-25 Vendredi
+perso-training1guillaume201005-1 S8 J5 2026-12-26 Samedi
+perso-training1guillaume201005-1 2026-10-31 before semaine=1
+perso-training1guillaume201005-1 2026-11-01 before semaine=1
+perso-training1guillaume201005-1 2026-11-02 S1J0 semaine=1
+perso-training1guillaume201005-1 2026-11-03 S1J1 semaine=1
+perso-training1guillaume201005-1 2026-11-04 repos→S1J3+1 semaine=1
+perso-training1guillaume201005-1 2026-11-05 S1J3 semaine=1
+perso-training1guillaume201005-1 2026-11-06 S1J4 semaine=1
+perso-training1guillaume201005-1 2026-11-07 S1J5 semaine=1
+perso-training1guillaume201005-1 2026-11-08 repos→S2J0+1 semaine=1
+perso-training1guillaume201005-1 2026-11-09 S2J0 semaine=2
+perso-training1guillaume201005-1 2026-11-10 S2J1 semaine=2
+perso-training1guillaume201005-1 2026-11-11 repos→S2J3+1 semaine=2
+perso-training1guillaume201005-1 2026-11-12 S2J3 semaine=2
+perso-training1guillaume201005-1 2026-11-13 S2J4 semaine=2
+perso-training1guillaume201005-1 2026-11-14 S2J5 semaine=2
+perso-training1guillaume201005-1 2026-11-15 repos→S3J0+1 semaine=2
+perso-training1guillaume201005-1 2026-11-16 S3J0 semaine=3
+perso-training1guillaume201005-1 2026-11-17 S3J1 semaine=3
+perso-training1guillaume201005-1 2026-11-18 repos→S3J3+1 semaine=3
+perso-training1guillaume201005-1 2026-11-19 S3J3 semaine=3
+perso-training1guillaume201005-1 2026-11-20 S3J4 semaine=3
+perso-training1guillaume201005-1 2026-11-21 S3J5 semaine=3
+perso-training1guillaume201005-1 2026-11-22 repos→S4J0+1 semaine=3
+perso-training1guillaume201005-1 2026-11-23 S4J0 semaine=4
+perso-training1guillaume201005-1 2026-11-24 S4J1 semaine=4
+perso-training1guillaume201005-1 2026-11-25 repos→S4J3+1 semaine=4
+perso-training1guillaume201005-1 2026-11-26 S4J3 semaine=4
+perso-training1guillaume201005-1 2026-11-27 S4J4 semaine=4
+perso-training1guillaume201005-1 2026-11-28 S4J5 semaine=4
+perso-training1guillaume201005-1 2026-11-29 repos→S5J0+1 semaine=4
+perso-training1guillaume201005-1 2026-11-30 S5J0 semaine=5
+perso-training1guillaume201005-1 2026-12-01 S5J1 semaine=5
+perso-training1guillaume201005-1 2026-12-02 repos→S5J3+1 semaine=5
+perso-training1guillaume201005-1 2026-12-03 S5J3 semaine=5
+perso-training1guillaume201005-1 2026-12-04 S5J4 semaine=5
+perso-training1guillaume201005-1 2026-12-05 S5J5 semaine=5
+perso-training1guillaume201005-1 2026-12-06 repos→S6J0+1 semaine=5
+perso-training1guillaume201005-1 2026-12-07 S6J0 semaine=6
+perso-training1guillaume201005-1 2026-12-08 S6J1 semaine=6
+perso-training1guillaume201005-1 2026-12-09 repos→S6J3+1 semaine=6
+perso-training1guillaume201005-1 2026-12-10 S6J3 semaine=6
+perso-training1guillaume201005-1 2026-12-11 S6J4 semaine=6
+perso-training1guillaume201005-1 2026-12-12 S6J5 semaine=6
+perso-training1guillaume201005-1 2026-12-13 repos→S7J0+1 semaine=6
+perso-training1guillaume201005-1 2026-12-14 S7J0 semaine=7
+perso-training1guillaume201005-1 2026-12-15 S7J1 semaine=7
+perso-training1guillaume201005-1 2026-12-16 repos→S7J3+1 semaine=7
+perso-training1guillaume201005-1 2026-12-17 S7J3 semaine=7
+perso-training1guillaume201005-1 2026-12-18 S7J4 semaine=7
+perso-training1guillaume201005-1 2026-12-19 S7J5 semaine=7
+perso-training1guillaume201005-1 2026-12-20 repos→S8J0+1 semaine=7
+perso-training1guillaume201005-1 2026-12-21 S8J0 semaine=8
+perso-training1guillaume201005-1 2026-12-22 S8J1 semaine=8
+perso-training1guillaume201005-1 2026-12-23 repos→S8J3+1 semaine=8
+perso-training1guillaume201005-1 2026-12-24 S8J3 semaine=8
+perso-training1guillaume201005-1 2026-12-25 S8J4 semaine=8
+perso-training1guillaume201005-1 2026-12-26 S8J5 semaine=8

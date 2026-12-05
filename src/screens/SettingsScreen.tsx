@@ -28,7 +28,15 @@ import {
 import { FOOD_LIBRARY } from '../data/foodLibrary';
 import { bandePoids } from '../engine/ciblePoids';
 import { poseMaximum } from '../engine/maxima';
-import { dateFor, humanDate, isMonday, nearestMonday } from '../engine/calendar';
+import {
+  SANS_PAUSE,
+  dateFor,
+  humanDate,
+  isMonday,
+  nearestMonday,
+  type PauseCalendrier,
+} from '../engine/calendar';
+import { PausesDuCycle } from '../components/CalendrierSouple';
 import { fr } from '../engine/format';
 import { isWakeLockSupported } from '../timer/wakeLock';
 import {
@@ -44,6 +52,7 @@ import { resumeImport } from '../db/resumeImport';
 import { formatBytes } from '../media/photo';
 import {
   allMeasurements,
+  cycleActif,
   getSettingsRow,
   photoUsage,
   saveSettings,
@@ -130,8 +139,12 @@ export function SettingsScreen({
     return a;
   });
   const fileInput = useRef<HTMLInputElement>(null);
+  /** Les pauses du cycle (calendrier souple) : les dates annoncées en dépendent. */
+  const [pauses, setPauses] = useState<readonly PauseCalendrier[]>(SANS_PAUSE);
+  const relirePauses = () => void cycleActif().then((c) => setPauses(c?.pauses ?? SANS_PAUSE));
 
   useEffect(() => {
+    relirePauses();
     void (async () => {
       setRow(await getSettingsRow());
       const weights = (await allMeasurements())
@@ -328,15 +341,22 @@ export function SettingsScreen({
               {humanDate(dateFor(start, 0, 1))}, deadlift le {humanDate(dateFor(start, 0, 3))},
               bench le {humanDate(dateFor(start, 0, 4))}, tractions max le{' '}
               {humanDate(dateFor(start, 0, 5))}. Semaine 1 le {humanDate(dateFor(start, 1, 0))},
-              dernière séance le {humanDate(dateFor(start, 12, 6))}.
+              dernière séance le {humanDate(dateFor(start, 12, 6, programme, pauses))}.
             </p>
           )}
           {ancreValide && !avecCombine && (
             <p className={styles.fieldHint}>
               Semaine 1 le {humanDate(dateFor(start, 1, 0, programme))}, dernière séance le{' '}
-              {humanDate(dateFor(start, derniereSemaine, dernierJour, programme))}.
+              {humanDate(dateFor(start, derniereSemaine, dernierJour, programme, pauses))}.
             </p>
           )}
+          {/* §4 du calendrier souple : la dernière pause se retire ici. */}
+          <PausesDuCycle
+            onChange={() => {
+              relirePauses();
+              onChanged();
+            }}
+          />
         </div>
       </section>
 

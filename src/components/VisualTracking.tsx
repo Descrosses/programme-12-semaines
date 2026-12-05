@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { PhotoCapture, PhotoThumb, useObjectUrl } from './PhotoCapture';
-import { currentWeek, dateFor, humanDate } from '../engine/calendar';
+import {
+  SANS_PAUSE,
+  currentWeek,
+  dateFor,
+  humanDate,
+  type PauseCalendrier,
+} from '../engine/calendar';
 import { fr } from '../engine/format';
 import { windowAverage, type Measurement } from '../engine/nutrition';
 import { formatBytes } from '../media/photo';
@@ -48,6 +54,8 @@ export function VisualTracking() {
    * de la semaine 1.
    */
   const [programme, setProgramme] = useState<ModuleProgramme | null>(null);
+  /** Les pauses du cycle : la semaine en cours se lit sur SON calendrier. */
+  const [pauses, setPauses] = useState<readonly PauseCalendrier[]>(SANS_PAUSE);
 
   const todayIso = new Date().toISOString().slice(0, 10);
 
@@ -61,7 +69,9 @@ export function VisualTracking() {
     setStartDate(settings.startDate);
     setMeasurements(m.map((r) => ({ date: r.date, weightKg: r.weightKg, waistCm: r.waistCm })));
     setUsage(await photoUsage());
-    setProgramme(modulePourCycle((await cycleActif())?.programmeId ?? null));
+    const cycle = await cycleActif();
+    setPauses(cycle?.pauses ?? SANS_PAUSE);
+    setProgramme(modulePourCycle(cycle?.programmeId ?? null));
     // Par défaut on compare la première et la dernière : c'est la comparaison
     // qu'on veut voir, pas deux semaines voisines qui se ressemblent.
     if (rows.length >= 2) {
@@ -76,7 +86,7 @@ export function VisualTracking() {
 
   if (!photos || programme === null) return <div className={styles.loading}>Chargement…</div>;
 
-  const week = currentWeek(startDate, todayIso, programme);
+  const week = currentWeek(startDate, todayIso, programme, pauses);
   const thisWeekPhoto = week === null ? undefined : photos.find((p) => p.week === week);
   const photoA = photos.find((p) => p.week === a);
   const photoB = photos.find((p) => p.week === b);
@@ -149,7 +159,7 @@ export function VisualTracking() {
                 {startDate && (
                   <p className={styles.fieldHint}>
                     Semaine {week}, à partir du{' '}
-                    {humanDate(dateFor(startDate, week as WeekIndex, 0, programme))}.
+                    {humanDate(dateFor(startDate, week as WeekIndex, 0, programme, pauses))}.
                   </p>
                 )}
               </>

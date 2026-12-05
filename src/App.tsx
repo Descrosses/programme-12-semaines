@@ -172,15 +172,21 @@ export function App() {
       const row = await getSettingsRow();
       setAlerts({ sound: row.soundEnabled, vibration: row.vibrationEnabled });
       const iso = new Date().toISOString().slice(0, 10);
-      const moduleDuCycle = modulePourCycle((await cycleActif())?.programmeId ?? null);
+      const cycle = await cycleActif();
+      const moduleDuCycle = modulePourCycle(cycle?.programmeId ?? null);
       setProgramme(moduleDuCycle);
-      const today = locateToday(row.startDate, iso, moduleDuCycle);
+      const today = locateToday(row.startDate, iso, moduleDuCycle, cycle?.pauses);
       const duProgramme: DayKind = today?.kind === 'session' ? 'train' : 'rest';
       setKindProgramme(duProgramme);
       setTodayKind((await dayKindOverride(iso)) ?? duProgramme);
       setTodayDay(today?.kind === 'session' ? today.session.day : null);
       setTodayWeek(
-        currentWeek(row.startDate, new Date().toISOString().slice(0, 10), moduleDuCycle),
+        currentWeek(
+          row.startDate,
+          new Date().toISOString().slice(0, 10),
+          moduleDuCycle,
+          cycle?.pauses,
+        ),
       );
     })();
   }, [dataVersion]);

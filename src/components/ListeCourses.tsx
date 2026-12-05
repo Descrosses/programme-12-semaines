@@ -28,7 +28,7 @@ import styles from './ListeCourses.module.css';
 function titreDe(semaine: SemaineRepas): string {
   const [y, m, d] = semaine.creeLe.split('-').map(Number);
   const date = new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString('fr-FR', {
-    day: 'numeric',
+    day: '2-digit',
     month: 'long',
     timeZone: 'UTC',
   });
