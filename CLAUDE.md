@@ -489,6 +489,20 @@ réinterprète pas.**
   un AUTRE programme, plus tard. Restent à valider avant tout code : les
   séances (§5) et les choix du §11.
 
+- `regles-calendrier-souple.md` — **BROUILLON de Claude (5 décembre), RIEN à
+  coder avant validation** (audit, axe 6). Constat : sous POWER, MASS et les
+  importés, la date d'une séance = date de début + semaine × 7 + jour ; après
+  trois semaines d'absence l'appli ouvre la semaine du calendrier, pas celle
+  qui reste à faire. Proposé : « En retard cette semaine » sur Aujourd'hui
+  (rien d'enregistré) ; carte « Tu reprends ? » quand la séance qui suit la
+  dernière séance COMMENCÉE a 7 jours de retard — « Reprendre où j'en étais »
+  (pause de N semaines ENTIÈRES insérée avant elle, les séances commencées
+  gardent leur date) ou « Continuer au calendrier » (les passées marquées
+  « non faites ») ; dès 3 semaines, une phrase et un lien vers « Recommencer
+  à zéro », AUCUNE charge baissée seule. LADIES non concernée. Six choix à
+  trancher (§9). Avant le code : figer les dates des 12 semaines de chaque
+  programme (l'empreinte ne voit pas les dates).
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
