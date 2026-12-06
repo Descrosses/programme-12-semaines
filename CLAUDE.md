@@ -698,6 +698,17 @@ réinterprète pas.**
   `state/mesuresUsage.test.ts`, `db/mesuresUsage.test.ts`,
   `components/mesuresUsageCarte.test.tsx`.
 
+- `regles-bilan-s12.md` — **BROUILLON de Claude (6 décembre), RIEN à coder
+  avant validation.** Demandes de Guillaume : lire les résultats du combine
+  S12 et suggérer une transition de 4 semaines pour le point faible ; lister
+  les transitions avec ce que chacune travaille. Lot 1 proposé (codable dès
+  validation) : chaque test lu contre la fourchette du §13 du programme
+  (« sous / dans / au-dessus de la cible », jamais une note ; sprint sans
+  verdict), les DEUX constats du §13 seulement (force sans vitesse ;
+  transfert), six qualités pour nommer le retard. Lot 2 BLOQUÉ : il faut que
+  Guillaume ÉCRIVE les transitions POWER (nom, une phrase, qualités servies)
+  — aucune ligne aux noms provisoires avant. Cinq choix à trancher (§7).
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
