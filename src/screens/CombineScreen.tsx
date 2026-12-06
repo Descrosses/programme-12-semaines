@@ -6,6 +6,7 @@ import { phraseSansMax, resoudrePaliers, texteDesPaliers } from '../engine/palie
 import { fr } from '../engine/format';
 import { LOWER_IS_BETTER, SANS_JUGEMENT, ecartCombine } from '../engine/combineEcart';
 import { allCombines, getSettingsRow, maximaDuCombineInitial, saveCombine } from '../db/repo';
+import { BilanFinDeCycle } from '../components/BilanFinDeCycle';
 import { ComparatifPartage } from '../components/ComparatifPartage';
 import type { CombinePhase, CombineRow } from '../db/db';
 import { Icon } from '../components/Icon';
@@ -259,6 +260,8 @@ export function CombineScreen() {
 
       {/* --- L'image à publier (Guillaume, 23 novembre) ------------------ */}
       <ComparatifPartage rows={rows} />
+      {/* Le bilan lu contre les cibles du §13 (`regles-bilan-s12.md`). */}
+      <BilanFinDeCycle rows={rows} />
 
       {/* --- Comparaison des trois combines -------------------------------- */}
       <section className={styles.card}>

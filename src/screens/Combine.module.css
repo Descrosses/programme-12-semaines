@@ -367,3 +367,89 @@
   color: var(--ink-on-accent);
   font-weight: 700;
 }
+
+/* --- Bilan de fin de cycle (regles-bilan-s12.md) -------------------------
+   Trois verdicts, jamais une note : « dans » et « au-dessus » en vert,
+   « sous » en encre DISCRÈTE (jamais en rouge, comme le bilan de séance),
+   « non mesuré » / « pas de cible » en libellé. */
+.bilanResume {
+  margin: 10px 0 0;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+
+.bilanConstat {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+
+.bilanGroupe {
+  margin-top: 14px;
+}
+
+.bilanQualite {
+  margin: 0 0 4px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.bilanRetard {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.bilanListe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bilanLigne {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bilanTest {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bilanVerdict {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.bilanLigne[data-verdict='dans'] .bilanVerdict,
+.bilanLigne[data-verdict='au-dessus'] .bilanVerdict {
+  color: var(--vert);
+}
+
+.bilanLigne[data-verdict='sous'] .bilanVerdict {
+  color: var(--ink-2);
+}
+
+.bilanDetail {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.bilanLimite {
+  margin: 14px 0 0;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}

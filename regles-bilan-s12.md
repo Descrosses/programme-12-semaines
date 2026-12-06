@@ -1,8 +1,8 @@
 # Le bilan de fin de cycle POWER (combine S12) et la transition qui suit
 
-> **Statut : BROUILLON de Claude (6 décembre 2026) — RIEN à coder avant la
-> validation de Guillaume.** Le §4 est BLOQUÉ : il attend que Guillaume
-> écrive les transitions de 4 semaines.
+> **Statut : VALIDÉ par Guillaume le 6 décembre 2026** (« go bilan s12 » :
+> les cinq choix du §7). **Lot 1 (§1 à §3) codé le même jour.** Le §4 est
+> BLOQUÉ : il attend que Guillaume écrive les transitions de 4 semaines.
 >
 > Demandes de Guillaume (6 décembre) : « proposer des interprétations des
 > résultats après le combiné S12 et suggérer un cycle de 4 semaines pour
@@ -67,12 +67,22 @@ Trois verdicts, **jamais une note** :
 **Choix de Claude** (à valider) :
 
 1. Une mesure absente (S0 ou S12) : « non mesuré », **aucun verdict**.
-2. Les tests **sans cible au §13** (Farmer Carry, Leg Raise, sprint 20 m) :
-   l'écart est dit, sans verdict.
+2. Les tests **sans cible au §13** (Hanging Leg Raise, sprint 20 m) :
+   l'écart est dit, sans verdict. Le poids de corps n'entre pas dans le
+   bilan (ce n'est pas une performance, et il n'a plus de cible).
 3. **Le sprint 10 m n'a jamais de verdict** : le §13 dit que c'est un
    indicateur, pas un objectif. Il n'apparaît que dans le constat du §2.
 4. **Le recul est dit en mots, jamais en rouge vif** : même règle que le
    bilan de séance (`regles-progres.md`).
+
+**Précisions de calcul** (choix de Claude, écrites au codage) :
+
+- l'écart est arrondi au dixième (« +6,8 % », « +5 cm ») et c'est CE
+  chiffre qui est comparé à la fourchette : le verdict ne contredit jamais
+  le nombre affiché à côté ;
+- tractions strictes : les bornes écrites au §13, 11 et 28 % (l'écran
+  Combine calcule sa colonne « Cible » sur 11,1 et 27,8 % : même règle,
+  arrondie autrement ; aucune des deux ne change ici).
 
 **Limite à écrire à l'écran** (choix de Claude) : une seule mesure de 1RM
 varie d'un jour à l'autre (sommeil, échauffement, motivation). Un écart de
@@ -94,7 +104,20 @@ que le programme n'en écrit que deux :
   que le sprint ne bouge pas du tout, « le transfert ne se fait pas ». C'est
   une information, pas une note.
 
-**À trancher par Guillaume** : faut-il d'autres constats ? Par exemple
+**Précisions de calcul** (choix de Claude, écrites au codage) :
+
+- « les charges ont monté » = chaque 1RM mesuré aux deux combines (squat,
+  bench, deadlift, tractions lestées, push press) a progressé, et il y en a
+  au moins deux ; « les sauts non » = chaque saut mesuré aux deux combines
+  est **sous la cible**, et il y en a au moins un ;
+- « le transfert ne se fait pas » = squat, deadlift et au moins un saut
+  mesurés aux deux combines, tous en progrès, et le sprint 10 m mesuré aux
+  deux sans être plus rapide. À l'écran : « Ton squat, ton deadlift et tes
+  sauts progressent, ton sprint 10 m non : le transfert vers la vitesse ne
+  se fait pas. C'est une information, pas une note. »
+- aucun des deux : aucune phrase (pas de « tout va bien » inventé).
+
+**Tranché par Guillaume** (§7, point 3) : pas d'autres constats. Par exemple
 « sauts en progrès, 1RM stables » ou « haut du corps en retard sur le bas ».
 Le §13 ne les écrit pas : **je ne les invente pas.**
 
@@ -111,8 +134,13 @@ c'est… », chaque test est rangé sous UNE qualité :
 | Pousser (haut du corps) | Bench, Push Press                     |
 | Tirer (haut du corps)   | Tractions lestées, Tractions strictes |
 | Explosivité             | Broad Jump, Vertical Jump             |
-| Tronc                   | Ab Wheel, Leg Raise                   |
-| Prise et porté          | Farmer Carry                          |
+| Tronc                   | Ab Wheel, Hanging Leg Raise           |
+
+**Corrigé au codage** : le brouillon avait une sixième qualité, « Prise et
+porté » (Farmer Carry). Le Farmer Carry n'est PAS un test du combine (il
+est au programme du vendredi) : la qualité est retirée, aucune n'est
+inventée à sa place. Les sprints ne sont rangés sous aucune qualité : ce
+sont des indicateurs (§1, point 3).
 
 **La qualité « en retard »** (choix de Claude) : celle qui a au moins un
 test **sous la cible** du §13. Il peut y en avoir plusieurs, ou aucune.
@@ -176,12 +204,12 @@ crée **aucune** ligne aux noms provisoires.
 
 ---
 
-## 7. Ce qu'il faut trancher
+## 7. Les choix (Guillaume, 6 décembre : « go bilan s12 »)
 
-| #   | Question                                                                                    | Recommandation de Claude          |
+| #   | Question                                                                                    | Décision                          |
 | --- | ------------------------------------------------------------------------------------------- | --------------------------------- |
 | 1   | Les verdicts « sous / dans / au-dessus de la cible » du §1 ?                                | Oui                               |
 | 2   | Le sprint sans verdict, seulement dans le constat de transfert ?                            | Oui (c'est ce que dit le §13)     |
 | 3   | D'autres constats que les deux du §13 ?                                                     | Non, tant que tu ne les écris pas |
-| 4   | Les six qualités du §3 ?                                                                    | Oui                               |
+| 4   | Les qualités du §3 ?                                                                        | Oui                               |
 | 5   | Lot 1 = §1 à §3 maintenant (le bilan lu), lot 2 = §4 et §5 quand tes transitions existent ? | Oui                               |
