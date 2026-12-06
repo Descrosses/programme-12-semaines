@@ -68,6 +68,7 @@ import {
 } from '../engine/semaineRepas';
 import { Icon } from './Icon';
 import { ListeCourses } from './ListeCourses';
+import { EDITO_PRIX } from '../data/editoCourses';
 import { PlanPerso } from './PlanPerso';
 import { EmploiDuTempsCarte } from './EmploiDuTemps';
 import {
@@ -674,6 +675,20 @@ export function SemaineRepasSection({
           creneaux={creneaux}
         />
       )}
+
+      {/* --- L'édito : estimer le prix de sa semaine (regles-courses.md §5) --- */}
+      <details className={styles.edito} data-edito-prix>
+        <summary>{EDITO_PRIX.titre}</summary>
+        <ol>
+          {EDITO_PRIX.etapes.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ol>
+        <p className={styles.note}>{EDITO_PRIX.prudence}</p>
+        <button type="button" className={styles.secondaire} onClick={() => setCourses(true)}>
+          {EDITO_PRIX.bouton}
+        </button>
+      </details>
 
       {confirme?.ou === 'outils' ? (
         <section className={styles.bandeau} data-semaine="confirmer">

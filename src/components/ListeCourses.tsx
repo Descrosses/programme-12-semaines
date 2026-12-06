@@ -145,6 +145,17 @@ export function ListeCourses({
     }
   };
 
+  /* « Copier la liste » : le presse-papiers, sans la feuille de partage —
+     pour la coller ensuite où l'on veut (édito du prix, regles-courses.md §5). */
+  const copier = async () => {
+    try {
+      await navigator.clipboard.writeText(texteDeLaListe(liste, titreDe(semaine)));
+      setStatut('Liste copiée : colle-la où tu veux.');
+    } catch {
+      setStatut('Le téléphone a refusé la copie. Passe par « Partager la liste ».');
+    }
+  };
+
   return (
     <div
       className={styles.overlay}
@@ -166,6 +177,9 @@ export function ListeCourses({
       <div className={styles.pied}>
         <button type="button" className={styles.partager} onClick={() => void partager()}>
           Partager la liste
+        </button>
+        <button type="button" className={styles.copier} onClick={() => void copier()}>
+          Copier la liste
         </button>
         <p className={styles.statut} role="status" aria-live="polite">
           {statut}
