@@ -1,3 +1,4 @@
+import { noterProgresOuvert } from './state/mesuresUsage';
 import { useCallback, useEffect, useState, type CSSProperties, type ReactElement } from 'react';
 import { Icon, type IconName } from './components/Icon';
 import { RestBar } from './components/RestBar';
@@ -405,6 +406,12 @@ export function App() {
    * barres du bas s'en servent. Il vaut 0 partout ailleurs.
    */
   const vvOffset = useViewportOffset();
+
+  /* Mesures d'usage (`regles-mesures-usage.md`) : un écran Progrès ouvert. */
+  const vueOnglet = onglet?.vue;
+  useEffect(() => {
+    if (vueOnglet?.startsWith('progress') === true) noterProgresOuvert();
+  }, [vueOnglet]);
 
   return (
     <div

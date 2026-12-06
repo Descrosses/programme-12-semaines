@@ -13,6 +13,7 @@
  * aucune séance ne s'ouvre sans les deux réponses de sécurité.
  */
 
+import { noterProgresOuvert } from '../../state/mesuresUsage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CycleRow, FemmesSeanceRow } from '../../db/db';
 import {
@@ -109,6 +110,11 @@ export function EcransFemmes({
     setSeances(lignes);
     return { c, lignes };
   }, []);
+
+  /* Mesures d'usage (`regles-mesures-usage.md`) : l'écran Progrès ouvert. */
+  useEffect(() => {
+    if (vue === 'progres') noterProgresOuvert();
+  }, [vue]);
 
   /* À l'ouverture : on se place sur la prochaine séance à faire. */
   useEffect(() => {

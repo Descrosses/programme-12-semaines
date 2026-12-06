@@ -652,6 +652,37 @@ réinterprète pas.**
   MASS CONGESTION et un importé ; pas sur iPhone.
   `engine/seanceAllegee.test.ts`, `components/seanceAllegee.test.tsx`.
 
+- `regles-mesures-usage.md` — **les mesures d'usage locales** (VALIDÉ le 6
+  décembre, les cinq choix ; point 3 « 3 ok » : la ligne « Famille suivie »
+  dit la FAMILLE, jamais le nom d'un programme importé). Audit, P1, condition des tests avec 8 à 10
+  personnes. **FAIT.** Moteur pur `engine/mesuresUsage.ts` : il rend un
+  OBJET (`MesuresUsage`), le texte n'en est qu'une lecture (`texteMesures`) —
+  c'est ce qui garde la page d'admin voulue par Guillaume possible (§9 :
+  envoi, consentement à part, RGPD, table Supabase à part ; RIEN de codé).
+  Huit indicateurs : programmes démarrés / terminés / arrêtés, première
+  séance faite (et délai du premier programme), séances démarrées /
+  terminées / abandonnées (3 h sans série) / passées, terminées par semaine
+  civile (4, jour de FIN), écart ouverture → « Démarrer » (médiane),
+  nouveau programme ≤ 14 jours après un cycle terminé, écrans Progrès
+  ouverts. TOUT le téléphone, LADIES comprise (`femmesSeances`, son début
+  fait foi). Une absence = « pas encore de donnée », jamais 0. Lecture
+  `db/mesuresUsage.ts` (lecture seule) : la FAMILLE du cycle actif, jamais le
+  nom d'un programme importé. Deux compteurs en `localStorage`
+  (`state/mesuresUsage.ts`, clé `majk.mesuresUsage`, JAMAIS en base ni dans
+  l'export) : écarts en minutes bornés à 60, au dixième, 100 au plus, jamais
+  une heure ; ouvertures de Progrès (un double montage < 1 s ne compte
+  qu'une fois). Ouverture = lancement + retour au premier plan
+  (`suivreOuvertures`, `main.tsx`) ; démarrage = « Démarrer » ou 1re série
+  d'une séance non démarrée (`SessionScreen`) ; Progrès = vues `progress…`
+  (`App.tsx`) et `#/femmes/progres`. Carte `components/MesuresUsageCarte.tsx`
+  : Réglages → Sauvegarde (sous l'état du stockage) et Profil LADIES
+  (« Statistiques ») ; repliée = une ligne ; ouverte = les lignes, puis le
+  texte EXACT qui sera copié, puis « Copier mes statistiques ». Rien n'est
+  envoyé (un test refuse réseau, cloud, partage). Vu au navigateur sous
+  POWER et LADIES (texte copié = texte affiché). `engine/mesuresUsage.test.ts`,
+  `state/mesuresUsage.test.ts`, `db/mesuresUsage.test.ts`,
+  `components/mesuresUsageCarte.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

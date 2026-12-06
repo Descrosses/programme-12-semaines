@@ -1,3 +1,4 @@
+import { noterDemarrage } from '../state/mesuresUsage';
 import {
   Fragment,
   useEffect,
@@ -346,6 +347,8 @@ export function SessionScreen({
     if (id === null) {
       throw new Error('séance sans date — pose la date de début dans les Réglages');
     }
+    // Mesures d'usage : la séance démarre à cette série (« Démarrer » oublié).
+    if (row?.startedAt === undefined && row?.status !== 'done') noterDemarrage();
     await startSession(id);
     await saveSet({
       sessionId: id,
@@ -405,6 +408,8 @@ export function SessionScreen({
   async function handleStart() {
     const id = await data.ensureRow();
     if (id === null) return;
+    // Mesures d'usage : l'écart entre l'ouverture de l'appli et ce geste.
+    if (row?.startedAt === undefined) noterDemarrage();
     await startSession(id);
     await data.reload();
   }

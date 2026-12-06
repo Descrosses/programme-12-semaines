@@ -24,6 +24,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SettingsRow } from '../../db/db';
 import { getSettingsRow, saveSettings } from '../../db/repo';
 import { CartesNutrition } from '../SettingsScreen';
+import { MesuresUsageCarte } from '../../components/MesuresUsageCarte';
 import type { FemmesSeanceRow } from '../../db/db';
 import {
   NIVEAU_DEFS,
@@ -492,6 +493,13 @@ export function FemmesProfil({
             </div>
           </>
         )}
+
+        {/* Mesures d'usage (`regles-mesures-usage.md` §5) : LADIES n'a pas
+            d'écran Sauvegarde, la carte vit ici. */}
+        <h2 className={s.titreSection}>Statistiques</h2>
+        <div className={s.carte}>
+          <MesuresUsageCarte />
+        </div>
       </div>
       <NavFemmes actif="reglages" onAller={onAller} />
     </div>
