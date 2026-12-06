@@ -87,3 +87,12 @@ describe('à l’écran', () => {
     expect(liste).toContain('Ma liste de courses');
   });
 });
+
+describe('le .md', () => {
+  it('le §5 est validé', () => {
+    expect(section).toContain(
+      '**VALIDÉ par Guillaume le 6 décembre 2026 (« texte ok, déploie »).**',
+    );
+    expect(section).not.toMatch(/BROUILLON/);
+  });
+});

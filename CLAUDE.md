@@ -320,9 +320,8 @@ réinterprète pas.**
   nutrition. `styles/macrosRelief.test.ts`.
 
   **Édito « Combien va coûter ta semaine de courses ? »** (Guillaume, 6
-  décembre ; §5 de `regles-courses.md`, **texte BROUILLON de Claude, À
-  VALIDER** — codé sur la branche pour qu'il le juge à l'écran, pas déployé
-  sans son accord). `data/editoCourses.ts` (`EDITO_PRIX`, mot pour mot,
+  décembre ; §5 de `regles-courses.md`, texte VALIDÉ le 6 décembre, « texte ok,
+  déploie »). `data/editoCourses.ts` (`EDITO_PRIX`, mot pour mot,
   relu par `data/editoCourses.test.ts`). Dans Nutrition, mode semaine, sous
   les tuiles : `<details>` REPLIÉ (titre seul), trois étapes (choisir ses
   repas précisément, ouvrir « Ma liste de courses », « Copier la liste »,

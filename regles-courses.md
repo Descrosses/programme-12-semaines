@@ -106,7 +106,7 @@ Dans un rayon, les articles sont rangés par ordre alphabétique.
 
 ## 5. L'édito : estimer le prix de sa semaine
 
-> **BROUILLON de Claude (6 décembre) — texte À VALIDER par Guillaume.**
+> **VALIDÉ par Guillaume le 6 décembre 2026 (« texte ok, déploie »).**
 > Demande de Guillaume : « un édito pour dire de choisir le plus précisément
 > possible les menus de sa semaine, aller dans l'onglet liste des courses et
 > copier cet onglet afin d'estimer le prix d'une semaine de courses ».
