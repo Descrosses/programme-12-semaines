@@ -1,7 +1,7 @@
 # Mesures d'usage locales
 
-> **Statut : BROUILLON de Claude (5 décembre 2026) — RIEN à coder avant la
-> validation de Guillaume.**
+> **Statut : VALIDÉ par Guillaume le 6 décembre 2026** (choix 1, 2, 4 et 5
+> du §7 acceptés ; le point 3 reste à confirmer, voir §7). Codé le même jour.
 > Suite de l'audit du 4 décembre : dernier chantier de code du P1 (§13,
 > « Mesures d'usage locales », 6 h) et condition des tests avec 8 à 10
 > personnes (§15).
@@ -69,8 +69,9 @@ abandonnée ; elle ne compte nulle part, sauf dans un compteur à part
 
 **Choix de Claude.** Deux choses seulement, que la base ne sait pas :
 
-1. **L'heure d'ouverture de l'appli**, gardée en mémoire le temps de la
-   visite. Quand une séance démarre, l'écart (en minutes, borné à 60) est
+1. **L'heure d'ouverture de l'appli** (au lancement, et à chaque retour au
+   premier plan : sur un iPhone, une appli installée reste souvent en
+   mémoire), gardée en mémoire le temps de la visite. Quand une séance démarre, l'écart (en minutes, borné à 60) est
    ajouté à une liste. On ne garde que l'écart, jamais l'heure.
 2. **Un compteur** d'ouvertures des écrans Progrès.
 
@@ -92,11 +93,12 @@ Taille bornée : les 100 derniers écarts au plus.
 **Choix de Claude.** Dans **Réglages → Sauvegarde**, une carte repliée
 « Mes statistiques d'usage » :
 
-- repliée : une ligne (« 12 séances terminées · 3,1 par semaine ») ;
-- ouverte : les huit indicateurs, chacun en une ligne, avec une phrase qui
-  dit ce qu'il compte ;
+- repliée : une ligne (« 12 séances terminées ») ;
+- ouverte : une phrase (« Ce que MAJK compte sur ton téléphone… Rien n'est
+  envoyé. »), puis les indicateurs, chacun avec son libellé ;
 - en bas : « Copier mes statistiques », qui montre d'abord le texte entier ;
-- sous LADIES (pas d'écran Sauvegarde), la même carte dans le Profil.
+- sous LADIES (pas d'écran Sauvegarde), la même carte dans le Profil,
+  section « Statistiques ».
 
 Un indicateur sans donnée s'écrit « pas encore de donnée », jamais 0.
 
@@ -107,31 +109,39 @@ Un indicateur sans donnée s'écrit « pas encore de donnée », jamais 0.
 **Choix de Claude.** Exemple (chiffres inventés pour l'exemple) :
 
 ```text
-MAJK — mes statistiques d'usage
+MAJK — mes statistiques d’usage
+Famille suivie : POWER
 Programmes démarrés : 2 (terminés : 0, arrêtés : 1)
-Première séance faite : oui, 1 jour après le démarrage
-Séances démarrées : 14 · terminées : 12 · abandonnées : 1 · passées : 2
-Séances par semaine (4 dernières) : 4, 3, 3, 2
+Première séance faite : 2 programmes sur 2 · le premier : 1 jour après le démarrage
+Séances : démarrées : 14 · terminées : 12 · abandonnées : 1 · passées : 2
+Séances terminées par semaine (4 dernières, l’actuelle en dernier) : 4, 3, 3, 2
 Temps pour lancer une séance (médiane) : 2 min
-Nouveau programme dans les 14 jours après un cycle : pas encore de donnée
+Nouveau programme dans les 14 jours après un cycle terminé : pas encore de donnée
 Écrans Progrès ouverts : 9 fois
 ```
 
-Ce texte ne dit **pas** quel programme est suivi. **À trancher** (§7,
-point 3) : le nommer aiderait à lire les tests, mais c'est une information
-de plus.
+La ligne « Famille suivie » donne la FAMILLE du programme actif (POWER,
+MASS, LADIES, ME, MYSELF & I), jamais le nom d'un programme importé.
+**À confirmer** (§7, point 3) : la retirer est un changement d'une ligne.
 
 ---
 
-## 7. Les choix à trancher
+## 7. Les choix (Guillaume, 6 décembre)
 
-| #   | Question                                                     | Recommandation de Claude                                                                                 |
-| --- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| 1   | Aucun envoi, copie par la personne seulement ?               | Oui                                                                                                      |
-| 2   | Visible par tous, dans Réglages → Sauvegarde ?               | Oui : la transparence est un argument (« tu vois tout ce que l'appli compte »)                           |
-| 3   | Le texte copié nomme-t-il la famille du programme ?          | Oui, la FAMILLE seulement (POWER, MASS, LADIES, ME, MYSELF & I), jamais un programme importé par son nom |
-| 4   | Les deux compteurs nouveaux en `localStorage`, hors export ? | Oui                                                                                                      |
-| 5   | La question de satisfaction de fin de cycle (0-10) ?         | Pas dans ce lot : elle a sa place à la fin d'un cycle, à écrire avec la suite des cycles                 |
+| #   | Question                                                     | Décision                                                                                                      |
+| --- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| 1   | Aucun envoi, copie par la personne seulement ?               | Oui « pour le moment » : une page d'admin est voulue plus tard (§9)                                           |
+| 2   | Visible par tous, dans Réglages → Sauvegarde ?               | Oui                                                                                                           |
+| 3   | Le texte copié nomme-t-il la famille du programme ?          | **À confirmer.** Codé selon la recommandation : la FAMILLE seulement, jamais un programme importé par son nom |
+| 4   | Les deux compteurs nouveaux en `localStorage`, hors export ? | Oui                                                                                                           |
+| 5   | La question de satisfaction de fin de cycle (0-10) ?         | Pas dans ce lot                                                                                               |
+
+--- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| 1 | Aucun envoi, copie par la personne seulement ? | Oui |
+| 2 | Visible par tous, dans Réglages → Sauvegarde ? | Oui : la transparence est un argument (« tu vois tout ce que l'appli compte ») |
+| 3 | Le texte copié nomme-t-il la famille du programme ? | Oui, la FAMILLE seulement (POWER, MASS, LADIES, ME, MYSELF & I), jamais un programme importé par son nom |
+| 4 | Les deux compteurs nouveaux en `localStorage`, hors export ? | Oui |
+| 5 | La question de satisfaction de fin de cycle (0-10) ? | Pas dans ce lot : elle a sa place à la fin d'un cycle, à écrire avec la suite des cycles |
 
 ---
 
@@ -143,3 +153,25 @@ de plus.
 - Aucun changement de base (aucune migration).
 
 Ordre de grandeur : 6 à 8 h, tests compris.
+
+---
+
+## 9. Une page d'admin plus tard (Guillaume, 6 décembre)
+
+Guillaume : « j'aimerais une page admin à l'avenir, c'est compatible ? »
+**Oui, par construction** : le calcul rend un OBJET (`MesuresUsage`,
+`engine/mesuresUsage.ts`) et le texte copié n'en est qu'une lecture. Une
+page d'admin recevrait ce même objet.
+
+Ce qu'elle demandera, et qui n'existe pas encore :
+
+1. **un envoi**, donc le compte en ligne allumé (après `majk.fr` → Resend →
+   SMTP) ;
+2. **un consentement à part**, distinct de celui de la sauvegarde, et un
+   bouton « Partager mes statistiques » qui montre ce qui part (le §2 reste
+   vrai : jamais d'envoi sans geste) ;
+3. **une décision RGPD** : des compteurs d'usage reliés à un compte sont des
+   données personnelles ;
+4. **une table à part** dans Supabase, lisible par l'admin seul.
+
+Rien de cela n'est codé.

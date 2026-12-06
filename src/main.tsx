@@ -7,6 +7,7 @@ import { db } from './db/db';
 import { hydraterProgrammesImportes } from './db/programmesImportes';
 import { effacerAncienBilan } from './state/ancienBilan';
 import { protegerSiDonnees } from './state/stockagePersistant';
+import { suivreOuvertures } from './state/mesuresUsage';
 import './styles/global.css';
 
 /**
@@ -20,6 +21,8 @@ import './styles/global.css';
 const GARDE_MS = 3000;
 
 async function demarrer(): Promise<void> {
+  // Mesures d'usage : l'heure d'ouverture, le temps de la visite (jamais enregistrée).
+  suivreOuvertures();
   await Promise.race([
     hydraterProgrammesImportes(),
     new Promise<void>((fin) => setTimeout(fin, GARDE_MS)),

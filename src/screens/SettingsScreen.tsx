@@ -1,4 +1,5 @@
 import { EtatDuStockage } from '../components/EtatDuStockage';
+import { MesuresUsageCarte } from '../components/MesuresUsageCarte';
 import { messageCibles } from '../engine/cibleDuJour';
 import { planHistoriqueAffiche } from '../engine/planHistorique';
 import { lireResume } from '../engine/lireResumeQuestionnaire';
@@ -622,6 +623,7 @@ export function SettingsScreen({
           }}
         />
         <EtatDuStockage />
+        <MesuresUsageCarte />
         <p className={styles.fieldHint}>
           L’import <b>remplace</b> tout ce qui est enregistré. Fusionner deux historiques créerait
           des séries en double et fausserait les règles de progression. Le même bouton accepte les
