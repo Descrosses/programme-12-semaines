@@ -368,3 +368,36 @@
 .panneau {
   margin-top: 4px;
 }
+
+/*
+ * L'édito « estimer le prix de sa semaine » (regles-courses.md §5) : replié,
+ * son titre seul ; ouvert, trois étapes et un bouton vers la liste.
+ */
+.edito {
+  margin: var(--gap) var(--pad) 0;
+  padding: 0 var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--grad-surface, var(--surface));
+}
+
+.edito summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edito ol {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 10px;
+  padding-left: 1.3em;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.edito button {
+  margin: 10px 0 14px;
+}

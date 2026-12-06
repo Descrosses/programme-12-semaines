@@ -319,6 +319,21 @@ réinterprète pas.**
   MASS n'affiche aujourd'hui aucune barre de macros : le réglage attend sa
   nutrition. `styles/macrosRelief.test.ts`.
 
+  **Édito « Combien va coûter ta semaine de courses ? »** (Guillaume, 6
+  décembre ; §5 de `regles-courses.md`, texte VALIDÉ le 6 décembre, « texte ok,
+  déploie »). `data/editoCourses.ts` (`EDITO_PRIX`, mot pour mot,
+  relu par `data/editoCourses.test.ts`). Dans Nutrition, mode semaine, sous
+  les tuiles : `<details>` REPLIÉ (titre seul), trois étapes (choisir ses
+  repas précisément, ouvrir « Ma liste de courses », « Copier la liste »,
+  la coller dans l'assistant IA de son choix ou refaire le panier sur le
+  site de son magasin), phrase de prudence, bouton « Ouvrir ma liste de
+  courses ». **MAJK ne connaît aucun prix, n'en affiche aucun, ne nomme ni
+  magasin, ni site, ni assistant** (le test le refuse). Nouveau bouton
+  **« Copier la liste »** dans la liste de courses (presse-papiers direct,
+  sous « Partager la liste ») : l'étape 2 nomme un bouton qui existe. Vu au
+  navigateur sous POWER et MASS CONGESTION ; pas sous LADIES (même
+  composant).
+
 - `regles-nutrition-mass.md` — le REGARD MASS sur la nutrition (Guillaume,
   27 novembre : MASS construit du muscle, POWER vise la performance). **Pas
   un second système** : MASS reçoit le calcul commun, le fichier ne dit que

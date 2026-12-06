@@ -179,6 +179,21 @@
   cursor: pointer;
 }
 
+/* « Copier la liste » : second geste, discret sous « Partager ». */
+.copier {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .statut {
   min-height: 1em;
   margin: 6px 0 0;
