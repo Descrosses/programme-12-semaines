@@ -80,9 +80,10 @@ describe('les seuils du .md', () => {
     expect(md).toContain('les 100 derniers écarts');
   });
 
-  it('le .md est validé, le point 3 dit « à confirmer »', () => {
+  it('le .md est validé, le point 3 tranché : la famille, jamais le nom d’un importé', () => {
     expect(md).toMatch(/Statut : VALIDÉ par Guillaume le 6 décembre 2026/);
-    expect(md).toMatch(/\| 3 +\|[^\n]*\*\*À confirmer\.\*\*/);
+    expect(md).not.toMatch(/À confirmer/i);
+    expect(md).toMatch(/\| 3 +\|[^\n]*Oui \(Guillaume, 6 décembre, « 3 ok »\)/);
   });
 });
 

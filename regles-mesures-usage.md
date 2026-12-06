@@ -1,7 +1,7 @@
 # Mesures d'usage locales
 
-> **Statut : VALIDÉ par Guillaume le 6 décembre 2026** (choix 1, 2, 4 et 5
-> du §7 acceptés ; le point 3 reste à confirmer, voir §7). Codé le même jour.
+> **Statut : VALIDÉ par Guillaume le 6 décembre 2026** (les cinq choix du §7).
+> Codé le même jour.
 > Suite de l'audit du 4 décembre : dernier chantier de code du P1 (§13,
 > « Mesures d'usage locales », 6 h) et condition des tests avec 8 à 10
 > personnes (§15).
@@ -122,19 +122,19 @@ Nouveau programme dans les 14 jours après un cycle terminé : pas encore de don
 
 La ligne « Famille suivie » donne la FAMILLE du programme actif (POWER,
 MASS, LADIES, ME, MYSELF & I), jamais le nom d'un programme importé.
-**À confirmer** (§7, point 3) : la retirer est un changement d'une ligne.
+Décidé au §7, point 3.
 
 ---
 
 ## 7. Les choix (Guillaume, 6 décembre)
 
-| #   | Question                                                     | Décision                                                                                                      |
-| --- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| 1   | Aucun envoi, copie par la personne seulement ?               | Oui « pour le moment » : une page d'admin est voulue plus tard (§9)                                           |
-| 2   | Visible par tous, dans Réglages → Sauvegarde ?               | Oui                                                                                                           |
-| 3   | Le texte copié nomme-t-il la famille du programme ?          | **À confirmer.** Codé selon la recommandation : la FAMILLE seulement, jamais un programme importé par son nom |
-| 4   | Les deux compteurs nouveaux en `localStorage`, hors export ? | Oui                                                                                                           |
-| 5   | La question de satisfaction de fin de cycle (0-10) ?         | Pas dans ce lot                                                                                               |
+| #   | Question                                                     | Décision                                                                                              |
+| --- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| 1   | Aucun envoi, copie par la personne seulement ?               | Oui « pour le moment » : une page d'admin est voulue plus tard (§9)                                   |
+| 2   | Visible par tous, dans Réglages → Sauvegarde ?               | Oui                                                                                                   |
+| 3   | Le texte copié nomme-t-il la famille du programme ?          | Oui (Guillaume, 6 décembre, « 3 ok ») : la FAMILLE seulement, jamais un programme importé par son nom |
+| 4   | Les deux compteurs nouveaux en `localStorage`, hors export ? | Oui                                                                                                   |
+| 5   | La question de satisfaction de fin de cycle (0-10) ?         | Pas dans ce lot                                                                                       |
 
 --- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | 1 | Aucun envoi, copie par la personne seulement ? | Oui |

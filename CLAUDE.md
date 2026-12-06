@@ -653,9 +653,8 @@ réinterprète pas.**
   `engine/seanceAllegee.test.ts`, `components/seanceAllegee.test.tsx`.
 
 - `regles-mesures-usage.md` — **les mesures d'usage locales** (VALIDÉ le 6
-  décembre : choix 1, 2, 4, 5 ; **le point 3 reste à confirmer** — la ligne
-  « Famille suivie » est codée selon la recommandation, la retirer = une
-  ligne de `lignesMesures`). Audit, P1, condition des tests avec 8 à 10
+  décembre, les cinq choix ; point 3 « 3 ok » : la ligne « Famille suivie »
+  dit la FAMILLE, jamais le nom d'un programme importé). Audit, P1, condition des tests avec 8 à 10
   personnes. **FAIT.** Moteur pur `engine/mesuresUsage.ts` : il rend un
   OBJET (`MesuresUsage`), le texte n'en est qu'une lecture (`texteMesures`) —
   c'est ce qui garde la page d'admin voulue par Guillaume possible (§9 :
