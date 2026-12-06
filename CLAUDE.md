@@ -698,6 +698,32 @@ réinterprète pas.**
   `state/mesuresUsage.test.ts`, `db/mesuresUsage.test.ts`,
   `components/mesuresUsageCarte.test.tsx`.
 
+- `regles-bilan-s12.md` — **le bilan de fin de cycle POWER** (VALIDÉ le 6
+  décembre, « go bilan s12 », les cinq choix du §7). **Lot 1 — FAIT** (§1 à
+  §3). Chaque test du combine final lu contre la fourchette du §13
+  (`CIBLES_S12`, `data/bilanS12.ts`, relue dans le .md ET dans le §13 du
+  programme) : « Sous / Dans / Au-dessus de la cible », bornes comprises,
+  JAMAIS une note ; l'écart est arrondi au dixième et c'est CE chiffre qui
+  est jugé (le verdict ne contredit jamais le nombre affiché) ; tractions
+  lestées en % du lest, Vertical Jump en cm ; tractions strictes 11-28 %
+  (le .md ; la colonne « Cible » de l'écran Combine garde 11,1-27,8).
+  Mesure absente = « non mesuré », aucun verdict. Sans cible : Hanging Leg
+  Raise, sprint 20 m ; le sprint 10 m n'a JAMAIS de verdict (indicateur).
+  Poids de corps hors bilan. Deux constats du §13 seulement
+  (`constatForce`, `constatTransfert`, règles de calcul écrites au §2).
+  Cinq qualités (§3), « à travailler » = au moins un test sous la cible,
+  nommées dans l'ordre du tableau. **Corrigé au codage** : le brouillon
+  rangeait le Farmer Carry (« Prise et porté »), qui n'est PAS un test du
+  combine — retiré, un test le refuse. Moteur pur `engine/bilanS12.ts`,
+  carte `components/BilanFinDeCycle.tsx` sur l'écran Combine SOUS « Mon
+  avant · après » (POWER seulement), recul en encre discrète, aucun rouge
+  (même le filet des constats) ; carte « Mon bilan de fin de cycle »
+  d'Aujourd'hui en fin de cycle POWER quand une mesure S12 existe → `#/combine`.
+  Rien n'est enregistré. **Lot 2 BLOQUÉ** (§4-§5) : il faut que Guillaume
+  ÉCRIVE les transitions POWER (nom, une phrase, qualités servies) — aucune
+  ligne aux noms provisoires avant. `engine/bilanS12.test.ts`,
+  `components/bilanFinDeCycle.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

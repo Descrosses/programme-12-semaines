@@ -16,6 +16,8 @@ import {
 } from '../engine/calendar';
 import { CarteReprise, SeancesEnRetard } from '../components/CalendrierSouple';
 import { fr } from '../engine/format';
+import { bilanS12Pret } from '../engine/bilanS12';
+import { TEXTES_BILAN_S12 } from '../data/bilanS12';
 
 import {
   allegementAccepte,
@@ -25,6 +27,7 @@ import {
 } from '../engine/trends';
 import { apercuSeance, type LigneApercu } from '../engine/apercuSeance';
 import {
+  combinesDuCycle,
   cycleActif,
   allReadiness,
   allSessions,
@@ -104,6 +107,20 @@ export function TodayScreen({
   const [programme, setProgramme] = useState<ModuleProgramme | null>(null);
   useEffect(() => {
     void cycleActif().then((c) => setProgramme(modulePourCycle(c?.programmeId ?? null)));
+  }, []);
+
+  /**
+   * Fin de cycle POWER : le bilan du combine final existe-t-il ?
+   * (`regles-bilan-s12.md` §6 : la carte renvoie à l'écran Combine.)
+   */
+  const [bilanPret, setBilanPret] = useState(false);
+  useEffect(() => {
+    void (async () => {
+      const c = await cycleActif();
+      if (c?.id === undefined || c.programmeId !== 'power12') return setBilanPret(false);
+      const rows = await combinesDuCycle(c.id);
+      setBilanPret(bilanS12Pret(rows.find((r) => r.phase === 'final')?.metrics ?? null));
+    })();
   }, []);
 
   const [state, setState] = useState<{
@@ -403,6 +420,17 @@ export function TodayScreen({
           <span className={styles.nutriText}>
             <b>Mes exercices du prochain cycle</b>
             <span>J’aime, neutre ou je n’aime pas : remplace ceux que tu n’aimes pas.</span>
+          </span>
+        </a>
+      )}
+      {today.kind === 'finished' && programme?.id === 'power12' && bilanPret && (
+        <a className={styles.finCycle} href="#/combine" data-carte-bilan-s12>
+          <span className={styles.nutriIcon} aria-hidden="true">
+            <Icon name="stopwatch" size="22px" />
+          </span>
+          <span className={styles.nutriText}>
+            <b>{TEXTES_BILAN_S12.carteAujourdhui}</b>
+            <span>{TEXTES_BILAN_S12.carteAujourdhuiSous}</span>
           </span>
         </a>
       )}
