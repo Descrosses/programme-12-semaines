@@ -1,8 +1,9 @@
 # Le bilan de fin de cycle POWER (combine S12) et la transition qui suit
 
 > **Statut : VALIDÉ par Guillaume le 6 décembre 2026** (« go bilan s12 » :
-> les cinq choix du §7). **Lot 1 (§1 à §3) codé le même jour.** Le §4 est
-> BLOQUÉ : il attend que Guillaume écrive les transitions de 4 semaines.
+> les cinq choix du §7). **Lot 1 (§1 à §3) codé le même jour.** Le §4 a
+> sa liste de transitions (VALIDÉE le 8 décembre, « liste ok ») ; le lot 2
+> attend que les SÉANCES de ces transitions soient écrites.
 >
 > Demandes de Guillaume (6 décembre) : « proposer des interprétations des
 > résultats après le combiné S12 et suggérer un cycle de 4 semaines pour
@@ -149,32 +150,55 @@ nomme, dans l'ordre du tableau.
 
 ---
 
-## 4. Suggérer une transition de 4 semaines — BLOQUÉ
+## 4. Suggérer une transition de 4 semaines — LISTE VALIDÉE, SÉANCES À ÉCRIRE
 
-**Ce qu'il faut d'abord, et que seul Guillaume peut écrire** : la liste des
-transitions POWER, avec pour chacune son nom, **une phrase** sur ce qu'elle
-travaille, et la ou les qualités du §3 qu'elle sert.
+**La liste des transitions POWER** (Guillaume, 8 décembre, « liste ok » ;
+trois proposées par lui, la quatrième, « Vitesse et explosivité », par
+Claude : c'est la seule qualité du §3 qu'aucune des trois ne servait, et le
+§13 l'appelle — « le bloc suivant sera orienté vitesse »). Les noms sont
+**provisoires** : ce sont les noms de travail, pas les titres du catalogue.
 
-Exemple de la FORME attendue (les noms sont des exemples, PAS des titres) :
+| #   | Transition (nom provisoire) | Ce qu'elle travaille (une phrase)                                                                                                          | Tests du combine servis                         |
+| --- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| 1   | Renfo chaîne postérieure    | Dos, fessiers, ischios et biceps : le tirage et la flexion de hanche, avec un gros travail d'abdos.                                        | Deadlift, Tractions lestées, Tractions strictes |
+| 2   | Renfo poussée               | Pecs, épaules et triceps, avec un gros travail d'abdos.                                                                                    | Bench, Push Press                               |
+| 3   | Renfo squat                 | Le squat d'abord (pin squat, par exemple), quadriceps et fessiers, avec un gros travail d'abdos.                                           | Back Squat                                      |
+| 4   | Vitesse et explosivité      | Sauts, lancers de médecine-ball et sprints courts, charges légères déplacées le plus vite possible : changer la force du cycle en vitesse. | Broad Jump, Vertical Jump, Sprint 10 m          |
 
-| Transition           | Ce qu'elle travaille (une phrase) | Qualités servies              |
-| -------------------- | --------------------------------- | ----------------------------- |
-| _Renfo dos_          | _à écrire par Guillaume_          | _Tirer, Tronc ?_              |
-| _Renfo ischios_      | _à écrire par Guillaume_          | _Force du bas ?_              |
-| _Renfo pecs-épaules_ | _à écrire par Guillaume_          | _Pousser ?_                   |
-| _Renfo fessiers_     | _à écrire par Guillaume_          | _Force du bas, Explosivité ?_ |
+Ce que la liste tranche aussi :
 
-**Quand cette liste existera**, la règle proposée (choix de Claude) :
+- **Toutes ont un gros travail d'abdos** (décision de Guillaume, déjà prise
+  pour toutes les transitions) : le **Tronc** n'a donc pas de transition à
+  lui. Un Ab Wheel sous la cible ne propose rien de particulier ; l'écran
+  le dit en une phrase.
+- Les mouvements **sur une jambe** (fentes, soulevé de terre sur une
+  jambe : la phrase du catalogue dit « unilatéral ») ont leur place dans
+  les transitions 1 et 3 ; ils ne font pas une cinquième transition.
+- La transition 4 est **la seule qui fera sprinter** : ses séances devront
+  être sourcées avant d'être écrites (gains de saut en 4 à 8 semaines de
+  pliométrie : souvenir de Claude, études pas encore relues).
 
-1. Une qualité en retard → l'appli **propose** la ou les transitions qui la
-   servent, avec leur phrase. Elle ne choisit jamais à la place de la
-   personne : toutes les autres transitions restent affichées dessous.
-2. Plusieurs qualités en retard → une proposition par qualité, deux au plus.
-3. Aucune qualité en retard → « Tout est dans la cible : choisis la
+**La règle** (choix de Claude, validé avec la liste) — c'est le **TEST**
+sous la cible qui désigne la transition, plus la qualité : « Force du bas
+du corps » se coupe en deux (Deadlift → 1, Back Squat → 3).
+
+1. Un test sous la cible → l'appli **propose** la transition qui le sert,
+   avec sa phrase. Elle ne choisit jamais à la place de la personne :
+   toutes les autres restent affichées dessous.
+2. Plusieurs tests sous la cible → une proposition par transition, deux
+   au plus, dans l'ordre du tableau du §1.
+3. Le constat « Tes charges ont monté, tes sauts non » du §2 → la
+   transition 4 est proposée en PREMIER, avec la phrase du §13 (« le bloc
+   suivant sera orienté vitesse »). Rien n'est imposé.
+4. Aucun test sous la cible → « Tout est dans la cible : choisis la
    transition qui te tente. »
-4. Le constat « demi-échec » du §2 (force sans vitesse) → la phrase du §13
-   (« le bloc suivant sera orienté vitesse ») est rappelée, sans imposer de
-   transition.
+5. Seul le Tronc (Ab Wheel) est sous la cible → aucune proposition, et
+   « Toutes les transitions ont un gros travail d'abdos. »
+
+**Ce qui bloque encore le code** : aucune séance de ces quatre transitions
+n'est écrite. Tant qu'elles ne le sont pas, ni la liste ni les propositions
+n'apparaissent à l'écran (§5), et le catalogue ne reçoit **aucune** ligne
+« à venir » à ces noms.
 
 ---
 
@@ -186,9 +210,9 @@ catalogue, mot pour mot** (la même que le verso des cartes de l'Accueil).
 Celles que le §4 propose sont signalées « Proposée pour ton point faible :
 … ». Aucune n'est verrouillée par le bilan.
 
-Tant que les transitions ne sont pas écrites, la liste n'apparaît pas : un
-bouton vers un programme « à venir » ne se démarre pas, et ce brouillon ne
-crée **aucune** ligne aux noms provisoires.
+Tant que les SÉANCES des transitions ne sont pas écrites, la liste
+n'apparaît pas : un bouton vers un programme « à venir » ne se démarre pas,
+et ce fichier ne crée **aucune** ligne aux noms provisoires.
 
 ---
 
