@@ -730,6 +730,17 @@ réinterprète pas.**
   écrites : aucune ligne « à venir » aux noms provisoires au catalogue. `engine/bilanS12.test.ts`,
   `components/bilanFinDeCycle.test.tsx`.
 
+- `regles-faq-nutrition.md` — **BROUILLON de Claude (12 décembre), RIEN à
+  coder avant validation.** FAQ **nutrition** (pas générale : Guillaume,
+  12 décembre), dix questions validées (« questions ok »), réponses
+  proposées mot pour mot. Dans Nutrition, sous l'édito des courses, bloc
+  replié ; tous les programmes, créatine retirée de Q10 sous LADIES. Les
+  chiffres sont LUS dans le code (`FOOD_LIBRARY`, `JOUR_DE_REPOS`,
+  `REAJUSTEMENT`, `ALERTE_PROTEINES`…), jamais recopiés. Aucun prix réel,
+  aucune marque, aucun magasin ni assistant (Q2 = une méthode de calcul).
+  Q4 (protéines après la séance) sourcée : Schoenfeld 2013 et 2017, Casuso
+  2025, ISSN 2017. Cinq choix à trancher (§5).
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
