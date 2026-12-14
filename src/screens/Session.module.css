@@ -3182,6 +3182,17 @@
   background: #2a2a2b;
 }
 
+/* La règle ci-dessus est plus forte que `.avancementFait` : sans ces deux
+   lignes, aucune barre ne se remplissait sous MASS (iPhone de Guillaume,
+   14 décembre, « 4 / 8 exercices terminés » sur huit barres grises). */
+:global([data-theme='mass']) .ecranSeance .avancementFait {
+  background: var(--vert);
+}
+
+:global([data-theme='mass']) .ecranSeance .avancementEnCours {
+  background: var(--accent);
+}
+
 /* Démarrer : dégradé rouge profond, halo, italique extra-gras. */
 :global([data-theme='mass']) .ecranSeance .demarrer {
   width: calc(100% - 28px);

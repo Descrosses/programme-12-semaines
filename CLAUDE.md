@@ -2156,6 +2156,14 @@ matériel et la durée avant d'écrire la moindre séance.
   droites et superset : encadré simple. Variantes non retenues : A (frise
   fixe), B (onglets, phrases coupées aux virgules).
   POWER et MASS FORCE inchangés. `components/consignesEnAvant.test.tsx`.
+- **Séance : pastille « Bloc » et barre d'avancement** (iPhone de Guillaume,
+  14 décembre). L'écran lit `session.blockName` (le nom donné par le
+  programme), plus `BLOCKS[session.block]` : « Bloc Accumulation » (POWER)
+  s'affichait sous MASS CONGESTION et à la place du libellé d'un programme
+  importé. MASS CONGESTION n'a PAS de blocs : `sansBloc: true` (comme MASS
+  FORCE). Sous MASS, la règle grise `.avancementPas` écrasait le vert : les
+  barres ne se remplissaient jamais ; `.avancementFait` / `.avancementEnCours`
+  ont leur règle MASS de même force. `screens/enteteSeanceBlocBarre.test.ts`.
 - **MASS FORCE : l'onglet Progrès** (audit POWER/MASS du 27 novembre, « go
   code progrès FORCE », maquette validée). Vue `progress-force`
   (`screens/massforce/ProgresForce.tsx`), moteur pur
