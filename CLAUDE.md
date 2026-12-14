@@ -2164,6 +2164,11 @@ matériel et la durée avant d'écrire la moindre séance.
   FORCE). Sous MASS, la règle grise `.avancementPas` écrasait le vert : les
   barres ne se remplissaient jamais ; `.avancementFait` / `.avancementEnCours`
   ont leur règle MASS de même force. `screens/enteteSeanceBlocBarre.test.ts`.
+- **MASS CONGESTION : 1 min entre les séries du gainage debout**
+  (Guillaume, 14 décembre, « on part sur 1 min ») : le document n'en donnait
+  aucun, l'appli mettait 0 s et aucun chrono ne partait. Choix de Guillaume,
+  écrit comme tel dans `mass4/seances.ts`. Lundi : 57 → 59 min. Un test
+  refuse toute ligne hors superset sans repos. `mass4/reposGainage.test.ts`.
 - **MASS FORCE : l'onglet Progrès** (audit POWER/MASS du 27 novembre, « go
   code progrès FORCE », maquette validée). Vue `progress-force`
   (`screens/massforce/ProgresForce.tsx`), moteur pur

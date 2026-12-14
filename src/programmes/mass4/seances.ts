@@ -84,7 +84,10 @@ export const SEANCES_MASS4: readonly SeanceMass4[] = [
         exerciceId: 'gainage-debout-valise',
         series: 3,
         reps: '30 s / côté',
-        reposSec: null,
+        /* Le document n'en donne pas. Sans repos, aucun chrono ne partait
+           entre les séries (iPhone de Guillaume, 14 décembre) : « On part
+           sur 1 min » — décision de Guillaume, pas du document. */
+        reposSec: 60,
         technique: 'droite',
       },
     ],
