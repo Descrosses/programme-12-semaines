@@ -719,10 +719,27 @@ réinterprète pas.**
   avant · après » (POWER seulement), recul en encre discrète, aucun rouge
   (même le filet des constats) ; carte « Mon bilan de fin de cycle »
   d'Aujourd'hui en fin de cycle POWER quand une mesure S12 existe → `#/combine`.
-  Rien n'est enregistré. **Lot 2 BLOQUÉ** (§4-§5) : il faut que Guillaume
-  ÉCRIVE les transitions POWER (nom, une phrase, qualités servies) — aucune
-  ligne aux noms provisoires avant. `engine/bilanS12.test.ts`,
+  Rien n'est enregistré. **Lot 2 (§4-§5) : liste VALIDÉE le 8 décembre**
+  (« liste ok ») — quatre transitions POWER aux noms PROVISOIRES : Renfo
+  chaîne postérieure (Deadlift, tractions), Renfo poussée (Bench, Push
+  Press), Renfo squat (Back Squat), Vitesse et explosivité (sauts, sprint ;
+  proposée par Claude, le §13 l'appelle). Toutes avec un gros travail
+  d'abdos, donc pas de transition « Tronc ». C'est le TEST sous la cible qui
+  désigne la transition (deux au plus) ; constat « force sans sauts » →
+  Vitesse en premier. **Rien à coder** tant que leurs SÉANCES ne sont pas
+  écrites : aucune ligne « à venir » aux noms provisoires au catalogue. `engine/bilanS12.test.ts`,
   `components/bilanFinDeCycle.test.tsx`.
+
+- `regles-faq-nutrition.md` — **BROUILLON de Claude (12 décembre), RIEN à
+  coder avant validation.** FAQ **nutrition** (pas générale : Guillaume,
+  12 décembre), dix questions validées (« questions ok »), réponses
+  proposées mot pour mot. Dans Nutrition, sous l'édito des courses, bloc
+  replié ; tous les programmes, créatine retirée de Q10 sous LADIES. Les
+  chiffres sont LUS dans le code (`FOOD_LIBRARY`, `JOUR_DE_REPOS`,
+  `REAJUSTEMENT`, `ALERTE_PROTEINES`…), jamais recopiés. Aucun prix réel,
+  aucune marque, aucun magasin ni assistant (Q2 = une méthode de calcul).
+  Q4 (protéines après la séance) sourcée : Schoenfeld 2013 et 2017, Casuso
+  2025, ISSN 2017. Cinq choix à trancher (§5).
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
@@ -2139,6 +2156,14 @@ matériel et la durée avant d'écrire la moindre séance.
   droites et superset : encadré simple. Variantes non retenues : A (frise
   fixe), B (onglets, phrases coupées aux virgules).
   POWER et MASS FORCE inchangés. `components/consignesEnAvant.test.tsx`.
+- **Séance : pastille « Bloc » et barre d'avancement** (iPhone de Guillaume,
+  14 décembre). L'écran lit `session.blockName` (le nom donné par le
+  programme), plus `BLOCKS[session.block]` : « Bloc Accumulation » (POWER)
+  s'affichait sous MASS CONGESTION et à la place du libellé d'un programme
+  importé. MASS CONGESTION n'a PAS de blocs : `sansBloc: true` (comme MASS
+  FORCE). Sous MASS, la règle grise `.avancementPas` écrasait le vert : les
+  barres ne se remplissaient jamais ; `.avancementFait` / `.avancementEnCours`
+  ont leur règle MASS de même force. `screens/enteteSeanceBlocBarre.test.ts`.
 - **MASS FORCE : l'onglet Progrès** (audit POWER/MASS du 27 novembre, « go
   code progrès FORCE », maquette validée). Vue `progress-force`
   (`screens/massforce/ProgresForce.tsx`), moteur pur

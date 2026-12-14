@@ -236,6 +236,8 @@ describe('ce que Training 1 ne contient pas', () => {
     expect(m.joursDeLaSemaine(2)).toEqual([4]);
     expect(m.blocDeLaSemaine(2)).toBe('Phase 2');
     expect(m.getSession(2, 4, EMPTY_CONTEXT)!.sansBloc).toBeUndefined();
+    // Le libellé du DOCUMENT, jamais un nom de bloc de POWER.
+    expect(m.getSession(2, 4, EMPTY_CONTEXT)!.blockName).toBe('Phase 2');
   });
 });
 

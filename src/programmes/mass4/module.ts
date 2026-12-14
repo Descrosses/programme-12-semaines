@@ -290,6 +290,9 @@ export const MASS4: ModuleProgramme = {
       day,
       block: 'accumulation',
       blockName: 'Volume',
+      /* MASS CONGESTION n'a pas de blocs : quatre semaines, une seule
+         logique. `block` n'est là que pour le type ; rien ne l'affiche. */
+      sansBloc: true,
       blockColor: 'transparent',
       title: seance.titre,
       durationLabel: `≈ ${minutes} min`,

@@ -26,7 +26,6 @@ import { LigneBloc } from '../components/LigneBloc';
 import { Visuel } from '../components/Visuel';
 import { ReadinessSection } from '../components/ReadinessSection';
 import { WarmupSection } from '../components/WarmupSection';
-import { BLOCKS } from '../data/program';
 import { DAY_LABELS, type DayIndex, type WeekIndex } from '../data/types';
 import { humanDateShort } from '../engine/calendar';
 import { fr, setSummary } from '../engine/format';
@@ -749,7 +748,10 @@ export function SessionScreen({
             )}
             {session.sansBloc !== true && (
               <span className={styles.metaItem}>
-                Bloc <b>{BLOCKS[session.block].name}</b>
+                {/* Le nom DU PROGRAMME (`blockName`) : POWER y met le nom de son
+                    bloc, un programme importé le sien. Lire `BLOCKS` affichait
+                    « Accumulation » (POWER) sous tous les programmes. */}
+                Bloc <b>{session.blockName}</b>
               </span>
             )}
           </div>
