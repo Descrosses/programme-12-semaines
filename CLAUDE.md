@@ -741,6 +741,24 @@ réinterprète pas.**
   Q4 (protéines après la séance) sourcée : Schoenfeld 2013 et 2017, Casuso
   2025, ISSN 2017. Cinq choix à trancher (§5).
 
+- `regles-chrono-tenue.md` — **le chrono de tenue** (VALIDÉ le 14 décembre,
+  « go chrono tenue »). **FAIT** pour POWER, MASS et les importés (`SetEntry`,
+  donc supersets compris) ; LADIES plus tard. Toute série en secondes
+  (`MEASURE.tenue`) : « Lancer la tenue · N s [/ côté] », N = le curseur
+  TENUE ; 3 s de mise en place, puis le décompte ; PAR CÔTÉ (`perSide` du
+  travail de la série) : « 1er côté », 10 s « Change de côté », « 2e côté »
+  (jamais gauche/droite). Fin = `beep` / `vibrate` du repos, mêmes réglages
+  (`RestTimer.alertes`) ; écran gardé allumé, rendu seulement si aucun repos
+  ne court. La série ne se valide JAMAIS seule. « Arrêter » pose dans le
+  curseur le temps tenu du côté le plus faible PARMI les côtés commencés
+  (mise en place : rien ; changement : le 1er côté complet). Moteur pur
+  `engine/chronoTenue.ts` (lu sur le temps écoulé : une veille ne décale
+  rien), composant `components/ChronoTenue.tsx`, styles AVANT le bloc
+  « SÉANCE MASS » de `Session.module.css`. Rien en base. Bug trouvé au
+  navigateur : une tenue finie rendait une phase `null` et faisait tomber
+  la séance (testé). `engine/chronoTenue.test.ts`,
+  `components/chronoTenue.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

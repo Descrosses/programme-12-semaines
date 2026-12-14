@@ -3044,6 +3044,66 @@
   background: var(--accent-deep);
 }
 
+/* --- Chrono de tenue (regles-chrono-tenue.md) ---------------------------
+   Placé AVANT aucun bloc de thème : il prend les jetons communs (--accent,
+   --surface-2, --line-strong), que chaque thème redéfinit déjà. */
+.chronoTenue {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.chronoTenueLancer,
+.chronoTenueArreter {
+  min-height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--fs-body);
+}
+
+.chronoTenueFin {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--vert);
+  font-weight: 700;
+}
+
+.chronoTenuePhase {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.chronoTenueTemps {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-cond);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.chronoTenuePiste {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.chronoTenuePiste span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
 /*
  * SÉANCE MASS — d'après la référence de Guillaume (14 novembre), mesurée sur
  * sa capture d'iPhone (849 px = 402 px CSS). Tout est sous le thème MASS ET
