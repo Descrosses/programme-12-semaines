@@ -2187,6 +2187,16 @@ matériel et la durée avant d'écrire la moindre séance.
   aucun, l'appli mettait 0 s et aucun chrono ne partait. Choix de Guillaume,
   écrit comme tel dans `mass4/seances.ts`. Lundi : 57 → 59 min. Un test
   refuse toute ligne hors superset sans repos. `mass4/reposGainage.test.ts`.
+- **Barre du repos remontée au milieu de l'écran après le clavier**
+  (iPhone de Guillaume, 15 décembre). Le contournement iOS
+  (`state/useViewportOffset.ts`, `--vv-offset`) remontait les barres du bas
+  de la hauteur du clavier (≈ 240 px) dès qu'un champ s'ouvrait (« Remarque
+  de séance »), et iOS ne signalant pas toujours la fermeture, la barre
+  restait au milieu. Désormais : AUCUN décalage pendant une saisie
+  (`champEnSaisie` : textarea, input texte/nombre, contenteditable ; pas les
+  boutons, cases, curseurs), relecture au focus/défocus puis à 150, 400 et
+  800 ms (`RELECTURES_CLAVIER_MS`), et au défilement de la fenêtre.
+  Chromium ne reproduit pas le clavier iOS : vérifié par les tests seulement.
 - **MASS FORCE : l'onglet Progrès** (audit POWER/MASS du 27 novembre, « go
   code progrès FORCE », maquette validée). Vue `progress-force`
   (`screens/massforce/ProgresForce.tsx`), moteur pur
