@@ -8,6 +8,7 @@ import { fr, gripHint, loadLine, restLabel } from '../engine/format';
 import type { ChargeCible, ResolvedExercise } from '../engine/getSession';
 import { humanDateShort } from '../engine/calendar';
 import type { RestTimer } from '../state/useRestTimer';
+import { ChronoTenue } from './ChronoTenue';
 import { ExerciseMediaButton, type MediaContext } from './ExerciseMedia';
 import { annoncerFicheChangee, FicheTechnique } from './FicheTechnique';
 import { ExerciseNote, type NoteContext } from './ExerciseNote';
@@ -1373,6 +1374,20 @@ export function SetEntry({
               )}
             </div>
           </div>
+        )}
+
+        {measureBase === MEASURE.tenue && (
+          /* regles-chrono-tenue.md : la durée du curseur, par côté si le
+             programme l'écrit. « Arrêter » pose le temps tenu dans le curseur. */
+          <ChronoTenue
+            secondes={value}
+            parCote={(() => {
+              const w = travailDeLaSerie(ex, index);
+              return w.kind === 'time' && w.perSide === true;
+            })()}
+            timer={timer}
+            onTenu={(sec) => setValue(sec)}
+          />
         )}
 
         <button type="button" className={styles.validate} onClick={() => void validate()}>

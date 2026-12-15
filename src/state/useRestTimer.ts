@@ -41,6 +41,8 @@ export interface RestTimer {
   /** L'écran est-il maintenu allumé pendant ce repos ? */
   screenHeld: boolean;
   wakeLockSupported: boolean;
+  /** Les réglages d'alerte (son, vibration) : le chrono de tenue suit les mêmes. */
+  alertes?: { sound: boolean; vibration: boolean };
 }
 
 export function useRestTimer(alerts = { sound: true, vibration: true }): RestTimer {
@@ -128,5 +130,6 @@ export function useRestTimer(alerts = { sound: true, vibration: true }): RestTim
     prime: primeAudio,
     screenHeld,
     wakeLockSupported: isWakeLockSupported(),
+    alertes: alerts,
   };
 }
