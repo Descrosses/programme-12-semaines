@@ -31,6 +31,11 @@
 import { useEffect, useState } from 'react';
 
 export interface MesuresViewport {
+  /**
+   * Un champ de saisie a le focus : le clavier est (ou va être) ouvert.
+   * Absent = non.
+   */
+  saisie?: boolean;
   /** De combien le visual viewport est décalé vers le bas dans le layout. */
   offsetTop: number;
   /** Hauteur réellement visible. */
@@ -62,6 +67,14 @@ export const DECALAGE_MAX_PX = 400;
  * Un décalage vers le bas ne corrige donc rien, jamais. On l'ignore.
  */
 export function offsetBasViewport(m: MesuresViewport): number {
+  /*
+   * Clavier ouvert : on ne remonte RIEN. Le visible rétrécit de la hauteur
+   * du clavier, et l'écart remontait la barre du repos de ~240 px. Pire : à
+   * la fermeture, iOS ne prévient pas toujours, et la barre restait au milieu
+   * de l'écran, la séance dessous (iPhone de Guillaume, 15 décembre). Pendant
+   * la saisie, une barre cachée sous le clavier ne gêne personne.
+   */
+  if (m.saisie === true) return 0;
   const valeurs = [m.offsetTop, m.visualHeight, m.layoutHeight];
   if (valeurs.some((v) => !Number.isFinite(v))) return 0;
   if (m.visualHeight <= 0 || m.layoutHeight <= 0) return 0;
@@ -73,6 +86,30 @@ export function offsetBasViewport(m: MesuresViewport): number {
   if (-ecart < 1) return 0;
   if (-ecart > DECALAGE_MAX_PX) return 0;
   return Math.round(ecart);
+}
+
+/** Relectures après l'ouverture ou la fermeture du clavier (animation iOS). */
+export const RELECTURES_CLAVIER_MS = [150, 400, 800] as const;
+
+const SANS_CLAVIER = new Set([
+  'button',
+  'checkbox',
+  'radio',
+  'range',
+  'submit',
+  'reset',
+  'file',
+  'color',
+]);
+
+/** Un élément qui ouvre le clavier quand il a le focus. */
+export function champEnSaisie(el: Element | null): boolean {
+  if (el === null) return false;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA') return true;
+  if (tag === 'INPUT')
+    return !SANS_CLAVIER.has(((el as HTMLInputElement).type ?? 'text').toLowerCase());
+  return (el as HTMLElement).isContentEditable === true;
 }
 
 /**
@@ -89,12 +126,14 @@ export function useViewportOffset(): number {
     if (!vv) return;
 
     let frame = 0;
+    const minuteries: number[] = [];
     const mesurer = () => {
       cancelAnimationFrame(frame);
       // Une mesure par image : `scroll` sur le visual viewport tire à vue.
       frame = requestAnimationFrame(() => {
         setOffset(
           offsetBasViewport({
+            saisie: champEnSaisie(document.activeElement),
             offsetTop: vv.offsetTop,
             visualHeight: vv.height,
             layoutHeight: document.documentElement.clientHeight,
@@ -102,16 +141,32 @@ export function useViewportOffset(): number {
         );
       });
     };
+    /*
+     * Le clavier s'ouvre ou se ferme : on remesure tout de suite, puis après
+     * son animation. iOS met à jour le visual viewport en retard, et ne le
+     * signale pas toujours : une seule mesure lisait encore l'ancien état.
+     */
+    const apresClavier = () => {
+      mesurer();
+      for (const ms of RELECTURES_CLAVIER_MS) minuteries.push(window.setTimeout(mesurer, ms));
+    };
 
     mesurer();
     vv.addEventListener('resize', mesurer);
     vv.addEventListener('scroll', mesurer);
+    window.addEventListener('scroll', mesurer, { passive: true });
     window.addEventListener('orientationchange', mesurer);
+    document.addEventListener('focusin', apresClavier);
+    document.addEventListener('focusout', apresClavier);
     return () => {
       cancelAnimationFrame(frame);
+      for (const id of minuteries) window.clearTimeout(id);
       vv.removeEventListener('resize', mesurer);
       vv.removeEventListener('scroll', mesurer);
+      window.removeEventListener('scroll', mesurer);
       window.removeEventListener('orientationchange', mesurer);
+      document.removeEventListener('focusin', apresClavier);
+      document.removeEventListener('focusout', apresClavier);
     };
   }, []);
 

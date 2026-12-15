@@ -11,7 +11,12 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { DECALAGE_MAX_PX, offsetBasViewport } from './useViewportOffset';
+import {
+  champEnSaisie,
+  DECALAGE_MAX_PX,
+  offsetBasViewport,
+  RELECTURES_CLAVIER_MS,
+} from './useViewportOffset';
 
 /** Un téléphone au repos : le visible et le layout coïncident. */
 const AU_REPOS = { offsetTop: 0, visualHeight: 844, layoutHeight: 844 };
@@ -42,9 +47,7 @@ describe('quand il n’y a rien à corriger', () => {
     expect(offsetBasViewport({ offsetTop: NaN, visualHeight: 844, layoutHeight: 844 })).toBe(0);
     expect(offsetBasViewport({ offsetTop: 0, visualHeight: 0, layoutHeight: 844 })).toBe(0);
     expect(offsetBasViewport({ offsetTop: 0, visualHeight: 844, layoutHeight: 0 })).toBe(0);
-    expect(
-      offsetBasViewport({ offsetTop: 0, visualHeight: Infinity, layoutHeight: 844 }),
-    ).toBe(0);
+    expect(offsetBasViewport({ offsetTop: 0, visualHeight: Infinity, layoutHeight: 844 })).toBe(0);
   });
 });
 
@@ -120,5 +123,40 @@ describe('le clavier ouvert', () => {
   it('mais jamais au-delà du garde-fou', () => {
     // Un clavier qui laisserait moins de 400 px de visible : on renonce.
     expect(offsetBasViewport({ offsetTop: 0, visualHeight: 400, layoutHeight: 844 })).toBe(0);
+  });
+});
+
+describe('le clavier (iPhone de Guillaume, 15 décembre)', () => {
+  /*
+   * Champ « Remarque de séance » touché : le visible rétrécit de la hauteur
+   * du clavier, la barre du repos remontait de ~240 px — et y restait quand
+   * iOS ne signalait pas la fermeture du clavier.
+   */
+  const CLAVIER = { offsetTop: 0, visualHeight: 844 - 240, layoutHeight: 844 };
+
+  it('sans saisie, le même écart remonterait la barre', () => {
+    expect(offsetBasViewport(CLAVIER)).toBe(-240);
+  });
+
+  it('pendant une saisie, rien ne remonte', () => {
+    expect(offsetBasViewport({ ...CLAVIER, saisie: true })).toBe(0);
+  });
+
+  it('un champ de texte ouvre le clavier ; un bouton, une case ou un curseur, non', () => {
+    const el = (tagName: string, type?: string, editable = false) =>
+      ({ tagName, type, isContentEditable: editable }) as unknown as Element;
+    expect(champEnSaisie(el('TEXTAREA'))).toBe(true);
+    expect(champEnSaisie(el('INPUT', 'text'))).toBe(true);
+    expect(champEnSaisie(el('INPUT', 'number'))).toBe(true);
+    expect(champEnSaisie(el('INPUT', 'checkbox'))).toBe(false);
+    expect(champEnSaisie(el('INPUT', 'range'))).toBe(false);
+    expect(champEnSaisie(el('BUTTON'))).toBe(false);
+    expect(champEnSaisie(el('DIV', undefined, true))).toBe(true);
+    expect(champEnSaisie(null)).toBe(false);
+  });
+
+  it('la fermeture du clavier est relue après son animation, pas une seule fois', () => {
+    expect(RELECTURES_CLAVIER_MS.length).toBeGreaterThanOrEqual(2);
+    expect(Math.max(...RELECTURES_CLAVIER_MS)).toBeGreaterThanOrEqual(600);
   });
 });
