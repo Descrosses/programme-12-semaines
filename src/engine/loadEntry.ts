@@ -38,18 +38,19 @@ export function stepForShape(shape: LoadShape): number {
 /**
  * Ce que le champ affiche tant que rien n'est saisi.
  *
- * « PDC » et non « — » dès que le mouvement se fait au poids du corps : il n'y
- * a pas absence de charge, il y a le corps de Guillaume. Le champ sert alors à
- * noter un lest, et l'écrire ainsi évite de croire à un champ oublié.
+ * « PDC » SEULEMENT quand le mouvement se fait au poids du corps
+ * (`bodyweight` : tractions, pompes, ab wheel…) : il n'y a pas absence de
+ * charge, il y a le corps, et le champ sert à noter un lest.
  *
- * `none` compte comme poids du corps : c'est la forme des sauts, des sprints et
- * du conditioning, que le programme ne charge pas mais qui ne se font pas pour
- * autant « sans rien ». Restent à « — » les mouvements dont la charge est
- * décrite en toutes lettres (`text`) ou portée par du matériel — une poulie
- * vide n'est pas le poids du corps.
+ * Partout ailleurs « — » : rien n'est saisi. `none` n'est PAS le poids du
+ * corps : c'est « le programme ne donne pas de charge » — tous les
+ * exercices de MASS, des programmes importés, une poulie de POWER. Y écrire
+ * « PDC » faisait croire qu'un squat ou un gainage haltère se faisait à vide
+ * (Guillaume, 16 décembre : « PDC lorsqu'il n'a pas été rempli, ce qui est
+ * faux […] ça porte à confusion »).
  */
 export function emptyLabelForShape(shape: LoadShape): string {
-  return shape === 'bodyweight' || shape === 'none' ? 'PDC' : '—';
+  return shape === 'bodyweight' ? 'PDC' : '—';
 }
 
 export interface LoadEntry {
@@ -125,7 +126,10 @@ const LIFTS_DU_COMBINE: readonly string[] = [
 
 export function aideChargeVide(ex: ResolvedExercise, kgSaisi: number | null): string | null {
   if (kgSaisi !== null || ex.load.kg !== null || ex.lastKg !== null) return null;
-  if (ex.load.source !== 'aucune' || emptyLabelForShape(ex.load.shape) !== '—') return null;
+  if (ex.load.source !== 'aucune') return null;
+  /* Ni au poids du corps, ni sans charge prescrite (MASS, importés, sauts) :
+     la phrase n'y a jamais été dite, la case « — » ne change pas cela. */
+  if (ex.load.shape === 'bodyweight' || ex.load.shape === 'none') return null;
   /*
    * Les quatre mouvements du combine se calculent sur le 1RM : vide, c'est
    * qu'il manque le 1RM, pas qu'il faut choisir. Leur dire « choisis » ferait

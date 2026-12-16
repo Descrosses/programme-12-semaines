@@ -1220,6 +1220,18 @@ matériel et la durée avant d'écrire la moindre séance.
   (« monte d'un cran si le RPE […] est resté à 7 ou moins »), décision de
   Guillaume — `data/consigneRdl.test.ts`. Le moteur, lui, n'a pas changé :
   charge « forme » recalée sur le réel ; la règle RPE est une consigne.
+- **« PDC » seulement au poids du corps** (Guillaume, 16 décembre : « le
+  poids affiché constamment "PDC" lorsqu'il n'a pas été rempli. Ce qui est
+  faux »). `emptyLabelForShape` : « PDC » pour la forme `bodyweight` SEULE ;
+  « — » pour tout le reste, `none` compris (= « aucune charge prescrite »,
+  la forme de TOUS les exercices de MASS et des importés). Avant : 30 cases
+  sur 30 sous MASS CONGESTION, 19/19 sous MASS FORCE, 30/30 sous Training 1
+  disaient « PDC ». Sous POWER, poulies, conditioning, pogo, Copenhagen et
+  tests max passent aussi à « — » (passer pogo et Copenhagen en
+  `bodyweight` changeait leur prescription affichée et l'empreinte : non
+  fait). Affichage seul : la charge enregistrée reste `null` (rien ne
+  change en base, le Progrès lit `?? 0` comme avant). LADIES disait déjà
+  « — ». `components/caseChargeVide.test.ts`.
 - **« Mon plan » (nutrition sans plan historique) se lit comme les « Repas
   types »** (demande de Guillaume, 15 novembre) : une ligne par aliment (nom,
   quantité, kcal), le curseur / « Remplacer » / « Retirer » seulement sur la

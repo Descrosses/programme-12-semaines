@@ -92,9 +92,10 @@ describe('le pas des boutons +/−', () => {
 
   it('un mouvement au poids du corps affiche « PDC » et non « — »', () => {
     expect(emptyLabelForShape('bodyweight')).toBe('PDC');
-    // Sauts, sprints, conditioning : pas de charge planifiée, mais le corps est
-    // bien la charge. Guillaume les cite explicitement (box jump, pogo).
-    expect(emptyLabelForShape('none')).toBe('PDC');
+    // « Pas de charge prescrite » n'est pas le poids du corps : c'est la forme
+    // de TOUS les exercices de MASS et des programmes importés. « PDC » y
+    // faisait croire à un squat à vide (Guillaume, 16 décembre).
+    expect(emptyLabelForShape('none')).toBe('—');
     // Une poulie vide ou un « 2 × 6-8 kg » écrit en toutes lettres, non.
     expect(emptyLabelForShape('cable')).toBe('—');
     expect(emptyLabelForShape('text')).toBe('—');
@@ -120,7 +121,10 @@ describe('un champ de charge sur CHAQUE exercice du programme', () => {
   });
 
   it('les mouvements au poids du corps proposent bien « PDC » par défaut', () => {
-    const auPDC = ['box-jump', 'pogo-jumps', 'nordic-curl', 'ab-wheel', 'plyo-push-up'];
+    // Les mouvements EXPLICITEMENT au poids du corps (`bodyweight`). Pogo et
+    // box jump n'y sont plus depuis le 16 décembre : sans charge prescrite,
+    // leur case vide dit « — ».
+    const auPDC = ['nordic-curl', 'ab-wheel', 'plyo-push-up'];
     const vus = new Set<string>();
     for (const { session } of toutesLesSeances()) {
       for (const ex of session?.exercises ?? []) {
@@ -131,13 +135,7 @@ describe('un champ de charge sur CHAQUE exercice du programme', () => {
         expect(entry.emptyLabel, ex.id).toBe('PDC');
       }
     }
-    expect([...vus].sort()).toEqual([
-      'ab-wheel',
-      'box-jump',
-      'nordic-curl',
-      'plyo-push-up',
-      'pogo-jumps',
-    ]);
+    expect([...vus].sort()).toEqual(['ab-wheel', 'nordic-curl', 'plyo-push-up']);
   });
 
   it('la charge planifiée du .md reste celle du plan, la saisie ne la touche pas', () => {
