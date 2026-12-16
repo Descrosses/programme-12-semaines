@@ -444,7 +444,11 @@ réinterprète pas.**
   `body`) entre « Séance terminée » et la Semaine : durée, séries validées /
   prévues, tonnage (séries chargées, deuxième partie comprise ; poids du
   corps exclu et dit), records, écart avec la séance PRÉCÉDENTE du même
-  exercice (« +2,5 kg », « +1 rep », « = », « −5 kg »). Recul en encre
+  exercice (« +2,5 kg », « +1 rep », « = », « −5 kg ») — DANS LE MÊME
+  PROGRAMME seulement depuis le 16 décembre (le Roman side bench de MASS
+  CONGESTION se comparait à celui de POWER : même identifiant), « · au cycle
+  précédent » quand la séance comparée est d'un autre cycle ; les records
+  restent sur tout l'historique. Recul en encre
   discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
   qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
   `SessionScreen`) ; LADIES depuis le 5 décembre (ses séances vivent dans

@@ -54,6 +54,7 @@ import {
   toggleWarmupItem,
   updateSession,
   toutesLesSeries,
+  tousLesCycles,
 } from '../db/repo';
 import {
   additionChip,
@@ -555,7 +556,16 @@ export function SessionScreen({
        * bilan raté ne doit jamais retenir quelqu'un sur une séance finie.
        */
       try {
-        const toutes = await toutesLesSeries();
+        const [toutes, cycles] = await Promise.all([toutesLesSeries(), tousLesCycles()]);
+        /*
+         * « Par rapport à la dernière fois » ne compare qu'au MÊME programme
+         * (Guillaume, 16 décembre : le Roman side bench de MASS CONGESTION se
+         * comparait à celui de POWER). Les records, eux, restent sur tout
+         * l'historique (§1 du .md).
+         */
+        const programmeDe = new Map(cycles.map((c) => [c.id, c.programmeId]));
+        const cycleIci = toutes.find((s) => s.sessionId === id)?.cycleId;
+        const programmeIci = cycleIci === undefined ? undefined : programmeDe.get(cycleIci);
         setBilan(
           bilanDeSeance(
             toutes,
@@ -566,6 +576,10 @@ export function SessionScreen({
               seriesPrevues: plannedSets > 0 ? plannedSets : null,
             },
             uniteParDefaut,
+            (s) =>
+              programmeIci !== undefined &&
+              s.cycleId !== undefined &&
+              programmeDe.get(s.cycleId) === programmeIci,
           ),
         );
       } catch {

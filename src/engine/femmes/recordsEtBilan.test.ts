@@ -192,8 +192,8 @@ describe('LADIES — le bilan de fin de séance', () => {
   it('un record, et l’écart avec la séance précédente — le recul est dit, sans jugement', () => {
     expect(bilan.records.map((r) => r.exerciseId)).toEqual(['squat']);
     expect(bilan.comparaisons).toEqual([
-      { exerciseId: 'squat', type: 'charge', ecart: '+2 kg', sens: 'mieux' },
-      { exerciseId: 'pompes', type: 'charge', ecart: '−1 rep', sens: 'moins' },
+      { exerciseId: 'squat', type: 'charge', ecart: '+2 kg', sens: 'mieux', autreCycle: false },
+      { exerciseId: 'pompes', type: 'charge', ecart: '−1 rep', sens: 'moins', autreCycle: false },
     ]);
   });
 

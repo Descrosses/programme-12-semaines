@@ -182,6 +182,32 @@ describe('§3 — le bilan de fin de séance', () => {
     expect(c.nouveau).toBeUndefined(); // jamais fait avant : pas de ligne
   });
 
+  it('« dernière fois » = le MÊME programme seulement ; un autre cycle est signalé', () => {
+    // Cycle 1 = POWER, cycles 2 et 3 = MASS CONGESTION ; même identifiant d'exercice.
+    const programme = new Map([
+      [1, 'power12'],
+      [2, 'mass4'],
+      [3, 'mass4'],
+    ]);
+    const memeProgramme = (s: SerieProgres) => programme.get(s.cycleId ?? -1) === 'mass4';
+    const power = s(1, 'roman-side-bench', null, 12, { cycleId: 1 });
+    const mass = s(5, 'roman-side-bench', null, 10, { cycleId: 3 });
+    // Capture de Guillaume (16 décembre) : 1re fois sous MASS → aucune ligne.
+    expect(comparaisonsDeLaSeance([power, mass], 5, undefined, memeProgramme)).toEqual([]);
+    // Sans filtre, on retomberait sur POWER : c'était le « −2 reps ».
+    expect(comparaisonsDeLaSeance([power, mass], 5)[0]).toMatchObject({ ecart: '−2 reps' });
+    // Même programme, cycle précédent : la ligne existe ET le dit.
+    const avant = s(4, 'roman-side-bench', null, 9, { cycleId: 2, doneAt: power.doneAt + 0.5 });
+    expect(
+      comparaisonsDeLaSeance([power, avant, mass], 5, undefined, memeProgramme)[0],
+    ).toMatchObject({ ecart: '+1 rep', autreCycle: true });
+    // Même cycle : rien à signaler.
+    const meme = s(4, 'roman-side-bench', null, 9, { cycleId: 3, doneAt: power.doneAt + 0.5 });
+    expect(
+      comparaisonsDeLaSeance([power, meme, mass], 5, undefined, memeProgramme)[0],
+    ).toMatchObject({ autreCycle: false });
+  });
+
   it('sprint : plus court = mieux', () => {
     const c = comparaisonsDeLaSeance(
       [mesure(1, 'test-sprint-10m', 1.82, 's'), mesure(2, 'test-sprint-10m', 1.78, 's')],

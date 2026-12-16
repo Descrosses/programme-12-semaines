@@ -62,14 +62,19 @@ Affiché après « Séance terminée ». Aujourd'hui, ce bouton ramène
 directement à la vue Semaine : rien ne montre ce qui vient d'être fait.
 « Continuer » ferme le bilan et mène à la vue Semaine, comme avant.
 
-| Ligne                          | Calcul                                                                                                                                                                     |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Durée                          | De la première ouverture de la séance à « Séance terminée » (`startedAt` → `finishedAt`), déjà mesurée                                                                     |
-| Séries                         | Validées / prévues                                                                                                                                                         |
-| Tonnage                        | Somme de kg × reps des séries chargées validées (le poids du corps n'y entre pas, et l'écran le dit)                                                                       |
-| Records                        | Ceux de la séance (§2)                                                                                                                                                     |
-| Par rapport à la dernière fois | Pour chaque exercice déjà fait : la meilleure série d'aujourd'hui contre la meilleure de la séance précédente du même exercice : « +2,5 kg », « +1 rep », « = », « −5 kg » |
+| Ligne                          | Calcul                                                                                                                                                                                                                                                            |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Durée                          | De la première ouverture de la séance à « Séance terminée » (`startedAt` → `finishedAt`), déjà mesurée                                                                                                                                                            |
+| Séries                         | Validées / prévues                                                                                                                                                                                                                                                |
+| Tonnage                        | Somme de kg × reps des séries chargées validées (le poids du corps n'y entre pas, et l'écran le dit)                                                                                                                                                              |
+| Records                        | Ceux de la séance (§2)                                                                                                                                                                                                                                            |
+| Par rapport à la dernière fois | Pour chaque exercice déjà fait DANS LE MÊME PROGRAMME : la meilleure série d'aujourd'hui contre la meilleure de la séance précédente du même exercice : « +2,5 kg », « +1 rep », « = », « −5 kg » ; « · au cycle précédent » si cette séance est d'un autre cycle |
 
+- **Même programme seulement** (Guillaume, 16 décembre : en S1 de MASS
+  CONGESTION, le Roman side bench se comparait à sa dernière séance POWER,
+  même identifiant, autre prescription). Un exercice jamais fait dans ce
+  programme n'a pas de ligne. Les RECORDS, eux, restent sur tout
+  l'historique (§1, §6 point 3).
 - **Le recul est dit sans jugement.** « −5 kg » apparaît tel quel ; sous POWER,
   un jour orange ou rouge le rappelle (« séance allégée par le feu
   tricolore »).

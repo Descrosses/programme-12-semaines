@@ -25,6 +25,8 @@ export interface SerieProgres {
   failed: boolean;
   secondReps?: number | null;
   secondKg?: number | null;
+  /** Le cycle de la série (`SetRow.cycleId`) : dit si la comparaison remonte à un autre cycle. */
+  cycleId?: number;
 }
 
 /**
@@ -203,16 +205,31 @@ export interface Comparaison {
   ecart: string;
   /** Mieux, pareil ou moins bien qu'à la séance précédente — sans jugement. */
   sens: 'mieux' | 'egal' | 'moins';
+  /**
+   * La séance comparée appartient à un AUTRE cycle (du même programme) :
+   * l'écran le dit (Guillaume, 16 décembre : « le signaler lors de la
+   * comparaison »).
+   */
+  autreCycle: boolean;
 }
 
 /**
+ * §3 — quelles séries passées peuvent servir de « dernière fois ». Celles du
+ * MÊME programme seulement : le Roman side bench de POWER et celui de MASS
+ * CONGESTION ont le même identifiant, pas la même prescription.
+ */
+export type Comparable = (s: SerieProgres) => boolean;
+
+/**
  * §3 — la meilleure série d'aujourd'hui contre la meilleure de la séance
- * PRÉCÉDENTE du même exercice. Un exercice jamais fait avant n'a pas de ligne.
+ * PRÉCÉDENTE du même exercice, DANS LE MÊME PROGRAMME (`comparable`). Un
+ * exercice jamais fait avant dans ce programme n'a pas de ligne.
  */
 export function comparaisonsDeLaSeance(
   toutes: readonly SerieProgres[],
   sessionId: number,
   uniteParDefaut?: UniteParDefaut,
+  comparable: Comparable = () => true,
 ): Comparaison[] {
   const out: Comparaison[] = [];
   const duJour = toutes.filter((s) => s.sessionId === sessionId);
@@ -231,6 +248,7 @@ export function comparaisonsDeLaSeance(
         s.exerciseId === exerciseId &&
         s.sessionId !== sessionId &&
         s.doneAt < debut &&
+        comparable(s) &&
         typeDeSerie(s, uniteParDefaut) === type,
     );
     if (avant.length === 0) continue;
@@ -243,6 +261,8 @@ export function comparaisonsDeLaSeance(
       avant.filter((s) => s.sessionId === derniere),
       type,
     );
+    const autreCycle =
+      a.cycleId !== undefined && b.cycleId !== undefined && a.cycleId !== b.cycleId;
     if (type === 'charge') {
       const dKg = kgDe(a) - kgDe(b);
       const dReps = (a.actualReps ?? 0) - (b.actualReps ?? 0);
@@ -253,7 +273,13 @@ export function comparaisonsDeLaSeance(
             ? `${signe(dReps)} rep${Math.abs(dReps) > 1 ? 's' : ''}`
             : '=';
       const d = dKg !== 0 ? dKg : dReps;
-      out.push({ exerciseId, type, ecart, sens: d > 0 ? 'mieux' : d < 0 ? 'moins' : 'egal' });
+      out.push({
+        exerciseId,
+        type,
+        ecart,
+        sens: d > 0 ? 'mieux' : d < 0 ? 'moins' : 'egal',
+        autreCycle,
+      });
     } else {
       const d = (a.measureValue as number) - (b.measureValue as number);
       const unite = type === 'saut' ? 'cm' : 's';
@@ -263,6 +289,7 @@ export function comparaisonsDeLaSeance(
         type,
         ecart: d === 0 ? '=' : `${signe(d)} ${unite}`,
         sens: d === 0 ? 'egal' : mieux ? 'mieux' : 'moins',
+        autreCycle,
       });
     }
   }
@@ -300,6 +327,7 @@ export function bilanDeSeance(
   toutes: readonly SerieProgres[],
   seance: { id: number; startedAt?: number; finishedAt?: number; seriesPrevues: number | null },
   uniteParDefaut?: UniteParDefaut,
+  comparable?: Comparable,
 ): BilanSeance {
   const duJour = toutes.filter((s) => s.sessionId === seance.id);
   const duree =
@@ -314,6 +342,6 @@ export function bilanDeSeance(
     seriesPrevues: seance.seriesPrevues,
     tonnageKg: tonnage(duJour),
     records: recordsDeLaSeance(toutes, seance.id, uniteParDefaut),
-    comparaisons: comparaisonsDeLaSeance(toutes, seance.id, uniteParDefaut),
+    comparaisons: comparaisonsDeLaSeance(toutes, seance.id, uniteParDefaut, comparable),
   };
 }
