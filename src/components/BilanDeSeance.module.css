@@ -144,6 +144,11 @@
   font-weight: 800;
 }
 
+.ligne small[data-autre-cycle] {
+  color: var(--ink-2);
+  font-size: 0.85em;
+}
+
 .ligne b[data-sens='mieux'] {
   color: var(--vert);
 }

@@ -86,6 +86,16 @@ describe('le bilan après « Séance terminée »', () => {
     );
   });
 
+  it('« dernière fois » : le même programme seulement, un autre cycle est dit', () => {
+    // Guillaume, 16 décembre : le Roman side bench de MASS CONGESTION se
+    // comparait à celui de POWER.
+    expect(ecran).toContain('tousLesCycles()');
+    expect(ecran).toMatch(/programmeDe\.get\(s\.cycleId\) === programmeIci/);
+    expect(bilan).toMatch(
+      /c\.autreCycle && <small data-autre-cycle> · au cycle précédent<\/small>/,
+    );
+  });
+
   it('« Continuer » mène à la Semaine ; un bilan raté ne retient personne', () => {
     expect(ecran).toContain('onContinuer={onBack}');
     expect(ecran).toMatch(/catch \{\s*onBack\(\);/);

@@ -91,7 +91,10 @@ export function BilanDeSeance({
           <ul>
             {bilan.comparaisons.map((c) => (
               <li key={c.exerciseId} className={styles.ligne}>
-                <span>{nomDe(c.exerciseId)}</span>
+                <span>
+                  {nomDe(c.exerciseId)}
+                  {c.autreCycle && <small data-autre-cycle> · au cycle précédent</small>}
+                </span>
                 <b data-sens={c.sens}>{c.ecart}</b>
               </li>
             ))}

@@ -444,7 +444,11 @@ réinterprète pas.**
   `body`) entre « Séance terminée » et la Semaine : durée, séries validées /
   prévues, tonnage (séries chargées, deuxième partie comprise ; poids du
   corps exclu et dit), records, écart avec la séance PRÉCÉDENTE du même
-  exercice (« +2,5 kg », « +1 rep », « = », « −5 kg »). Recul en encre
+  exercice (« +2,5 kg », « +1 rep », « = », « −5 kg ») — DANS LE MÊME
+  PROGRAMME seulement depuis le 16 décembre (le Roman side bench de MASS
+  CONGESTION se comparait à celui de POWER : même identifiant), « · au cycle
+  précédent » quand la séance comparée est d'un autre cycle ; les records
+  restent sur tout l'historique. Recul en encre
   discrète, jamais en rouge ; ni note, ni étoile, ni animation. Un bilan
   qui échoue ramène à la Semaine. POWER, MASS et importés (séances de
   `SessionScreen`) ; LADIES depuis le 5 décembre (ses séances vivent dans
@@ -1220,6 +1224,18 @@ matériel et la durée avant d'écrire la moindre séance.
   (« monte d'un cran si le RPE […] est resté à 7 ou moins »), décision de
   Guillaume — `data/consigneRdl.test.ts`. Le moteur, lui, n'a pas changé :
   charge « forme » recalée sur le réel ; la règle RPE est une consigne.
+- **« PDC » seulement au poids du corps** (Guillaume, 16 décembre : « le
+  poids affiché constamment "PDC" lorsqu'il n'a pas été rempli. Ce qui est
+  faux »). `emptyLabelForShape` : « PDC » pour la forme `bodyweight` SEULE ;
+  « — » pour tout le reste, `none` compris (= « aucune charge prescrite »,
+  la forme de TOUS les exercices de MASS et des importés). Avant : 30 cases
+  sur 30 sous MASS CONGESTION, 19/19 sous MASS FORCE, 30/30 sous Training 1
+  disaient « PDC ». Sous POWER, poulies, conditioning, pogo, Copenhagen et
+  tests max passent aussi à « — » (passer pogo et Copenhagen en
+  `bodyweight` changeait leur prescription affichée et l'empreinte : non
+  fait). Affichage seul : la charge enregistrée reste `null` (rien ne
+  change en base, le Progrès lit `?? 0` comme avant). LADIES disait déjà
+  « — ». `components/caseChargeVide.test.ts`.
 - **« Mon plan » (nutrition sans plan historique) se lit comme les « Repas
   types »** (demande de Guillaume, 15 novembre) : une ligne par aliment (nom,
   quantité, kcal), le curseur / « Remplacer » / « Retirer » seulement sur la
