@@ -64,8 +64,8 @@ export function ReglageSeancesMass4({ onChange }: { onChange: () => void }) {
     <section className={styles.card} data-reglage-seances-mass4>
       <h2 className={styles.cardTitle}>Séances par semaine</h2>
       <p className={styles.cardSub}>
-        Quatre séances, ou cinq : la cinquième refait la séance du groupe que tu veux accentuer,
-        avec une autre séance avant et après.
+        Quatre séances, ou cinq : le groupe que tu veux accentuer est travaillé deux fois, et les
+        autres séances changent de jour.
       </p>
       {prevu !== null && (
         <p className={`${styles.alert} ${styles.alertVert}`} role="status" data-prevu>

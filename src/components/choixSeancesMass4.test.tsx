@@ -1,10 +1,12 @@
 /**
  * Le choix « 4 ou 5 séances » de MASS CONGESTION, à l'écran
- * (`regles-mass-cinq-seances.md` §3) :
+ * (`regles-mass-cinq-seances.md` §5) :
  * - 4 séances : aucune question d'accent ;
- * - 5 séances : les quatre groupes, CHACUN avec le jour où sa séance revient
- *   (lu dans le moteur, jamais écrit en dur) ; tant qu'aucun n'est choisi, le
- *   choix est incomplet et la semaine n'est pas annoncée ;
+ * - 5 séances : les quatre groupes, CHACUN avec ses deux jours et ce que la
+ *   2e séance n'a plus (lu dans le moteur, jamais écrit en dur) ; tant
+ *   qu'aucun n'est choisi, le choix est incomplet et la semaine n'est pas
+ *   annoncée ; le groupe choisi, la semaine s'affiche JOUR PAR JOUR, repos
+ *   compris (les autres séances changent de jour) ;
  * - le composant n'écrit rien : seuls le démarrage et les Réglages enregistrent ;
  * - la carte des Réglages dit la semaine d'effet AVANT le bouton, et ne
  *   s'affiche que sous MASS CONGESTION.
@@ -14,9 +16,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
   ACCENTS_MASS4,
-  jourRepete,
-  nomDuJour,
-  titreDeLAccent,
+  phraseDeLAccent,
+  semaineJourParJour,
 } from '../programmes/mass4/cinqSeances';
 import {
   ChoixSeancesMass4,
@@ -39,27 +40,44 @@ describe('« Combien de séances par semaine ? »', () => {
     expect(html).toContain('Ta semaine : lundi, mardi, jeudi, samedi.');
   });
 
-  it('5 séances sans groupe : les quatre groupes avec leur jour, choix incomplet, semaine pas annoncée', () => {
+  it('5 séances sans groupe : les quatre groupes avec leurs deux jours, choix incomplet, semaine pas annoncée', () => {
     const choix: ChoixSeances = { seances: 5, accent: null };
     const html = rendu(choix);
     expect(html).toContain('Sur quel groupe veux-tu mettre l’accent ?');
     for (const a of ACCENTS_MASS4) {
       expect(html).toContain(`data-accent="${a.id}"`);
-      expect(html).toContain(
-        `La séance « ${titreDeLAccent(a.id)} » revient le ${nomDuJour(jourRepete(a.id)!)}.`,
-      );
+      expect(html).toContain(phraseDeLAccent(a.id));
     }
     expect(html).not.toContain('Ta semaine');
     expect(choixComplet(choix)).toBe(false);
     expect(accentDuChoix(choix)).toBeNull();
   });
 
-  it('5 séances, Épaules : le groupe est marqué, la semaine compte le mercredi', () => {
+  it('5 séances, Épaules : le groupe est marqué, la semaine se lit jour par jour', () => {
     const html = rendu({ seances: 5, accent: 'epaules' });
     expect(html).toMatch(/aria-pressed="true"[^>]*data-accent="epaules"/);
     expect(html).toMatch(/aria-pressed="false"[^>]*data-accent="dos"/);
-    expect(html).toContain('Ta semaine : lundi, mardi, mercredi, jeudi, samedi.');
-    expect(html).toContain('revient le mercredi');
+    expect(html).toContain('sans les triceps ni les biceps');
+    const semaine = html.slice(html.indexOf('data-semaine-mass4'));
+    const lignes = [
+      ...semaine.matchAll(/<li[^>]*><span[^>]*>([^<]*)<\/span><span>([^<]*)<\/span><\/li>/g),
+    ];
+    expect(lignes.map((m) => `${m[1]} : ${m[2]}`)).toEqual([
+      'Lundi : Épaules, triceps, biceps',
+      'Mardi : Dos',
+      'Mercredi : Pecs, biceps',
+      'Jeudi : repos',
+      'Vendredi : Épaules · 2e de la semaine',
+      'Samedi : Jambes, triceps',
+      'Dimanche : repos',
+    ]);
+    // Les sept jours de chaque accent, tels que le moteur les donne.
+    for (const a of ACCENTS_MASS4) {
+      const h = rendu({ seances: 5, accent: a.id });
+      for (const { jour, seance } of semaineJourParJour(a.id)) {
+        expect(h).toContain(`>${jour}</span><span>${seance ?? 'repos'}</span>`);
+      }
+    }
   });
 
   it('désactivé (dernière semaine) : plus aucun bouton ne se touche', () => {

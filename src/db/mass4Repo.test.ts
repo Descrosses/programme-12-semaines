@@ -13,6 +13,7 @@
 import 'fake-indexeddb/auto';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { dateFor, schedule } from '../engine/calendar';
+import { EMPTY_CONTEXT } from '../engine/types';
 import { MASS4 } from '../programmes/mass4/module';
 import { moduleDuCycle } from '../programmes/registre';
 import { db, TABLES_PAR_CYCLE } from './db';
@@ -69,7 +70,7 @@ describe('MASS CONGESTION à 4 ou 5 séances, en base', () => {
     expect(await choisirFormuleMass4('epaules', S2_MERCREDI)).toBe(1);
     expect(await formules()).toEqual([{ depuisSemaine: 1, accent: 'epaules' }]);
     const m = moduleDuCycle(await cycleActif());
-    expect(m.joursDeLaSemaine(1)).toEqual([0, 1, 2, 3, 5]);
+    expect(m.joursDeLaSemaine(1)).toEqual([0, 1, 2, 4, 5]);
     expect((await etatFormuleMass4(S2_MERCREDI))?.accent).toBe('epaules');
   });
 
@@ -97,9 +98,17 @@ describe('MASS CONGESTION à 4 ou 5 séances, en base', () => {
     expect([1, 2, 3, 4].map((w) => m.joursDeLaSemaine(w).length)).toEqual([4, 5, 5, 5]);
     // Les séances déjà créées : mêmes lignes, mêmes dates.
     expect(await db.sessions.where('cycleId').equals(id).toArray()).toEqual(avant);
-    // Et les seize dates d'origine du calendrier ne bougent pas.
-    const dates = new Map(schedule(DEBUT, m).map((s) => [`${s.week}-${s.day}`, s.date]));
-    for (const s of schedule(DEBUT, MASS4)) expect(dates.get(`${s.week}-${s.day}`)).toBe(s.date);
+    // La semaine entamée garde ses quatre jours et ses dates ; la suivante
+    // prend la semaine de l'accent (les autres séances y changent de jour).
+    const semaine = (mod: typeof m, w: number) =>
+      schedule(DEBUT, mod)
+        .filter((s) => s.week === w)
+        .map((s) => `${s.day} ${s.date}`);
+    expect(semaine(m, 1)).toEqual(semaine(MASS4, 1));
+    expect(m.joursDeLaSemaine(2)).toEqual([0, 1, 2, 4, 5]);
+    expect(m.getSession(1, 0, EMPTY_CONTEXT)!.title).toBe('Épaules, triceps, biceps');
+    expect(m.getSession(2, 0, EMPTY_CONTEXT)!.title).toBe('Dos');
+    expect(m.getSession(2, 4, EMPTY_CONTEXT)!.title).toBe('Dos · 2e de la semaine');
   });
 
   it('une séance marquée « non faite » entame aussi sa semaine', async () => {
@@ -167,7 +176,7 @@ describe('MASS CONGESTION à 4 ou 5 séances, en base', () => {
     await db.settings.clear();
     await importAll(JSON.parse(JSON.stringify(fichier)) as never);
     expect(await formules()).toEqual([{ depuisSemaine: 1, accent: 'pecs' }]);
-    expect(moduleDuCycle(await cycleActif()).joursDeLaSemaine(1)).toEqual([0, 1, 3, 5, 6]);
+    expect(moduleDuCycle(await cycleActif()).joursDeLaSemaine(1)).toEqual([0, 1, 2, 4, 5]);
   });
 
   it('un cycle recommencé repart à quatre séances', async () => {

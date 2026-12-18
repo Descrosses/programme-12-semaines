@@ -2,20 +2,21 @@ import { Icon } from './Icon';
 import {
   ACCENTS_MASS4,
   QUESTIONS_MASS4,
-  jourRepete,
-  nomDuJour,
+  phraseDeLAccent,
   semaineEnMots,
-  titreDeLAccent,
+  semaineJourParJour,
   type AccentMass4,
 } from '../programmes/mass4/cinqSeances';
 import styles from './ChoixSeancesMass4.module.css';
 
 /**
- * MASS CONGESTION — 4 ou 5 séances (`regles-mass-cinq-seances.md` §3).
+ * MASS CONGESTION — 4 ou 5 séances (`regles-mass-cinq-seances.md` §5).
  *
- * Deux questions : le nombre, puis, à 5, le groupe à répéter. Chaque groupe
- * DIT le jour où sa séance revient : la personne choisit en connaissant sa
- * semaine, l'appli ne place rien dans son dos.
+ * Deux questions : le nombre, puis, à 5, le groupe à doubler. Chaque groupe
+ * DIT ses deux jours et ce que la 2e séance n'a plus ; le groupe choisi, la
+ * semaine s'affiche jour par jour (les autres séances changent de jour) : la
+ * personne choisit en connaissant sa semaine, l'appli ne place rien dans son
+ * dos.
  *
  * Le composant n'écrit RIEN : il rend le choix à l'écran qui l'héberge (le
  * démarrage l'enregistre à « C'est parti », les Réglages à « Enregistrer »).
@@ -76,7 +77,7 @@ export function ChoixSeancesMass4({
                 {n} séances
               </span>
               <span className={styles.note}>
-                {n === 4 ? 'Le programme tel qu’il est écrit.' : 'Une séance refaite, au choix.'}
+                {n === 4 ? 'Le programme tel qu’il est écrit.' : 'Un groupe travaillé deux fois.'}
               </span>
             </button>
           );
@@ -91,14 +92,13 @@ export function ChoixSeancesMass4({
           <div className={styles.choix} role="group" aria-labelledby="mass4-q-accent">
             {ACCENTS_MASS4.map((a) => {
               const on = choix.accent === a.id;
-              const jour = jourRepete(a.id);
               return (
                 <button
                   key={a.id}
                   type="button"
                   className={`${styles.option} ${on ? styles.optionOn : ''}`}
                   aria-pressed={on}
-                  disabled={desactive || jour === null}
+                  disabled={desactive}
                   data-accent={a.id}
                   onClick={() => onChange({ seances: 5, accent: a.id })}
                 >
@@ -106,11 +106,7 @@ export function ChoixSeancesMass4({
                     <span className={styles.coche}>{on && <Icon name="check" size="18px" />}</span>
                     {a.libelle}
                   </span>
-                  <span className={styles.note}>
-                    {jour === null
-                      ? 'Aucun jour libre ne convient.'
-                      : `La séance « ${titreDeLAccent(a.id)} » revient le ${nomDuJour(jour)}.`}
-                  </span>
+                  <span className={styles.note}>{phraseDeLAccent(a.id)}</span>
                 </button>
               );
             })}
@@ -118,10 +114,23 @@ export function ChoixSeancesMass4({
         </>
       )}
 
-      {choixComplet(choix) && (
+      {choixComplet(choix) && accent === null && (
         <p className={styles.resume} data-semaine-mass4>
           Ta semaine : {semaineEnMots(accent)}.
         </p>
+      )}
+      {accent !== null && (
+        <div className={styles.semaine} data-semaine-mass4>
+          <p className={styles.semaineTitre}>Ta semaine</p>
+          <ul className={styles.jours}>
+            {semaineJourParJour(accent).map(({ jour, seance }) => (
+              <li key={jour} className={seance === null ? styles.repos : undefined}>
+                <span className={styles.jour}>{jour}</span>
+                <span>{seance ?? 'repos'}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

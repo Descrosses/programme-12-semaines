@@ -1,20 +1,21 @@
 /**
  * MASS CONGESTION à 4 ou 5 séances (`regles-mass-cinq-seances.md`, VALIDÉ le
- * 18 décembre, « go 5 séances »).
+ * 18 décembre, « go lot A »).
  *
- * La 5e séance RÉPÈTE la séance du groupe choisi (l'« accent »), sur un jour
- * libre. Le jour n'est pas écrit ici en dur : il sort des trois règles du §2,
- * appliquées à la semaine telle qu'elle est écrite dans `seances.ts`. Si une
- * séance change de jour ou d'exercices, le jour répété suit — et le test, qui
- * relit le tableau du .md, dit s'il a bougé.
+ * À 5 séances, la séance du groupe choisi (l'« accent ») est DOUBLÉE :
+ * complète le lundi, puis une 2e fois le vendredi SANS les exercices de son
+ * 2e groupe (§3). Les trois autres séances changent de jour (§4) : la semaine
+ * entière est écrite ici, case par case, et le test la relit dans le .md.
+ * `reglesEnfreintes` dit si une semaine tient les règles du §2 — c'est lui
+ * qui prouve que le tableau les respecte.
  *
  * Fonctions pures : aucun React, aucune base.
  */
 import type { DayIndex } from '../../data/types';
 import { SEANCES_MASS4 } from './seances';
-import { JOURS_MASS4, SEMAINES_MASS4 } from './types';
+import { SEMAINES_MASS4, type LigneMass4 } from './types';
 
-/** Les quatre accents, dans l'ordre de la semaine (§6, choix 5). */
+/** Les quatre accents = les quatre séances, dans l'ordre du programme. */
 export const ACCENTS_MASS4 = [
   { id: 'epaules', libelle: 'Épaules', jourSource: 0 },
   { id: 'dos', libelle: 'Dos', jourSource: 1 },
@@ -24,7 +25,7 @@ export const ACCENTS_MASS4 = [
 
 export type AccentMass4 = (typeof ACCENTS_MASS4)[number]['id'];
 
-/** Ce que le titre de la séance répétée ajoute (§2). */
+/** Ce que le titre de la 2e séance ajoute au premier groupe (§3). */
 export const SUFFIXE_REPETEE = ' · 2e de la semaine';
 
 /**
@@ -41,64 +42,163 @@ export function estAccent(v: unknown): v is AccentMass4 {
 }
 
 const JOURS_SEMAINE = 7;
-const idsDe = (jour: number): readonly string[] =>
-  SEANCES_MASS4.find((s) => s.jour === jour)?.lignes.map((l) => l.exerciceId) ?? [];
 
-/** Le jour d'origine de la séance d'un accent. */
-export function jourSource(accent: AccentMass4): DayIndex {
-  return ACCENTS_MASS4.find((a) => a.id === accent)!.jourSource;
+/** Le jour d'origine de la séance d'un groupe (là où `seances.ts` l'écrit). */
+export function jourSource(seance: AccentMass4): DayIndex {
+  return ACCENTS_MASS4.find((a) => a.id === seance)!.jourSource;
 }
+
+const libelleDe = (seance: AccentMass4): string =>
+  ACCENTS_MASS4.find((a) => a.id === seance)!.libelle;
+
+/** Une case de la semaine : quelle séance, complète ou 2e (sans le 2e groupe). */
+export interface CaseSemaine {
+  seance: AccentMass4;
+  allegee: boolean;
+}
+
+/** Sept cases, lundi → dimanche ; `null` = repos. */
+export type SemaineMass4 = readonly (CaseSemaine | null)[];
+
+const complete = (seance: AccentMass4): CaseSemaine => ({ seance, allegee: false });
+const deuxieme = (seance: AccentMass4): CaseSemaine => ({ seance, allegee: true });
+
+/** §1 — la semaine du programme : chaque séance à son jour d'origine. */
+export const SEMAINE_4: SemaineMass4 = [0, 1, 2, 3, 4, 5, 6].map((jour) => {
+  const a = ACCENTS_MASS4.find((x) => x.jourSource === jour);
+  return a === undefined ? null : complete(a.id);
+});
+
+/** §4 — la semaine à 5 séances, accent par accent (tableau du .md). */
+export const SEMAINES_5: Record<AccentMass4, SemaineMass4> = {
+  epaules: [
+    complete('epaules'),
+    complete('dos'),
+    complete('pecs'),
+    null,
+    deuxieme('epaules'),
+    complete('jambes'),
+    null,
+  ],
+  dos: [
+    complete('dos'),
+    complete('pecs'),
+    complete('jambes'),
+    null,
+    deuxieme('dos'),
+    complete('epaules'),
+    null,
+  ],
+  pecs: [
+    complete('pecs'),
+    complete('dos'),
+    complete('epaules'),
+    null,
+    deuxieme('pecs'),
+    complete('jambes'),
+    null,
+  ],
+  jambes: [
+    complete('jambes'),
+    complete('dos'),
+    complete('pecs'),
+    null,
+    deuxieme('jambes'),
+    complete('epaules'),
+    null,
+  ],
+};
 
 /**
- * §2 — le jour de la séance répétée, ou `null` si aucun jour libre ne tient
- * les règles 1 et 2 (la formule n'est alors pas proposée).
- *
- * 1. une séance DIFFÉRENTE avant et après (la semaine tourne) ;
- * 2. jamais le même exercice deux jours de suite ;
- * 3. sinon, le jour qui espace le mieux les deux séances répétées.
- *
- * Avec la semaine d'aujourd'hui (lundi, mardi, jeudi, samedi), chaque jour
- * libre touche une séance la veille ET le lendemain : la règle 2 écarte donc
- * déjà tout ce que la règle 1 écarte (vérifié en retirant la règle 1 : les
- * tests restent verts). La règle 1 reste écrite : c'est celle de Guillaume,
- * et elle redeviendrait la seule barrière si la semaine changeait.
+ * §3 — ce que la 2e séance n'a pas : les exercices du 2e groupe de la séance.
+ * Des lignes entières (aucun superset ne mélange les deux groupes) ; les
+ * abdos restent. Le Dos n'a pas de 2e groupe : rien n'est retiré.
  */
-export function jourRepete(accent: AccentMass4): DayIndex | null {
-  const source = jourSource(accent);
-  const exercices = new Set(idsDe(source));
-  const libres = ([0, 1, 2, 3, 4, 5, 6] as DayIndex[]).filter((j) => !JOURS_MASS4.includes(j));
+export const RETIRES_DE_LA_2E: Record<AccentMass4, readonly string[]> = {
+  epaules: ['barre-au-front', 'curl-barre-ez'],
+  dos: [],
+  pecs: ['curl-halteres-alterne', 'curl-machine'],
+  jambes: ['barre-au-front', 'dips-banc', 'extension-triceps-corde'],
+};
 
-  /** La séance d'entraînement la plus proche dans un sens (±1), en tournant. */
-  const voisine = (jour: number, sens: 1 | -1): number => {
-    for (let i = 1; i <= JOURS_SEMAINE; i++) {
-      const j = (jour + sens * i + JOURS_SEMAINE * 2) % JOURS_SEMAINE;
-      if (JOURS_MASS4.includes(j as DayIndex)) return j;
-    }
-    return source;
-  };
-  /** Un exercice de la séance répétée figure-t-il au programme de ce jour ? */
-  const partage = (jour: number): boolean =>
-    idsDe((jour + JOURS_SEMAINE) % JOURS_SEMAINE).some((id) => exercices.has(id));
-  /** Le plus court des deux écarts (en jours) entre les deux séances. */
-  const ecartMin = (jour: number): number => {
-    const d = (jour - source + JOURS_SEMAINE) % JOURS_SEMAINE;
-    return Math.min(d, JOURS_SEMAINE - d);
-  };
-
-  const admis = libres.filter(
-    (j) =>
-      voisine(j, -1) !== source && voisine(j, 1) !== source && !partage(j - 1) && !partage(j + 1),
-  );
-  if (admis.length === 0) return null;
-  return admis.reduce((a, b) => (ecartMin(b) > ecartMin(a) ? b : a));
+/** La semaine d'un accent ; `null` = 4 séances. */
+export function semaineDe(accent: AccentMass4 | null): SemaineMass4 {
+  return accent === null ? SEMAINE_4 : SEMAINES_5[accent];
 }
 
-/** Les deux écarts, en heures, entre la séance d'origine et sa répétition. */
-export function ecartsHeures(accent: AccentMass4): [number, number] | null {
-  const jour = jourRepete(accent);
-  if (jour === null) return null;
-  const d = (jour - jourSource(accent) + JOURS_SEMAINE) % JOURS_SEMAINE;
-  return [d * 24, (JOURS_SEMAINE - d) * 24];
+/** Les lignes d'une case : la séance du programme, sans son 2e groupe si c'est la 2e. */
+export function lignesDeLaCase(c: CaseSemaine): readonly LigneMass4[] {
+  const lignes = SEANCES_MASS4.find((s) => s.jour === jourSource(c.seance))?.lignes ?? [];
+  if (!c.allegee) return lignes;
+  const retires = RETIRES_DE_LA_2E[c.seance];
+  return lignes.filter((l) => !retires.includes(l.exerciceId));
+}
+
+/** Le titre de la séance d'un groupe : celui du programme, jamais réécrit. */
+export function titreDeLAccent(accent: AccentMass4): string {
+  return SEANCES_MASS4.find((s) => s.jour === jourSource(accent))?.titre ?? '';
+}
+
+/** Le titre d'une case : celui du programme ; la 2e : le premier groupe seul (§3). */
+export function titreDeLaCase(c: CaseSemaine): string {
+  return c.allegee ? `${libelleDe(c.seance)}${SUFFIXE_REPETEE}` : titreDeLAccent(c.seance);
+}
+
+/** Les groupes que la 2e séance n'a plus : ceux que le titre nomme après le premier. */
+export function groupesRetires(accent: AccentMass4): string[] {
+  return titreDeLAccent(accent).split(', ').slice(1);
+}
+
+/** Les règles du §2 qu'une semaine peut enfreindre. */
+export type RegleMass4 =
+  | 'deux-jours-entre'
+  | 'lundi-puis-jeudi-ou-vendredi'
+  | 'epaules-pecs'
+  | 'meme-exercice';
+
+/**
+ * §2 — les règles qu'une semaine enfreint ; liste vide = la semaine tient.
+ *
+ * 1. deux jours au moins ENTRE les deux séances d'un même groupe (la semaine
+ *    tourne) ;
+ * 2. la séance doublée : complète le lundi, la 2e le jeudi ou le vendredi ;
+ * 3. Épaules et Pecs jamais deux jours de suite (dimanche → lundi compris) ;
+ * 5. jamais le même exercice deux jours de suite — lu sur les lignes que
+ *    chaque case JOUE (la 2e séance n'a plus la Barre au front).
+ *
+ * La séance complète une fois au lundi, la règle 1 ne laisse déjà que le
+ * jeudi et le vendredi à la 2e : le « jeudi ou vendredi » de la règle 2 ne
+ * refuse rien de plus (vérifié en y admettant le mercredi : les tests restent
+ * verts). Il reste écrit : c'est la règle de Guillaume.
+ */
+export function reglesEnfreintes(semaine: SemaineMass4): RegleMass4[] {
+  const out = new Set<RegleMass4>();
+  for (const { id } of ACCENTS_MASS4) {
+    const jours = semaine.flatMap((c, jour) => (c?.seance === id ? [jour] : []));
+    if (jours.length < 2) continue;
+    const [premier, second] = jours as [number, number];
+    const ecart = second - premier;
+    if (jours.length > 2 || ecart - 1 < 2 || JOURS_SEMAINE - ecart - 1 < 2) {
+      out.add('deux-jours-entre');
+    }
+    const bienPlacee =
+      jours.length === 2 &&
+      premier === 0 &&
+      (second === 3 || second === 4) &&
+      semaine[premier]!.allegee === false &&
+      semaine[second]!.allegee === true;
+    if (!bienPlacee) out.add('lundi-puis-jeudi-ou-vendredi');
+  }
+  for (let jour = 0; jour < JOURS_SEMAINE; jour++) {
+    const a = semaine[jour] ?? null;
+    const b = semaine[(jour + 1) % JOURS_SEMAINE] ?? null;
+    if (a === null || b === null) continue;
+    const groupes = new Set([a.seance, b.seance]);
+    if (groupes.has('epaules') && groupes.has('pecs')) out.add('epaules-pecs');
+    const ids = new Set(lignesDeLaCase(a).map((l) => l.exerciceId));
+    if (lignesDeLaCase(b).some((l) => ids.has(l.exerciceId))) out.add('meme-exercice');
+  }
+  return [...out];
 }
 
 /** L'accent en vigueur une semaine donnée : la dernière formule posée avant. */
@@ -114,27 +214,21 @@ export function accentDeLaSemaine(
   return retenue?.accent ?? null;
 }
 
-/** Les jours d'une semaine : les quatre d'origine, plus le jour répété. */
+/** Les jours d'entraînement d'une semaine, lundi → dimanche. */
 export function joursAvecAccent(accent: AccentMass4 | null): readonly DayIndex[] {
-  const jour = accent === null ? null : jourRepete(accent);
-  if (jour === null) return JOURS_MASS4;
-  return [...JOURS_MASS4, jour].sort((a, b) => a - b);
+  return semaineDe(accent).flatMap((c, jour) => (c === null ? [] : [jour as DayIndex]));
 }
 
 /**
- * Le jour d'ORIGINE de la séance jouée un jour donné : lui-même pour les
- * quatre séances, le jour source pour la séance répétée, `null` un jour sans
- * séance.
+ * Ce qui se joue un jour donné : la case, et le jour d'ORIGINE de sa séance
+ * (là où le programme l'écrit) ; `null` un jour de repos.
  */
 export function jourJoue(
   accent: AccentMass4 | null,
   day: DayIndex,
-): { source: DayIndex; repetee: boolean } | null {
-  if (JOURS_MASS4.includes(day)) return { source: day, repetee: false };
-  if (accent !== null && jourRepete(accent) === day) {
-    return { source: jourSource(accent), repetee: true };
-  }
-  return null;
+): (CaseSemaine & { source: DayIndex }) | null {
+  const c = semaineDe(accent)[day] ?? null;
+  return c === null ? null : { ...c, source: jourSource(c.seance) };
 }
 
 /**
@@ -190,18 +284,54 @@ export function formulesValides(v: unknown): FormuleMass4[] {
 const NOMS_JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 export const nomDuJour = (jour: number): string => NOMS_JOURS[jour] ?? '';
 
-/** Les deux questions du §3, mot pour mot (`regles-mass-cinq-seances.md`). */
+/** Les deux questions du §5, mot pour mot (`regles-mass-cinq-seances.md`). */
 export const QUESTIONS_MASS4 = {
   seances: 'Combien de séances par semaine ?',
   accent: 'Sur quel groupe veux-tu mettre l’accent ?',
 } as const;
 
-/** Le titre de la séance d'un groupe : celui du programme, jamais réécrit. */
-export function titreDeLAccent(accent: AccentMass4): string {
-  return SEANCES_MASS4.find((s) => s.jour === jourSource(accent))?.titre ?? '';
-}
-
-/** La semaine en toutes lettres : « lundi, mardi, mercredi, jeudi, samedi ». */
+/** La semaine en toutes lettres : « lundi, mardi, mercredi, vendredi, samedi ». */
 export function semaineEnMots(accent: AccentMass4 | null): string {
   return joursAvecAccent(accent).map(nomDuJour).join(', ');
+}
+
+const majuscule = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * §5 — ce que dit chaque groupe avant d'être choisi : les deux jours de sa
+ * séance, et ce que la 2e n'a plus (lu dans le titre, jamais écrit en dur).
+ */
+export function phraseDeLAccent(accent: AccentMass4): string {
+  const jours = semaineDe(accent).flatMap((c, jour) => (c?.seance === accent ? [jour] : []));
+  const [premier, second] = jours.map(nomDuJour) as [string, string];
+  const retires = groupesRetires(accent);
+  if (retires.length === 0) return `${majuscule(premier)} et ${second} : la même séance.`;
+  const sans =
+    retires.length === 1
+      ? `sans les ${retires[0]}`
+      : `sans les ${retires.slice(0, -1).join(', ')} ni les ${retires[retires.length - 1]}`;
+  return `${majuscule(premier)} : la séance complète. ${majuscule(second)} : la même, ${sans}.`;
+}
+
+/** §5 — la semaine jour par jour, repos compris : « Lundi », « Dos »… */
+export function semaineJourParJour(
+  accent: AccentMass4 | null,
+): { jour: string; seance: string | null }[] {
+  return semaineDe(accent).map((c, jour) => ({
+    jour: majuscule(nomDuJour(jour)),
+    seance: c === null ? null : titreDeLaCase(c),
+  }));
+}
+
+/**
+ * §4 — une consigne qui nomme un JOUR (« en superset du lundi ») nomme la
+ * SÉANCE dans une semaine à 5 séances, où les séances ont changé de jour :
+ * « en superset de la séance Épaules ». Rien d'autre n'est réécrit.
+ */
+export function direLaSeance(texte: string): string {
+  let out = texte;
+  for (const a of ACCENTS_MASS4) {
+    out = out.replaceAll(`du ${nomDuJour(a.jourSource)}`, `de la séance ${a.libelle}`);
+  }
+  return out;
 }

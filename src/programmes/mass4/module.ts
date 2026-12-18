@@ -38,11 +38,13 @@ import {
 } from './progression';
 import { seancePour } from './seances';
 import {
-  SUFFIXE_REPETEE,
   accentDeLaSemaine,
+  direLaSeance,
   formulesValides,
   joursAvecAccent,
   jourJoue,
+  lignesDeLaCase,
+  titreDeLaCase,
   type FormuleMass4,
 } from './cinqSeances';
 import { travailPour } from './travail';
@@ -291,35 +293,66 @@ export const MASS4: ModuleProgramme = {
     if (!SEMAINES_MASS4.includes(week)) return null;
     const seance = seancePour(day);
     if (seance === null) return null;
-
-    const minutes = dureeMinutes(seance.lignes, week);
-    return {
-      week,
-      day,
-      block: 'accumulation',
-      blockName: 'Volume',
-      /* MASS CONGESTION n'a pas de blocs : quatre semaines, une seule
-         logique. `block` n'est là que pour le type ; rien ne l'affiche. */
-      sansBloc: true,
-      blockColor: 'transparent',
-      title: seance.titre,
-      durationLabel: `≈ ${minutes} min`,
-      plannedMin: minutes,
-      intensity: 'MODÉRÉ',
-      warmup: null,
-      readinessTest: false,
-      notes: [],
-      exercises: seance.lignes.map((l) => exercicePour(l, week)),
-      suspended: [],
-      adjustments: [],
-    };
+    return seanceResolue(week, day, seance.titre, seance.lignes);
   },
 };
 
+/** Une séance prête à jouer : ses lignes, à la semaine et au jour donnés. */
+function seanceResolue(
+  week: number,
+  day: DayIndex,
+  titre: string,
+  lignes: readonly LigneMass4[],
+): ResolvedSession {
+  const minutes = dureeMinutes(lignes, week);
+  return {
+    week,
+    day,
+    block: 'accumulation',
+    blockName: 'Volume',
+    /* MASS CONGESTION n'a pas de blocs : quatre semaines, une seule
+       logique. `block` n'est là que pour le type ; rien ne l'affiche. */
+    sansBloc: true,
+    blockColor: 'transparent',
+    title: titre,
+    durationLabel: `≈ ${minutes} min`,
+    plannedMin: minutes,
+    intensity: 'MODÉRÉ',
+    warmup: null,
+    readinessTest: false,
+    notes: [],
+    exercises: lignes.map((l) => exercicePour(l, week)),
+    suspended: [],
+    adjustments: [],
+  };
+}
+
+/**
+ * Une séance jouée un AUTRE jour que le sien garde ses réglages (§4) : le
+ * tempo qui dépendait du jour est celui du jour d'ORIGINE de la séance, et
+ * une consigne qui nommait le jour nomme la séance.
+ */
+function exerciceDeplace(ex: ResolvedExercise, source: DayIndex): ResolvedExercise {
+  const { tempo, intent, consignesEnAvant: enAvant, ...def } = ex.def;
+  const tempoDuJourSource = tempo
+    ?.filter((p) => p.jours === undefined || p.jours.includes(source))
+    .map(({ jours: _jours, ...reste }) => reste);
+  return {
+    ...ex,
+    def: {
+      ...def,
+      ...(tempoDuJourSource === undefined ? {} : { tempo: tempoDuJourSource }),
+      ...(intent === undefined ? {} : { intent: direLaSeance(intent) }),
+      ...(enAvant === undefined ? {} : { consignesEnAvant: enAvant.map(direLaSeance) }),
+    },
+  };
+}
+
 /*
  * MASS CONGESTION à 5 séances (`regles-mass-cinq-seances.md`) : le MÊME
- * module, dont la semaine compte un jour de plus — la séance de l'accent,
- * répétée telle quelle. Un module par liste de formules, gardé en mémoire :
+ * module, dont la semaine est celle de l'accent (§4) — sa séance complète le
+ * lundi, puis sans son 2e groupe le vendredi, les trois autres déplacées. Un
+ * module par liste de formules, gardé en mémoire :
  * les écrans le rangent dans leur état, il doit garder son identité.
  */
 const variantes = new Map<string, ModuleProgramme>();
@@ -340,15 +373,16 @@ export function moduleMass4(formules: readonly FormuleMass4[] | undefined): Modu
     },
     getSession(week: number, day: DayIndex, ctx: SessionContext): ResolvedSession | null {
       if (!SEMAINES_MASS4.includes(week)) return null;
-      const joue = jourJoue(accentDeLaSemaine(valides, week), day);
+      const accent = accentDeLaSemaine(valides, week);
+      // Une semaine à 4 séances dans un cycle qui en a d'autres à 5 : l'origine.
+      if (accent === null) return MASS4.getSession(week, day, ctx);
+      const joue = jourJoue(accent, day);
       if (joue === null) return null;
-      const origine = MASS4.getSession(week, joue.source, ctx);
-      if (origine === null) return null;
-      // La séance d'origine, à SON jour ; répétée : le titre le dit (§2).
+      // La séance du groupe, à CE jour ; la 2e : sans son 2e groupe (§3).
+      const seance = seanceResolue(week, day, titreDeLaCase(joue), lignesDeLaCase(joue));
       return {
-        ...origine,
-        day,
-        title: joue.repetee ? `${origine.title}${SUFFIXE_REPETEE}` : origine.title,
+        ...seance,
+        exercises: seance.exercises.map((ex) => exerciceDeplace(ex, joue.source)),
       };
     },
   };
