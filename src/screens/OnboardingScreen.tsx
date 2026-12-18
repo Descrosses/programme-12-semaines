@@ -106,7 +106,7 @@ export function OnboardingScreen({
     if (!avecSeances) return;
     let vivant = true;
     void etatFormuleMass4(isoDuJour()).then((e) => {
-      if (vivant && e !== null) setChoixSeances(choixDepuisAccent(e.accent));
+      if (vivant && e !== null) setChoixSeances(choixDepuisAccent(e.accent, e.places));
     });
     return () => {
       vivant = false;
@@ -126,7 +126,9 @@ export function OnboardingScreen({
 
   /** La date ET le choix des séances ne s'enregistrent qu'ici. */
   async function partir() {
-    if (avecSeances) await choisirFormuleMass4(accentDuChoix(choixSeances), isoDuJour());
+    if (avecSeances) {
+      await choisirFormuleMass4(accentDuChoix(choixSeances), isoDuJour(), choixSeances.places);
+    }
     await saveSettings({ startDate: date });
     onFini();
   }

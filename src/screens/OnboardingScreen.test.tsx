@@ -100,7 +100,12 @@ describe('« Deux réglages »', () => {
     expect(html).toMatch(/aria-pressed="true"[^>]*data-seances="4"/);
     expect(html).toMatch(/aria-pressed="false"[^>]*data-seances="5"/);
     expect(html).not.toContain('mettre l’accent');
-    expect(html).toContain('Ta semaine : lundi, mardi, jeudi, samedi.');
+    // Lot B : la semaine se lit dans la grille « Ma semaine » (document : lun, mar, jeu, sam).
+    expect(html).toContain('data-ma-semaine="true"');
+    for (const jour of ['lundi : Épaules', 'mardi : Dos', 'jeudi : Pecs', 'samedi : Jambes']) {
+      expect(html).toContain(`aria-label="${jour}"`);
+    }
+    expect(html).not.toContain('data-etat="ferme"');
     // 4 séances : le bouton n'attend que la date.
     expect(html).not.toMatch(/<button[^>]*disabled[^>]*>C’est parti/);
   });
