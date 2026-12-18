@@ -15,7 +15,8 @@
 > séances afin de créer sa semaine type en fonction de ses envies tout en
 > respectant les règles précédentes ? »
 >
-> **Lot A (règles 1 à 4) : FAIT. Lot B (règle 5) : pas codé**, voir §7.
+> **Lot A (règles 1 à 4) : FAIT. Lot B (règle 5, §7) : FAIT** (« go lot B »,
+> 18 décembre ; `programmes/mass4/maSemaine.ts`, relu par `maSemaine.test.ts`).
 >
 > Chaque règle est un **choix de Guillaume ou de l'appli**, pas une
 > recommandation scientifique.
@@ -120,8 +121,10 @@ de la séance Jambes. » À 4 séances, le texte du document ne bouge pas.
 - **Ce que dit chaque groupe** : « Lundi : la séance complète. Vendredi :
   la même, sans les triceps ni les biceps. » (les groupes retirés sont lus
   dans le titre de la séance) ; sous Dos : « Lundi et vendredi : la même
-  séance. » Le groupe choisi, la semaine s'affiche jour par jour, repos
-  compris.
+  séance. » Le groupe CHOISI dit les jours de la semaine placée par la
+  personne (§7) : la 2e séance posée le jeudi, sa carte dit « Jeudi », plus
+  « Vendredi ». Le choix fait, la grille « Ma semaine » (§7) montre la
+  semaine, repos compris.
 - **Par défaut : 4.** Un cycle déjà commencé reste à 4 séances, au jour près.
 - **Le changer en cours de cycle** : dans Réglages, il vaut **à partir de la
   semaine suivante**. Les semaines passées gardent leur forme.
@@ -146,10 +149,9 @@ de la séance Jambes. » À 4 séances, le texte du document ne bouge pas.
 
 ## 7. Lot B — « Ma semaine » : placer ses séances (règle 5)
 
-**BROUILLON de Claude (18 décembre) : §7 à valider par Guillaume avant le code.**
-L'écran, lui, est validé sur maquette (Guillaume, 18 décembre : la grille,
-une séance par ligne et un jour par colonne, avec le résumé de la semaine
-au-dessus). Ce qui suit écrit ce que l'écran fait.
+**VALIDÉ par Guillaume le 18 décembre (« go lot B »).** L'écran a été validé
+sur maquette (la grille, une séance par ligne et un jour par colonne, avec le
+résumé de la semaine au-dessus) ; ce qui suit écrit ce qu'il fait.
 
 ### 7.1 L'écran
 
@@ -187,7 +189,9 @@ jamais.
 | Pecs            | lundi           | jeudi, vendredi | Dos : mardi à dimanche · Épaules : mercredi, samedi · Jambes : mardi, mercredi, samedi, dimanche |
 | Jambes          | lundi           | jeudi, vendredi | Dos, Pecs : mardi à dimanche · Épaules : mercredi à samedi                                       |
 
-Toucher un jour fermé écrit sa raison sous la grille :
+Toucher un jour fermé écrit sa raison sous la grille, après la séance et le
+jour (« Épaules · dimanche : La Barre au front reviendrait deux jours de
+suite. ») :
 
 | Cas                                                                     | Phrase                                                                               |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -212,11 +216,13 @@ semaine, dans cet ordre (choix de l'appli) :
    en déplacer une, la plus anciennement placée cède la première ;
 3. le moins de séances déplacées possible ;
 4. à égalité, les séances déplacées bougent du moins de jours possible ;
-5. à égalité encore, un choix fixe : la même situation donne toujours la
-   même semaine.
+5. à égalité encore, un choix fixe (les séances au plus tôt, ligne par
+   ligne) : la même situation donne toujours la même semaine.
 
 L'appli **dit ce qu'elle a déplacé**, au-dessus de la grille : « Pecs au
-samedi. Les Épaules passent au mercredi. », avec « Annuler » (le dernier
+samedi. Les Épaules passent au jeudi. » — la séance touchée d'abord, puis
+celles que l'appli a déplacées, dans l'ordre des lignes (« Les Épaules
+passent au jeudi, le Dos au lundi. ») —, avec « Annuler » (le dernier
 toucher seulement). Ce qui vient de bouger est entouré de vert dans le
 résumé et dans la grille. « Revenir à la semaine proposée » n'apparaît que
 si la semaine n'est plus celle du §1 ou du §4.
@@ -231,8 +237,8 @@ séances sous Épaules et sous Pecs, 2 ailleurs.
 Demande de Guillaume (18 décembre) : la personne doit pouvoir lire les
 règles qui ouvrent et ferment ses jours — « ça renforce la compréhension du
 programme et l'autonomie ». Sous la grille, un bloc replié « Les règles de
-ta semaine ». Le texte, mot pour mot (les « pourquoi » sont une PROPOSITION
-de Claude : à corriger par Guillaume) :
+ta semaine ». Le texte, mot pour mot (les « pourquoi » sont de Claude,
+validés tels quels par Guillaume) :
 
 À 5 séances :
 
@@ -250,13 +256,18 @@ de Claude : à corriger par Guillaume) :
 > Les jours fermés de la grille viennent de ces règles. Tout le reste est à
 > toi : tes jours de repos, l’ordre de tes séances.
 
-À 4 séances, seules les règles 3 et 4 s'affichent, numérotées 1 et 2, avec
-la même dernière phrase.
+À 4 séances, seules les règles 3 et 4 s'affichent, numérotées 1 et 2, sans
+la phrase de la 2e séance. La dernière phrase change (aucun jour n'y est
+fermé, précision de Claude au codage) :
+
+> Aucun jour n’est fermé : si deux séances ne peuvent pas se suivre, l’appli
+> déplace l’autre et te le dit. Tout le reste est à toi : tes jours de repos,
+> l’ordre de tes séances.
 
 ### 7.5 Enregistrer
 
-- La semaine placée est rangée avec la formule du cycle (la place de chaque
-  séance ; absente = la semaine proposée ; non indexé, sans migration, dans
+- La semaine placée est rangée avec la formule du cycle (`places` : la place
+  de chaque séance ; absente = la semaine proposée ; non indexé, sans migration, dans
   l'export). Une semaine relue qui ne respecte pas les règles est ignorée :
   la semaine proposée la remplace.
 - Au démarrage : enregistrée à « C'est parti ». Dans Réglages : bouton
@@ -284,12 +295,6 @@ la même dernière phrase.
 - La bibliothèque des mouvements dit toujours les jours de la semaine à
   4 séances du document.
 
-### 7.8 À trancher avant le code
-
-1. Le texte du §7.4, et surtout ses « pourquoi ».
-2. Les six phrases des jours fermés (§7.2).
-3. Les 4 séances dans ce lot (recommandé : oui, c'est la même grille).
-
 ## 8. Hors de ce lot
 
 **MASS FORCE.** Sa charge monte après chaque séance réussie (+2,5 %) et
@@ -309,3 +314,5 @@ de progression. Il lui faut ses propres règles, plus tard.
   en lignes et jours en colonnes (« je valide la grille ») ; le résumé de la
   semaine au-dessus, qui suit chaque toucher ; les règles lisibles par la
   personne (§7.4, texte à valider).
+- 18 décembre, « go lot B » : le §7 tel quel — le texte des règles et ses
+  « pourquoi », les six phrases des jours fermés, les 4 séances dans le lot.

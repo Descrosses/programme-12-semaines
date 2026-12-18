@@ -179,6 +179,58 @@ describe('MASS CONGESTION à 4 ou 5 séances, en base', () => {
     expect(moduleDuCycle(await cycleActif()).joursDeLaSemaine(1)).toEqual([0, 1, 2, 4, 5]);
   });
 
+  it('§7 — les jours placés par la personne s’enregistrent avec la formule', async () => {
+    await cycle();
+    const places = { jambes: 0, dos: 1, epaules: 3, deuxieme: 4, pecs: 5 } as const;
+    expect(await choisirFormuleMass4('jambes', DEBUT, places)).toBe(1);
+    expect(await formules()).toEqual([{ depuisSemaine: 1, accent: 'jambes', places }]);
+    const etat = (await etatFormuleMass4(DEBUT))!;
+    expect(etat.accent).toBe('jambes');
+    expect(etat.places).toEqual(places);
+    const m = moduleDuCycle((await cycleActif())!);
+    expect(m.joursDeLaSemaine(1)).toEqual([0, 1, 3, 4, 5]);
+    expect(m.getSession(1, 3, EMPTY_CONTEXT)!.title).toBe('Épaules, triceps, biceps');
+  });
+
+  it('§7 — une semaine qui ne respecte pas les règles n’est pas enregistrée : la proposée vaut', async () => {
+    await cycle();
+    // Épaules le dimanche, Jambes complète le lundi : la Barre au front deux jours de suite.
+    const fausses = { jambes: 0, dos: 1, pecs: 2, deuxieme: 4, epaules: 6 } as const;
+    await choisirFormuleMass4('jambes', DEBUT, fausses);
+    expect(await formules()).toEqual([{ depuisSemaine: 1, accent: 'jambes' }]);
+    expect(moduleDuCycle((await cycleActif())!).joursDeLaSemaine(1)).toEqual([0, 1, 2, 4, 5]);
+  });
+
+  it('§7 — 4 séances placées à la main, en cours de cycle : à partir de la semaine suivante', async () => {
+    const id = await cycle();
+    await seance(id, 1, 0);
+    const places = { dos: 0, pecs: 1, epaules: 3, jambes: 5 } as const;
+    expect(await choisirFormuleMass4(null, S1_MARDI, places)).toBe(2);
+    expect(await formules()).toEqual([{ depuisSemaine: 2, accent: null, places }]);
+    const m = moduleDuCycle((await cycleActif())!);
+    expect(m.joursDeLaSemaine(1)).toEqual([0, 1, 3, 5]);
+    expect(m.getSession(1, 0, EMPTY_CONTEXT)!.title).toBe('Épaules, triceps, biceps');
+    expect(m.getSession(2, 0, EMPTY_CONTEXT)!.title).toBe('Dos');
+    // La semaine en cours et celle qui vient se lisent toutes les deux.
+    const etat = (await etatFormuleMass4(S1_MARDI))!;
+    expect(etat.placesEnCours).toBeUndefined();
+    expect(etat.places).toEqual(places);
+    // Revenir à la semaine proposée : la formule de la semaine 2 disparaît.
+    await choisirFormuleMass4(null, S1_MARDI);
+    expect(await formules()).toEqual([]);
+  });
+
+  it('§7 — les jours placés partent dans l’export et reviennent', async () => {
+    await cycle();
+    const places = { jambes: 0, dos: 1, epaules: 3, deuxieme: 4, pecs: 5 } as const;
+    await choisirFormuleMass4('jambes', DEBUT, places);
+    const fichier = await exportAll();
+    await db.cycles.clear();
+    await db.settings.clear();
+    await importAll(JSON.parse(JSON.stringify(fichier)) as never);
+    expect(await formules()).toEqual([{ depuisSemaine: 1, accent: 'jambes', places }]);
+  });
+
   it('un cycle recommencé repart à quatre séances', async () => {
     const id = await cycle();
     await choisirFormuleMass4('epaules', S1_MARDI);

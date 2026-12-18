@@ -1,0 +1,298 @@
+/*
+ * MASS CONGESTION — « Ma semaine » (`regles-mass-cinq-seances.md` §7).
+ * Le résumé de la semaine, la grille séances × jours, les règles. Couleurs
+ * par jetons seulement (ceux de MASS vivent sur `:root`) : aucune règle de
+ * thème ici.
+ */
+
+.maSemaine {
+  margin: 16px 0 0;
+}
+
+.titre {
+  margin: 0 0 2px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.consigne {
+  margin: 0 0 10px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+/* Le résumé : sept cases, le jour puis la séance en abrégé. */
+.resume {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.resume li {
+  padding: 6px 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: center;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.resume li b {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.resume .resumeRepos b {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+/* Ce qui vient de bouger : un contour vert, dans le résumé comme dans la grille. */
+.resume li[data-neuf] {
+  border-color: var(--vert);
+}
+
+.annonce {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--vert);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.annonce span {
+  flex: 1;
+}
+
+.lien {
+  min-height: var(--tap);
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.proposee {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/*
+ * La grille déborde de 8 px de chaque côté de la carte : sept colonnes et le
+ * nom des séances ne tiennent pas autrement. Les cases gardent 48 px de HAUT ;
+ * leur largeur (≈ 38 px sur un iPhone) est l'écart accepté sur maquette (§7.7).
+ */
+.grille {
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(0, 1fr));
+  gap: 6px 4px;
+  align-items: center;
+  margin: 0 -8px;
+}
+
+.ligne {
+  display: contents;
+}
+
+.tete {
+  padding-bottom: 2px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.nom {
+  padding-left: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.nom em {
+  display: block;
+  font-size: 0.69rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.cellule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--mass-puce-bord);
+  border-radius: 9px;
+  background: var(--mass-puce-fond);
+}
+
+/* Jour possible : un rond. */
+.cellule::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--mass-sombre-bord);
+  border-radius: 50%;
+}
+
+/* La séance est ce jour-là : la case pleine et sa coche. */
+.ici {
+  border-color: var(--mass-puce-on-bord);
+  background: var(--mass-puce-on-fond);
+  box-shadow: var(--mass-puce-on-halo);
+}
+
+.ici::after {
+  content: '✓';
+  width: auto;
+  height: auto;
+  border: 0;
+  color: var(--ink-on-accent);
+  font-size: 1.06rem;
+  font-weight: 800;
+}
+
+/* Jour fermé par une règle : un tiret, plus de cadre. */
+.fermee {
+  border-color: transparent;
+  background: none;
+}
+
+.fermee::after {
+  width: 9px;
+  height: 0;
+  border: 0;
+  border-top: 1.5px solid var(--line-strong);
+  border-radius: 0;
+}
+
+.cellule[data-neuf] {
+  outline: 2px solid var(--vert);
+  outline-offset: 1px;
+}
+
+.cellule:disabled {
+  opacity: 0.6;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  font-size: 0.81rem;
+  color: var(--ink-3);
+}
+
+.legende span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rond {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--mass-sombre-bord);
+  border-radius: 50%;
+}
+
+.tiret {
+  width: 9px;
+  border-top: 1.5px solid var(--ink-3);
+}
+
+.aide {
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+/* La raison d'un jour fermé : écrite, plus lisible que l'aide. */
+.aide[data-raison] {
+  color: var(--ink);
+}
+
+.regles {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.regles summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.regles summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Replié / ouvert : un signe, puisque le triangle du navigateur est retiré. */
+.regles summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.regles[open] summary::after {
+  content: '–';
+}
+
+.regles ol {
+  margin: 0 0 10px;
+  padding-left: 1.3em;
+}
+
+.regles li {
+  margin-bottom: 6px;
+}
+
+.regles li b {
+  color: var(--ink);
+}
+
+.regles p {
+  margin: 0 0 10px;
+}

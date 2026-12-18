@@ -3,28 +3,28 @@ import {
   ACCENTS_MASS4,
   QUESTIONS_MASS4,
   phraseDeLAccent,
-  semaineEnMots,
-  semaineJourParJour,
   type AccentMass4,
+  type PlacesMass4,
 } from '../programmes/mass4/cinqSeances';
+import { MaSemaineMass4 } from './MaSemaineMass4';
 import styles from './ChoixSeancesMass4.module.css';
 
 /**
  * MASS CONGESTION — 4 ou 5 séances (`regles-mass-cinq-seances.md` §5).
  *
  * Deux questions : le nombre, puis, à 5, le groupe à doubler. Chaque groupe
- * DIT ses deux jours et ce que la 2e séance n'a plus ; le groupe choisi, la
- * semaine s'affiche jour par jour (les autres séances changent de jour) : la
- * personne choisit en connaissant sa semaine, l'appli ne place rien dans son
- * dos.
+ * DIT ses deux jours et ce que la 2e séance n'a plus ; le choix fait, la
+ * grille « Ma semaine » (§7) montre la semaine proposée et laisse placer ses
+ * séances. Changer de nombre ou de groupe repose la semaine proposée.
  *
  * Le composant n'écrit RIEN : il rend le choix à l'écran qui l'héberge (le
  * démarrage l'enregistre à « C'est parti », les Réglages à « Enregistrer »).
  */
 export type ChoixSeances =
-  | { seances: 4 }
+  /** `places` : les jours placés par la personne (§7) ; absent = la semaine proposée. */
+  | { seances: 4; places?: PlacesMass4 }
   /** `accent: null` : 5 séances demandées, groupe pas encore choisi. */
-  | { seances: 5; accent: AccentMass4 | null };
+  | { seances: 5; accent: AccentMass4 | null; places?: PlacesMass4 };
 
 /** Le choix est-il complet ? À 5 séances, il faut le groupe. */
 export const choixComplet = (c: ChoixSeances): boolean => c.seances === 4 || c.accent !== null;
@@ -33,8 +33,13 @@ export const choixComplet = (c: ChoixSeances): boolean => c.seances === 4 || c.a
 export const accentDuChoix = (c: ChoixSeances): AccentMass4 | null =>
   c.seances === 5 ? c.accent : null;
 
-export const choixDepuisAccent = (accent: AccentMass4 | null): ChoixSeances =>
-  accent === null ? { seances: 4 } : { seances: 5, accent };
+export const choixDepuisAccent = (
+  accent: AccentMass4 | null,
+  places?: PlacesMass4,
+): ChoixSeances => ({
+  ...(accent === null ? { seances: 4 } : { seances: 5, accent }),
+  ...(places === undefined ? {} : { places }),
+});
 
 export function ChoixSeancesMass4({
   choix,
@@ -106,7 +111,9 @@ export function ChoixSeancesMass4({
                     <span className={styles.coche}>{on && <Icon name="check" size="18px" />}</span>
                     {a.libelle}
                   </span>
-                  <span className={styles.note}>{phraseDeLAccent(a.id)}</span>
+                  <span className={styles.note}>
+                    {phraseDeLAccent(a.id, on ? choix.places : undefined)}
+                  </span>
                 </button>
               );
             })}
@@ -114,23 +121,17 @@ export function ChoixSeancesMass4({
         </>
       )}
 
-      {choixComplet(choix) && accent === null && (
-        <p className={styles.resume} data-semaine-mass4>
-          Ta semaine : {semaineEnMots(accent)}.
-        </p>
-      )}
-      {accent !== null && (
-        <div className={styles.semaine} data-semaine-mass4>
-          <p className={styles.semaineTitre}>Ta semaine</p>
-          <ul className={styles.jours}>
-            {semaineJourParJour(accent).map(({ jour, seance }) => (
-              <li key={jour} className={seance === null ? styles.repos : undefined}>
-                <span className={styles.jour}>{jour}</span>
-                <span>{seance ?? 'repos'}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {choixComplet(choix) && (
+        <MaSemaineMass4
+          key={accent ?? 'quatre'}
+          accent={accent}
+          places={choix.places}
+          desactive={desactive}
+          onChange={(places) => {
+            const { places: _avant, ...reste } = choix;
+            onChange(places === undefined ? reste : { ...reste, places });
+          }}
+        />
       )}
     </div>
   );

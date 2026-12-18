@@ -10,13 +10,14 @@
 import { currentWeek, SANS_PAUSE } from '../engine/calendar';
 import { etatDesSeances } from '../engine/calendrierSouple';
 import {
-  accentDeLaSemaine,
   estAccent,
+  formuleEnVigueur,
   formulesValides,
   poserFormule,
   semaineDEffet,
   type AccentMass4,
   type FormuleMass4,
+  type PlacesMass4,
 } from '../programmes/mass4/cinqSeances';
 import { SEMAINES_MASS4 } from '../programmes/mass4/types';
 import { moduleDuCycle } from '../programmes/registre';
@@ -32,8 +33,12 @@ export interface EtatFormuleMass4 {
   semaineDEffet: number | null;
   /** L'accent qui vaut (ou vaudra) à partir de cette semaine ; sans elle, celui de la dernière semaine. */
   accent: AccentMass4 | null;
+  /** Les jours placés par la personne pour cette même semaine (§7) ; absent = la semaine proposée. */
+  places: PlacesMass4 | undefined;
   /** L'accent de la semaine du calendrier (la 1re avant le début, ou sans date). */
   accentEnCours: AccentMass4 | null;
+  /** Ses jours placés, s'il y en a. */
+  placesEnCours: PlacesMass4 | undefined;
   /** Rien n'est commencé : le choix vaut pour tout le cycle. */
   vierge: boolean;
 }
@@ -70,29 +75,36 @@ export async function etatFormuleMass4(todayIso: string): Promise<EtatFormuleMas
     derniereSemaineCommencee: derniere,
   });
   const semaineLue = effet ?? SEMAINES_MASS4[SEMAINES_MASS4.length - 1]!;
+  const prevue = formuleEnVigueur(formules, semaineLue);
+  const enCours = formuleEnVigueur(formules, semaineCalendaire ?? SEMAINES_MASS4[0]!);
   return {
     cycleId: cycle.id,
     formules,
     semaineDEffet: effet,
-    accent: accentDeLaSemaine(formules, semaineLue),
-    accentEnCours: accentDeLaSemaine(formules, semaineCalendaire ?? SEMAINES_MASS4[0]!),
+    accent: prevue?.accent ?? null,
+    places: prevue?.places,
+    accentEnCours: enCours?.accent ?? null,
+    placesEnCours: enCours?.places,
     vierge,
   };
 }
 
 /**
- * Pose le choix : `null` = 4 séances, un accent = 5 séances. Rend la semaine
- * d'effet, ou `null` si rien n'a été écrit (pas de cycle MASS CONGESTION en
- * cours, accent inconnu, plus de semaine suivante).
+ * Pose le choix : `null` = 4 séances, un accent = 5 séances ; `places` = les
+ * jours que la personne a placés (§7), absent = la semaine proposée. Des
+ * places qui ne respectent pas les règles sont ignorées (`poserFormule`).
+ * Rend la semaine d'effet, ou `null` si rien n'a été écrit (pas de cycle MASS
+ * CONGESTION en cours, accent inconnu, plus de semaine suivante).
  */
 export async function choisirFormuleMass4(
   accent: AccentMass4 | null,
   todayIso: string,
+  places?: PlacesMass4,
 ): Promise<number | null> {
   if (accent !== null && !estAccent(accent)) return null;
   const etat = await etatFormuleMass4(todayIso);
   if (etat === null || etat.semaineDEffet === null) return null;
-  const formules = poserFormule(etat.formules, etat.semaineDEffet, accent);
+  const formules = poserFormule(etat.formules, etat.semaineDEffet, accent, places);
   await db.cycles.update(etat.cycleId, { mass4: { formules } });
   return etat.semaineDEffet;
 }

@@ -29,12 +29,24 @@ export type AccentMass4 = (typeof ACCENTS_MASS4)[number]['id'];
 export const SUFFIXE_REPETEE = ' · 2e de la semaine';
 
 /**
- * Une formule : à partir de quelle semaine, et avec quel accent (`null` =
- * 4 séances). Rangées sur la ligne du cycle (`CycleRow.mass4`).
+ * Une séance à placer dans la semaine (§7) : celle d'un groupe, ou la 2e
+ * séance du groupe accentué (`deuxieme`, à 5 séances seulement).
+ */
+export type CleSeance = AccentMass4 | 'deuxieme';
+
+/** La place de chaque séance : son jour, 0 = lundi. */
+export type PlacesMass4 = Readonly<Partial<Record<CleSeance, DayIndex>>>;
+
+/**
+ * Une formule : à partir de quelle semaine, avec quel accent (`null` =
+ * 4 séances) et, si la personne a placé ses séances elle-même (§7), à quels
+ * jours — absent = la semaine proposée (§1 ou §4). Rangées sur la ligne du
+ * cycle (`CycleRow.mass4`).
  */
 export interface FormuleMass4 {
   depuisSemaine: number;
   accent: AccentMass4 | null;
+  places?: PlacesMass4;
 }
 
 export function estAccent(v: unknown): v is AccentMass4 {
@@ -121,9 +133,88 @@ export const RETIRES_DE_LA_2E: Record<AccentMass4, readonly string[]> = {
   jambes: ['barre-au-front', 'dips-banc', 'extension-triceps-corde'],
 };
 
-/** La semaine d'un accent ; `null` = 4 séances. */
+/** La semaine PROPOSÉE d'un accent (§1, §4) ; `null` = 4 séances. */
 export function semaineDe(accent: AccentMass4 | null): SemaineMass4 {
   return accent === null ? SEMAINE_4 : SEMAINES_5[accent];
+}
+
+/**
+ * §7.1 — les séances d'une formule, dans l'ordre des lignes de la grille : à
+ * 5 séances la complète, la 2e, puis les trois autres dans l'ordre de la
+ * semaine du §4 ; à 4 séances, l'ordre du programme.
+ */
+export function clesDe(accent: AccentMass4 | null): CleSeance[] {
+  if (accent === null) return ACCENTS_MASS4.map((a) => a.id);
+  const autres = SEMAINES_5[accent].flatMap((c) =>
+    c !== null && c.seance !== accent ? [c.seance] : [],
+  );
+  return [accent, 'deuxieme', ...autres];
+}
+
+/** La case que joue une séance : la 2e est celle du groupe accentué, sans son 2e groupe. */
+function caseDeLaCle(accent: AccentMass4 | null, cle: CleSeance): CaseSemaine | null {
+  if (cle !== 'deuxieme') return complete(cle);
+  return accent === null ? null : deuxieme(accent);
+}
+
+/** La place de chaque séance d'une semaine. */
+export function placesDeLaSemaine(semaine: SemaineMass4): PlacesMass4 {
+  const places: Partial<Record<CleSeance, DayIndex>> = {};
+  semaine.forEach((c, jour) => {
+    if (c !== null) places[c.allegee ? 'deuxieme' : c.seance] = jour as DayIndex;
+  });
+  return places;
+}
+
+/**
+ * La semaine que dessinent des places ; `null` si elles ne sont pas celles de
+ * la formule (une séance en trop ou en moins, deux séances le même jour, un
+ * jour qui n'existe pas).
+ */
+export function semaineDesPlaces(accent: AccentMass4 | null, places: unknown): SemaineMass4 | null {
+  if (typeof places !== 'object' || places === null) return null;
+  const lues = places as Record<string, unknown>;
+  const cles = clesDe(accent);
+  if (Object.keys(lues).length !== cles.length) return null;
+  const semaine: (CaseSemaine | null)[] = Array.from({ length: JOURS_SEMAINE }, () => null);
+  for (const cle of cles) {
+    const jour = lues[cle];
+    if (typeof jour !== 'number' || !Number.isInteger(jour)) return null;
+    if (jour < 0 || jour >= JOURS_SEMAINE || semaine[jour] !== null) return null;
+    semaine[jour] = caseDeLaCle(accent, cle);
+  }
+  return semaine;
+}
+
+const memesPlaces = (a: PlacesMass4, b: PlacesMass4): boolean =>
+  (Object.keys(a) as CleSeance[]).every((k) => a[k] === b[k]) &&
+  Object.keys(a).length === Object.keys(b).length;
+
+/**
+ * §7.5 — les places à RETENIR pour une formule : celles d'une semaine qui
+ * respecte les règles du §2 ET qui n'est pas la semaine proposée. Tout le
+ * reste (rien, une semaine fausse, la semaine proposée) rend `undefined` : la
+ * semaine proposée vaut.
+ */
+export function placesRetenues(
+  accent: AccentMass4 | null,
+  places: unknown,
+): PlacesMass4 | undefined {
+  const semaine = semaineDesPlaces(accent, places);
+  if (semaine === null || reglesEnfreintes(semaine).length > 0) return undefined;
+  const retenues = placesDeLaSemaine(semaine);
+  return memesPlaces(retenues, placesDeLaSemaine(semaineDe(accent))) ? undefined : retenues;
+}
+
+/** La semaine d'une formule : celle que la personne a placée, sinon la proposée. */
+export function semaineDeLaFormule(
+  formule: Pick<FormuleMass4, 'accent' | 'places'> | null,
+): SemaineMass4 {
+  const accent = formule?.accent ?? null;
+  const retenues = placesRetenues(accent, formule?.places);
+  return retenues === undefined
+    ? semaineDe(accent)
+    : (semaineDesPlaces(accent, retenues) ?? semaineDe(accent));
 }
 
 /** Les lignes d'une case : la séance du programme, sans son 2e groupe si c'est la 2e. */
@@ -201,22 +292,30 @@ export function reglesEnfreintes(semaine: SemaineMass4): RegleMass4[] {
   return [...out];
 }
 
-/** L'accent en vigueur une semaine donnée : la dernière formule posée avant. */
-export function accentDeLaSemaine(
+/** La formule en vigueur une semaine donnée : la dernière posée avant ; `null` = aucune. */
+export function formuleEnVigueur(
   formules: readonly FormuleMass4[] | undefined,
   week: number,
-): AccentMass4 | null {
+): FormuleMass4 | null {
   let retenue: FormuleMass4 | null = null;
   for (const f of formules ?? []) {
     if (f.depuisSemaine > week) continue;
     if (retenue === null || f.depuisSemaine >= retenue.depuisSemaine) retenue = f;
   }
-  return retenue?.accent ?? null;
+  return retenue;
+}
+
+/** L'accent en vigueur une semaine donnée. */
+export function accentDeLaSemaine(
+  formules: readonly FormuleMass4[] | undefined,
+  week: number,
+): AccentMass4 | null {
+  return formuleEnVigueur(formules, week)?.accent ?? null;
 }
 
 /** Les jours d'entraînement d'une semaine, lundi → dimanche. */
-export function joursAvecAccent(accent: AccentMass4 | null): readonly DayIndex[] {
-  return semaineDe(accent).flatMap((c, jour) => (c === null ? [] : [jour as DayIndex]));
+export function joursDeLaSemaine(semaine: SemaineMass4): readonly DayIndex[] {
+  return semaine.flatMap((c, jour) => (c === null ? [] : [jour as DayIndex]));
 }
 
 /**
@@ -224,10 +323,10 @@ export function joursAvecAccent(accent: AccentMass4 | null): readonly DayIndex[]
  * (là où le programme l'écrit) ; `null` un jour de repos.
  */
 export function jourJoue(
-  accent: AccentMass4 | null,
+  semaine: SemaineMass4,
   day: DayIndex,
 ): (CaseSemaine & { source: DayIndex }) | null {
-  const c = semaineDe(accent)[day] ?? null;
+  const c = semaine[day] ?? null;
   return c === null ? null : { ...c, source: jourSource(c.seance) };
 }
 
@@ -263,22 +362,41 @@ export function poserFormule(
   formules: readonly FormuleMass4[] | undefined,
   depuisSemaine: number,
   accent: AccentMass4 | null,
+  places?: PlacesMass4,
 ): FormuleMass4[] {
   const avant = (formules ?? []).filter((f) => f.depuisSemaine < depuisSemaine);
-  if (accentDeLaSemaine(avant, depuisSemaine) === accent) return avant;
-  return [...avant, { depuisSemaine, accent }];
+  const retenues = placesRetenues(accent, places);
+  const enVigueur = formuleEnVigueur(avant, depuisSemaine);
+  const memeSemaine = memesPlaces(
+    placesDeLaSemaine(semaineDeLaFormule(enVigueur)),
+    placesDeLaSemaine(semaineDeLaFormule({ accent, places: retenues })),
+  );
+  if ((enVigueur?.accent ?? null) === accent && memeSemaine) return avant;
+  return [...avant, formule(depuisSemaine, accent, retenues)];
 }
 
-/** Une liste lue en base ou dans une sauvegarde : seules les lignes valides. */
+const formule = (
+  depuisSemaine: number,
+  accent: AccentMass4 | null,
+  places: PlacesMass4 | undefined,
+): FormuleMass4 => ({ depuisSemaine, accent, ...(places === undefined ? {} : { places }) });
+
+/**
+ * Une liste lue en base ou dans une sauvegarde : seules les lignes valides.
+ * Des places qui ne respectent pas les règles sont ignorées (§7.5) : la
+ * formule reste, avec sa semaine proposée.
+ */
 export function formulesValides(v: unknown): FormuleMass4[] {
   if (!Array.isArray(v)) return [];
-  return v.filter(
-    (f): f is FormuleMass4 =>
-      typeof f === 'object' &&
-      f !== null &&
-      SEMAINES_MASS4.includes((f as FormuleMass4).depuisSemaine) &&
-      ((f as FormuleMass4).accent === null || estAccent((f as FormuleMass4).accent)),
-  );
+  return v
+    .filter(
+      (f): f is FormuleMass4 =>
+        typeof f === 'object' &&
+        f !== null &&
+        SEMAINES_MASS4.includes((f as FormuleMass4).depuisSemaine) &&
+        ((f as FormuleMass4).accent === null || estAccent((f as FormuleMass4).accent)),
+    )
+    .map((f) => formule(f.depuisSemaine, f.accent, placesRetenues(f.accent, f.places)));
 }
 
 const NOMS_JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
@@ -290,19 +408,18 @@ export const QUESTIONS_MASS4 = {
   accent: 'Sur quel groupe veux-tu mettre l’accent ?',
 } as const;
 
-/** La semaine en toutes lettres : « lundi, mardi, mercredi, vendredi, samedi ». */
-export function semaineEnMots(accent: AccentMass4 | null): string {
-  return joursAvecAccent(accent).map(nomDuJour).join(', ');
-}
-
 const majuscule = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
  * §5 — ce que dit chaque groupe avant d'être choisi : les deux jours de sa
  * séance, et ce que la 2e n'a plus (lu dans le titre, jamais écrit en dur).
  */
-export function phraseDeLAccent(accent: AccentMass4): string {
-  const jours = semaineDe(accent).flatMap((c, jour) => (c?.seance === accent ? [jour] : []));
+export function phraseDeLAccent(accent: AccentMass4, places?: PlacesMass4): string {
+  /* Les jours se lisent dans la semaine PLACÉE par la personne (§7), à défaut
+     dans la semaine proposée : la carte ne dit jamais « vendredi » quand la 2e
+     séance a été posée le jeudi. */
+  const semaine = (places && semaineDesPlaces(accent, places)) ?? semaineDe(accent);
+  const jours = semaine.flatMap((c, jour) => (c?.seance === accent ? [jour] : []));
   const [premier, second] = jours.map(nomDuJour) as [string, string];
   const retires = groupesRetires(accent);
   if (retires.length === 0) return `${majuscule(premier)} et ${second} : la même séance.`;
@@ -311,16 +428,6 @@ export function phraseDeLAccent(accent: AccentMass4): string {
       ? `sans les ${retires[0]}`
       : `sans les ${retires.slice(0, -1).join(', ')} ni les ${retires[retires.length - 1]}`;
   return `${majuscule(premier)} : la séance complète. ${majuscule(second)} : la même, ${sans}.`;
-}
-
-/** §5 — la semaine jour par jour, repos compris : « Lundi », « Dos »… */
-export function semaineJourParJour(
-  accent: AccentMass4 | null,
-): { jour: string; seance: string | null }[] {
-  return semaineDe(accent).map((c, jour) => ({
-    jour: majuscule(nomDuJour(jour)),
-    seance: c === null ? null : titreDeLaCase(c),
-  }));
 }
 
 /**

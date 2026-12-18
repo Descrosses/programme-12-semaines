@@ -803,17 +803,51 @@ réinterprète pas.**
   date) ; Réglages, carte « Séances par semaine »
   (`components/ReglageSeancesMass4.tsx`). `components/ChoixSeancesMass4.tsx`
   (n'écrit rien) : chaque groupe DIT ses deux jours et ce que la 2e n'a plus
-  (`phraseDeLAccent`, lu dans le titre) ; le groupe choisi, la semaine
-  s'affiche JOUR PAR JOUR, repos compris. Nutrition : 5 jours d'entraînement
+  (`phraseDeLAccent`, lu dans le titre) ; le groupe choisi, la grille
+  « Ma semaine » (lot B) montre la semaine, repos compris. Nutrition : 5 jours d'entraînement
   (`joursDuProgramme` prend le CYCLE). MASS FORCE hors du lot. Vu au
   navigateur (démarrage, Semaine, séances du lundi, vendredi et samedi sous
   l'accent Jambes, Réglages) ; pas sur iPhone. Limites écrites : biceps trois
   jours de suite sous Épaules et Pecs ; la bibliothèque des mouvements dit
   toujours les jours de la semaine à 4 séances ; une ligne de séance ouverte
-  sans série sur un jour qui disparaît n'est pas retirée. **Lot B (règle 5,
-  « Ma semaine » : placer ses séances, à 4 et 5) : PAS CODÉ, maquette
-  d'abord** (§7). `programmes/mass4/cinqSeances.test.ts`,
+  sans série sur un jour qui disparaît n'est pas retirée. `programmes/mass4/cinqSeances.test.ts`,
   `db/mass4Repo.test.ts`, `components/choixSeancesMass4.test.tsx`.
+  **Lot B — FAIT** (« go lot B », 18 décembre ; §7 du .md, maquette « grille +
+  résumé » validée ; règle 5 : la personne PLACE ses séances, à 4 et à 5).
+  Écran `components/MaSemaineMass4.tsx` (dans `ChoixSeancesMass4`, donc au
+  démarrage ET dans Réglages ; il n'écrit rien) : résumé Lun → Dim qui suit
+  chaque toucher (ÉPA, DOS, PEC, JAM, « JAM 2e »), grille séances en LIGNES ×
+  jours en COLONNES, bloc replié « Les règles de ta semaine » (les règles et
+  leur pourquoi, mot pour mot du §7.4 ; à 4 séances : deux règles seulement).
+  Moteur pur `programmes/mass4/maSemaine.ts`. **Un jour est FERMÉ** pour une
+  séance quand AUCUNE semaine qui tient les règles ne l'y met (fixe par
+  formule ; à 4 séances, aucune case fermée) ; le toucher écrit sa raison
+  (six phrases du §7.2), il ne déplace rien. **Un toucher sur un jour ouvert**
+  (`placer`) : la séance y va, et l'appli choisit la semaine dans cet ordre —
+  les séances déjà placées à la main pendant CETTE visite restent (la plus
+  ancienne cède d'abord), puis le moins de séances déplacées, puis le moins
+  de jours, puis un choix fixe ; la semaine affichée tient TOUJOURS les
+  règles, l'appli annonce ce qu'elle a bougé (« Pecs au samedi. Les Épaules
+  passent au jeudi. »), « Annuler » défait le dernier toucher, « Revenir à la
+  semaine proposée ». Mesuré : 336 / 12 / 52 / 12 / 48 semaines possibles
+  (4 séances, Épaules, Dos, Pecs, Jambes), aucune impasse, toute semaine
+  atteinte en 4 touchers au plus, un toucher déplace au plus 3 autres séances.
+  **Rangé** : `FormuleMass4.places` (séance → jour, clé `deuxieme` pour la
+  2e ; absent = la semaine proposée ; non indexé, sans migration, dans
+  l'export) ; des jours égaux à la semaine proposée ou qui enfreignent une
+  règle ne sont JAMAIS gardés (`placesRetenues`, relu à la restauration).
+  `moduleMass4` lit la semaine de la formule (`semaineDeLaFormule`) ; une
+  séance déplacée garde ses réglages, à 4 séances aussi (`exerciceDeplace`) ;
+  sans jours placés à 4 séances : `MASS4` À L'OBJET PRÈS, comme avant.
+  Changer de nombre ou de groupe repart de la semaine proposée. La carte du
+  groupe choisi dit les jours PLACÉS (`phraseDeLAccent(accent, places)`).
+  Réglages : « Enregistrer ma semaine », effet à la semaine suivante (règle du
+  lot A). Vu au navigateur (démarrage 4 et 5 séances, annonce, jour fermé,
+  règles, Semaine, Réglages) ; pas sur iPhone. Limites écrites : cases de
+  38 × 48 px (la règle de l'appli est 48) ; aucune limite de jours
+  d'affilée ; la bibliothèque des mouvements dit toujours les jours du
+  document. `programmes/mass4/maSemaine.test.ts`,
+  `components/maSemaineMass4.test.tsx`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

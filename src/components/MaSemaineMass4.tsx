@@ -1,0 +1,216 @@
+import { useState } from 'react';
+import {
+  clesDe,
+  nomDuJour,
+  placesRetenues,
+  type AccentMass4,
+  type CleSeance,
+  type PlacesMass4,
+} from '../programmes/mass4/cinqSeances';
+import {
+  REGLES_MA_SEMAINE,
+  TEXTES_MA_SEMAINE,
+  annonceDuToucher,
+  jourOuvert,
+  nomDeLaLigne,
+  nomDeLaSeance,
+  placer,
+  placesProposees,
+  raisonJourFerme,
+  reglesAffichees,
+  resumeDeLaSemaine,
+  seancesDeplacees,
+  type EtatMaSemaine,
+} from '../programmes/mass4/maSemaine';
+import styles from './MaSemaineMass4.module.css';
+
+const JOURS = [0, 1, 2, 3, 4, 5, 6] as const;
+
+/**
+ * MASS CONGESTION — « Ma semaine » (`regles-mass-cinq-seances.md` §7).
+ *
+ * Le résumé de la semaine, puis la grille : une séance par ligne, un jour par
+ * colonne. Toucher une case ouverte y place la séance ; la semaine affichée
+ * respecte TOUJOURS les règles (`placer` choisit ce qui bouge, et l'écran le
+ * dit). Toucher un jour fermé écrit sa raison. Les règles se lisent dessous.
+ *
+ * Le composant n'écrit RIEN : il rend les places à l'écran qui l'héberge
+ * (`undefined` = la semaine proposée). Ce que la personne a placé « à la
+ * main » et le dernier toucher sont des états d'écran.
+ */
+export function MaSemaineMass4({
+  accent,
+  places,
+  onChange,
+  desactive = false,
+}: {
+  accent: AccentMass4 | null;
+  /** Les jours placés ; `undefined` = la semaine proposée (§1, §4). */
+  places: PlacesMass4 | undefined;
+  onChange: (places: PlacesMass4 | undefined) => void;
+  /** Plus aucune semaine à changer : la grille se lit, elle ne se touche plus. */
+  desactive?: boolean;
+}) {
+  const [placees, setPlacees] = useState<readonly CleSeance[]>([]);
+  const [dernier, setDernier] = useState<{
+    avant: EtatMaSemaine;
+    annonce: string;
+    bouge: readonly CleSeance[];
+  } | null>(null);
+  const [raison, setRaison] = useState<string | null>(null);
+
+  const courantes = placesRetenues(accent, places) ?? placesProposees(accent);
+  const cles = clesDe(accent);
+  const resume = resumeDeLaSemaine(accent, courantes);
+  const neuf = (cle: CleSeance | null): boolean => cle !== null && !!dernier?.bouge.includes(cle);
+
+  function rendre(suivantes: PlacesMass4) {
+    onChange(placesRetenues(accent, suivantes));
+  }
+
+  function toucher(cle: CleSeance, jour: number) {
+    if (desactive || courantes[cle] === jour) return;
+    const ferme = raisonJourFerme(accent, cle, jour);
+    if (ferme !== null) {
+      setRaison(`${nomDeLaSeance(accent, cle)} · ${nomDuJour(jour)} : ${ferme}`);
+      return;
+    }
+    const avant: EtatMaSemaine = { places: courantes, placees };
+    const apres = placer(accent, avant, cle, jour);
+    if (apres === null) return;
+    setDernier({
+      avant,
+      annonce: annonceDuToucher(accent, courantes, apres.places, cle),
+      bouge: seancesDeplacees(accent, courantes, apres.places),
+    });
+    setPlacees(apres.placees);
+    setRaison(null);
+    rendre(apres.places);
+  }
+
+  function annuler() {
+    if (dernier === null) return;
+    setPlacees(dernier.avant.placees);
+    rendre(dernier.avant.places);
+    setDernier(null);
+  }
+
+  function proposee() {
+    setPlacees([]);
+    setDernier(null);
+    setRaison(null);
+    onChange(undefined);
+  }
+
+  return (
+    <div className={styles.maSemaine} data-ma-semaine>
+      <p className={styles.titre}>{TEXTES_MA_SEMAINE.titre}</p>
+      {!desactive && <p className={styles.consigne}>{TEXTES_MA_SEMAINE.consigne}</p>}
+
+      <ol className={styles.resume} data-resume>
+        {resume.map((c, jour) => (
+          <li
+            key={c.jour}
+            className={c.seance === null ? styles.resumeRepos : undefined}
+            data-neuf={neuf(c.cle) ? '' : undefined}
+            aria-label={`${nomDuJour(jour)} : ${c.cle === null ? 'repos' : nomDeLaSeance(accent, c.cle)}`}
+          >
+            <span aria-hidden="true">{c.jour}</span>
+            <b aria-hidden="true">{c.seance ?? '—'}</b>
+          </li>
+        ))}
+      </ol>
+
+      {dernier !== null && (
+        <p className={styles.annonce} role="status" data-annonce>
+          <span>{dernier.annonce}</span>
+          <button type="button" className={styles.lien} onClick={annuler}>
+            {TEXTES_MA_SEMAINE.annuler}
+          </button>
+        </p>
+      )}
+
+      <div className={styles.grille} data-grille>
+        <span />
+        {JOURS.map((jour) => (
+          <span key={jour} className={styles.tete} aria-hidden="true">
+            {nomDuJour(jour).charAt(0).toUpperCase()}
+          </span>
+        ))}
+        {cles.map((cle) => {
+          const { nom, precision } = nomDeLaLigne(accent, cle);
+          return (
+            <div
+              key={cle}
+              className={styles.ligne}
+              role="group"
+              aria-label={nomDeLaSeance(accent, cle)}
+            >
+              <span className={styles.nom} aria-hidden="true">
+                {nom}
+                {precision !== null && <em>{precision}</em>}
+              </span>
+              {JOURS.map((jour) => {
+                const ici = courantes[cle] === jour;
+                const ouvert = jourOuvert(accent, cle, jour);
+                return (
+                  <button
+                    key={jour}
+                    type="button"
+                    className={`${styles.cellule} ${ici ? styles.ici : ouvert ? '' : styles.fermee}`}
+                    aria-pressed={ici}
+                    aria-label={`${nomDeLaSeance(accent, cle)}, ${nomDuJour(jour)}${ouvert ? '' : ' : jour fermé'}`}
+                    disabled={desactive}
+                    data-cle={cle}
+                    data-jour={jour}
+                    data-etat={ici ? 'ici' : ouvert ? 'ouvert' : 'ferme'}
+                    data-neuf={ici && neuf(cle) ? '' : undefined}
+                    onClick={() => toucher(cle, jour)}
+                  />
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+
+      <p className={styles.legende} aria-hidden="true">
+        <span>
+          <i className={styles.rond} />
+          {TEXTES_MA_SEMAINE.possible}
+        </span>
+        {accent !== null && (
+          <span>
+            <i className={styles.tiret} />
+            {TEXTES_MA_SEMAINE.ferme}
+          </span>
+        )}
+      </p>
+      {accent !== null && !desactive && (
+        <p className={styles.aide} role="status" data-raison={raison === null ? undefined : ''}>
+          {raison ?? TEXTES_MA_SEMAINE.aide}
+        </p>
+      )}
+
+      <details className={styles.regles} data-regles>
+        <summary>{REGLES_MA_SEMAINE.titre}</summary>
+        <ol>
+          {reglesAffichees(accent).map((r) => (
+            <li key={r.id}>
+              <b>{r.regle}</b>
+              {r.pourquoi !== null && <> {r.pourquoi}</>}
+            </li>
+          ))}
+        </ol>
+        {accent !== null && <p>{REGLES_MA_SEMAINE.deuxieme}</p>}
+        <p>{accent === null ? REGLES_MA_SEMAINE.fin.quatre : REGLES_MA_SEMAINE.fin.cinq}</p>
+      </details>
+
+      {places !== undefined && placesRetenues(accent, places) !== undefined && !desactive && (
+        <button type="button" className={`${styles.lien} ${styles.proposee}`} onClick={proposee}>
+          {TEXTES_MA_SEMAINE.proposee}
+        </button>
+      )}
+    </div>
+  );
+}

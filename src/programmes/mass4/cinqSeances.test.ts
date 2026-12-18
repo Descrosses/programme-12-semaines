@@ -34,14 +34,15 @@ import {
   groupesRetires,
   jourJoue,
   jourSource,
-  joursAvecAccent,
+  joursDeLaSemaine,
   lignesDeLaCase,
   phraseDeLAccent,
   poserFormule,
+  placesDeLaSemaine,
+  semaineDesPlaces,
   reglesEnfreintes,
   semaineDEffet,
-  semaineEnMots,
-  semaineJourParJour,
+  semaineDe,
   titreDeLAccent,
   titreDeLaCase,
   type AccentMass4,
@@ -296,9 +297,11 @@ describe('§4 — la semaine à 5 séances', () => {
         minutes += s?.plannedMin ?? 0;
       }
       expect(cases[7], libelle).toBe(`≈ ${minutes} min`);
-      expect(m.joursDeLaSemaine(1)).toEqual(joursAvecAccent(accent));
+      expect(m.joursDeLaSemaine(1)).toEqual(joursDeLaSemaine(semaineDe(accent)));
       expect(m.joursDeLaSemaine(1)).toEqual([0, 1, 2, 4, 5]);
-      expect(semaineJourParJour(accent).map((x) => x.seance ?? 'repos')).toEqual(cases.slice(0, 7));
+      expect(semaineDe(accent).map((c) => (c === null ? 'repos' : titreDeLaCase(c)))).toEqual(
+        cases.slice(0, 7),
+      );
     }
     const base = JOURS_MASS4.reduce<number>(
       (n, j) => n + MASS4.getSession(1, j, EMPTY_CONTEXT)!.plannedMin!,
@@ -312,7 +315,7 @@ describe('§4 — la semaine à 5 séances', () => {
       const m = mod(id);
       for (const week of SEMAINES_MASS4) {
         for (const jour of [0, 1, 2, 5] as DayIndex[]) {
-          const joue = jourJoue(id, jour)!;
+          const joue = jourJoue(semaineDe(id), jour)!;
           expect(joue.allegee).toBe(false);
           const origine = MASS4.getSession(week, joue.source, EMPTY_CONTEXT)!;
           const ici = m.getSession(week, jour, EMPTY_CONTEXT)!;
@@ -365,7 +368,7 @@ describe('§4 — la semaine à 5 séances', () => {
     expect(consigne).toMatch(/du lundi.*du samedi/);
     expect(direLaSeance(consigne)).toBe(attendue);
     for (const { id } of ACCENTS_MASS4) {
-      for (const jour of joursAvecAccent(id)) {
+      for (const jour of joursDeLaSemaine(semaineDe(id))) {
         for (const ex of mod(id).getSession(1, jour, EMPTY_CONTEXT)!.exercises) {
           const textes = [ex.def.intent ?? '', ...(ex.def.consignesEnAvant ?? [])].join(' ');
           expect(textes, `${id} ${jour} ${ex.id}`).not.toMatch(
@@ -383,9 +386,7 @@ describe('§4 — la semaine à 5 séances', () => {
     expect(lundi.exercises.find((e) => e.id === 'barre-au-front')!.def.intent).toBe(consigne);
   });
 
-  it('la semaine en mots, et ce que dit chaque groupe', () => {
-    expect(semaineEnMots(null)).toBe('lundi, mardi, jeudi, samedi');
-    expect(semaineEnMots('epaules')).toBe('lundi, mardi, mercredi, vendredi, samedi');
+  it('ce que dit chaque groupe', () => {
     expect(phraseDeLAccent('epaules')).toBe(
       'Lundi : la séance complète. Vendredi : la même, sans les triceps ni les biceps.',
     );
@@ -396,6 +397,14 @@ describe('§4 — la semaine à 5 séances', () => {
       'Lundi : la séance complète. Vendredi : la même, sans les triceps.',
     );
     expect(phraseDeLAccent('dos')).toBe('Lundi et vendredi : la même séance.');
+    // §7 : la 2e séance placée le jeudi — la carte suit la semaine de la personne.
+    const jeudi = { ...placesDeLaSemaine(semaineDe('dos')), deuxieme: 3 as DayIndex };
+    expect(reglesEnfreintes(semaineDesPlaces('dos', jeudi)!)).toEqual([]);
+    expect(phraseDeLAccent('dos', jeudi)).toBe('Lundi et jeudi : la même séance.');
+    // Des jours illisibles : la semaine proposée, jamais une phrase cassée.
+    expect(phraseDeLAccent('dos', { dos: 0 as DayIndex })).toBe(
+      'Lundi et vendredi : la même séance.',
+    );
     expect(plat(REGLES)).toContain(plat(phraseDeLAccent('epaules')));
     expect(plat(REGLES)).toContain(plat(phraseDeLAccent('dos')));
     expect(titreDeLaCase(complete('pecs'))).toBe('Pecs, biceps');

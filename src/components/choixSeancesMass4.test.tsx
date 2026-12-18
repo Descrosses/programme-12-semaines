@@ -5,8 +5,8 @@
  * - 5 séances : les quatre groupes, CHACUN avec ses deux jours et ce que la
  *   2e séance n'a plus (lu dans le moteur, jamais écrit en dur) ; tant
  *   qu'aucun n'est choisi, le choix est incomplet et la semaine n'est pas
- *   annoncée ; le groupe choisi, la semaine s'affiche JOUR PAR JOUR, repos
- *   compris (les autres séances changent de jour) ;
+ *   annoncée ; le choix fait, la grille « Ma semaine » (§7) montre la
+ *   semaine, repos compris ;
  * - le composant n'écrit rien : seuls le démarrage et les Réglages enregistrent ;
  * - la carte des Réglages dit la semaine d'effet AVANT le bouton, et ne
  *   s'affiche que sous MASS CONGESTION.
@@ -14,11 +14,8 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import {
-  ACCENTS_MASS4,
-  phraseDeLAccent,
-  semaineJourParJour,
-} from '../programmes/mass4/cinqSeances';
+import { ACCENTS_MASS4, phraseDeLAccent } from '../programmes/mass4/cinqSeances';
+import { TEXTES_MA_SEMAINE } from '../programmes/mass4/maSemaine';
 import {
   ChoixSeancesMass4,
   accentDuChoix,
@@ -26,6 +23,10 @@ import {
   choixDepuisAccent,
   type ChoixSeances,
 } from './ChoixSeancesMass4';
+
+/** Le résumé de « Ma semaine », tel que le lecteur d'écran le dit. */
+const semaineLue = (html: string): string[] =>
+  [...html.matchAll(/<li[^>]*aria-label="([^"]*)"/g)].map((m) => m[1]!);
 
 const rendu = (choix: ChoixSeances, desactive = false) =>
   renderToStaticMarkup(
@@ -37,7 +38,15 @@ describe('« Combien de séances par semaine ? »', () => {
     const html = rendu({ seances: 4 });
     expect(html).toContain('Combien de séances par semaine ?');
     expect(html).not.toContain('mettre l’accent');
-    expect(html).toContain('Ta semaine : lundi, mardi, jeudi, samedi.');
+    expect(semaineLue(html)).toEqual([
+      'lundi : Épaules',
+      'mardi : Dos',
+      'mercredi : repos',
+      'jeudi : Pecs',
+      'vendredi : repos',
+      'samedi : Jambes',
+      'dimanche : repos',
+    ]);
   });
 
   it('5 séances sans groupe : les quatre groupes avec leurs deux jours, choix incomplet, semaine pas annoncée', () => {
@@ -48,47 +57,66 @@ describe('« Combien de séances par semaine ? »', () => {
       expect(html).toContain(`data-accent="${a.id}"`);
       expect(html).toContain(phraseDeLAccent(a.id));
     }
-    expect(html).not.toContain('Ta semaine');
+    expect(html).not.toContain('data-ma-semaine');
     expect(choixComplet(choix)).toBe(false);
     expect(accentDuChoix(choix)).toBeNull();
   });
 
-  it('5 séances, Épaules : le groupe est marqué, la semaine se lit jour par jour', () => {
+  it('5 séances, Épaules : le groupe est marqué, la semaine se lit dans « Ma semaine »', () => {
     const html = rendu({ seances: 5, accent: 'epaules' });
     expect(html).toMatch(/aria-pressed="true"[^>]*data-accent="epaules"/);
     expect(html).toMatch(/aria-pressed="false"[^>]*data-accent="dos"/);
     expect(html).toContain('sans les triceps ni les biceps');
-    const semaine = html.slice(html.indexOf('data-semaine-mass4'));
-    const lignes = [
-      ...semaine.matchAll(/<li[^>]*><span[^>]*>([^<]*)<\/span><span>([^<]*)<\/span><\/li>/g),
-    ];
-    expect(lignes.map((m) => `${m[1]} : ${m[2]}`)).toEqual([
-      'Lundi : Épaules, triceps, biceps',
-      'Mardi : Dos',
-      'Mercredi : Pecs, biceps',
-      'Jeudi : repos',
-      'Vendredi : Épaules · 2e de la semaine',
-      'Samedi : Jambes, triceps',
-      'Dimanche : repos',
+    expect(semaineLue(html)).toEqual([
+      'lundi : Épaules, complète',
+      'mardi : Dos',
+      'mercredi : Pecs',
+      'jeudi : repos',
+      'vendredi : Épaules, 2e',
+      'samedi : Jambes',
+      'dimanche : repos',
     ]);
-    // Les sept jours de chaque accent, tels que le moteur les donne.
-    for (const a of ACCENTS_MASS4) {
-      const h = rendu({ seances: 5, accent: a.id });
-      for (const { jour, seance } of semaineJourParJour(a.id)) {
-        expect(h).toContain(`>${jour}</span><span>${seance ?? 'repos'}</span>`);
-      }
-    }
+  });
+
+  it('des jours placés par la personne : c’est SA semaine qui s’affiche', () => {
+    const html = rendu({
+      seances: 5,
+      accent: 'jambes',
+      places: { jambes: 0, dos: 1, epaules: 3, deuxieme: 4, pecs: 5 },
+    });
+    expect(semaineLue(html)).toEqual([
+      'lundi : Jambes, complète',
+      'mardi : Dos',
+      'mercredi : repos',
+      'jeudi : Épaules',
+      'vendredi : Jambes, 2e',
+      'samedi : Pecs',
+      'dimanche : repos',
+    ]);
+  });
+
+  it('changer de nombre ou de groupe repose la semaine proposée (les places ne suivent pas)', () => {
+    const source = readFileSync('src/components/ChoixSeancesMass4.tsx', 'utf8');
+    expect(source).toContain('onChange(n === 4 ? { seances: 4 } : { seances: 5, accent: null })');
+    expect(source).toContain('onChange({ seances: 5, accent: a.id })');
+    expect(source).toContain("key={accent ?? 'quatre'}");
   });
 
   it('désactivé (dernière semaine) : plus aucun bouton ne se touche', () => {
     const html = rendu({ seances: 5, accent: 'dos' }, true);
     const boutons = html.match(/<button[^>]*>/g) ?? [];
-    expect(boutons.length).toBe(6);
+    // 2 nombres, 4 groupes, et les 35 cases de la grille.
+    expect(boutons.length).toBe(6 + 35);
     for (const b of boutons) expect(b).toContain('disabled');
   });
 
   it('aller-retour entre l’accent en base et le choix à l’écran', () => {
     expect(choixDepuisAccent(null)).toEqual({ seances: 4 });
+    expect(choixDepuisAccent('dos', { dos: 0 })).toEqual({
+      seances: 5,
+      accent: 'dos',
+      places: { dos: 0 },
+    });
     expect(accentDuChoix(choixDepuisAccent('pecs'))).toBe('pecs');
     expect(choixComplet({ seances: 4 })).toBe(true);
   });
@@ -109,13 +137,16 @@ describe('Réglages — « Séances par semaine »', () => {
 
   it('la semaine d’effet est dite AVANT le bouton, et vient de la base', () => {
     const effet = CARTE.indexOf('Le changement vaudra à partir de la semaine');
-    const bouton = CARTE.indexOf('Enregistrer\n');
+    const bouton = CARTE.indexOf('{TEXTES_MA_SEMAINE.enregistrer}');
+    expect(TEXTES_MA_SEMAINE.enregistrer).toBe('Enregistrer ma semaine');
     expect(effet).toBeGreaterThan(-1);
     expect(bouton).toBeGreaterThan(effet);
     expect(CARTE).toContain('etat.semaineDEffet');
     expect(CARTE).toContain('Les semaines déjà commencées gardent leur forme.');
     // C'est la base qui calcule la semaine : l'écran ne la passe jamais au geste.
-    expect(CARTE).toMatch(/choisirFormuleMass4\(accentDuChoix\(choix\), isoDuJour\(\)\)/);
+    expect(CARTE).toMatch(
+      /choisirFormuleMass4\(accentDuChoix\(choix\), isoDuJour\(\), choix\.places\)/,
+    );
   });
 
   it('rien à enregistrer tant que le choix n’a pas changé ou n’est pas complet', () => {

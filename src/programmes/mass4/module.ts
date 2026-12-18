@@ -38,13 +38,15 @@ import {
 } from './progression';
 import { seancePour } from './seances';
 import {
-  accentDeLaSemaine,
   direLaSeance,
+  formuleEnVigueur,
   formulesValides,
-  joursAvecAccent,
   jourJoue,
+  joursDeLaSemaine,
   lignesDeLaCase,
+  semaineDeLaFormule,
   titreDeLaCase,
+  type CaseSemaine,
   type FormuleMass4,
 } from './cinqSeances';
 import { travailPour } from './travail';
@@ -357,11 +359,20 @@ function exerciceDeplace(ex: ResolvedExercise, source: DayIndex): ResolvedExerci
  */
 const variantes = new Map<string, ModuleProgramme>();
 
+/** 4 séances, chacune à son jour d'origine : la semaine que le document écrit. */
+const estLaSemaineDuDocument = (f: FormuleMass4 | null): boolean =>
+  f === null || (f.accent === null && f.places === undefined);
+
+const cleDeCase = (c: CaseSemaine | null): string =>
+  c === null ? '-' : `${c.seance}${c.allegee ? '2' : ''}`;
+
 export function moduleMass4(formules: readonly FormuleMass4[] | undefined): ModuleProgramme {
   const valides = formulesValides(formules);
-  // Sans accent nulle part : le module d'origine, à l'objet près.
-  if (valides.every((f) => f.accent === null)) return MASS4;
-  const cle = JSON.stringify(valides.map((f) => [f.depuisSemaine, f.accent]));
+  // La semaine du document partout : le module d'origine, à l'objet près.
+  if (valides.every(estLaSemaineDuDocument)) return MASS4;
+  const cle = JSON.stringify(
+    valides.map((f) => [f.depuisSemaine, f.accent, semaineDeLaFormule(f).map(cleDeCase)]),
+  );
   const connu = variantes.get(cle);
   if (connu !== undefined) return connu;
 
@@ -369,14 +380,14 @@ export function moduleMass4(formules: readonly FormuleMass4[] | undefined): Modu
     ...MASS4,
     joursDeLaSemaine(week: number) {
       if (!SEMAINES_MASS4.includes(week)) return [];
-      return joursAvecAccent(accentDeLaSemaine(valides, week));
+      return joursDeLaSemaine(semaineDeLaFormule(formuleEnVigueur(valides, week)));
     },
     getSession(week: number, day: DayIndex, ctx: SessionContext): ResolvedSession | null {
       if (!SEMAINES_MASS4.includes(week)) return null;
-      const accent = accentDeLaSemaine(valides, week);
-      // Une semaine à 4 séances dans un cycle qui en a d'autres à 5 : l'origine.
-      if (accent === null) return MASS4.getSession(week, day, ctx);
-      const joue = jourJoue(accent, day);
+      const enVigueur = formuleEnVigueur(valides, week);
+      // La semaine du document dans un cycle qui en a d'autres : l'origine.
+      if (estLaSemaineDuDocument(enVigueur)) return MASS4.getSession(week, day, ctx);
+      const joue = jourJoue(semaineDeLaFormule(enVigueur), day);
       if (joue === null) return null;
       // La séance du groupe, à CE jour ; la 2e : sans son 2e groupe (§3).
       const seance = seanceResolue(week, day, titreDeLaCase(joue), lignesDeLaCase(joue));
