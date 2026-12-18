@@ -31,7 +31,7 @@ const JOURS = [0, 1, 2, 3, 4, 5, 6] as const;
  *
  * Placer ses séances est FACULTATIF (Guillaume, 18 décembre) : l'écran montre
  * d'abord la semaine de l'appli (le résumé), et la grille ne s'ouvre qu'à
- * « Modifier ma semaine ». La grille : une séance par ligne, un jour par
+ * « Organiser ma semaine » (« Modifier ma semaine » si elle est déjà placée). La grille : une séance par ligne, un jour par
  * colonne. Toucher une case ouverte y place la séance ; la semaine affichée
  * respecte TOUJOURS les règles (`placer` choisit ce qui bouge, et l'écran le
  * dit). Toucher un jour fermé écrit sa raison. Les règles se lisent dessous.
@@ -148,14 +148,22 @@ export function MaSemaineMass4({
       )}
 
       {!grille && !desactive && (
-        <button
-          type="button"
-          className={styles.modifier}
-          data-modifier
-          onClick={() => setOuverte(true)}
-        >
-          {TEXTES_MA_SEMAINE.modifier}
-        </button>
+        <>
+          {!placeeParToi && (
+            <p className={styles.question} id="mass4-q-organiser">
+              {TEXTES_MA_SEMAINE.question}
+            </p>
+          )}
+          <button
+            type="button"
+            className={styles.modifier}
+            data-modifier
+            aria-describedby={placeeParToi ? undefined : 'mass4-q-organiser'}
+            onClick={() => setOuverte(true)}
+          >
+            {placeeParToi ? TEXTES_MA_SEMAINE.modifier : TEXTES_MA_SEMAINE.organiser}
+          </button>
+        </>
       )}
 
       {grille && (

@@ -817,10 +817,11 @@ réinterprète pas.**
   Écran `components/MaSemaineMass4.tsx` (dans `ChoixSeancesMass4`, donc au
   démarrage ET dans Réglages ; il n'écrit rien). **Placer ses séances est
   FACULTATIF** (Guillaume, 18 décembre : « d'abord l'emploi du temps
-  classique, suggéré par l'appli ») : l'écran montre le résumé et « Semaine
-  proposée par l'appli. Rien à faire si elle te convient. », la grille ne
-  s'ouvre qu'à « Modifier ma semaine » (`ouverteAuDepart`, faux par défaut ;
-  une semaine déjà placée : « Semaine placée par toi. », repliée aussi ;
+  classique, suggéré par l'appli ») : l'écran montre « Semaine proposée par
+  l'appli. », le résumé, puis SA question « Souhaites-tu organiser ta semaine
+  toi-même ? » ; la grille ne s'ouvre qu'au bouton « Organiser ma semaine »
+  (`ouverteAuDepart`, faux par défaut ; une semaine déjà placée : « Semaine
+  placée par toi. », repliée aussi, bouton « Modifier ma semaine » ;
   plus rien à changer : le résumé seul). Ne pas rouvrir la grille d'office.
   Ouverte : résumé Lun → Dim qui suit
   chaque toucher (ÉPA, DOS, PEC, JAM, « JAM 2e »), grille séances en LIGNES ×

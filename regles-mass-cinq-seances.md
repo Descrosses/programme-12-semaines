@@ -162,12 +162,14 @@ résumé de la semaine au-dessus) ; ce qui suit écrit ce qu'il fait.
   (5 séances). Qui ne touche à rien garde cette semaine.
 - **Placer ses séances est FACULTATIF** (Guillaume, 18 décembre : « il lui
   sera d'abord proposé l'emploi du temps classique, suggéré par l'appli »).
-  L'écran montre d'abord le résumé de la semaine, avec « Semaine proposée
-  par l’appli. Rien à faire si elle te convient. », et un bouton « Modifier
-  ma semaine » : la grille ne s'ouvre qu'à ce bouton. Une semaine déjà
-  placée s'annonce « Semaine placée par toi. », grille repliée elle aussi.
-  Les règles (§7.4) se lisent sans ouvrir la grille. Quand il n'y a plus de
-  semaine à changer (dernière semaine du cycle) : le résumé seul.
+  L'écran montre d'abord « Semaine proposée par l’appli. » et le résumé de
+  la semaine ; dessous, la question de Guillaume, mot pour mot, « Souhaites-tu
+  organiser ta semaine toi-même ? », et son bouton « Organiser ma semaine » :
+  la grille ne s'ouvre qu'à ce bouton. Une semaine déjà placée s'annonce
+  « Semaine placée par toi. », grille repliée elle aussi, sans la question,
+  avec le bouton « Modifier ma semaine ». Les règles (§7.4) se lisent sans
+  ouvrir la grille. Quand il n'y a plus de semaine à changer (dernière
+  semaine du cycle) : le résumé seul.
 - **Le résumé** : sept cases, lundi → dimanche, le jour puis la séance en
   abrégé (ÉPA, DOS, PEC, JAM ; la 2e : « JAM 2e ») ; un tiret = repos. Il
   suit chaque toucher.
@@ -325,4 +327,5 @@ de progression. Il lui faut ses propres règles, plus tard.
 - 18 décembre, « go lot B » : le §7 tel quel — le texte des règles et ses
   « pourquoi », les six phrases des jours fermés, les 4 séances dans le lot.
 - 18 décembre, après le codage : placer ses séances est facultatif — la
-  semaine de l'appli d'abord, la grille derrière « Modifier ma semaine ».
+  semaine de l'appli d'abord, puis « Souhaites-tu organiser ta semaine
+  toi-même ? » (sa phrase) et le bouton « Organiser ma semaine ».

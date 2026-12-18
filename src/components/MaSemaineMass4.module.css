@@ -301,7 +301,7 @@
 .modifier {
   min-height: var(--tap);
   width: 100%;
-  margin-top: 12px;
+  margin-top: 8px;
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -310,4 +310,12 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* « Souhaites-tu organiser ta semaine toi-même ? » : la question, puis son bouton. */
+.question {
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
 }

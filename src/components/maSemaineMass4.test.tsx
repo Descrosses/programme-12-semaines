@@ -44,12 +44,17 @@ const rendu = (
   );
 
 describe('« Ma semaine » — placer ses séances est FACULTATIF', () => {
-  it('d’abord la semaine de l’appli : le résumé, « Modifier ma semaine », pas de grille', () => {
+  it('d’abord la semaine de l’appli : le résumé, la question, pas de grille', () => {
     for (const accent of [null, ...ACCENTS_MASS4.map((a) => a.id)]) {
       const html = rendu(accent, undefined, false, false);
       expect(html).toContain('data-resume');
       expect(html).toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
-      expect(html).toContain(`>${TEXTES_MA_SEMAINE.modifier}</button>`);
+      // La question de Guillaume, mot pour mot, puis le bouton qui y répond.
+      expect(TEXTES_MA_SEMAINE.question).toBe('Souhaites-tu organiser ta semaine toi-même ?');
+      expect(html).toContain(`>${TEXTES_MA_SEMAINE.question}</p>`);
+      expect(html).toContain(`>${TEXTES_MA_SEMAINE.organiser}</button>`);
+      expect(html.indexOf('data-resume')).toBeLessThan(html.indexOf(TEXTES_MA_SEMAINE.question));
+      expect(html).not.toContain(TEXTES_MA_SEMAINE.modifier);
       expect(html).not.toContain('data-grille');
       expect(html).not.toContain(TEXTES_MA_SEMAINE.consigne);
       expect(html).not.toContain('data-cle=');
@@ -74,6 +79,9 @@ describe('« Ma semaine » — placer ses séances est FACULTATIF', () => {
     const html = rendu('jambes', placee, false, false);
     expect(html).toContain(TEXTES_MA_SEMAINE.placeeParToi);
     expect(html).not.toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
+    // Déjà organisée : plus de question, le bouton dit « Modifier ».
+    expect(html).not.toContain(TEXTES_MA_SEMAINE.question);
+    expect(html).toContain(`>${TEXTES_MA_SEMAINE.modifier}</button>`);
     expect(html).toContain('aria-label="jeudi : Épaules"');
     expect(html).toContain(TEXTES_MA_SEMAINE.proposee);
     expect(html).not.toContain('data-grille');
@@ -85,6 +93,7 @@ describe('« Ma semaine » — placer ses séances est FACULTATIF', () => {
     expect(html).toContain(TEXTES_MA_SEMAINE.consigne);
     expect(html).not.toContain('data-modifier');
     expect(html).not.toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
+    expect(html).not.toContain(TEXTES_MA_SEMAINE.question);
   });
 });
 
@@ -163,8 +172,9 @@ describe('« Ma semaine » — la grille', () => {
       expect(html).not.toContain(TEXTES_MA_SEMAINE.proposee);
       expect(html).toContain(TEXTES_MA_SEMAINE.placeeParToi);
     }
-    // Rien de placé, rien à changer : pas de « Rien à faire si elle te convient ».
+    // Rien de placé, rien à changer : ni phrase ni question.
     expect(rendu('dos', undefined, true, false)).not.toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
+    expect(rendu('dos', undefined, true, false)).not.toContain(TEXTES_MA_SEMAINE.question);
   });
 });
 
