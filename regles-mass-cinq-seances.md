@@ -144,20 +144,151 @@ de la séance Jambes. » À 4 séances, le texte du document ne bouge pas.
 | Nutrition               | 5 jours d'entraînement au lieu de 4 : en perte ou maintien, la carte « Adapter ma cible » le proposera |
 | Catalogue               | « quatre ou cinq séances par semaine »                                                                 |
 
-## 7. Lot B — placer ses séances (règle 5) : PAS CODÉ
+## 7. Lot B — « Ma semaine » : placer ses séances (règle 5)
 
-Accord de principe de Guillaume (« go lot A » : A d'abord, B ensuite).
-**Maquette avant le code** (nouvel écran).
+**BROUILLON de Claude (18 décembre) : §7 à valider par Guillaume avant le code.**
+L'écran, lui, est validé sur maquette (Guillaume, 18 décembre : la grille,
+une séance par ligne et un jour par colonne, avec le résumé de la semaine
+au-dessus). Ce qui suit écrit ce que l'écran fait.
 
-- Une carte « Ma semaine » — au démarrage et dans Réglages. La semaine du
-  §4 (ou celle du §1) est posée d'avance.
-- À 5 séances : le lundi est fixé, la 2e se choisit jeudi ou vendredi, les
-  trois autres se placent sur les jours restants.
-- À 4 séances : les quatre séances se placent librement (règles 3 et 5
-  seulement). 336 semaines possibles.
-- L'appli ne propose que les jours permis et dit pourquoi un jour est
-  fermé. Aucune limite de jours d'affilée : les règles n'en donnent pas.
-- En cours de cycle : à partir de la semaine suivante, comme au §5.
+### 7.1 L'écran
+
+- **Où** : au démarrage (« Deux réglages »), à la place de la liste « Ta
+  semaine » jour par jour, dès que 4 ou 5 séances (et le groupe) sont
+  choisis ; et dans Réglages, carte « Séances par semaine ».
+- **La semaine posée d'avance** est celle du §1 (4 séances) ou du §4
+  (5 séances). Qui ne touche à rien garde cette semaine.
+- **Le résumé** : sept cases, lundi → dimanche, le jour puis la séance en
+  abrégé (ÉPA, DOS, PEC, JAM ; la 2e : « JAM 2e ») ; un tiret = repos. Il
+  suit chaque toucher.
+- **La grille** : une ligne par séance, sept colonnes (L M M J V S D). À
+  5 séances : la séance complète, la 2e, puis les trois autres dans l'ordre
+  de la semaine du §4. À 4 séances : Épaules, Dos, Pecs, Jambes. Chaque case
+  est cochée (la séance est ce jour-là), ouverte (un rond : jour possible)
+  ou fermée (un tiret).
+- Titre « Ma semaine », consigne « Touche la case du jour, sur la ligne de
+  la séance. », légende « jour possible » / « jour fermé par une règle »,
+  « Toucher un jour fermé dit pourquoi. »
+
+### 7.2 Les jours fermés
+
+Un jour est **fermé** pour une séance quand AUCUNE semaine qui respecte les
+règles du §2 ne place cette séance ce jour-là. Il ne dépend donc pas de la
+place des autres séances : pour une formule, les jours fermés ne changent
+jamais.
+
+À 4 séances, aucun jour n'est fermé (les 28 cases sont ouvertes). À
+5 séances :
+
+| Groupe accentué | Séance complète | 2e séance       | Les trois autres : jours ouverts                                                                 |
+| --------------- | --------------- | --------------- | ------------------------------------------------------------------------------------------------ |
+| Épaules         | lundi           | jeudi, vendredi | Dos : mardi à dimanche · Pecs : mercredi, samedi · Jambes : mercredi à samedi                    |
+| Dos             | lundi           | jeudi, vendredi | Pecs, Jambes, Épaules : mardi à dimanche                                                         |
+| Pecs            | lundi           | jeudi, vendredi | Dos : mardi à dimanche · Épaules : mercredi, samedi · Jambes : mardi, mercredi, samedi, dimanche |
+| Jambes          | lundi           | jeudi, vendredi | Dos, Pecs : mardi à dimanche · Épaules : mercredi à samedi                                       |
+
+Toucher un jour fermé écrit sa raison sous la grille :
+
+| Cas                                                                     | Phrase                                                                               |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| La séance complète, un autre jour que le lundi                          | « La séance complète est toujours le lundi. »                                        |
+| La 2e séance, un autre jour que le jeudi ou le vendredi                 | « La 2e séance tombe le jeudi ou le vendredi : deux jours au moins entre les deux. » |
+| Une autre séance, le lundi                                              | « Le lundi est pris par la séance complète. »                                        |
+| Pecs sous Épaules, Épaules sous Pecs (mardi, jeudi, vendredi, dimanche) | « Épaules et Pecs se suivraient. »                                                   |
+| Jambes sous Épaules, Épaules sous Jambes (mardi, dimanche)              | « La Barre au front reviendrait deux jours de suite. »                               |
+| Jambes sous Pecs (jeudi, vendredi)                                      | « Les autres séances n’auraient plus de place qui respecte les règles. »             |
+
+### 7.3 Un toucher
+
+Toucher une case ouverte y place la séance. La semaine affichée respecte
+TOUJOURS les règles : il n'y a ni message d'erreur ni bouton fermé.
+
+Quand la nouvelle place oblige d'autres séances à bouger, l'appli choisit la
+semaine, dans cet ordre (choix de l'appli) :
+
+1. la séance touchée est au jour touché ;
+2. les séances que la personne a déjà placées elle-même pendant cette visite
+   de l'écran restent à leur jour tant qu'une semaine le permet ; s'il faut
+   en déplacer une, la plus anciennement placée cède la première ;
+3. le moins de séances déplacées possible ;
+4. à égalité, les séances déplacées bougent du moins de jours possible ;
+5. à égalité encore, un choix fixe : la même situation donne toujours la
+   même semaine.
+
+L'appli **dit ce qu'elle a déplacé**, au-dessus de la grille : « Pecs au
+samedi. Les Épaules passent au mercredi. », avec « Annuler » (le dernier
+toucher seulement). Ce qui vient de bouger est entouré de vert dans le
+résumé et dans la grille. « Revenir à la semaine proposée » n'apparaît que
+si la semaine n'est plus celle du §1 ou du §4.
+
+Mesuré (toutes les semaines possibles, tous les ordres de toucher) : aucune
+impasse ; toute semaine qui respecte les règles s'atteint en 4 touchers au
+plus ; depuis la semaine proposée, un toucher déplace au plus 3 autres
+séances sous Épaules et sous Pecs, 2 ailleurs.
+
+### 7.4 Les règles, lisibles à l'écran
+
+Demande de Guillaume (18 décembre) : la personne doit pouvoir lire les
+règles qui ouvrent et ferment ses jours — « ça renforce la compréhension du
+programme et l'autonomie ». Sous la grille, un bloc replié « Les règles de
+ta semaine ». Le texte, mot pour mot (les « pourquoi » sont une PROPOSITION
+de Claude : à corriger par Guillaume) :
+
+À 5 séances :
+
+> 1. **Deux jours au moins entre les deux séances du même groupe.** Le
+>    groupe récupère avant d’être retravaillé.
+> 2. **La séance complète le lundi, la 2e le jeudi ou le vendredi.**
+> 3. **Épaules et Pecs, jamais deux jours de suite.** Les deux séances font
+>    travailler les épaules.
+> 4. **Jamais le même exercice deux jours de suite.** La Barre au front est
+>    dans les séances Épaules et Jambes : elles ne se suivent pas.
+>
+> La 2e séance ne reprend pas le 2e groupe de la séance (souvent les bras).
+> Les abdos restent.
+>
+> Les jours fermés de la grille viennent de ces règles. Tout le reste est à
+> toi : tes jours de repos, l’ordre de tes séances.
+
+À 4 séances, seules les règles 3 et 4 s'affichent, numérotées 1 et 2, avec
+la même dernière phrase.
+
+### 7.5 Enregistrer
+
+- La semaine placée est rangée avec la formule du cycle (la place de chaque
+  séance ; absente = la semaine proposée ; non indexé, sans migration, dans
+  l'export). Une semaine relue qui ne respecte pas les règles est ignorée :
+  la semaine proposée la remplace.
+- Au démarrage : enregistrée à « C'est parti ». Dans Réglages : bouton
+  « Enregistrer ma semaine », effet **à partir de la semaine suivante**
+  (§5), annoncé avant le bouton.
+- Changer de nombre de séances ou de groupe repose la semaine proposée.
+
+### 7.6 Ce que ça change ailleurs
+
+- Une séance déplacée garde son contenu, son titre et ses réglages (tempo de
+  la Barre au front : celui de la séance, §4). Sa consigne nomme la séance
+  au lieu du jour dès que la semaine n'est plus celle du document — à
+  4 séances aussi.
+- Durées, records, bilan, Progrès, calendrier souple, nutrition (le nombre
+  de jours d'entraînement ne change pas) : rien à faire.
+
+### 7.7 Limites écrites
+
+- Les cases de la grille font 38 px de large sur 48 de haut ; la règle de
+  l'appli est 48. Accepté sur maquette, à vérifier sur iPhone.
+- Aucune limite de jours d'affilée : les règles n'en donnent pas, cinq jours
+  de suite sont possibles.
+- Un seul toucher peut déplacer jusqu'à trois autres séances (c'est dit et
+  annulable).
+- La bibliothèque des mouvements dit toujours les jours de la semaine à
+  4 séances du document.
+
+### 7.8 À trancher avant le code
+
+1. Le texte du §7.4, et surtout ses « pourquoi ».
+2. Les six phrases des jours fermés (§7.2).
+3. Les 4 séances dans ce lot (recommandé : oui, c'est la même grille).
 
 ## 8. Hors de ce lot
 
@@ -174,3 +305,7 @@ de progression. Il lui faut ses propres règles, plus tard.
 - 18 décembre, « go lot A » : la règle 3 se lit « jamais deux jours de
   suite » ; la liste du §3 et ses trois jugements ; les quatre semaines du
   §4, 2e séance le vendredi ; deux lots, A puis B.
+- 18 décembre, lot B : la piste « une ligne par séance » ; la grille, séances
+  en lignes et jours en colonnes (« je valide la grille ») ; le résumé de la
+  semaine au-dessus, qui suit chaque toucher ; les règles lisibles par la
+  personne (§7.4, texte à valider).
