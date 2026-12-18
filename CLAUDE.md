@@ -763,6 +763,18 @@ réinterprète pas.**
   la séance (testé). `engine/chronoTenue.test.ts`,
   `components/chronoTenue.test.tsx`.
 
+- `regles-mass-semaine-type.md` — **BROUILLON de Claude (18 décembre), RIEN à
+  coder avant validation** : révision de la semaine à 5 séances de MASS
+  CONGESTION, sur cinq règles de Guillaume (deux jours entre deux séances
+  identiques ; séance doublée lundi PUIS jeudi ou vendredi ; Épaules et Pecs
+  jamais enchaînées ; 2e séance SANS le 2e groupe, abdos gardés ; placement
+  libre par l'utilisateur). Il REMPLACERA le §2 du fichier ci-dessous. **La
+  version décrite ci-dessous est codée sur la branche mais N'A JAMAIS ÉTÉ
+  DÉPLOYÉE et ne doit pas l'être** : ne pas fusionner la branche sans avoir
+  recodé le lot A (ou retiré le choix 5 séances). Cinq choix à trancher (§7),
+  dont la lecture de « enchaîner » (règle 3). Lot A = règles 1 à 4 ; lot B =
+  « Ma semaine » (4 et 5 séances), maquette d'abord.
+
 - `regles-mass-cinq-seances.md` — **MASS CONGESTION à 4 ou 5 séances**
   (VALIDÉ le 18 décembre, « go 5 séances », les cinq choix du §6). **FAIT.**
   La 5e séance REFAIT celle du groupe choisi (accent), à l'identique, sur un

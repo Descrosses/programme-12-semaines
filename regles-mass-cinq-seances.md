@@ -12,6 +12,11 @@
 >
 > Chaque règle est un **choix de l'appli**, pas une recommandation
 > scientifique, sauf mention contraire.
+>
+> **Révision en cours (18 décembre).** Guillaume a donné cinq nouvelles
+> règles : voir `regles-mass-semaine-type.md` (brouillon). Ce fichier décrit
+> la version codée sur la branche, **jamais déployée** ; le §2 (jour de la
+> séance répétée, « exercice pour exercice ») sera remplacé.
 
 ## 1. La semaine d'aujourd'hui
 
