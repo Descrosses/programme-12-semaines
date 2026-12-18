@@ -1,0 +1,76 @@
+/*
+ * MASS CONGESTION — « Combien de séances par semaine ? » puis l'accent
+ * (`regles-mass-cinq-seances.md` §3). Couleurs par jetons seulement : le
+ * thème MASS repeint le tout, aucune règle de thème ici.
+ */
+
+.question {
+  margin: 12px 0 8px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.question + .choix {
+  margin-bottom: 16px;
+}
+
+.choix {
+  display: grid;
+  gap: 10px;
+}
+
+.deux {
+  grid-template-columns: 1fr 1fr;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px var(--pad);
+  /* La place du trait de sélection est réservée : le texte ne se décale pas. */
+  border: 1px solid var(--line);
+  border-left: 4px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 700;
+}
+
+.option:disabled {
+  opacity: 0.55;
+}
+
+/* Le choix retenu : trait sur la tranche et fond plus clair, jamais le texte seul. */
+.optionOn {
+  border-color: var(--line-strong);
+  border-left-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coche {
+  flex: none;
+  width: 18px;
+  color: var(--vert);
+}
+
+.note {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.resume {
+  margin: 14px 0 0;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}

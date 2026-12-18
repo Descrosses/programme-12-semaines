@@ -35,7 +35,7 @@ import {
 } from '../engine/exclusionsRepas';
 import { profilAGarder } from '../engine/reajustement';
 import { ciblesPourProfil, type CiblesDeLaSemaine } from '../engine/cibleRepos';
-import { joursDuProgramme } from '../programmes/contexteNutrition';
+import { joursDuProgramme, type CycleSuivi } from '../programmes/contexteNutrition';
 import { EmploiDuTempsCarte } from './EmploiDuTemps';
 import { nombreDeRepasDe, type EmploiDuTemps } from '../engine/emploiDuTemps';
 import { composerSemaine, nombreAdmis, repasParDefaut } from '../engine/semaineRepas';
@@ -297,6 +297,7 @@ export function CibleDuQuestionnaire({
   const [lu, setLu] = useState<{
     famille: FamilleId | null;
     programmeId: string | null;
+    cycle: CycleSuivi;
     actuelle: CiblesNutrition | null;
     planHistorique: boolean;
     semaine: boolean;
@@ -317,6 +318,7 @@ export function CibleDuQuestionnaire({
       setLu({
         famille,
         programmeId: cycle?.programmeId ?? null,
+        cycle,
         actuelle: row.ciblesNutrition,
         // LADIES et MASS n'affichent jamais le plan historique
         // (`sansPlanHistorique`) : il n'y a rien à masquer chez elles.
@@ -347,7 +349,7 @@ export function CibleDuQuestionnaire({
    */
   const joursEntrainement =
     proposition.cas === 'proposee'
-      ? joursDuProgramme(lu.famille, lu.programmeId, proposition.profil.seances)
+      ? joursDuProgramme(lu.famille, lu.cycle, proposition.profil.seances)
       : [];
   // Lot 4 : le profil du calcul, gardé pour le point des deux semaines.
   const profil =

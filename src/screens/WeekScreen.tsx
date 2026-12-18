@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { blocInfo } from '../data/program';
-import { modulePourCycle } from '../programmes/registre';
+import { moduleDuCycle } from '../programmes/registre';
 import type { ModuleProgramme } from '../programmes/types';
 import { DAY_LABELS, DAY_LABELS_SHORT, type DayIndex, type WeekIndex } from '../data/types';
 import { dateFor, humanDateShort } from '../engine/calendar';
@@ -62,7 +62,7 @@ export function WeekScreen({
   const [programme, setProgramme] = useState<ModuleProgramme | null>(null);
 
   useEffect(() => {
-    void cycleActif().then((c) => setProgramme(modulePourCycle(c?.programmeId ?? null)));
+    void cycleActif().then((c) => setProgramme(moduleDuCycle(c)));
   }, []);
 
   /*

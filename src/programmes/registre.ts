@@ -15,7 +15,8 @@
  */
 
 import { PROGRAMME_PAR_DEFAUT, tousLesProgrammes } from '../data/catalogue';
-import { MASS4 } from './mass4/module';
+import { MASS4, moduleMass4 } from './mass4/module';
+import type { FormuleMass4 } from './mass4/cinqSeances';
 import { MASS_FORCE } from './massforce/module';
 import { POWER12 } from './power12';
 import { programmeEnMemoire } from './perso/memoire';
@@ -108,6 +109,23 @@ export function modulePourCycle(programmeId: string | null): ModuleProgramme {
     tousLesProgrammes().some((p) => p.id === programmeId);
   if (!connu) return MODULE_INDISPONIBLE;
   return moduleParId(PROGRAMME_PAR_DEFAUT) ?? POWER12;
+}
+
+/**
+ * Le module d'un CYCLE : celui de son programme, à la forme que ce cycle a
+ * choisie. Seul MASS CONGESTION en a une (4 ou 5 séances,
+ * `regles-mass-cinq-seances.md`) : sa semaine dépend de la ligne du cycle.
+ *
+ * TOUT écran qui lit le calendrier d'un cycle passe par ici, pas par
+ * `modulePourCycle(cycle.programmeId)` — sinon la 5e séance existerait sur
+ * un écran et pas sur l'autre (un test lit chaque appel).
+ */
+export function moduleDuCycle(
+  cycle: { programmeId: string; mass4?: { formules?: readonly FormuleMass4[] } } | null | undefined,
+): ModuleProgramme {
+  const module = modulePourCycle(cycle?.programmeId ?? null);
+  if (module === MASS4 && cycle?.mass4 !== undefined) return moduleMass4(cycle.mass4.formules);
+  return module;
 }
 
 /**

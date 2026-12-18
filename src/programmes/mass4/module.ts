@@ -37,6 +37,14 @@ import {
   seriesPour,
 } from './progression';
 import { seancePour } from './seances';
+import {
+  SUFFIXE_REPETEE,
+  accentDeLaSemaine,
+  formulesValides,
+  joursAvecAccent,
+  jourJoue,
+  type FormuleMass4,
+} from './cinqSeances';
 import { travailPour } from './travail';
 import { JOURS_MASS4, SEMAINES_MASS4, type LigneMass4 } from './types';
 
@@ -307,6 +315,46 @@ export const MASS4: ModuleProgramme = {
     };
   },
 };
+
+/*
+ * MASS CONGESTION à 5 séances (`regles-mass-cinq-seances.md`) : le MÊME
+ * module, dont la semaine compte un jour de plus — la séance de l'accent,
+ * répétée telle quelle. Un module par liste de formules, gardé en mémoire :
+ * les écrans le rangent dans leur état, il doit garder son identité.
+ */
+const variantes = new Map<string, ModuleProgramme>();
+
+export function moduleMass4(formules: readonly FormuleMass4[] | undefined): ModuleProgramme {
+  const valides = formulesValides(formules);
+  // Sans accent nulle part : le module d'origine, à l'objet près.
+  if (valides.every((f) => f.accent === null)) return MASS4;
+  const cle = JSON.stringify(valides.map((f) => [f.depuisSemaine, f.accent]));
+  const connu = variantes.get(cle);
+  if (connu !== undefined) return connu;
+
+  const variante: ModuleProgramme = {
+    ...MASS4,
+    joursDeLaSemaine(week: number) {
+      if (!SEMAINES_MASS4.includes(week)) return [];
+      return joursAvecAccent(accentDeLaSemaine(valides, week));
+    },
+    getSession(week: number, day: DayIndex, ctx: SessionContext): ResolvedSession | null {
+      if (!SEMAINES_MASS4.includes(week)) return null;
+      const joue = jourJoue(accentDeLaSemaine(valides, week), day);
+      if (joue === null) return null;
+      const origine = MASS4.getSession(week, joue.source, ctx);
+      if (origine === null) return null;
+      // La séance d'origine, à SON jour ; répétée : le titre le dit (§2).
+      return {
+        ...origine,
+        day,
+        title: joue.repetee ? `${origine.title}${SUFFIXE_REPETEE}` : origine.title,
+      };
+    },
+  };
+  variantes.set(cle, variante);
+  return variante;
+}
 
 /** Exporté pour les tests : le détail d'une ligne, sans passer par la séance. */
 export const _exercicePour = exercicePour;

@@ -12,7 +12,7 @@ import type { DayIndex, WeekIndex } from '../data/types';
 import { dateFor } from '../engine/calendar';
 import { missingPrescribedSets } from '../engine/partialSession';
 import { type ResolvedSession } from '../engine/getSession';
-import { modulePourCycle } from '../programmes/registre';
+import { moduleDuCycle } from '../programmes/registre';
 import { ambianceFicheDe, enteteDe } from '../data/famillesVisuel';
 import type { VisuelNom } from '../data/visuels';
 import { readiness as computeReadiness } from '../engine/readiness';
@@ -123,7 +123,7 @@ export function useSessionData(week: WeekIndex, day: DayIndex): SessionData {
      * cours. C'est toute la couture : l'application ne sait plus à quel
      * programme elle parle, elle demande au module de répondre.
      */
-    const programme = modulePourCycle(cycle?.programmeId ?? null);
+    const programme = moduleDuCycle(cycle);
 
     /*
      * La date se calcule AVEC ce programme : l'origine du calendrier est sa

@@ -1,6 +1,8 @@
 # MASS CONGESTION — 4 ou 5 séances par semaine
 
-> **BROUILLON de Claude (18 décembre), RIEN à coder avant validation.**
+> **VALIDÉ par Guillaume le 18 décembre (« go 5 séances »), les cinq choix
+> du §6 retenus. Source de vérité du code** (`programmes/mass4/cinqSeances.ts`,
+> relu par `cinqSeances.test.ts`).
 > Demande de Guillaume (18 décembre) : « Possibilité de choisir 4 ou 5
 > séances/semaine : si 5 séances, l'utilisateur se verra demander sur quel
 > groupe musculaire mettre l'accent. […] la séance du programme
@@ -59,13 +61,21 @@ des trois règles ne l'empêche, et l'interdire supprimerait l'accent
 ## 3. Le choix
 
 - **Quand** : au démarrage du cycle, sur l'écran « Un réglage » (il
-  deviendrait « Deux réglages » sous MASS CONGESTION) : « Combien de séances
+  devient « Deux réglages » sous MASS CONGESTION) : « Combien de séances
   par semaine ? 4 / 5 », puis, si 5, « Sur quel groupe veux-tu mettre
-  l'accent ? Épaules / Dos / Pecs / Jambes ».
+  l'accent ? Épaules / Dos / Pecs / Jambes ». Chaque groupe dit le jour où
+  sa séance revient.
 - **Par défaut : 4.** Un cycle déjà commencé reste à 4 séances, au jour près.
 - **Le changer en cours de cycle** : dans Réglages, il vaut **à partir de la
   semaine suivante**. Les semaines passées gardent leur forme : une séance
   faite un mercredi reste dans l'historique.
+- **Précisions de calcul** (choix de l'appli). « Semaine suivante » = celle
+  qui suit la semaine du calendrier ET toute semaine entamée (une séance
+  commencée, terminée ou marquée « non faite ») : une séance faite en avance
+  ne change pas la forme de sa semaine. Tant qu'aucune séance n'est entamée,
+  le choix vaut pour tout le cycle. À la dernière semaine, il n'y a plus de
+  semaine à changer : la carte le dit et le choix ne se touche plus. La carte
+  des Réglages annonce la semaine d'effet AVANT le bouton « Enregistrer ».
 - Rangé sur la ligne du cycle (non indexé, sans migration, dans l'export).
 
 ## 4. Ce que ça change ailleurs
@@ -84,13 +94,12 @@ des trois règles ne l'empêche, et l'interdire supprimerait l'accent
 baisse après deux échecs de suite : répéter une séance doublerait la vitesse
 de progression. Il lui faut ses propres règles, plus tard.
 
-## 6. Ce que Guillaume tranche
+## 6. Ce que Guillaume a tranché (18 décembre, « go 5 séances »)
 
-1. **MASS CONGESTION seulement** pour ce lot ? (Recommandé : oui, voir §5.)
+1. **MASS CONGESTION seulement** pour ce lot (voir §5).
 2. **La règle « jamais le même exercice deux jours de suite »** (§2,
-   règle 2) ? (Recommandé : oui. Sans elle, Épaules irait le mercredi OU le
-   vendredi.)
-3. **Pecs le dimanche** : c'est le seul jour qui respecte ta règle. Accepté ?
-4. **Changer en cours de cycle = à partir de la semaine suivante** ?
-   (Recommandé : oui.)
-5. **Les quatre libellés** : Épaules, Dos, Pecs, Jambes ?
+   règle 2) est retenue. Sans elle, Épaules irait le mercredi OU le
+   vendredi.
+3. **Pecs le dimanche** : accepté (seul jour qui respecte la règle 1).
+4. **Changer en cours de cycle = à partir de la semaine suivante.**
+5. **Les quatre libellés** : Épaules, Dos, Pecs, Jambes.

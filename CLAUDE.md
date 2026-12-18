@@ -763,14 +763,46 @@ réinterprète pas.**
   la séance (testé). `engine/chronoTenue.test.ts`,
   `components/chronoTenue.test.tsx`.
 
-- `regles-mass-cinq-seances.md` — **BROUILLON de Claude (18 décembre), RIEN
-  à coder avant validation.** MASS CONGESTION à 4 OU 5 séances : la 5e
-  répète la séance du groupe choisi (accent), sur un jour libre, avec une
-  séance différente avant et après (Guillaume), jamais le même exercice deux
-  jours de suite, au mieux espacée : Épaules → mercredi, Dos → vendredi,
-  Pecs → dimanche, Jambes → mercredi. Défaut 4 ; changement en cours de
-  cycle = semaine suivante. MASS FORCE hors du lot (sa progression compte
-  les séances). Cinq choix à trancher (§6).
+- `regles-mass-cinq-seances.md` — **MASS CONGESTION à 4 ou 5 séances**
+  (VALIDÉ le 18 décembre, « go 5 séances », les cinq choix du §6). **FAIT.**
+  La 5e séance REFAIT celle du groupe choisi (accent), à l'identique, sur un
+  jour libre ; trois règles calculées sur les séances (`jourRepete`,
+  moteur pur `programmes/mass4/cinqSeances.ts`) : une séance différente avant
+  ET après (Guillaume), jamais le même exercice deux jours de suite, puis le
+  meilleur espacement → Épaules mercredi, Dos vendredi, Pecs dimanche, Jambes
+  mercredi (tableau du §2 relu case par case). Avec la semaine actuelle la
+  règle 2 couvre déjà la règle 1 (retirer la 1 ne fait tomber aucun test :
+  c'est dit dans le code). Titre « … · 2e de la semaine » ; mêmes
+  identifiants d'exercice (records, bilan, Progrès : rien à faire). Rangé sur
+  le cycle : `CycleRow.mass4.formules` = liste « à partir de la semaine N »
+  (non indexé, sans migration, dans l'export ; un cycle recommencé repart à
+  4). **`moduleDuCycle(cycle)`** (`programmes/registre.ts`) rend le module à
+  la forme du cycle (`moduleMass4`, variante en cache ; à 4 séances : `MASS4`
+  À L'OBJET PRÈS) — TOUT lecteur du calendrier passe par lui, plus par
+  `modulePourCycle(cycle.programmeId)` (un test lit tout `src` ; seules
+  exceptions : le registre et les NOMS d'exercices du Progrès). Geste en base
+  `db/mass4Repo.ts` (`choisirFormuleMass4` relit la base et calcule LUI la
+  semaine d'effet : rien d'entamé → semaine 1 ; sinon la semaine qui suit le
+  calendrier ET toute semaine entamée — commencée, terminée ou « non
+  faite » ; dernière semaine → rien n'est écrit). Écrans : au démarrage,
+  « Deux réglages » sous MASS CONGESTION (`OnboardingScreen`, carte « Mes
+  séances », 4 par défaut, le choix s'enregistre à « C'est parti » AVANT la
+  date) ; Réglages, carte « Séances par semaine »
+  (`components/ReglageSeancesMass4.tsx` : la semaine d'effet est dite AVANT
+  « Enregistrer » ; un changement prévu se relit « Semaine en cours : … À
+  partir de la semaine N : … » — pas de message d'écran, les Réglages se
+  remontent à l'enregistrement). Composant du choix
+  `components/ChoixSeancesMass4.tsx` (n'écrit rien ; chaque groupe DIT le
+  jour où sa séance revient). Nutrition : `joursDuProgramme` /
+  `contexteDuProgramme` prennent le CYCLE (plus le seul identifiant) → 5
+  jours d'entraînement, la carte « Adapter ma cible » le propose en perte et
+  maintien. Catalogue : « quatre ou cinq séances ». MASS FORCE hors du lot
+  (sa progression compte les séances). Vu au navigateur (démarrage, Semaine,
+  séance du mercredi, Réglages en cours de cycle) ; la carte « Adapter ma
+  cible » à 5 jours : par les tests seulement. Pas fait : retirer une ligne
+  de séance déjà ouverte (sans série) sur un jour qui disparaît.
+  `programmes/mass4/cinqSeances.test.ts`, `db/mass4Repo.test.ts`,
+  `components/choixSeancesMass4.test.tsx`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.

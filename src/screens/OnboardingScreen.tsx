@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { Stepper, stepValue } from '../components/Stepper';
@@ -6,6 +6,14 @@ import { humanDate } from '../engine/calendar';
 import { poseMaximum } from '../engine/maxima';
 import { prochainLundi } from '../engine/premierLancement';
 import { saveSettings } from '../db/repo';
+import { choisirFormuleMass4, etatFormuleMass4 } from '../db/mass4Repo';
+import {
+  ChoixSeancesMass4,
+  accentDuChoix,
+  choixComplet,
+  choixDepuisAccent,
+  type ChoixSeances,
+} from '../components/ChoixSeancesMass4';
 import type { ModuleProgramme } from '../programmes/types';
 import type { SettingsRow } from '../db/db';
 import styles from './Screens.module.css';
@@ -23,6 +31,10 @@ import local from './Onboarding.module.css';
  *   2. « Mes charges maximales » (POWER seulement) — « Je les mesurerai la
  *      première semaine » choisi par défaut ; « Je les connais déjà » ouvre
  *      les champs.
+ *
+ *   2 bis. « Mes séances » (MASS CONGESTION seulement,
+ *      `regles-mass-cinq-seances.md` §3) — 4 séances par défaut, ou 5 avec
+ *      le groupe à accentuer. Enregistré à « C'est parti », comme la date.
  *
  * Le poids de corps, la référence de saut et l'objectif de poids ne sont plus
  * demandés ici : ils restent dans Réglages.
@@ -84,6 +96,22 @@ export function OnboardingScreen({
    * laisserait piloter les charges en silence.
    */
   const [connaitMaxima, setConnaitMaxima] = useState(() => Object.keys(row.oneRM).length > 0);
+  /*
+   * MASS CONGESTION : 4 ou 5 séances. 4 par défaut (le programme tel qu'il est
+   * écrit) ; un choix déjà posé sur le cycle est relu, jamais écrasé d'office.
+   */
+  const avecSeances = programme.id === 'mass4';
+  const [choixSeances, setChoixSeances] = useState<ChoixSeances>({ seances: 4 });
+  useEffect(() => {
+    if (!avecSeances) return;
+    let vivant = true;
+    void etatFormuleMass4(isoDuJour()).then((e) => {
+      if (vivant && e !== null) setChoixSeances(choixDepuisAccent(e.accent));
+    });
+    return () => {
+      vivant = false;
+    };
+  }, [avecSeances]);
 
   async function enregistre(patch: Partial<SettingsRow>) {
     setReglages(await saveSettings(patch));
@@ -94,12 +122,20 @@ export function OnboardingScreen({
   }
 
   const dateOk = date !== '';
+  const seancesOk = !avecSeances || choixComplet(choixSeances);
+
+  /** La date ET le choix des séances ne s'enregistrent qu'ici. */
+  async function partir() {
+    if (avecSeances) await choisirFormuleMass4(accentDuChoix(choixSeances), isoDuJour());
+    await saveSettings({ startDate: date });
+    onFini();
+  }
 
   return (
     <div className={styles.screen} data-deux-reglages>
       <ScreenHeader
         eyebrow="Avant de commencer"
-        title={avecMaxima ? 'Deux réglages' : 'Un réglage'}
+        title={avecMaxima || avecSeances ? 'Deux réglages' : 'Un réglage'}
         subtitle="Tu peux tout changer plus tard dans Réglages"
         /* Le stade est une photo de POWER (football américain) : seul POWER
            la montre. MASS garde son en-tête sans photo. */
@@ -132,6 +168,17 @@ export function OnboardingScreen({
           </p>
         </div>
       </section>
+
+      {avecSeances && (
+        <section className={styles.card} data-mes-seances>
+          <h2 className={styles.cardTitle}>Mes séances</h2>
+          <ChoixSeancesMass4 choix={choixSeances} onChange={setChoixSeances} />
+          <p className={styles.fieldHint}>
+            Tu pourras changer d’avis dans Réglages : le changement vaudra alors à partir de la
+            semaine suivante.
+          </p>
+        </section>
+      )}
 
       {avecMaxima && (
         <section className={styles.card}>
@@ -211,15 +258,17 @@ export function OnboardingScreen({
         <button
           type="button"
           className={styles.primary}
-          disabled={!dateOk}
-          onClick={() => void saveSettings({ startDate: date }).then(onFini)}
+          disabled={!dateOk || !seancesOk}
+          onClick={() => void partir()}
         >
           C’est parti
         </button>
         <p className={local.compteur}>
-          {dateOk
-            ? 'Poids de corps et autres mesures : plus tard, dans Réglages.'
-            : 'Sans cette date, aucune séance ne peut être datée.'}
+          {!seancesOk
+            ? 'À cinq séances, choisis le groupe à accentuer.'
+            : dateOk
+              ? 'Poids de corps et autres mesures : plus tard, dans Réglages.'
+              : 'Sans cette date, aucune séance ne peut être datée.'}
         </p>
       </div>
     </div>

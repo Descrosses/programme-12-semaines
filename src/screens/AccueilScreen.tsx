@@ -36,7 +36,7 @@ import {
 import { HABILLAGE } from '../data/famillesVisuel';
 import type { DayIndex, WeekIndex } from '../data/types';
 import { prochaineSeance, schedule } from '../engine/calendar';
-import { modulePourCycle } from '../programmes/registre';
+import { moduleDuCycle } from '../programmes/registre';
 import { FEMMES_PROGRAMME_ID, avancementFemmes } from '../db/femmesRepo';
 import { getSession as getSessionFemmes } from '../engine/femmes/getSession';
 import { EMPTY_CONTEXT as EMPTY_FEMMES } from '../engine/femmes/types';
@@ -184,7 +184,7 @@ export function AccueilScreen({
       }
       // Le calendrier d'un cycle est celui de SON programme : quatre semaines
       // pour MASS 4, treize pour POWER 12.
-      const module = modulePourCycle(cycle?.programmeId ?? null);
+      const module = moduleDuCycle(cycle);
       const debut = cycle?.startDate ?? reglages.startDate;
       const planifiees = debut === '' ? [] : schedule(debut, module, cycle?.pauses);
       const faites = seances.filter((s) => s.status === 'done').length;

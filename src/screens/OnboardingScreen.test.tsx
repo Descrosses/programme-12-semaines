@@ -52,7 +52,8 @@ describe('« Deux réglages »', () => {
     expect(SOURCE).toMatch(/onChange=\{\(e\) => setDate\(e\.target\.value\)\}/);
     // … et un seul endroit écrit la date : le bouton de sortie.
     expect(SOURCE.match(/startDate:/g)).toHaveLength(1);
-    expect(SOURCE).toMatch(/saveSettings\(\{ startDate: date \}\)\.then\(onFini\)/);
+    expect(SOURCE).toMatch(/await saveSettings\(\{ startDate: date \}\);\s+onFini\(\);/);
+    expect(SOURCE).toContain('onClick={() => void partir()}');
   });
 
   it('POWER : « Je les mesurerai la première semaine » est choisi par défaut', () => {
@@ -82,13 +83,42 @@ describe('« Deux réglages »', () => {
   });
 
   for (const id of ['mass-force', 'mass4']) {
-    it(`${id} ne pose que la date : ni combine POWER, ni maxima`, () => {
+    it(`${id} : ni combine POWER, ni maxima`, () => {
       const html = rendu(id);
-      expect(html).toContain('Un réglage');
+      // MASS CONGESTION demande aussi ses séances (`regles-mass-cinq-seances.md` §3).
+      expect(html).toContain(id === 'mass4' ? 'Deux réglages' : 'Un réglage');
       expect(html).toContain('value="2026-12-07"');
       expect(html).toContain('lundi de la semaine 1');
       expect(html).not.toMatch(/combine|charges maximales|Back Squat|Tractions/i);
       expect(html).toContain('C’est parti');
     });
   }
+
+  it('MASS CONGESTION : « Combien de séances par semaine ? », 4 choisi par défaut, aucun groupe demandé', () => {
+    const html = rendu('mass4');
+    expect(html).toContain('Combien de séances par semaine ?');
+    expect(html).toMatch(/aria-pressed="true"[^>]*data-seances="4"/);
+    expect(html).toMatch(/aria-pressed="false"[^>]*data-seances="5"/);
+    expect(html).not.toContain('mettre l’accent');
+    expect(html).toContain('Ta semaine : lundi, mardi, jeudi, samedi.');
+    // 4 séances : le bouton n'attend que la date.
+    expect(html).not.toMatch(/<button[^>]*disabled[^>]*>C’est parti/);
+  });
+
+  it('les autres programmes ne posent pas la question', () => {
+    for (const id of ['power12', 'mass-force']) {
+      expect(rendu(id)).not.toContain('Combien de séances par semaine');
+    }
+  });
+
+  it('le choix des séances s’enregistre à « C’est parti », AVANT la date', () => {
+    /* La date remonte l'écran Aujourd'hui (elle fait disparaître celui-ci) :
+       le choix doit être en base avant, sinon la semaine s'ouvre à 4 séances. */
+    const partir = SOURCE.slice(SOURCE.indexOf('async function partir'));
+    const choix = partir.indexOf('choisirFormuleMass4(');
+    const date = partir.indexOf('saveSettings({ startDate: date })');
+    expect(choix).toBeGreaterThan(-1);
+    expect(date).toBeGreaterThan(choix);
+    expect(SOURCE).toContain('disabled={!dateOk || !seancesOk}');
+  });
 });

@@ -355,7 +355,7 @@ export const FAMILLES: readonly Famille[] = [
         dureeSemaines: 4,
         statut: 'disponible',
         resume:
-          'Quatre semaines de volume et de congestion, quatre séances par semaine. La même séance chaque semaine, et des charges que tu choisis toi-même.',
+          'Quatre semaines de volume et de congestion, quatre ou cinq séances par semaine. La même séance chaque semaine, et des charges que tu choisis toi-même.',
         objectifs: [
           'Prise de masse musculaire et congestion',
           'Progression par le volume, sans recherche de force maximale',
@@ -363,7 +363,7 @@ export const FAMILLES: readonly Famille[] = [
         ],
         prerequis: [
           'Niveau débutant avancé ou intermédiaire, déjà entraîné',
-          'Quatre séances par semaine, environ 60 minutes',
+          'Quatre ou cinq séances par semaine, environ 60 minutes',
           'Une salle avec Smith machine, poulies, machines guidées et haltères',
         ],
       },
