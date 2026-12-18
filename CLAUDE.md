@@ -763,6 +763,15 @@ réinterprète pas.**
   la séance (testé). `engine/chronoTenue.test.ts`,
   `components/chronoTenue.test.tsx`.
 
+- `regles-mass-cinq-seances.md` — **BROUILLON de Claude (18 décembre), RIEN
+  à coder avant validation.** MASS CONGESTION à 4 OU 5 séances : la 5e
+  répète la séance du groupe choisi (accent), sur un jour libre, avec une
+  séance différente avant et après (Guillaume), jamais le même exercice deux
+  jours de suite, au mieux espacée : Épaules → mercredi, Dos → vendredi,
+  Pecs → dimanche, Jambes → mercredi. Défaut 4 ; changement en cours de
+  cycle = semaine suivante. MASS FORCE hors du lot (sa progression compte
+  les séances). Cinq choix à trancher (§6).
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.
