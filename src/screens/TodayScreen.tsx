@@ -3,7 +3,7 @@ import { planHistoriqueAffiche } from '../engine/planHistorique';
 import type { DayKind } from '../data/nutrition';
 import { cibleDuJour } from '../engine/cibleDuJour';
 import { WEEK_BLOCKS, blocInfo, isCombineDay } from '../data/program';
-import { modulePourCycle, nutritionMass } from '../programmes/registre';
+import { moduleDuCycle, nutritionMass } from '../programmes/registre';
 import { textesCycle } from '../programmes/textesCycle';
 import type { ModuleProgramme } from '../programmes/types';
 import { DAY_LABELS, type DayIndex, type WeekIndex } from '../data/types';
@@ -106,7 +106,7 @@ export function TodayScreen({
   /** Le programme du cycle en cours : c'est lui qui dit s'il y a un bloc. */
   const [programme, setProgramme] = useState<ModuleProgramme | null>(null);
   useEffect(() => {
-    void cycleActif().then((c) => setProgramme(modulePourCycle(c?.programmeId ?? null)));
+    void cycleActif().then((c) => setProgramme(moduleDuCycle(c)));
   }, []);
 
   /**
@@ -180,7 +180,7 @@ export function TodayScreen({
       const cycle = await cycleActif();
       // Avec le cycle : ses remplacements de fin de cycle viennent de sa ligne.
       const settings = toEngineSettings(settingsRow, cycle);
-      const module = modulePourCycle(cycle?.programmeId ?? null);
+      const module = moduleDuCycle(cycle);
       const today = locateToday(settings.startDate, todayIso, module, cycle?.pauses);
 
       const [sets, readinessRows, rows] = await Promise.all([

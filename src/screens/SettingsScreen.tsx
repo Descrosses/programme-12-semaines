@@ -63,6 +63,7 @@ import type { SettingsRow } from '../db/db';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { enteteDe, themeImporteDe, titresBandeauDe } from '../data/famillesVisuel';
 import { ThemeProgramme } from '../components/perso/ThemeProgramme';
+import { ReglageSeancesMass4 } from '../components/ReglageSeancesMass4';
 import type { ModuleProgramme } from '../programmes/types';
 import styles from './Screens.module.css';
 
@@ -360,6 +361,9 @@ export function SettingsScreen({
           />
         </div>
       </section>
+
+      {/* MASS CONGESTION : 4 ou 5 séances (`regles-mass-cinq-seances.md` §3). */}
+      {programme.id === 'mass4' && <ReglageSeancesMass4 onChange={onChanged} />}
 
       {/* ------------------------------------------------ poids de corps -- */}
       <section className={styles.card}>

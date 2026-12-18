@@ -47,7 +47,7 @@ import {
   type SetRow,
   type SettingsRow,
 } from './db';
-import { modulePourCycle } from '../programmes/registre';
+import { moduleDuCycle } from '../programmes/registre';
 
 // ----------------------------------------------------------------- cycles --
 
@@ -510,7 +510,7 @@ export async function realignScheduleDates(startDate: string): Promise<number> {
    * aurait déplacé toutes ses séances d'une semaine.
    */
   const cycle = await cycleActif();
-  const programme = modulePourCycle(cycle?.programmeId ?? null);
+  const programme = moduleDuCycle(cycle);
   // Avec les pauses du cycle : sinon recaler effacerait une reprise posée.
   const pauses = cycle?.pauses;
 

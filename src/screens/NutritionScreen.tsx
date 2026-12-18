@@ -91,7 +91,7 @@ import { CONSEIL_REPAS_MASS } from '../data/reglesNutritionMass';
 import { PointDeuxSemaines } from '../components/PointDeuxSemaines';
 import { AdaptationCible } from '../components/AdaptationCible';
 import { adaptationAuProgramme, signatureContexte } from '../engine/adaptationProgramme';
-import { contexteDuProgramme } from '../programmes/contexteNutrition';
+import { contexteDuProgramme, type CycleSuivi } from '../programmes/contexteNutrition';
 import { programmeParId, type FamilleId } from '../data/catalogue';
 import { ResteDuJour } from '../components/ResteDuJour';
 import { pointDesDeuxSemaines, type ProfilNutrition } from '../engine/reajustement';
@@ -209,9 +209,9 @@ export function NutritionScreen({
   /** Le programme en cours (§5 « Changer de programme ») : sa famille, son nom. */
   const [enCours, setEnCours] = useState<{
     famille: FamilleId | null;
-    programmeId: string | null;
+    cycle: CycleSuivi;
     nom: string | null;
-  }>({ famille: null, programmeId: null, nom: null });
+  }>({ famille: null, cycle: null, nom: null });
   /** §4 des règles de la semaine : ce que la personne ne mange pas. */
   const [exclusions, setExclusions] = useState<ExclusionId[]>([]);
   const [preferes, setPreferes] = useState<readonly string[]>([]);
@@ -249,7 +249,7 @@ export function NutritionScreen({
     const prog = cycle === null ? null : programmeParId(cycle.programmeId);
     setEnCours({
       famille: prog?.familleId ?? null,
-      programmeId: cycle?.programmeId ?? null,
+      cycle,
       nom: prog?.nom ?? null,
     });
     setEmploi(settings.emploiDuTemps ?? null);
@@ -369,9 +369,7 @@ export function NutritionScreen({
      * programme : on propose d'en refaire la répartition, calories gardées.
      */
     const contexte =
-      profil === null
-        ? null
-        : contexteDuProgramme(enCours.famille, enCours.programmeId, profil.seances);
+      profil === null ? null : contexteDuProgramme(enCours.famille, enCours.cycle, profil.seances);
     const dernierPoids = [...rows]
       .filter((r) => r.weightKg !== null && r.date <= todayIso)
       .sort((a, b) => a.date.localeCompare(b.date))

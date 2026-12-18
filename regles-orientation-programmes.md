@@ -112,7 +112,7 @@ la famille tant que HYPERTROPHIE et FORCE n'ont pas les leurs.
 |---|---|---|
 | Objectif | « Prendre du muscle » | catalogue : « Prise de masse musculaire et congestion » |
 | Niveau | Débutant, Intermédiaire, Confirmé ou Avancé (« Jamais pratiqué » écarté) | catalogue + Guillaume (réponse C) |
-| Séances par semaine | 4 ou plus | catalogue : « Quatre séances par semaine » |
+| Séances par semaine | 4 ou plus | catalogue : « Quatre ou cinq séances par semaine » |
 | Disponibilités | au moins 4 jours à 60 min ou plus | catalogue : « environ 60 minutes » |
 | Lieu | Salle ou Plusieurs lieux | catalogue : « Smith machine, poulies, machines guidées et haltères » |
 

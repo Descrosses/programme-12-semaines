@@ -28,7 +28,7 @@ import { WeekScreen } from './screens/WeekScreen';
 import { AVenirScreen } from './screens/AVenirScreen';
 import { PorteMassForce } from './screens/massforce/PorteMassForce';
 import { MASS_FORCE_PROGRAMME_ID } from './db/massForceRepo';
-import { ID_PROGRAMME_INDISPONIBLE, modulePourCycle } from './programmes/registre';
+import { ID_PROGRAMME_INDISPONIBLE, moduleDuCycle } from './programmes/registre';
 import { ProgrammeIndisponibleScreen } from './screens/ProgrammeIndisponibleScreen';
 import { FEMMES_PROGRAMME_ID } from './db/femmesRepo';
 import type { ModuleProgramme, OngletProgramme } from './programmes/types';
@@ -174,9 +174,9 @@ export function App() {
       setAlerts({ sound: row.soundEnabled, vibration: row.vibrationEnabled });
       const iso = new Date().toISOString().slice(0, 10);
       const cycle = await cycleActif();
-      const moduleDuCycle = modulePourCycle(cycle?.programmeId ?? null);
-      setProgramme(moduleDuCycle);
-      const today = locateToday(row.startDate, iso, moduleDuCycle, cycle?.pauses);
+      const moduleActif = moduleDuCycle(cycle);
+      setProgramme(moduleActif);
+      const today = locateToday(row.startDate, iso, moduleActif, cycle?.pauses);
       const duProgramme: DayKind = today?.kind === 'session' ? 'train' : 'rest';
       setKindProgramme(duProgramme);
       setTodayKind((await dayKindOverride(iso)) ?? duProgramme);
@@ -185,7 +185,7 @@ export function App() {
         currentWeek(
           row.startDate,
           new Date().toISOString().slice(0, 10),
-          moduleDuCycle,
+          moduleActif,
           cycle?.pauses,
         ),
       );

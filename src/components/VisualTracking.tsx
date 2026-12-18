@@ -22,7 +22,7 @@ import {
 import type { ProgressPhotoRow } from '../db/db';
 import type { WeekIndex } from '../data/types';
 import { cycleActif } from '../db/repo';
-import { modulePourCycle } from '../programmes/registre';
+import { moduleDuCycle } from '../programmes/registre';
 import type { ModuleProgramme } from '../programmes/types';
 import styles from '../screens/Screens.module.css';
 
@@ -71,7 +71,7 @@ export function VisualTracking() {
     setUsage(await photoUsage());
     const cycle = await cycleActif();
     setPauses(cycle?.pauses ?? SANS_PAUSE);
-    setProgramme(modulePourCycle(cycle?.programmeId ?? null));
+    setProgramme(moduleDuCycle(cycle));
     // Par défaut on compare la première et la dernière : c'est la comparaison
     // qu'on veut voir, pas deux semaines voisines qui se ressemblent.
     if (rows.length >= 2) {

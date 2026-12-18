@@ -22,7 +22,7 @@ import {
   type EtatDe,
   type Reprise,
 } from '../engine/calendrierSouple';
-import { FEMMES_SANS_MODULE, modulePourCycle } from '../programmes/registre';
+import { FEMMES_SANS_MODULE, moduleDuCycle } from '../programmes/registre';
 import type { ModuleProgramme } from '../programmes/types';
 import { db, type CycleRow } from './db';
 import {
@@ -51,7 +51,7 @@ export async function calendrierDuCycle(): Promise<CalendrierDuCycle | null> {
   if (!cycle || cycle.statut !== 'en-cours' || cycle.startDate === '') return null;
   // LADIES n'a pas de dates : sa séance du jour est la première non faite.
   if (cycle.programmeId === FEMMES_SANS_MODULE) return null;
-  const programme = modulePourCycle(cycle.programmeId);
+  const programme = moduleDuCycle(cycle);
   const pauses = cycle.pauses ?? SANS_PAUSE;
   const [seances, series] = await Promise.all([allSessions(), allSets()]);
   return {

@@ -7,6 +7,7 @@
 
 import type { DecisionSauts } from '../engine/trends';
 import type { PauseCalendrier } from '../engine/calendar';
+import type { FormuleMass4 } from '../programmes/mass4/cinqSeances';
 import type { Niveau } from '../data/femmes/niveaux';
 import type { DayIndex as JourFemmes, Version as VersionFemmes } from '../data/femmes/types';
 import type { ExerciseRecord, SafetyAnswers } from '../engine/femmes/types';
@@ -631,6 +632,14 @@ export interface CycleRow {
    * avec lui dans l'export, et un cycle recommencé n'en a aucune.
    */
   pauses?: PauseCalendrier[];
+  /**
+   * MASS CONGESTION : 4 ou 5 séances par semaine
+   * (`regles-mass-cinq-seances.md`). Une formule = à partir de quelle semaine,
+   * avec quel accent (`null` = 4 séances). Non indexé, sans migration, dans
+   * l'export ; absent = 4 séances, le cycle d'avant au jour près. Un cycle
+   * recommencé n'en a aucune.
+   */
+  mass4?: { formules: FormuleMass4[] };
 }
 
 /**

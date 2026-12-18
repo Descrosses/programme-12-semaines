@@ -46,7 +46,7 @@ import {
   type ResumeCycle,
 } from '../db/repo';
 import { currentWeek, schedule } from '../engine/calendar';
-import { modulePourCycle } from '../programmes/registre';
+import { moduleDuCycle } from '../programmes/registre';
 import { FEMMES_PROGRAMME_ID, avancementFemmes } from '../db/femmesRepo';
 import { WEEKS as WEEKS_FEMMES } from '../data/femmes/types';
 import { fr } from '../engine/format';
@@ -156,7 +156,7 @@ export function ParcoursScreen({
             total:
               r.cycle.startDate === ''
                 ? 0
-                : schedule(r.cycle.startDate, modulePourCycle(r.cycle.programmeId), r.cycle.pauses)
+                : schedule(r.cycle.startDate, moduleDuCycle(r.cycle), r.cycle.pauses)
                     .length,
             /*
              * La semaine où en est ce cycle, et le nombre qu'il en compte.
@@ -169,17 +169,17 @@ export function ParcoursScreen({
                 : currentWeek(
                     r.cycle.startDate,
                     new Date().toISOString().slice(0, 10),
-                    modulePourCycle(r.cycle.programmeId),
+                    moduleDuCycle(r.cycle),
                     r.cycle.pauses,
                   ),
-            semaines: modulePourCycle(r.cycle.programmeId).dureeSemaines,
+            semaines: moduleDuCycle(r.cycle).dureeSemaines,
             combines: r.cycle.id === undefined ? [] : await combinesDuCycle(r.cycle.id),
             semaineArret:
               r.cycle.statut === 'arrete' && r.cycle.startDate !== '' && r.cycle.endedAt !== ''
                 ? currentWeek(
                     r.cycle.startDate,
                     r.cycle.endedAt,
-                    modulePourCycle(r.cycle.programmeId),
+                    moduleDuCycle(r.cycle),
                     r.cycle.pauses,
                   )
                 : null,
