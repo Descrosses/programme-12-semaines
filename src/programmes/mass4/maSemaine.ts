@@ -261,6 +261,11 @@ export function annonceDuToucher(
 /** §7.1 et §7.3 — les textes de l'écran, mot pour mot. */
 export const TEXTES_MA_SEMAINE = {
   titre: 'Ma semaine',
+  /* Placer ses séances est FACULTATIF : la semaine de l'appli d'abord, la
+     grille seulement à qui la demande (« Modifier ma semaine »). */
+  proposeeParAppli: 'Semaine proposée par l’appli. Rien à faire si elle te convient.',
+  placeeParToi: 'Semaine placée par toi.',
+  modifier: 'Modifier ma semaine',
   consigne: 'Touche la case du jour, sur la ligne de la séance.',
   possible: 'jour possible',
   ferme: 'jour fermé par une règle',

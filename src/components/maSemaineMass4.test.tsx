@@ -26,10 +26,67 @@ import {
 } from '../programmes/mass4/maSemaine';
 import { MaSemaineMass4 } from './MaSemaineMass4';
 
-const rendu = (accent: AccentMass4 | null, places?: PlacesMass4, desactive = false) =>
+/** La grille OUVERTE (« Modifier ma semaine » touché), sauf mention contraire. */
+const rendu = (
+  accent: AccentMass4 | null,
+  places?: PlacesMass4,
+  desactive = false,
+  ouverte = true,
+) =>
   renderToStaticMarkup(
-    <MaSemaineMass4 accent={accent} places={places} onChange={() => {}} desactive={desactive} />,
+    <MaSemaineMass4
+      accent={accent}
+      places={places}
+      onChange={() => {}}
+      desactive={desactive}
+      ouverteAuDepart={ouverte}
+    />,
   );
+
+describe('« Ma semaine » — placer ses séances est FACULTATIF', () => {
+  it('d’abord la semaine de l’appli : le résumé, « Modifier ma semaine », pas de grille', () => {
+    for (const accent of [null, ...ACCENTS_MASS4.map((a) => a.id)]) {
+      const html = rendu(accent, undefined, false, false);
+      expect(html).toContain('data-resume');
+      expect(html).toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
+      expect(html).toContain(`>${TEXTES_MA_SEMAINE.modifier}</button>`);
+      expect(html).not.toContain('data-grille');
+      expect(html).not.toContain(TEXTES_MA_SEMAINE.consigne);
+      expect(html).not.toContain('data-cle=');
+      // Les règles restent lisibles sans ouvrir la grille.
+      expect(html).toContain('data-regles');
+    }
+  });
+
+  it('repliée par défaut : sans rien demander, la grille n’est pas rendue', () => {
+    const html = renderToStaticMarkup(
+      <MaSemaineMass4 accent="jambes" places={undefined} onChange={() => {}} />,
+    );
+    expect(html).not.toContain('data-grille');
+    expect(html).toContain('data-modifier');
+    const source = readFileSync('src/components/MaSemaineMass4.tsx', 'utf8');
+    expect(source).toContain('ouverteAuDepart = false');
+    expect(source).toContain('useState(ouverteAuDepart)');
+  });
+
+  it('une semaine déjà placée se dit, et se retrouve sans ouvrir la grille', () => {
+    const placee = { jambes: 0, dos: 1, epaules: 3, deuxieme: 4, pecs: 5 } as PlacesMass4;
+    const html = rendu('jambes', placee, false, false);
+    expect(html).toContain(TEXTES_MA_SEMAINE.placeeParToi);
+    expect(html).not.toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
+    expect(html).toContain('aria-label="jeudi : Épaules"');
+    expect(html).toContain(TEXTES_MA_SEMAINE.proposee);
+    expect(html).not.toContain('data-grille');
+  });
+
+  it('grille ouverte : la consigne remplace la phrase, le bouton « Modifier » s’efface', () => {
+    const html = rendu('jambes');
+    expect(html).toContain('data-grille');
+    expect(html).toContain(TEXTES_MA_SEMAINE.consigne);
+    expect(html).not.toContain('data-modifier');
+    expect(html).not.toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
+  });
+});
 
 /** Les cases de la grille : clé de séance, jour, état. */
 const cases = (html: string) =>
@@ -95,13 +152,19 @@ describe('« Ma semaine » — la grille', () => {
     expect(placee).toContain(TEXTES_MA_SEMAINE.proposee);
   });
 
-  it('désactivée : toutes les cases sont fermées au toucher, plus de consigne ni de retour', () => {
-    const html = rendu('dos', { dos: 0, pecs: 2, jambes: 1, deuxieme: 4, epaules: 5 }, true);
-    const boutons = html.match(/<button[^>]*>/g) ?? [];
-    expect(boutons.length).toBe(35);
-    for (const b of boutons) expect(b).toContain('disabled');
-    expect(html).not.toContain(TEXTES_MA_SEMAINE.consigne);
-    expect(html).not.toContain(TEXTES_MA_SEMAINE.proposee);
+  it('désactivée : plus rien à changer — le résumé seul, ni grille ni bouton', () => {
+    const placee = { dos: 0, pecs: 2, jambes: 1, deuxieme: 4, epaules: 5 } as PlacesMass4;
+    for (const ouverte of [false, true]) {
+      const html = rendu('dos', placee, true, ouverte);
+      expect(html).toContain('data-resume');
+      expect(html).not.toContain('<button');
+      expect(html).not.toContain('data-grille');
+      expect(html).not.toContain(TEXTES_MA_SEMAINE.consigne);
+      expect(html).not.toContain(TEXTES_MA_SEMAINE.proposee);
+      expect(html).toContain(TEXTES_MA_SEMAINE.placeeParToi);
+    }
+    // Rien de placé, rien à changer : pas de « Rien à faire si elle te convient ».
+    expect(rendu('dos', undefined, true, false)).not.toContain(TEXTES_MA_SEMAINE.proposeeParAppli);
   });
 });
 

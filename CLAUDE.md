@@ -815,7 +815,14 @@ réinterprète pas.**
   **Lot B — FAIT** (« go lot B », 18 décembre ; §7 du .md, maquette « grille +
   résumé » validée ; règle 5 : la personne PLACE ses séances, à 4 et à 5).
   Écran `components/MaSemaineMass4.tsx` (dans `ChoixSeancesMass4`, donc au
-  démarrage ET dans Réglages ; il n'écrit rien) : résumé Lun → Dim qui suit
+  démarrage ET dans Réglages ; il n'écrit rien). **Placer ses séances est
+  FACULTATIF** (Guillaume, 18 décembre : « d'abord l'emploi du temps
+  classique, suggéré par l'appli ») : l'écran montre le résumé et « Semaine
+  proposée par l'appli. Rien à faire si elle te convient. », la grille ne
+  s'ouvre qu'à « Modifier ma semaine » (`ouverteAuDepart`, faux par défaut ;
+  une semaine déjà placée : « Semaine placée par toi. », repliée aussi ;
+  plus rien à changer : le résumé seul). Ne pas rouvrir la grille d'office.
+  Ouverte : résumé Lun → Dim qui suit
   chaque toucher (ÉPA, DOS, PEC, JAM, « JAM 2e »), grille séances en LIGNES ×
   jours en COLONNES, bloc replié « Les règles de ta semaine » (les règles et
   leur pourquoi, mot pour mot du §7.4 ; à 4 séances : deux règles seulement).

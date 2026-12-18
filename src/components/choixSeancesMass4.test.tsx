@@ -105,8 +105,9 @@ describe('« Combien de séances par semaine ? »', () => {
   it('désactivé (dernière semaine) : plus aucun bouton ne se touche', () => {
     const html = rendu({ seances: 5, accent: 'dos' }, true);
     const boutons = html.match(/<button[^>]*>/g) ?? [];
-    // 2 nombres, 4 groupes, et les 35 cases de la grille.
-    expect(boutons.length).toBe(6 + 35);
+    // 2 nombres, 4 groupes ; plus rien à changer : ni grille ni « Modifier ma semaine ».
+    expect(boutons.length).toBe(6);
+    expect(html).toContain('data-resume');
     for (const b of boutons) expect(b).toContain('disabled');
   });
 
