@@ -137,6 +137,15 @@ Le poids de corps, la référence de saut et l'objectif de poids ne sont plus
 demandés ici : ils restent dans Réglages. LADIES garde son écran de niveau,
 MASS FORCE son choix de matériel et son combiné.
 
+**« C'est parti » reste collé au-dessus du menu** (Guillaume, 19 décembre,
+« go ergonomie ABCD », audit d'ergonomie) : au bout de la page, le bouton
+tombait sous le menu, invisible à l'ouverture. Il est visible dès
+l'ouverture et pendant tout le défilement, pour tous les programmes. Ce qui
+l'empêche de partir (« À cinq séances, choisis le groupe à accentuer. »,
+« Sans cette date, aucune séance ne peut être datée. ») se lit juste
+au-dessus de lui ; quand rien ne manque, la phrase « Poids de corps et
+autres mesures : plus tard, dans Réglages. » ferme la page, sous les cartes.
+
 ## 7. Carte « Bien démarrer » (Accueil)
 
 | Étape                        | Précision affichée                     | Cochée quand                                              | Toucher mène à             |

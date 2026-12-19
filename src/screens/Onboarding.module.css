@@ -21,13 +21,43 @@
 /* --- le pied de page ---------------------------------------------------- */
 
 /*
- * Les deux actions sont toujours au même endroit, étape après étape : le
- * bouton d'avancée en bas, le lien de retour au-dessus de la barre d'onglets.
- * Rien ne saute d'un écran à l'autre.
+ * « C'est parti » est COLLÉ au-dessus du menu (19 décembre, audit
+ * d'ergonomie) : au bout de la page, il tombait à 896 px sur un écran de
+ * 874 — sous le menu, invisible à l'ouverture, et de plus en plus loin à
+ * mesure que la carte « Mes séances » s'allongeait. Mêmes repères que la
+ * barre de repos (`--rest-bottom`, `--vv-offset`) : posée sur la navigation
+ * quand elle est là, au ras du bas sinon.
  */
 .pied {
-  margin-top: auto;
-  padding-bottom: 8px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--rest-bottom, 0px);
+  z-index: 30;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 0 var(--rest-pad-bottom, 10px);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  transform: translateY(var(--vv-offset, 0px));
+}
+
+/* Dans la barre, le bouton n'a plus de marge au-dessus : c'est elle qui espace. */
+.pied > button {
+  margin-top: 0;
+}
+
+/* Ce qui manque pour partir se lit AU-DESSUS du bouton : il ne bouge pas. */
+.pied .compteur {
+  margin: 0 var(--pad) 8px;
+}
+
+/*
+ * La page réserve la hauteur de la barre (bouton de 60 px, ses marges, et
+ * la ligne de ce qui manque) : la dernière carte ne passe jamais dessous.
+ */
+.ecran {
+  padding-bottom: calc(var(--bottom-space) + 112px);
 }
 
 /* --- le choix « je connais mes maxima » / « je les testerai » ------------ */

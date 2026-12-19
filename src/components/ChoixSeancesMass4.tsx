@@ -12,8 +12,8 @@ import styles from './ChoixSeancesMass4.module.css';
 /**
  * MASS CONGESTION — 4 ou 5 séances (`regles-mass-cinq-seances.md` §5).
  *
- * Deux questions : le nombre, puis, à 5, le groupe à doubler. Chaque groupe
- * DIT ses deux jours et ce que la 2e séance n'a plus ; le choix fait, la
+ * Deux questions : le nombre, puis, à 5, le groupe à doubler. Le groupe
+ * CHOISI dit ses deux jours et ce que la 2e séance n'a plus ; le choix fait, la
  * grille « Ma semaine » (§7) montre la semaine proposée et laisse placer ses
  * séances. Changer de nombre ou de groupe repose la semaine proposée.
  *
@@ -94,7 +94,16 @@ export function ChoixSeancesMass4({
           <p className={styles.question} id="mass4-q-accent">
             {QUESTIONS_MASS4.accent}
           </p>
-          <div className={styles.choix} role="group" aria-labelledby="mass4-q-accent">
+          {/*
+           * Deux rangées de deux (19 décembre) : empilés avec leur phrase, les
+           * quatre groupes prenaient 380 px. Le groupe CHOISI dit ses deux
+           * jours et ce que la 2e séance n'a plus, une fois, dessous.
+           */}
+          <div
+            className={`${styles.choix} ${styles.deux}`}
+            role="group"
+            aria-labelledby="mass4-q-accent"
+          >
             {ACCENTS_MASS4.map((a) => {
               const on = choix.accent === a.id;
               return (
@@ -103,6 +112,7 @@ export function ChoixSeancesMass4({
                   type="button"
                   className={`${styles.option} ${on ? styles.optionOn : ''}`}
                   aria-pressed={on}
+                  aria-describedby={on ? 'mass4-phrase-accent' : undefined}
                   disabled={desactive}
                   data-accent={a.id}
                   onClick={() => onChange({ seances: 5, accent: a.id })}
@@ -111,13 +121,15 @@ export function ChoixSeancesMass4({
                     <span className={styles.coche}>{on && <Icon name="check" size="18px" />}</span>
                     {a.libelle}
                   </span>
-                  <span className={styles.note}>
-                    {phraseDeLAccent(a.id, on ? choix.places : undefined)}
-                  </span>
                 </button>
               );
             })}
           </div>
+          {choix.accent !== null && (
+            <p className={styles.phrase} id="mass4-phrase-accent" data-phrase-accent>
+              {phraseDeLAccent(choix.accent, choix.places)}
+            </p>
+          )}
         </>
       )}
 

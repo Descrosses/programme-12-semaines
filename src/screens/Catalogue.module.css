@@ -90,6 +90,14 @@
   color: var(--vert);
 }
 
+/* Le programme qu'on suit : pastille PLEINE, la seule de la liste. */
+.enCours {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-weight: 700;
+}
+
 /* Parcours : le numéro d'étape, et le badge d'accès sous la ligne. */
 .etape {
   display: inline-grid;

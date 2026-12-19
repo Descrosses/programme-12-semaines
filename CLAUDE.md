@@ -857,6 +857,34 @@ réinterprète pas.**
   document. `programmes/mass4/maSemaine.test.ts`,
   `components/maSemaineMass4.test.tsx`.
 
+- **Ergonomie A, B, C, D** (Guillaume, 19 décembre, « go ergonomie ABCD »,
+  après un audit mesuré et cinq visuels avant / après ; le E, grille aux
+  cases plus larges, attend son essai au doigt sur iPhone : ne pas le coder
+  avant). **A — « C'est parti » COLLÉ au-dessus du menu** (« Deux réglages »,
+  tous les programmes ; `regles-premier-lancement.md` §6) : au bout de la
+  page il tombait à 896 px sur un écran de 874. `.pied` (`Onboarding.module.css`)
+  en `position: fixed`, mêmes repères que la barre de repos (`--rest-bottom`,
+  `--vv-offset`) ; `.ecran` réserve sa hauteur ; ce qui manque pour partir
+  (`manque`) se lit dans la barre AU-DESSUS du bouton, la phrase « Poids de
+  corps et autres mesures… » ferme la page. **B — les quatre groupes en deux
+  rangées de deux** (`ChoixSeancesMass4`, §5 de `regles-mass-cinq-seances.md`)
+  : le bouton ne porte que son nom, la phrase du groupe CHOISI une fois
+  dessous (`data-phrase-accent`, elle suit les jours placés) ; carte « Mes
+  séances » 941 → 716 px. Coût accepté : on ne lit plus ce que retire un
+  groupe avant de le toucher. **C — la carte « Séances par semaine » des
+  Réglages est REPLIÉE** (`SeancesRepliees`, `ReglageSeancesMass4.tsx`) :
+  « 5 séances · accent Jambes » (`formeCourte`), le résumé de la semaine
+  (`ResumeDeLaSemaine`, sorti de `MaSemaineMass4`), « Modifier » ; un
+  changement prévu se lit repliée, enregistrer la replie, dernière semaine =
+  la phrase sans bouton ; 1 047 → 199 px (Réglages 4 984 → 4 135). Ne pas la
+  rouvrir d'office. **D — la pastille du programme suivi dit « En cours »**
+  (`pastillePour`, `CatalogueScreen.tsx`) : exactement quand le bouton dit
+  « Reprendre » ; pleine, `--accent`, blanc 5,0:1. Vu au navigateur sous MASS
+  CONGESTION et POWER (démarrage), pas sur iPhone ; la barre fixe pendant
+  que le clavier iOS est ouvert n'est PAS vérifiée (Chromium ne le reproduit
+  pas). `screens/OnboardingScreen.test.tsx`,
+  `components/choixSeancesMass4.test.tsx`, `screens/pastilleCatalogue.test.ts`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

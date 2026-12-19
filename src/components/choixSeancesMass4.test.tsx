@@ -2,20 +2,22 @@
  * Le choix « 4 ou 5 séances » de MASS CONGESTION, à l'écran
  * (`regles-mass-cinq-seances.md` §5) :
  * - 4 séances : aucune question d'accent ;
- * - 5 séances : les quatre groupes, CHACUN avec ses deux jours et ce que la
- *   2e séance n'a plus (lu dans le moteur, jamais écrit en dur) ; tant
- *   qu'aucun n'est choisi, le choix est incomplet et la semaine n'est pas
- *   annoncée ; le choix fait, la grille « Ma semaine » (§7) montre la
- *   semaine, repos compris ;
+ * - 5 séances : les quatre groupes en deux rangées de deux ; le groupe CHOISI
+ *   dit ses deux jours et ce que la 2e séance n'a plus, UNE fois, dessous
+ *   (lu dans le moteur, jamais écrit en dur) ; tant qu'aucun n'est choisi, le
+ *   choix est incomplet et la semaine n'est pas annoncée ; le choix fait, la
+ *   grille « Ma semaine » (§7) montre la semaine, repos compris ;
  * - le composant n'écrit rien : seuls le démarrage et les Réglages enregistrent ;
- * - la carte des Réglages dit la semaine d'effet AVANT le bouton, et ne
- *   s'affiche que sous MASS CONGESTION.
+ * - la carte des Réglages est REPLIÉE (ce qui est en place, « Modifier ») ;
+ *   ouverte, elle dit la semaine d'effet AVANT le bouton ; elle ne s'affiche
+ *   que sous MASS CONGESTION.
  */
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ACCENTS_MASS4, phraseDeLAccent } from '../programmes/mass4/cinqSeances';
 import { TEXTES_MA_SEMAINE } from '../programmes/mass4/maSemaine';
+import { DERNIERE_SEMAINE, MODIFIER, SeancesRepliees, formeCourte } from './ReglageSeancesMass4';
 import {
   ChoixSeancesMass4,
   accentDuChoix,
@@ -49,17 +51,61 @@ describe('« Combien de séances par semaine ? »', () => {
     ]);
   });
 
-  it('5 séances sans groupe : les quatre groupes avec leurs deux jours, choix incomplet, semaine pas annoncée', () => {
+  it('5 séances sans groupe : les quatre groupes, aucune phrase, choix incomplet, semaine pas annoncée', () => {
     const choix: ChoixSeances = { seances: 5, accent: null };
     const html = rendu(choix);
     expect(html).toContain('Sur quel groupe veux-tu mettre l’accent ?');
     for (const a of ACCENTS_MASS4) {
       expect(html).toContain(`data-accent="${a.id}"`);
-      expect(html).toContain(phraseDeLAccent(a.id));
+      expect(html).not.toContain(phraseDeLAccent(a.id));
     }
+    expect(html).not.toContain('data-phrase-accent');
     expect(html).not.toContain('data-ma-semaine');
     expect(choixComplet(choix)).toBe(false);
     expect(accentDuChoix(choix)).toBeNull();
+  });
+
+  it('les quatre groupes tiennent en deux rangées de deux, sans phrase dans le bouton', () => {
+    const source = readFileSync('src/components/ChoixSeancesMass4.tsx', 'utf8');
+    const css = readFileSync('src/components/ChoixSeancesMass4.module.css', 'utf8');
+    const groupes = source.slice(source.indexOf('aria-labelledby="mass4-q-accent"') - 200);
+    expect(groupes.slice(0, 200)).toContain('${styles.choix} ${styles.deux}');
+    expect(css).toMatch(/\.deux \{\s*grid-template-columns: 1fr 1fr;/);
+    // Le bouton d'un groupe ne porte que son nom : la phrase est dessous.
+    const html = rendu({ seances: 5, accent: 'jambes' });
+    for (const b of html.match(/<button[^>]*data-accent[^>]*>.*?<\/button>/g) ?? []) {
+      expect(b).not.toContain('Lundi');
+    }
+  });
+
+  it('le groupe choisi dit ses deux jours UNE fois, sous les quatre groupes', () => {
+    for (const a of ACCENTS_MASS4) {
+      const html = rendu({ seances: 5, accent: a.id });
+      const phrases = html.match(/<p[^>]*data-phrase-accent[^>]*>(.*?)<\/p>/g) ?? [];
+      expect(phrases).toHaveLength(1);
+      expect(phrases[0]).toContain(phraseDeLAccent(a.id));
+      // La phrase vient APRÈS le dernier groupe, AVANT « Ma semaine ».
+      expect(html.indexOf('data-phrase-accent')).toBeGreaterThan(html.lastIndexOf('data-accent='));
+      expect(html.indexOf('data-phrase-accent')).toBeLessThan(html.indexOf('data-ma-semaine'));
+      // Le lecteur d'écran la rattache au groupe choisi, et à lui seul.
+      expect(html).toMatch(
+        new RegExp(`aria-describedby="mass4-phrase-accent"[^>]*data-accent="${a.id}"`),
+      );
+      expect(html.match(/aria-describedby="mass4-phrase-accent"/g)).toHaveLength(1);
+      for (const autre of ACCENTS_MASS4) {
+        if (phraseDeLAccent(autre.id) !== phraseDeLAccent(a.id)) {
+          expect(html).not.toContain(phraseDeLAccent(autre.id));
+        }
+      }
+    }
+  });
+
+  it('la phrase suit la semaine PLACÉE par la personne', () => {
+    const places = { jambes: 0, dos: 1, pecs: 2, deuxieme: 3, epaules: 5 } as const;
+    const html = rendu({ seances: 5, accent: 'jambes', places });
+    expect(html).toContain(phraseDeLAccent('jambes', places));
+    expect(phraseDeLAccent('jambes', places)).toContain('Jeudi');
+    expect(html).not.toContain(phraseDeLAccent('jambes'));
   });
 
   it('5 séances, Épaules : le groupe est marqué, la semaine se lit dans « Ma semaine »', () => {
@@ -154,9 +200,78 @@ describe('Réglages — « Séances par semaine »', () => {
     expect(CARTE).toContain('disabled={!change || !choixComplet(choix)}');
   });
 
-  it('à la dernière semaine, la carte le dit et le choix ne se touche plus', () => {
-    expect(CARTE).toContain('il n’y a plus de semaine à changer');
+  it('à la dernière semaine, la carte le dit et n’offre plus « Modifier »', () => {
+    expect(DERNIERE_SEMAINE).toContain('il n’y a plus de semaine à changer');
+    const html = renderToStaticMarkup(
+      <SeancesRepliees accent="dos" places={undefined} ferme onModifier={() => {}} />,
+    );
+    expect(html).toContain(DERNIERE_SEMAINE);
+    expect(html).not.toContain('<button');
     expect(CARTE).toContain('desactive={ferme}');
+  });
+
+  it('la carte est REPLIÉE à l’ouverture : ce qui est en place, la semaine, « Modifier »', () => {
+    expect(CARTE).toContain('const [ouverte, setOuverte] = useState(false);');
+    expect(formeCourte(null)).toBe('4 séances');
+    expect(formeCourte('jambes')).toBe('5 séances · accent Jambes');
+    const html = renderToStaticMarkup(
+      <SeancesRepliees accent="jambes" places={undefined} ferme={false} onModifier={() => {}} />,
+    );
+    expect(html).toContain('5 séances · accent Jambes');
+    expect(semaineLue(html)).toEqual([
+      'lundi : Jambes, complète',
+      'mardi : Dos',
+      'mercredi : Pecs',
+      'jeudi : repos',
+      'vendredi : Jambes, 2e',
+      'samedi : Épaules',
+      'dimanche : repos',
+    ]);
+    // UN bouton, « Modifier » : ni les deux nombres, ni les groupes, ni la grille.
+    expect(html.match(/<button/g)).toHaveLength(1);
+    expect(html).toMatch(/<button[^>]*data-modifier-seances[^>]*>Modifier<\/button>/);
+    expect(MODIFIER).toBe('Modifier');
+    expect(html).not.toContain('data-seances');
+    expect(html).not.toContain('data-grille');
+  });
+
+  it('repliée, elle montre la semaine PLACÉE par la personne', () => {
+    const html = renderToStaticMarkup(
+      <SeancesRepliees
+        accent={null}
+        places={{ epaules: 0, dos: 2, pecs: 4, jambes: 5 }}
+        ferme={false}
+        onModifier={() => {}}
+      />,
+    );
+    expect(html).toContain('4 séances');
+    expect(semaineLue(html)).toEqual([
+      'lundi : Épaules',
+      'mardi : repos',
+      'mercredi : Dos',
+      'jeudi : repos',
+      'vendredi : Pecs',
+      'samedi : Jambes',
+      'dimanche : repos',
+    ]);
+  });
+
+  it('un changement prévu se lit carte repliée, et enregistrer la replie', () => {
+    const prevu = CARTE.indexOf('data-prevu');
+    expect(prevu).toBeGreaterThan(-1);
+    expect(prevu).toBeLessThan(CARTE.indexOf('{!ouverte ? ('));
+    const enregistrer = CARTE.slice(CARTE.indexOf('async function enregistrer'));
+    expect(enregistrer.slice(0, enregistrer.indexOf('onChange();'))).toContain(
+      'setOuverte(false);',
+    );
+  });
+
+  it('les textes de la carte repliée sont ceux du .md', () => {
+    // Le .md est écrit sur des lignes de 78 caractères : les retours à la ligne ne comptent pas.
+    const md = readFileSync('regles-mass-cinq-seances.md', 'utf8').replace(/\s+/g, ' ');
+    for (const t of [formeCourte('jambes'), `« ${MODIFIER} »`, DERNIERE_SEMAINE]) {
+      expect(md).toContain(t);
+    }
   });
 
   it('enregistrer prévient l’appli : le calendrier se recharge', () => {

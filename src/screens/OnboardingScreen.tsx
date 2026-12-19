@@ -123,6 +123,12 @@ export function OnboardingScreen({
 
   const dateOk = date !== '';
   const seancesOk = !avecSeances || choixComplet(choixSeances);
+  /* Ce qui empêche de partir, ou `null` : la phrase se lit au-dessus du bouton. */
+  const manque = !seancesOk
+    ? 'À cinq séances, choisis le groupe à accentuer.'
+    : !dateOk
+      ? 'Sans cette date, aucune séance ne peut être datée.'
+      : null;
 
   /** La date ET le choix des séances ne s'enregistrent qu'ici. */
   async function partir() {
@@ -134,7 +140,7 @@ export function OnboardingScreen({
   }
 
   return (
-    <div className={styles.screen} data-deux-reglages>
+    <div className={`${styles.screen} ${local.ecran}`} data-deux-reglages>
       <ScreenHeader
         eyebrow="Avant de commencer"
         title={avecMaxima || avecSeances ? 'Deux réglages' : 'Un réglage'}
@@ -256,22 +262,32 @@ export function OnboardingScreen({
         </section>
       )}
 
-      <div className={local.pied}>
+      {/* Rien ne manque : la phrase d'information ferme la page, sous les cartes. */}
+      {manque === null && (
+        <p className={local.compteur} data-plus-tard>
+          Poids de corps et autres mesures : plus tard, dans Réglages.
+        </p>
+      )}
+
+      {/*
+       * Le bouton reste collé au-dessus du menu (19 décembre) : visible dès
+       * l'ouverture. Ce qui l'empêche de partir se lit juste au-dessus de lui.
+       */}
+      <div className={local.pied} data-pied>
+        {manque !== null && (
+          <p className={local.compteur} id="accueil-manque" data-manque>
+            {manque}
+          </p>
+        )}
         <button
           type="button"
           className={styles.primary}
-          disabled={!dateOk || !seancesOk}
+          disabled={manque !== null}
+          aria-describedby={manque !== null ? 'accueil-manque' : undefined}
           onClick={() => void partir()}
         >
           C’est parti
         </button>
-        <p className={local.compteur}>
-          {!seancesOk
-            ? 'À cinq séances, choisis le groupe à accentuer.'
-            : dateOk
-              ? 'Poids de corps et autres mesures : plus tard, dans Réglages.'
-              : 'Sans cette date, aucune séance ne peut être datée.'}
-        </p>
       </div>
     </div>
   );

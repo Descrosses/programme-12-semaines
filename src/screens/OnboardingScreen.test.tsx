@@ -124,6 +124,52 @@ describe('« Deux réglages »', () => {
     const date = partir.indexOf('saveSettings({ startDate: date })');
     expect(choix).toBeGreaterThan(-1);
     expect(date).toBeGreaterThan(choix);
-    expect(SOURCE).toContain('disabled={!dateOk || !seancesOk}');
+    // Rien ne part tant qu'il manque la date ou, à 5 séances, le groupe.
+    expect(SOURCE).toContain('disabled={manque !== null}');
+    const manque = SOURCE.slice(SOURCE.indexOf('const manque ='));
+    expect(manque.slice(0, manque.indexOf('null;'))).toMatch(
+      /!seancesOk\s*\? 'À cinq séances, choisis le groupe à accentuer\.'\s*: !dateOk\s*\? 'Sans cette date, aucune séance ne peut être datée\.'/,
+    );
+  });
+
+  describe('« C’est parti » reste collé au-dessus du menu (19 décembre)', () => {
+    const CSS = readFileSync('src/screens/Onboarding.module.css', 'utf8');
+    const regle = (nom: string) => {
+      const debut = CSS.indexOf(`\n${nom} {`);
+      return CSS.slice(debut, CSS.indexOf('}', debut));
+    };
+
+    it('la barre est fixe, posée sur la navigation, et le bouton est dedans', () => {
+      const pied = regle('.pied');
+      expect(pied).toContain('position: fixed;');
+      expect(pied).toContain('bottom: var(--rest-bottom, 0px);');
+      expect(pied).toContain('background: var(--bg);');
+      for (const id of ['power12', 'mass4', 'mass-force']) {
+        const html = rendu(id);
+        expect(html).toMatch(
+          /data-pied[^>]*>(<p[^>]*>[^<]*<\/p>)?<button[^>]*>C’est parti<\/button><\/div>/,
+        );
+      }
+    });
+
+    it('la page réserve la hauteur de la barre : la dernière carte ne passe pas dessous', () => {
+      expect(regle('.ecran')).toMatch(/padding-bottom: calc\(var\(--bottom-space\) \+ 1\d\dpx\);/);
+      expect(SOURCE).toContain('className={`${styles.screen} ${local.ecran}`}');
+    });
+
+    it('rien ne manque : la phrase d’information ferme la page, pas la barre', () => {
+      const html = rendu('mass4');
+      expect(html).not.toContain('data-manque');
+      const phrase = html.indexOf('Poids de corps et autres mesures : plus tard, dans Réglages.');
+      expect(phrase).toBeGreaterThan(-1);
+      expect(phrase).toBeLessThan(html.indexOf('data-pied'));
+    });
+
+    it('ce qui manque se lit dans la barre, AU-DESSUS du bouton', () => {
+      const barre = SOURCE.slice(SOURCE.indexOf('data-pied'));
+      expect(barre.indexOf('data-manque')).toBeGreaterThan(-1);
+      expect(barre.indexOf('data-manque')).toBeLessThan(barre.indexOf('C’est parti'));
+      expect(barre).toContain("aria-describedby={manque !== null ? 'accueil-manque' : undefined}");
+    });
   });
 });

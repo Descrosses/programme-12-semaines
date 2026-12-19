@@ -118,13 +118,17 @@ de la séance Jambes. » À 4 séances, le texte du document ne bouge pas.
 - **Quand** : au démarrage du cycle, sur l'écran « Deux réglages » :
   « Combien de séances par semaine ? 4 / 5 », puis, si 5, « Sur quel groupe
   veux-tu mettre l'accent ? Épaules / Dos / Pecs / Jambes ».
-- **Ce que dit chaque groupe** : « Lundi : la séance complète. Vendredi :
+- **Ce que dit le groupe choisi** : « Lundi : la séance complète. Vendredi :
   la même, sans les triceps ni les biceps. » (les groupes retirés sont lus
   dans le titre de la séance) ; sous Dos : « Lundi et vendredi : la même
-  séance. » Le groupe CHOISI dit les jours de la semaine placée par la
-  personne (§7) : la 2e séance posée le jeudi, sa carte dit « Jeudi », plus
-  « Vendredi ». Le choix fait, la grille « Ma semaine » (§7) montre la
-  semaine, repos compris.
+  séance. » Il dit les jours de la semaine placée par la personne (§7) : la
+  2e séance posée le jeudi, la phrase dit « Jeudi », plus « Vendredi ». Le
+  choix fait, la grille « Ma semaine » (§7) montre la semaine, repos compris.
+- **Les quatre groupes tiennent en deux rangées de deux** (Guillaume, 19
+  décembre, « go ergonomie ABCD ») : chaque bouton ne porte que son nom, et
+  la phrase du groupe CHOISI s'écrit une fois, sous les quatre. Empilés avec
+  chacun sa phrase, ils prenaient 380 px. Coût accepté : on ne lit plus ce
+  que retire la 2e séance d'un groupe avant de le toucher.
 - **Par défaut : 4.** Un cycle déjà commencé reste à 4 séances, au jour près.
 - **Le changer en cours de cycle** : dans Réglages, il vaut **à partir de la
   semaine suivante**. Les semaines passées gardent leur forme.
@@ -135,6 +139,14 @@ de la séance Jambes. » À 4 séances, le texte du document ne bouge pas.
   le choix vaut pour tout le cycle. À la dernière semaine, il n'y a plus de
   semaine à changer : la carte le dit et le choix ne se touche plus. La carte
   des Réglages annonce la semaine d'effet AVANT le bouton « Enregistrer ».
+- **Dans Réglages, la carte est REPLIÉE** (Guillaume, 19 décembre, « go
+  ergonomie ABCD » : dépliée d'office, elle prenait plus d'un écran). Elle
+  dit ce qui est en place — « 4 séances » ou « 5 séances · accent Jambes »,
+  puis le résumé de la semaine (§7.1), jours placés compris — et porte un
+  bouton, « Modifier », qui rouvre le choix tel qu'il est décrit ici. Un
+  changement déjà enregistré pour la semaine suivante se lit carte repliée.
+  Enregistrer la replie. À la dernière semaine, pas de bouton : « Ton cycle
+  est à sa dernière semaine : il n’y a plus de semaine à changer. »
 - Rangé sur la ligne du cycle (non indexé, sans migration, dans l'export).
 
 ## 6. Ce que ça change ailleurs
@@ -329,3 +341,6 @@ de progression. Il lui faut ses propres règles, plus tard.
 - 18 décembre, après le codage : placer ses séances est facultatif — la
   semaine de l'appli d'abord, puis « Souhaites-tu organiser ta semaine
   toi-même ? » (sa phrase) et le bouton « Organiser ma semaine ».
+- 19 décembre, « go ergonomie ABCD » (visuels avant / après) : les quatre
+  groupes en deux rangées de deux, la phrase du groupe choisi une fois
+  dessous ; la carte des Réglages repliée, avec « Modifier ».

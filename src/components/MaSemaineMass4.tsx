@@ -27,6 +27,39 @@ import styles from './MaSemaineMass4.module.css';
 const JOURS = [0, 1, 2, 3, 4, 5, 6] as const;
 
 /**
+ * Le résumé de la semaine (§7.1) : sept cases, lundi → dimanche, le jour puis
+ * la séance en abrégé ; un tiret = repos. Seul, il sert aussi à la carte
+ * REPLIÉE des Réglages (§5).
+ */
+export function ResumeDeLaSemaine({
+  accent,
+  places,
+  neuf = () => false,
+}: {
+  accent: AccentMass4 | null;
+  /** Les jours de chaque séance, semaine proposée comprise. */
+  places: PlacesMass4;
+  /** La séance vient-elle de bouger ? (le dernier toucher de la grille) */
+  neuf?: (cle: CleSeance | null) => boolean;
+}) {
+  return (
+    <ol className={styles.resume} data-resume>
+      {resumeDeLaSemaine(accent, places).map((c, jour) => (
+        <li
+          key={c.jour}
+          className={c.seance === null ? styles.resumeRepos : undefined}
+          data-neuf={neuf(c.cle) ? '' : undefined}
+          aria-label={`${nomDuJour(jour)} : ${c.cle === null ? 'repos' : nomDeLaSeance(accent, c.cle)}`}
+        >
+          <span aria-hidden="true">{c.jour}</span>
+          <b aria-hidden="true">{c.seance ?? '—'}</b>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
  * MASS CONGESTION — « Ma semaine » (`regles-mass-cinq-seances.md` §7).
  *
  * Placer ses séances est FACULTATIF (Guillaume, 18 décembre) : l'écran montre
@@ -67,7 +100,6 @@ export function MaSemaineMass4({
 
   const courantes = placesRetenues(accent, places) ?? placesProposees(accent);
   const cles = clesDe(accent);
-  const resume = resumeDeLaSemaine(accent, courantes);
   const placeeParToi = placesRetenues(accent, places) !== undefined;
   /* La grille : seulement demandée, et jamais quand il n'y a plus rien à changer. */
   const grille = ouverte && !desactive;
@@ -124,19 +156,7 @@ export function MaSemaineMass4({
         </p>
       )}
 
-      <ol className={styles.resume} data-resume>
-        {resume.map((c, jour) => (
-          <li
-            key={c.jour}
-            className={c.seance === null ? styles.resumeRepos : undefined}
-            data-neuf={neuf(c.cle) ? '' : undefined}
-            aria-label={`${nomDuJour(jour)} : ${c.cle === null ? 'repos' : nomDeLaSeance(accent, c.cle)}`}
-          >
-            <span aria-hidden="true">{c.jour}</span>
-            <b aria-hidden="true">{c.seance ?? '—'}</b>
-          </li>
-        ))}
-      </ol>
+      <ResumeDeLaSemaine accent={accent} places={courantes} neuf={neuf} />
 
       {dernier !== null && (
         <p className={styles.annonce} role="status" data-annonce>

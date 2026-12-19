@@ -68,3 +68,11 @@
   font-weight: 500;
   color: var(--ink-3);
 }
+
+/* Sous les quatre groupes : ce que le groupe choisi change, dit une fois. */
+.phrase {
+  margin: -6px 0 16px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-3);
+}
