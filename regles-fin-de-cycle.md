@@ -260,7 +260,7 @@ n'en invente pas. Leur bloc « Ta progression » est au lot 2.
 Guillaume, 19 décembre : « go fin de cycle lot 2 ». Deux choses : le bloc
 « Ta progression » (MASS, programmes importés, LADIES) et l'écran « Cycle
 terminé » de LADIES, avec sa règle des 80 %. Maquette : quatre visuels du
-19 décembre (chiffres d'exemple).
+19 décembre, puis trois avec les barres (chiffres d'exemple).
 
 ### 8.1 « Ta progression » — la règle
 
@@ -301,8 +301,20 @@ Le bloc se place entre « Ton cycle en chiffres » et « Et maintenant ».
    programme ; les exercices hors programme (remplacés à la main) en dernier.
 4. **Le repère**, sous la liste.
 
-Hausse en vert ; baisse en encre discrète, jamais en rouge ; ni barre, ni
-note, ni classement.
+Hausse en vert ; baisse en encre discrète, jamais en rouge ; ni note, ni
+classement.
+
+**Le graphique, comme l'avant · après de POWER** (Guillaume, 19 décembre :
+« Et un visuel graphique comme Power ? ») :
+
+- **Une barre par exercice**, sous sa ligne, dessinée avec la règle de POWER
+  (§4.3, `PART_DE_LA_BARRE`) : la plus petite des deux valeurs sur la plus
+  grande, ramenée à 80 % de la piste ; le reste jusqu'à 80 % est l'écart —
+  vert en hausse, hachuré en baisse, rien quand c'est stable. La barre suit
+  le chiffre de l'écart : les kilos s'ils diffèrent, sinon les répétitions.
+  Aucune cible n'est tracée : il n'en existe pas.
+- **Une barre de synthèse**, sous le compte : trois segments à la largeur des
+  trois groupes (en hausse en vert, stables en gris, en baisse hachuré).
 
 - **Tout est stable** : la liste est remplacée par une phrase (§8.5).
 - **Rien à comparer** (aucun exercice fait dans deux séances) : une phrase.
@@ -379,6 +391,8 @@ terminé », « Cycle arrêté »…).
   d'exercices faits deux fois : le bloc peut être court, ou réduit à sa
   phrase.
 - MASS FORCE : le bloc ne lit pas les 1RM du combiné, seulement les séries.
+- La barre montre une PROPORTION : « +10 kg » sur 80 kg et « +5 kg » sur
+  40 kg dessinent le même trait. Les kilos se lisent dans le chiffre.
 
 ### 8.7 À trancher
 
