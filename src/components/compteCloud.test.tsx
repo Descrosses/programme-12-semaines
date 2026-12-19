@@ -48,8 +48,9 @@ describe('« Séance terminée » déclenche la sauvegarde', () => {
     expect(ecran).toMatch(/if \(finishing\) \{[^}]*sauvegardeAuto\(\);/);
     // Depuis le bilan de fin de séance (regles-progres.md §3), le retour à la
     // Semaine passe par « Continuer » — ou directement si le bilan échoue.
-    expect(ecran).toContain('onContinuer={onBack}');
-    expect(ecran).toMatch(/catch \{\s*onBack\(\);/);
+    // Si la séance vient de clore son cycle, c'est l'écran « Cycle terminé ».
+    expect(ecran).toContain(': onBack\n          }');
+    expect(ecran).toMatch(/catch \{\s*sortir\(\);/);
   });
 
   it('FEMMES : après avoir terminé la séance', () => {

@@ -45,6 +45,11 @@ export type Route =
   | { name: 'bienvenue'; questions?: boolean }
   /** « Mes exercices » : le questionnaire de fin de cycle POWER (remplacements). */
   | { name: 'remplacements'; finDeCycle?: boolean }
+  /**
+   * « Cycle terminé » (`regles-fin-de-cycle.md` §4) : le bilan d'UN cycle,
+   * désigné par son numéro — il ne dépend pas du programme affiché.
+   */
+  | { name: 'fin-de-cycle'; cycleId: number }
   /*
    * Les écrans FEMMES 8, sous un préfixe à eux.
    *
@@ -114,6 +119,11 @@ export function parseRoute(hash: string): Route {
       return parts[1] === 'questions'
         ? { name: 'bienvenue', questions: true }
         : { name: 'bienvenue' };
+    case 'fin-de-cycle': {
+      // Un numéro de cycle entier et positif, sinon l'Accueil : on ne devine pas.
+      const id = /^[1-9]\d*$/.test(parts[1] ?? '') ? Number(parts[1]) : null;
+      return id === null ? { name: 'accueil' } : { name: 'fin-de-cycle', cycleId: id };
+    }
     case 'remplacements':
       // `#/remplacements/fin` : ouvert depuis la carte de fin de cycle.
       return parts[1] === 'fin'
@@ -148,6 +158,8 @@ export function routeToHash(route: Route): string {
       return route.famille ? `#/catalogue/${route.famille}` : '#/catalogue';
     case 'remplacements':
       return route.finDeCycle ? '#/remplacements/fin' : '#/remplacements';
+    case 'fin-de-cycle':
+      return `#/fin-de-cycle/${route.cycleId}`;
     case 'bienvenue':
       return route.questions ? '#/bienvenue/questions' : '#/bienvenue';
     default:

@@ -523,6 +523,14 @@ export function programmesImportesProposes(): ProgrammeDefinition[] {
     .filter((p): p is ProgrammeDefinition => p !== null);
 }
 
+/**
+ * Les programmes d'une famille. ME, MYSELF & I n'en a aucun d'écrit : elle
+ * montre ceux que la personne a importés, archivés exceptés (lot 5).
+ */
+export function programmesDeLaFamille(famille: Famille): readonly ProgrammeDefinition[] {
+  return famille.id === 'perso' ? programmesImportesProposes() : famille.programmes;
+}
+
 /** La fiche de catalogue d'une version importée, lue dans la mémoire. */
 function programmeImporteParId(cle: string): ProgrammeDefinition | null {
   const row = programmeEnMemoire(cle);

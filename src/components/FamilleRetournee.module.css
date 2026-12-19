@@ -233,6 +233,10 @@
 }
 
 .nomProgramme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
   margin: 0 0 6px;
   font-family: var(--font-cond);
   font-size: 0.95rem;
@@ -306,6 +310,70 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+}
+
+/*
+ * Accès direct (19 décembre) : le verso porte un bouton par programme qu'on
+ * peut ouvrir. Le premier est plein ; le suivant est en contour, pour que
+ * l'œil aille d'abord au programme qu'on suit.
+ */
+.voir + .voir {
+  margin-top: 8px;
+}
+
+.voirSecond {
+  border-color: var(--line-strong);
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* Un nom de programme importé peut être long : il passe sur deux lignes. */
+.voir {
+  padding: 8px 12px;
+  text-align: center;
+}
+
+/* Le lien vers le catalogue : discret, mais à la taille d'un doigt. */
+.lien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 4px;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.actions:has(.lien) {
+  padding-bottom: 8px;
+}
+
+.dureeProgramme {
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.enCours {
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

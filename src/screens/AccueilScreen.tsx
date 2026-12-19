@@ -42,8 +42,18 @@ import { getSession as getSessionFemmes } from '../engine/femmes/getSession';
 import { EMPTY_CONTEXT as EMPTY_FEMMES } from '../engine/femmes/types';
 import { phaseOf } from '../data/femmes/phases';
 import { DAY_OFFSET, WEEKS as WEEKS_FEMMES } from '../data/femmes/types';
-import { allSessions, cycleActif, getSettingsRow, uneSeanceEstTerminee } from '../db/repo';
+import {
+  allSessions,
+  cycleActif,
+  getSettingsRow,
+  tousLesCycles,
+  uneSeanceEstTerminee,
+} from '../db/repo';
 import { BienDemarrer } from '../components/BienDemarrer';
+import { CloreCycle } from '../components/CloreCycle';
+import { TEXTES_FIN_DE_CYCLE } from '../data/finDeCycle';
+import { cloreCycle, cyclesAClore } from '../db/finDeCycle';
+import { aUnBilanDeFin, dureeBouclee } from '../engine/finDeCycle';
 import type { IdEtape } from '../data/bienDemarrer';
 import { cibleSaisie } from '../data/ciblesNutrition';
 import { downloadExport } from '../db/export';
@@ -91,6 +101,8 @@ export function AccueilScreen({
   onReprendre,
   onCatalogue,
   onFamille,
+  onProgramme,
+  onFinDeCycle,
   onParcours,
   onBibliotheque,
   onQuestionnaire,
@@ -104,6 +116,13 @@ export function AccueilScreen({
    * venait de voir, et il fallait toucher une seconde fois la même famille.
    */
   onFamille: (famille: FamilleId) => void;
+  /**
+   * Accès direct (19 décembre) : un bouton de la carte retournée ouvre CE
+   * programme — le geste du catalogue (`commencerProgramme`, `App.tsx`).
+   */
+  onProgramme: (programmeId: string) => void;
+  /** Ouvre l'écran « Cycle terminé » d'un cycle (`regles-fin-de-cycle.md` §3). */
+  onFinDeCycle?: (cycleId: number) => void;
   onParcours: () => void;
   /** « Bibliothèque des mouvements » (`regles-bibliotheque-mouvements.md`). */
   onBibliotheque: () => void;
@@ -118,16 +137,29 @@ export function AccueilScreen({
   const [messageDemarrer, setMessageDemarrer] = useState<string | undefined>(undefined);
   /* La famille dont la carte est retournée, et la tuile d'où elle part. */
   const [retournee, setRetournee] = useState<{ famille: Famille; depart: Rectangle } | null>(null);
+  /* Tous les cycles : la carte retournée dit lequel se reprend. */
+  const [cycles, setCycles] = useState<CycleRow[]>([]);
+  /*
+   * Les cycles encore « en cours » dont le calendrier est arrivé au bout
+   * (`regles-fin-de-cycle.md` §2), programme affiché ou non : chacun propose
+   * de se clore.
+   */
+  const [aClore, setAClore] = useState<CycleRow[]>([]);
 
   useEffect(() => {
     let vivant = true;
     void (async () => {
-      const [cycle, reglages, seances] = await Promise.all([
+      const [cycle, reglages, seances, tous] = await Promise.all([
         cycleActif(),
         getSettingsRow(),
         allSessions(),
+        tousLesCycles(),
       ]);
       if (!vivant) return;
+      setCycles(tous);
+      const finis = await cyclesAClore().catch(() => []);
+      if (!vivant) return;
+      setAClore(finis);
 
       // Carte « Bien démarrer » : inutile de lire quoi que ce soit une fois
       // terminée, ou sans programme.
@@ -271,6 +303,9 @@ export function AccueilScreen({
   const pourcent = etat.total === 0 ? 0 : Math.round((etat.faites / etat.total) * 100);
   const photoDuCycle =
     etat.programme === null ? undefined : HABILLAGE[etat.programme.familleId].photo;
+  /* Le programme affiché est TERMINÉ : sa carte mène à son bilan (§3). */
+  const termine = etat.cycle !== null && aUnBilanDeFin(etat.cycle);
+  const idTermine = termine ? etat.cycle?.id : undefined;
 
   return (
     <div className={styles.ecran}>
@@ -306,7 +341,14 @@ export function AccueilScreen({
 
         {/* --------------------------------------- programme en cours ------ */}
         {pret && etat.cycle !== null && (
-          <button type="button" className={styles.enCours} onClick={onReprendre}>
+          <button
+            type="button"
+            className={styles.enCours}
+            data-carte-cycle={termine ? 'termine' : 'en-cours'}
+            onClick={() =>
+              idTermine !== undefined && onFinDeCycle ? onFinDeCycle(idTermine) : onReprendre()
+            }
+          >
             {photoDuCycle !== undefined && (
               <span className={styles.enCoursPhoto} aria-hidden="true">
                 <Visuel nom={photoDuCycle} sizes="420px" prioritaire />
@@ -314,16 +356,38 @@ export function AccueilScreen({
             )}
             <span className={styles.enCoursVoile} aria-hidden="true" />
             <span className={styles.enCoursCorps}>
-              <span className={styles.badge}>En cours</span>
+              {termine ? (
+                <span className={`${styles.badge} ${styles.badgeTermine}`}>
+                  <Icon name="check" size="12px" />
+                  {TEXTES_FIN_DE_CYCLE.termine}
+                </span>
+              ) : (
+                <span className={styles.badge}>En cours</span>
+              )}
               <span className={styles.enCoursNom}>
                 {etat.programme?.nom ?? etat.cycle.programmeId}
               </span>
-              {etat.semaine !== null && (
+              {termine && (
+                <>
+                  {/* Deux lignes : sur une seule, le nombre de séances
+                      débordait du voile et se perdait sur la photo. */}
+                  <span className={styles.enCoursChiffres}>
+                    {dureeBouclee(etat.semaines).replace(/\.$/, '')}
+                  </span>
+                  {etat.total > 0 && (
+                    <span className={styles.enCoursChiffres}>
+                      {etat.faites} séance{etat.faites > 1 ? 's' : ''} sur {etat.total}
+                    </span>
+                  )}
+                  <span className={styles.voirBilan}>{TEXTES_FIN_DE_CYCLE.voirMonBilan}</span>
+                </>
+              )}
+              {!termine && etat.semaine !== null && (
                 <span className={styles.enCoursSemaine}>
                   Semaine <b>{etat.semaine}</b> / {etat.semaines}
                 </span>
               )}
-              {etat.total > 0 && (
+              {!termine && etat.total > 0 && (
                 <>
                   <span className={styles.jauge} aria-hidden="true">
                     <i style={{ width: `${pourcent}%` }} />
@@ -334,14 +398,57 @@ export function AccueilScreen({
                 </>
               )}
             </span>
-            <span className={styles.chevronCarte} aria-hidden="true">
+            {/* Terminé : « Voir mon bilan » dit déjà où mène la carte, et la
+                flèche passait sur le nombre de séances. */}
+            {!termine && (
+              <span className={styles.chevronCarte} aria-hidden="true">
+                <Icon name="arrow-right" size="18px" />
+              </span>
+            )}
+          </button>
+        )}
+
+        {/*
+          Un cycle encore « en cours » au bout de son calendrier : il propose
+          de se clore, et la clôture ouvre son bilan (§1, cas 2).
+        */}
+        {pret &&
+          aClore.map((c) => (
+            <CloreCycle
+              key={c.id}
+              nom={programmeParId(c.programmeId)?.nom ?? c.programmeId}
+              semaines={moduleDuCycle(c).dureeSemaines}
+              onClore={async () => {
+                if (c.id === undefined) return;
+                await cloreCycle(c.id);
+                onFinDeCycle?.(c.id);
+              }}
+            />
+          ))}
+
+        {/* Le programme affiché est terminé : la suite, c'est le catalogue. */}
+        {pret && termine && (
+          <button
+            type="button"
+            className={styles.prochaine}
+            data-et-maintenant
+            onClick={onCatalogue}
+          >
+            <span className={styles.prochaineIcone} aria-hidden="true">
+              <Icon name="book" size="20px" />
+            </span>
+            <span className={styles.prochaineTexte}>
+              <b>{TEXTES_FIN_DE_CYCLE.etMaintenant}</b>
+              <span className={styles.prochaineMeta}>{TEXTES_FIN_DE_CYCLE.choisisTonProchain}</span>
+            </span>
+            <span className={styles.lecture} aria-hidden="true">
               <Icon name="arrow-right" size="18px" />
             </span>
           </button>
         )}
 
         {/* ------------------------------------------ prochaine séance ----- */}
-        {pret && etat.cycle !== null && etat.prochaine !== null && (
+        {pret && !termine && etat.cycle !== null && etat.prochaine !== null && (
           <button type="button" className={styles.prochaine} onClick={onReprendre}>
             <span className={styles.prochaineIcone} aria-hidden="true">
               <Icon name="calendar" size="20px" />
@@ -371,7 +478,7 @@ export function AccueilScreen({
           douze semaines serait absurde, et le renverrait chercher un réglage
           qui n'a aucun rapport.
         */}
-        {pret && etat.cycle !== null && etat.prochaine === null && (
+        {pret && !termine && etat.cycle !== null && etat.prochaine === null && (
           <button type="button" className={styles.prochaine} onClick={onReprendre}>
             <span className={styles.prochaineIcone} aria-hidden="true">
               <Icon name="calendar" size="20px" />
@@ -380,7 +487,7 @@ export function AccueilScreen({
               <b>{etat.calendrier ? 'Toutes tes séances sont faites' : 'Reprendre le programme'}</b>
               <span className={styles.prochaineMeta}>
                 {etat.calendrier
-                  ? 'Clôture ce cycle dans Mon parcours, ou ouvre une séance pour corriger une saisie'
+                  ? 'Ouvre le programme pour revoir une séance ou corriger une saisie'
                   : 'Pose ta date de début pour voir ton calendrier'}
               </span>
             </span>
@@ -424,7 +531,9 @@ export function AccueilScreen({
             famille={retournee.famille}
             depart={retournee.depart}
             onFermee={() => setRetournee(null)}
+            cycles={cycles}
             onVoir={() => onFamille(retournee.famille.id)}
+            onProgramme={onProgramme}
           />
         )}
 

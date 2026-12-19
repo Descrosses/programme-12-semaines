@@ -885,6 +885,85 @@ réinterprète pas.**
   pas). `screens/OnboardingScreen.test.tsx`,
   `components/choixSeancesMass4.test.tsx`, `screens/pastilleCatalogue.test.ts`.
 
+- **Accès direct à un programme** (Guillaume, 19 décembre : « ceux qui
+  connaissent déjà n'ont pas 4-5 clics à faire » ; deux maquettes avant /
+  après, « go »). La règle : **le bouton du programme est au premier niveau,
+  l'explication reste un toucher derrière.** Moteur pur
+  `engine/accesDirect.ts` (`actionPour` y vit désormais, toujours exporté de
+  `CatalogueScreen`). **Accueil, carte retournée** (`FamilleRetournee`) : le
+  bas porte un bouton par programme qu'on peut ouvrir (`boutonsDirects` :
+  ceux qu'on SUIT d'abord — « Reprendre MASS CONGESTION » —, puis ceux à
+  commencer, ordre du catalogue ; DEUX au plus, le premier plein, le second
+  en contour), puis un lien vers le catalogue (`lienDuCatalogue` : « Tout le
+  parcours POWER · 6 étapes », « Tout le détail de MASS · 3 programmes »,
+  « Importer ou gérer mes programmes » ; nombre compté). Aucun bouton
+  possible (famille à venir, rien d'importé, programme terminé) : « Voir les
+  programmes », comme avant. **Jamais « Recommencer » depuis la carte** : un
+  cycle neuf sur un programme déjà fait se confirme au catalogue. Le geste
+  est celui du catalogue (`onProgramme={commencerProgramme}`, `App.tsx`) : la
+  carte n'écrit rien en base. À côté du nom de chaque programme décrit : sa
+  durée, et « En cours » s'il se reprend. Depuis l'Accueil : 4 touchers → 2.
+  **Catalogue** : le bouton (« Commencer » / « Reprendre » /
+  « Recommencer », `LIBELLE_LIGNE`) est SUR LA LIGNE, voisin du nom (jamais
+  un bouton dans un bouton) ; le chevron (24 px, étroit exprès : il double le
+  nom) déplie toujours le détail, qui n'a PLUS de bouton en bas ;
+  « Recommencer » déplie la ligne sur sa confirmation. La pastille
+  « Disponible » et le badge « ✓ Disponible » ne s'affichent plus (le bouton
+  le dit) ; « En cours » passe sous le nom ; « À venir » et « Se débloque
+  après… » ne changent pas. Un second appui pendant l'écriture n'ouvre pas
+  deux cycles (carte et catalogue). Coûts acceptés : on peut démarrer sans
+  avoir lu les prérequis ; un toucher par erreur crée un cycle (il se
+  supprime dans Parcours). Vu au navigateur (402 × 874 et 375 × 667, POWER,
+  MASS, LADIES, programme terminé) ; pas sur iPhone, ME, MYSELF & I avec un
+  programme importé par les tests seulement. `screens/accesDirect.test.tsx`.
+  **Boutons de ligne, même taille** (Guillaume, 19 décembre : « un peu gros
+  […] même taille, même longueur pour chaque bouton ») : « Commencer »,
+  « Reprendre » et « Recommencer » sont la MÊME pastille de 96 × 32 px
+  (`.pastilleAction`, texte 12,8 px), dans une zone de toucher qui garde
+  48 px de haut (`.actionLigne`, sans fond) — ne pas rétrécir la zone.
+
+- `regles-fin-de-cycle.md` — **la fin d'un cycle** (Guillaume, 19 décembre :
+  « J'ai terminé le programme power 1, rien ne me l'indique » ; maquette
+  validée, « go fin de cycle lot 1 »). **Lot 1 — FAIT.** Avant, seule LADIES
+  passait un cycle à « terminé » : sous POWER, MASS et les importés un cycle
+  restait « en cours » pour toujours. **Deux clôtures, elles seules (§1)** :
+  « Séance terminée » de la DERNIÈRE séance du programme (dernière semaine,
+  dernier jour : `estLaDerniereSeance`, `cloreApresSeance` dans
+  `SessionScreen`, AVANT la sauvegarde en ligne ; une clôture en panne ne
+  retient personne) ; ou le bouton « Clore ce cycle et voir mon bilan »
+  (`components/CloreCycle.tsx`, confirmé, n'écrit rien lui-même) quand le
+  CALENDRIER est arrivé au bout (`boutonClore`, pauses lues) — sur l'Accueil
+  pour CHAQUE cycle en cours concerné (`cyclesAClore`, affiché ou non), sur
+  Aujourd'hui pour le programme affiché. AUCUN seuil de séances (limite
+  écrite) ; date de fin = le jour de la clôture ; un cycle clos ne se rouvre
+  pas ; un cycle arrêté n'est JAMAIS terminé ; LADIES se clôt seule
+  (`seClot`). `db/finDeCycle.ts` (`cloreCycle` relit la base dans une
+  transaction), moteur pur `engine/finDeCycle.ts`, textes mot pour mot
+  `data/finDeCycle.ts` (relus dans le §6 du .md). **Écran « Cycle terminé »**
+  (`#/fin-de-cycle/<numéro du cycle>`, `screens/FinDeCycleScreen.tsx`, écran
+  de la PLATEFORME au thème de la famille du cycle, lecture seule) : bravo +
+  durée, trois chiffres (séances faites / prévues, records DU cycle jugés
+  sur tout l'historique, tonnage — « — » sans série chargée, kilos sous une
+  tonne), puis POWER seulement : avant · après LU dans le bilan S12
+  (`LigneBilanS12.depart` / `arrivee` ; barre à 80 %, `PART_DE_LA_BARRE` ;
+  recul hachuré, JAMAIS de rouge ; tests non mesurés NOMMÉS ; sans mesure
+  S12 : une phrase, ni axe ni partage) et l'axe d'amélioration (les qualités
+  « À travailler » du bilan, leur test, leur cible, puis ses constats) ;
+  « Et maintenant » : prochain programme (catalogue de la famille), partager
+  (Combine), « Mes exercices », tout mon progrès. MASS et importés : bravo,
+  chiffres, suite (aucune cible n'existe pour eux). **Un bouton qui ouvre un
+  écran DU programme refait de ce cycle le programme affiché**
+  (`ouvrirDansCycle`, `App.tsx` : module posé AVANT de changer d'adresse) —
+  dit à l'écran avant le toucher quand ce n'est pas le programme affiché. On
+  le retrouve : Accueil (carte « Terminé », « Voir mon bilan », « Et
+  maintenant ? »), Aujourd'hui (carte « Cycle terminé »), Parcours (« Voir
+  mon bilan » sous un cycle terminé). Vu au navigateur (402 × 874 et
+  375 × 667) sous POWER (avec et sans S12) et MASS CONGESTION ; un importé
+  par les tests seulement ; pas sur iPhone. **Lot 2, pas fait** : l'écran de
+  LADIES, le bloc « Ta progression » de MASS et des importés (à écrire et
+  valider d'abord). `data/finDeCycle.test.ts`, `engine/finDeCycle.test.ts`,
+  `db/finDeCycle.test.ts`, `screens/finDeCycle.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

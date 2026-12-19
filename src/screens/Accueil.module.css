@@ -162,6 +162,26 @@
   text-transform: uppercase;
 }
 
+/* Le programme affiché est terminé (`regles-fin-de-cycle.md` §3). */
+.badgeTermine {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--vert);
+  color: var(--bg);
+}
+
+.voirBilan {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--vert);
+  color: var(--bg);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
 .enCoursNom {
   font-family: var(--font-cond);
   font-size: 1.9rem;

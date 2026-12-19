@@ -47,8 +47,8 @@ describe('le verso : le catalogue, mot pour mot', () => {
 
   it('chaque liste d’objectifs porte le NOM de son programme, même seule', () => {
     const src = lire('./FamilleRetournee.tsx');
-    expect(src).toContain('<h4 className={local.nomProgramme}>{q.nom}</h4>');
-    expect(src).not.toMatch(/qualites\.length > 1 &&/);
+    expect(src).toMatch(/<h4 className=\{local\.nomProgramme\}>\s*<span>\{p\.nom\}<\/span>/);
+    expect(src).not.toMatch(/decrits\.length > 1 &&/);
   });
 
   it('LADIES : LADIES CYCLE 1 ; ME, MYSELF & I : son résumé seul', () => {
@@ -60,9 +60,11 @@ describe('le verso : le catalogue, mot pour mot', () => {
     const src = lire('./FamilleRetournee.tsx');
     expect(src).toContain('{famille.resume}');
     expect(src).toContain('{famille.sousTitre}');
-    // Les seuls mots propres à la carte : la rubrique, le bouton, « Fermer ».
+    // Les seuls mots propres à la carte : la rubrique, la pastille du programme
+    // suivi, le bouton de repli, « Fermer ». Les boutons d'accès direct et le
+    // lien sont composés par `engine/accesDirect.ts`, depuis le catalogue.
     const textes = [...src.matchAll(/>\s*([A-ZÀ-Ý][^<>{}]{3,})\s*</g)].map((m) => m[1]!.trim());
-    expect(textes.sort()).toEqual(['Ce que tu développes', 'Voir les programmes']);
+    expect(textes.sort()).toEqual(['Ce que tu développes', 'En cours', 'Voir les programmes']);
   });
 });
 

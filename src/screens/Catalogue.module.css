@@ -37,11 +37,86 @@
   border-top: none;
 }
 
-.titreLigne {
+/*
+ * La tête d'une ligne : le nom (qui déplie), le bouton du programme, le
+ * chevron. Le bouton est SUR la ligne depuis le 19 décembre (« accès
+ * direct ») : avant, il fallait déplier et descendre jusqu'en bas du détail.
+ */
+.teteLigne {
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+/*
+ * Le bouton de la ligne (Guillaume, 19 décembre : « un peu gros », et « la
+ * même taille, même longueur pour chaque bouton »).
+ *
+ * Deux tailles, exprès : la ZONE de toucher garde les 48 px de l'appli
+ * (`--tap`), la PASTILLE qu'on voit est plus petite. Sa largeur et sa hauteur
+ * sont FIXES : « Commencer », « Reprendre » et « Recommencer » font la même
+ * taille, calée sur le mot le plus long.
+ */
+.actionLigne {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-height: var(--tap);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.pastilleAction {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.actionLigne:active .pastilleAction {
+  background: var(--accent-deep);
+}
+
+.chevronLigne {
+  display: grid;
+  place-items: center;
+  flex: none;
+  /* Étroit exprès : il double le nom, qui déplie aussi et fait toute la
+     largeur restante. Plus large, il faisait passer la durée à la ligne. */
+  width: 24px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* « En cours », sous le nom du programme qu'on suit. */
+.sousLigne {
+  margin: -2px 0 12px;
+}
+
+.sousLigneEtape {
+  margin-left: 34px;
+}
+
+.titreLigne {
+  display: flex;
+  flex: 1;
+  align-items: center;
   gap: 10px;
-  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
   padding: 12px 0;
   border: none;
   background: none;
@@ -72,8 +147,8 @@
 }
 
 /*
- * L'étiquette d'état. « À venir » reste en gris : seule la disponibilité
- * mérite d'être signalée, et la signaler en vert éviterait de promettre.
+ * L'étiquette d'état. « À venir » reste en gris. Un programme ouvert n'a
+ * plus de pastille « Disponible » : son bouton, sur la ligne, le dit.
  */
 .etat {
   padding: 3px 9px;
@@ -83,11 +158,6 @@
   font-size: 0.72rem;
   font-weight: 600;
   white-space: nowrap;
-}
-
-.dispo {
-  border-color: color-mix(in srgb, var(--vert) 45%, transparent);
-  color: var(--vert);
 }
 
 /* Le programme qu'on suit : pastille PLEINE, la seule de la liste. */

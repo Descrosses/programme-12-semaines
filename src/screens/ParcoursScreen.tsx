@@ -50,6 +50,8 @@ import { moduleDuCycle } from '../programmes/registre';
 import { FEMMES_PROGRAMME_ID, avancementFemmes } from '../db/femmesRepo';
 import { WEEKS as WEEKS_FEMMES } from '../data/femmes/types';
 import { fr } from '../engine/format';
+import { aUnBilanDeFin } from '../engine/finDeCycle';
+import { TEXTES_FIN_DE_CYCLE } from '../data/finDeCycle';
 import { lowerIsBetter } from '../engine/lastPerformance';
 import styles from './Screens.module.css';
 import local from './Parcours.module.css';
@@ -103,9 +105,12 @@ function jour(iso: string): string {
 export function ParcoursScreen({
   onOuvrirProgramme,
   onDataChanged,
+  onFinDeCycle,
 }: {
   onOuvrirProgramme: () => void;
   onDataChanged: () => void;
+  /** Ouvre l'écran « Cycle terminé » d'un cycle (`regles-fin-de-cycle.md` §3). */
+  onFinDeCycle?: (cycleId: number) => void;
 }) {
   const [vues, setVues] = useState<Vue[] | null>(null);
   const [bilanOuvert, setBilanOuvert] = useState<number | null>(null);
@@ -156,8 +161,7 @@ export function ParcoursScreen({
             total:
               r.cycle.startDate === ''
                 ? 0
-                : schedule(r.cycle.startDate, moduleDuCycle(r.cycle), r.cycle.pauses)
-                    .length,
+                : schedule(r.cycle.startDate, moduleDuCycle(r.cycle), r.cycle.pauses).length,
             /*
              * La semaine où en est ce cycle, et le nombre qu'il en compte.
              * Calculés AVEC son propre programme : quatre semaines pour MASS 4,
@@ -490,6 +494,18 @@ export function ParcoursScreen({
                       · {v.faites} séance
                       {v.faites > 1 ? 's' : ''} sur {v.total} · {pourcent} %
                     </p>
+                    {/* « Cycle terminé » (`regles-fin-de-cycle.md` §3) : jamais
+                        sous un cycle arrêté, ni sous LADIES (lot 2). */}
+                    {aUnBilanDeFin(v.cycle) && v.cycle.id !== undefined && onFinDeCycle && (
+                      <button
+                        type="button"
+                        className={local.ouvrir}
+                        data-voir-bilan
+                        onClick={() => onFinDeCycle(v.cycle.id!)}
+                      >
+                        {TEXTES_FIN_DE_CYCLE.voirMonBilan}
+                      </button>
+                    )}
                   </article>
                 );
               })}

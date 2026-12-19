@@ -22,6 +22,8 @@ import { ProgresCommunScreen } from './screens/ProgresCommunScreen';
 import { NutritionScreen } from './screens/NutritionScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { SessionScreen } from './screens/SessionScreen';
+import { FinDeCycleScreen } from './screens/FinDeCycleScreen';
+import { cycleParId } from './db/finDeCycle';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { WeekScreen } from './screens/WeekScreen';
@@ -34,7 +36,12 @@ import { FEMMES_PROGRAMME_ID } from './db/femmesRepo';
 import type { ModuleProgramme, OngletProgramme } from './programmes/types';
 import { MARQUE_CAPITALES } from './data/marque';
 import { themePour } from './state/theme';
-import { enteteDe, titresBandeauDe, type EcranEntete } from './data/famillesVisuel';
+import {
+  enteteDe,
+  familleVisuelle,
+  titresBandeauDe,
+  type EcranEntete,
+} from './data/famillesVisuel';
 import type { VisuelNom } from './data/visuels';
 import { useAppUpdate } from './state/useAppUpdate';
 import { useRestTimer } from './state/useRestTimer';
@@ -248,6 +255,28 @@ export function App() {
   );
 
   /*
+   * « Et maintenant » de l'écran « Cycle terminé » : ouvrir un écran DU
+   * programme d'un cycle, qui redevient le programme affiché.
+   *
+   * Le module est posé TOUT DE SUITE, avant de changer d'adresse : sinon la
+   * garde « cet onglet n'existe pas dans ce programme » jugerait la nouvelle
+   * adresse avec le programme d'avant (`#/combine` sous MASS ramène à
+   * Aujourd'hui).
+   */
+  const ouvrirDansCycle = useCallback(
+    (cycleId: number, vers: Route) => {
+      void (async () => {
+        const cycle = await activerCycle(cycleId);
+        if (cycle === null) return;
+        setProgramme(moduleDuCycle(cycle));
+        refresh();
+        navigate(vers);
+      })();
+    },
+    [navigate, refresh],
+  );
+
+  /*
    * Le premier lancement (`regles-premier-lancement.md` §1) : une seule fois,
    * à l'ouverture sur l'Accueil, quand le téléphone n'a AUCUN cycle et que
    * l'écran n'a jamais été vu ni passé. `replace` : le bouton Retour ne doit
@@ -335,8 +364,15 @@ export function App() {
     route.name === 'evaluation' ||
     route.name === 'bienvenue' ||
     route.name === 'bibliotheque' ||
+    route.name === 'fin-de-cycle' ||
     route.name === 'admin';
   const ecranFemmes = route.name === 'femmes';
+  /*
+   * « Cycle terminé » (`regles-fin-de-cycle.md` §4) : l'écran de la plateforme
+   * qui parle d'UN cycle. Il prend le thème de SA famille, que ce cycle soit
+   * le programme affiché ou non.
+   */
+  const finDeCycleId = route.name === 'fin-de-cycle' ? route.cycleId : null;
 
   /*
    * L'univers graphique se pose sur la racine du document, et non sur un
@@ -348,11 +384,16 @@ export function App() {
     let vivant = true;
     void (async () => {
       const cycle = await cycleActif();
+      const clos = finDeCycleId === null ? null : await cycleParId(finDeCycleId);
       if (!vivant) return;
       document.documentElement.dataset.theme = themePour(
         cycle?.programmeId ?? null,
         dansPlateforme,
-        ecranFemmes ? 'femmes' : undefined,
+        ecranFemmes
+          ? 'femmes'
+          : clos !== null
+            ? (familleVisuelle(clos.programmeId) ?? undefined)
+            : undefined,
       );
       /*
        * Un programme importé peut porter le thème de POWER ou de MASS : ses
@@ -370,7 +411,7 @@ export function App() {
     return () => {
       vivant = false;
     };
-  }, [dansPlateforme, ecranFemmes, dataVersion]);
+  }, [dansPlateforme, ecranFemmes, finDeCycleId, dataVersion]);
 
   /**
    * L'onglet du programme que la route désigne, `null` si elle n'en désigne
@@ -446,6 +487,7 @@ export function App() {
           timer,
           ouvrirProgramme,
           commencerProgramme,
+          ouvrirDansCycle,
         )}
       </main>
 
@@ -553,7 +595,10 @@ function renderScreen(
   timer: ReturnType<typeof useRestTimer>,
   ouvrirProgramme: () => void,
   commencerProgramme: (programmeId: string) => void,
+  ouvrirDansCycle: (cycleId: number, vers: Route) => void,
 ) {
+  /* « Cycle terminé » : le bilan d'un cycle clos (`regles-fin-de-cycle.md`). */
+  const ouvrirFinDeCycle = (cycleId: number) => navigate({ name: 'fin-de-cycle', cycleId });
   /*
    * MASS FORCE : tant que les choix du cycle et le combiné ne sont pas faits,
    * la séance du jour, la semaine et les séances cèdent la place à l'écran de
@@ -605,6 +650,8 @@ function renderScreen(
           onReprendre={ouvrirProgramme}
           onCatalogue={() => navigate({ name: 'catalogue' })}
           onFamille={(famille) => navigate({ name: 'catalogue', famille })}
+          onProgramme={commencerProgramme}
+          onFinDeCycle={ouvrirFinDeCycle}
           onParcours={() => navigate({ name: 'parcours' })}
           onBibliotheque={() => navigate({ name: 'bibliotheque' })}
           onQuestionnaire={() => navigate({ name: 'questionnaire' })}
@@ -614,6 +661,20 @@ function renderScreen(
 
     case 'bibliotheque':
       return <BibliothequeScreen />;
+
+    case 'fin-de-cycle':
+      return (
+        <FinDeCycleScreen
+          key={`${route.cycleId}-${dataVersion}`}
+          cycleId={route.cycleId}
+          onCatalogue={(famille) =>
+            navigate(famille === null ? { name: 'catalogue' } : { name: 'catalogue', famille })
+          }
+          onMesExercices={() => navigate({ name: 'remplacements', finDeCycle: true })}
+          onEcranDuProgramme={(cycleId, ecran) => ouvrirDansCycle(cycleId, { name: ecran })}
+          onAccueil={() => navigate({ name: 'accueil' })}
+        />
+      );
 
     case 'bienvenue':
       return (
@@ -670,6 +731,7 @@ function renderScreen(
         <ParcoursScreen
           key={dataVersion}
           onOuvrirProgramme={ouvrirProgramme}
+          onFinDeCycle={ouvrirFinDeCycle}
           onDataChanged={refresh}
         />
       );
@@ -682,6 +744,10 @@ function renderScreen(
           day={route.day}
           timer={timer}
           onBack={() => navigate({ name: 'week', week: route.week })}
+          onCycleTermine={(cycleId) => {
+            refresh();
+            ouvrirFinDeCycle(cycleId);
+          }}
         />,
       );
 
@@ -714,6 +780,7 @@ function renderScreen(
       onGoSettings={() => navigate({ name: 'settings' })}
       onGoNutrition={() => navigate({ name: 'nutrition' })}
       onDataChanged={refresh}
+      onFinDeCycle={ouvrirFinDeCycle}
       todayKind={todayKind}
     />
   );

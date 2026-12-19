@@ -54,6 +54,7 @@ describe('entrée sur l’Accueil et route', () => {
         onReprendre={() => {}}
         onCatalogue={() => {}}
         onFamille={() => {}}
+        onProgramme={() => {}}
         onParcours={() => {}}
         onBibliotheque={() => {}}
         onQuestionnaire={() => {}}
@@ -73,7 +74,7 @@ describe('entrée sur l’Accueil et route', () => {
 
   it('écran de la plateforme : onglet Accueil allumé', () => {
     const app = lire('../App.tsx');
-    expect(app).toMatch(/route\.name === 'bibliotheque' \|\|\s+route\.name === 'admin'/);
+    expect(app).toMatch(/route\.name === 'bibliotheque' \|\|[\s\S]{0,80}route\.name === 'admin'/);
     expect(app).toContain("tab.name === 'accueil' && route.name === 'bibliotheque'");
   });
 });

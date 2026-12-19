@@ -43,6 +43,9 @@ export interface LigneBilanS12 {
   verdict: VerdictS12 | null;
   /** Ce qui s'écrit à la place du verdict quand il n'y en a pas. */
   note: string | null;
+  /** Les deux mesures en nombres (`null` : absente) — pour la barre de fin de cycle. */
+  depart: number | null;
+  arrivee: number | null;
 }
 
 export interface QualiteS12 {
@@ -130,6 +133,8 @@ function ligneAvecCible(c: CibleS12, initial: Mesures, final: Mesures): LigneBil
       cible,
       verdict: null,
       note: TEXTES_BILAN_S12.nonMesure,
+      depart,
+      arrivee,
     };
   }
   const e = ecartJuge(c, depart, arrivee);
@@ -141,6 +146,8 @@ function ligneAvecCible(c: CibleS12, initial: Mesures, final: Mesures): LigneBil
     cible,
     verdict: verdictS12(c, depart, arrivee),
     note: null,
+    depart,
+    arrivee,
   };
 }
 
@@ -164,6 +171,8 @@ function ligneSansVerdict(
     cible: null,
     verdict: null,
     note: deux ? note : TEXTES_BILAN_S12.nonMesure,
+    depart,
+    arrivee,
   };
 }
 
