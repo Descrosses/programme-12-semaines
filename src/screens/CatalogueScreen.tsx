@@ -68,6 +68,21 @@ function programmesDe(famille: Famille): readonly ProgrammeDefinition[] {
   return famille.id === 'perso' ? programmesImportesProposes() : famille.programmes;
 }
 
+/**
+ * La pastille d'une ligne. Un programme qu'on SUIT (cycle en cours ou prévu,
+ * celui dont le bouton dit « Reprendre ») dit « En cours » : avant le 19
+ * décembre il disait « Disponible », comme celui qu'on n'a jamais commencé.
+ */
+export function pastillePour(
+  programme: ProgrammeDefinition,
+  cycles: CycleRow[],
+): { texte: string; ton: 'cours' | 'dispo' | 'venir' } {
+  if (programme.statut !== 'disponible') return { texte: 'À venir', ton: 'venir' };
+  return actionPour(programme, cycles) === 'reprendre'
+    ? { texte: 'En cours', ton: 'cours' }
+    : { texte: 'Disponible', ton: 'dispo' };
+}
+
 const LIBELLE: Record<Action, string> = {
   reprendre: 'Reprendre',
   commencer: 'Commencer le programme',
@@ -270,6 +285,7 @@ export function CatalogueScreen({
                 <ul className={local.liste}>
                   {programmes.map((p, rang) => {
                     const action = actionPour(p, cycles);
+                    const pastille = pastillePour(p, cycles);
                     const ouvert = deplie === p.id;
                     /*
                      * Une famille en PARCOURS (POWER : six étapes sur 52
@@ -305,9 +321,16 @@ export function CatalogueScreen({
                             <span className={local.duree}>{p.dureeSemaines} semaines</span>
                           </span>
                           <span
-                            className={`${local.etat} ${p.statut === 'disponible' ? local.dispo : ''}`}
+                            className={`${local.etat} ${
+                              pastille.ton === 'cours'
+                                ? local.enCours
+                                : pastille.ton === 'dispo'
+                                  ? local.dispo
+                                  : ''
+                            }`}
+                            data-pastille={pastille.ton}
                           >
-                            {p.statut === 'disponible' ? 'Disponible' : 'À venir'}
+                            {pastille.texte}
                           </span>
                           <Icon name={ouvert ? 'chevron-up' : 'chevron-down'} size="16px" />
                         </button>
