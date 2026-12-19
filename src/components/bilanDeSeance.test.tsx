@@ -97,8 +97,15 @@ describe('le bilan après « Séance terminée »', () => {
   });
 
   it('« Continuer » mène à la Semaine ; un bilan raté ne retient personne', () => {
-    expect(ecran).toContain('onContinuer={onBack}');
-    expect(ecran).toMatch(/catch \{\s*onBack\(\);/);
+    // Sauf quand la séance vient de clore son cycle (`regles-fin-de-cycle.md`
+    // §1) : « Continuer » ouvre alors l'écran « Cycle terminé ».
+    expect(ecran).toContain(
+      'cycleClos !== null && onCycleTermine ? () => onCycleTermine(cycleClos) : onBack',
+    );
+    expect(ecran).toContain(
+      'const sortir = () => (clos !== null && onCycleTermine ? onCycleTermine(clos) : onBack());',
+    );
+    expect(ecran).toMatch(/catch \{\s*sortir\(\);/);
   });
 
   it('une ligne sans donnée ne s’affiche pas', () => {

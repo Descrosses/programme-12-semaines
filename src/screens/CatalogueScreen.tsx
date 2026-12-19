@@ -342,7 +342,9 @@ export function CatalogueScreen({
                               data-action-ligne={action}
                               onClick={() => void agir(p, action)}
                             >
-                              {LIBELLE_LIGNE[action]}
+                              {/* La pastille visible : la même taille pour les
+                                  trois mots (Guillaume, 19 décembre). */}
+                              <span className={local.pastilleAction}>{LIBELLE_LIGNE[action]}</span>
                             </button>
                           )}
                           <button

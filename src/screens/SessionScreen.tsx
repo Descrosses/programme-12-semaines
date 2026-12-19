@@ -82,6 +82,7 @@ import type { RestTimer } from '../state/useRestTimer';
 import { useSessionData } from '../state/useSessionData';
 import { etiquetteRole, progressionSeance, recapAjustements } from '../engine/apercuSeance';
 import { BilanDeSeance } from '../components/BilanDeSeance';
+import { cloreApresSeance } from '../db/finDeCycle';
 import { bilanDeSeance, type BilanSeance } from '../engine/progres';
 import { RecordsSeanceContext, recordsParSerie, uniteParDefaut } from '../state/recordsSeance';
 import type { SetRow } from '../db/db';
@@ -100,11 +101,14 @@ export function SessionScreen({
   day,
   timer,
   onBack,
+  onCycleTermine,
 }: {
   week: WeekIndex;
   day: DayIndex;
   timer: RestTimer;
   onBack: () => void;
+  /** La séance vient de clore son cycle : ouvrir « Cycle terminé » (`regles-fin-de-cycle.md`). */
+  onCycleTermine?: (cycleId: number) => void;
 }) {
   const data = useSessionData(week, day);
   const [resetDemande, setResetDemande] = useState(false);
@@ -128,6 +132,12 @@ export function SessionScreen({
    */
   const [historique, setHistorique] = useState<SetRow[]>([]);
   const [bilan, setBilan] = useState<BilanSeance | null>(null);
+  /**
+   * Le cycle que cette séance vient de CLORE (`regles-fin-de-cycle.md` §1) :
+   * c'était la dernière du programme. « Continuer » ouvre alors l'écran
+   * « Cycle terminé » au lieu de la Semaine.
+   */
+  const [cycleClos, setCycleClos] = useState<number | null>(null);
   useEffect(() => {
     let vivant = true;
     void toutesLesSeries().then(
@@ -547,6 +557,14 @@ export function SessionScreen({
          À la FIN de la séance seulement : pendant le test, les paliers
          restent calculés sur l'estimation de départ. */
       if (week === 0) await maximaDuCombineInitial();
+      /*
+       * La DERNIÈRE séance du programme clôt le cycle (`regles-fin-de-cycle.md`
+       * §1). Avant la sauvegarde : elle part avec le cycle « terminé ». Une
+       * clôture qui échoue ne retient personne : la séance, elle, est faite.
+       */
+      const clos = await cloreApresSeance(week, day).catch(() => null);
+      if (clos !== null) setCycleClos(clos);
+      const sortir = () => (clos !== null && onCycleTermine ? onCycleTermine(clos) : onBack());
       // Compte en ligne : la séance part en sauvegarde, sans rien attendre.
       sauvegardeAuto();
       timer.skip();
@@ -583,7 +601,7 @@ export function SessionScreen({
           ),
         );
       } catch {
-        onBack();
+        sortir();
       }
       return;
     }
@@ -1278,7 +1296,9 @@ export function SessionScreen({
             session.exercises.find((e) => e.id === exerciseId)?.def.name ?? exerciseId
           }
           allegee={data.readiness?.level === 'orange' || data.readiness?.level === 'rouge'}
-          onContinuer={onBack}
+          onContinuer={
+            cycleClos !== null && onCycleTermine ? () => onCycleTermine(cycleClos) : onBack
+          }
         />
       )}
     </RecordsSeanceContext.Provider>

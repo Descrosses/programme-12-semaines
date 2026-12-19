@@ -1,0 +1,55 @@
+/*
+ * « Clore ce cycle » : jetons seulement, la carte vit sur l'Accueil (thème de
+ * la plateforme) et sur Aujourd'hui (thème du programme).
+ */
+.carte {
+  margin: var(--gap) var(--pad) 0;
+  padding: 14px var(--pad);
+  border: 1px solid var(--vert);
+  border-left-width: 6px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.phrase {
+  margin: 0 0 10px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.confirmation {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.choix {
+  display: grid;
+  gap: 8px;
+}
+
+.bouton,
+.annuler {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.bouton {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.annuler {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.bouton:disabled,
+.annuler:disabled {
+  opacity: 0.6;
+}

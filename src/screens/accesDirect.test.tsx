@@ -166,7 +166,7 @@ describe('catalogue — le bouton est sur la ligne', () => {
     const l = lignes(section('power'));
     expect(l).toHaveLength(6);
     expect(l[0]).toContain('data-action-ligne="commencer"');
-    expect(l[0]).toContain(`>${LIBELLE_LIGNE.commencer}</button>`);
+    expect(l[0]).toContain(`>${LIBELLE_LIGNE.commencer}</span></button>`);
     // La ligne n'est pas dépliée : ni objectifs ni prérequis à l'écran.
     expect(l[0]).toContain('aria-expanded="false"');
     expect(l[0]).not.toContain('Objectifs');
@@ -218,6 +218,31 @@ describe('catalogue — le bouton est sur la ligne', () => {
     const src = lire('src/screens/CatalogueScreen.tsx');
     expect(src).toContain("if (action === 'aucune' || occupe.current) return;");
     expect(src).toContain('occupe.current = true;');
+  });
+
+  it('« Commencer », « Reprendre », « Recommencer » : la même pastille, de taille fixe', () => {
+    // Guillaume, 19 décembre : « un peu gros », et « la même taille, même
+    // longueur pour chaque bouton ».
+    const css = lire('src/screens/Catalogue.module.css');
+    const regle = (nom: string) => {
+      const r = css.slice(css.indexOf(`\n${nom} {`));
+      return r.slice(0, r.indexOf('}'));
+    };
+    const pastille = regle('.pastilleAction');
+    const largeur = Number(/\n  width: (\d+)px;/.exec(pastille)?.[1]);
+    const hauteur = Number(/\n  height: (\d+)px;/.exec(pastille)?.[1]);
+    // Fixes, donc égales pour les trois mots ; plus petites que la zone de toucher.
+    expect(largeur).toBeGreaterThanOrEqual(90);
+    expect(largeur).toBeLessThanOrEqual(104);
+    expect(hauteur).toBeGreaterThanOrEqual(30);
+    expect(hauteur).toBeLessThan(40);
+    // Le bouton lui-même n'a plus ni fond ni marge : sa taille ne suit pas le mot.
+    expect(regle('.actionLigne')).toContain('padding: 0;');
+    expect(regle('.actionLigne')).not.toContain('background: var(--accent)');
+    // Le mot est DANS la pastille, pour les trois actions.
+    expect(lire('src/screens/CatalogueScreen.tsx')).toContain(
+      '<span className={local.pastilleAction}>{LIBELLE_LIGNE[action]}</span>',
+    );
   });
 
   it('le bouton de la ligne fait la taille d’un doigt', () => {

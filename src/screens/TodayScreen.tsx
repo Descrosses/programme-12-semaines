@@ -18,6 +18,11 @@ import { CarteReprise, SeancesEnRetard } from '../components/CalendrierSouple';
 import { fr } from '../engine/format';
 import { bilanS12Pret } from '../engine/bilanS12';
 import { TEXTES_BILAN_S12 } from '../data/bilanS12';
+import { TEXTES_FIN_DE_CYCLE } from '../data/finDeCycle';
+import { programmeParId } from '../data/catalogue';
+import { cloreCycle } from '../db/finDeCycle';
+import { aUnBilanDeFin, boutonClore } from '../engine/finDeCycle';
+import { CloreCycle } from '../components/CloreCycle';
 
 import {
   allegementAccepte,
@@ -85,9 +90,12 @@ export function TodayScreen({
   onGoSettings,
   onGoNutrition,
   onDataChanged,
+  onFinDeCycle,
   todayKind,
 }: {
   onOpen: (week: WeekIndex, day: DayIndex) => void;
+  /** Ouvre l'écran « Cycle terminé » de ce cycle (`regles-fin-de-cycle.md`). */
+  onFinDeCycle?: (cycleId: number) => void;
   onGoWeek: (week: WeekIndex) => void;
   onGoSettings: () => void;
   onGoNutrition: () => void;
@@ -114,6 +122,17 @@ export function TodayScreen({
    * (`regles-bilan-s12.md` §6 : la carte renvoie à l'écran Combine.)
    */
   const [bilanPret, setBilanPret] = useState(false);
+  /**
+   * La fin du cycle affiché (`regles-fin-de-cycle.md` §2 et §3) : `termine` =
+   * il a son écran « Cycle terminé » ; `aClore` = encore « en cours » alors que
+   * son calendrier est arrivé au bout.
+   */
+  const [finDuCycle, setFinDuCycle] = useState<{
+    id: number;
+    nom: string;
+    semaines: number;
+    etat: 'termine' | 'aClore';
+  } | null>(null);
   useEffect(() => {
     void (async () => {
       const c = await cycleActif();
@@ -182,6 +201,20 @@ export function TodayScreen({
       const settings = toEngineSettings(settingsRow, cycle);
       const module = moduleDuCycle(cycle);
       const today = locateToday(settings.startDate, todayIso, module, cycle?.pauses);
+      setFinDuCycle(
+        cycle?.id === undefined
+          ? null
+          : aUnBilanDeFin(cycle)
+            ? { id: cycle.id, nom: '', semaines: module.dureeSemaines, etat: 'termine' }
+            : boutonClore(cycle, todayIso, module)
+              ? {
+                  id: cycle.id,
+                  nom: programmeParId(cycle.programmeId)?.nom ?? cycle.programmeId,
+                  semaines: module.dureeSemaines,
+                  etat: 'aClore',
+                }
+              : null,
+      );
 
       const [sets, readinessRows, rows] = await Promise.all([
         allSets(),
@@ -407,6 +440,39 @@ export function TodayScreen({
           onDataChanged();
         }}
       />
+
+      {/*
+        Fin de cycle (`regles-fin-de-cycle.md` §2 et §3), tous programmes : le
+        cycle terminé mène à son bilan ; encore « en cours » au bout de son
+        calendrier, il propose de se clore.
+      */}
+      {finDuCycle?.etat === 'termine' && (
+        <a
+          className={styles.finCycle}
+          href={`#/fin-de-cycle/${finDuCycle.id}`}
+          data-carte-fin-de-cycle
+        >
+          <span className={styles.nutriIcon} aria-hidden="true">
+            <Icon name="check" size="22px" />
+          </span>
+          <span className={styles.nutriText}>
+            <b>{TEXTES_FIN_DE_CYCLE.carteAujourdhui}</b>
+            <span>{TEXTES_FIN_DE_CYCLE.carteAujourdhuiSous}</span>
+          </span>
+        </a>
+      )}
+      {finDuCycle?.etat === 'aClore' && (
+        <CloreCycle
+          nom={finDuCycle.nom}
+          semaines={finDuCycle.semaines}
+          onClore={async () => {
+            const id = finDuCycle.id;
+            await cloreCycle(id);
+            onDataChanged();
+            onFinDeCycle?.(id);
+          }}
+        />
+      )}
 
       {/*
         Fin de cycle POWER : le questionnaire des remplacements

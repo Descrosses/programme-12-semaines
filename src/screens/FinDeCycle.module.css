@@ -1,0 +1,370 @@
+/*
+ * L'écran « Cycle terminé » (`regles-fin-de-cycle.md` §4). Il prend le thème
+ * de la famille du cycle (posé sur la racine par `App`) : tout passe par les
+ * jetons, aucune couleur de programme en dur.
+ *
+ * Seule exception : le texte du bandeau. Il est posé sur une photo sous un
+ * voile NOIR, dans tous les thèmes — il reste donc clair même sous un thème
+ * clair.
+ */
+
+.ecran {
+  padding-bottom: 28px;
+}
+
+/* ------------------------------------------------------------ bandeau -- */
+
+.hero {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #15171c;
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.heroPhoto img,
+.heroPhoto picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 1;
+}
+
+.heroVoile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(0 0 0 / 84%) 0%,
+    rgb(0 0 0 / 58%) 48%,
+    rgb(0 0 0 / 18%) 100%
+  );
+}
+
+.heroTexte {
+  position: relative;
+  padding: 18px var(--pad) 16px;
+  color: #fff;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--vert);
+  color: var(--bg);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grand {
+  margin: 10px 0 4px;
+  font-family: var(--font-cond);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.3rem, 12vw, 3.05rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.grand span {
+  display: block;
+}
+
+.nomCycle {
+  margin: 0;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 82%);
+}
+
+/* -------------------------------------------------------------- corps -- */
+
+.corps {
+  padding: 6px var(--pad) 0;
+}
+
+.intro {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.rubrique {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 10px;
+  font-family: var(--font-cond);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rubrique::before {
+  content: '';
+  width: 5px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: skewX(-12deg);
+}
+
+/* ------------------------------------------------------------- tuiles -- */
+
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tuile {
+  padding: 12px 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.tuile b {
+  display: block;
+  font-family: var(--font-cond);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.tuile b small {
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.tuile span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+
+/* -------------------------------------------------------- avant · après -- */
+
+.carte {
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.ligne {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ligne:first-child {
+  border-top: none;
+}
+
+.ligneHaut,
+.ligneBas {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.test {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.ecart {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.ecart[data-sens='progres'] {
+  color: var(--vert);
+}
+
+.ligneBas {
+  align-items: center;
+  margin-top: 3px;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+.puce {
+  padding: 2px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.puce[data-verdict='dans'],
+.puce[data-verdict='au-dessus'] {
+  border-color: var(--vert);
+  color: var(--vert);
+}
+
+/* La barre : la plus petite mesure, puis l'écart. Jamais de rouge. */
+.barre {
+  position: relative;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.barreBase,
+.barreEcart {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.barreBase {
+  left: 0;
+  background: var(--ink-3);
+}
+
+.barreEcart[data-sens='progres'] {
+  background: var(--vert);
+}
+
+.barreEcart[data-sens='recul'] {
+  background: repeating-linear-gradient(135deg, var(--ink-3) 0 2px, transparent 2px 5px);
+}
+
+.note {
+  margin: 10px 2px 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ axe -- */
+
+.axe {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--accent);
+  border-left-width: 6px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.axe:first-of-type {
+  margin-top: 0;
+}
+
+.axeEtiquette {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.axeQualite {
+  margin: 4px 0 6px;
+  font-family: var(--font-cond);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.axe p,
+.constat,
+.sansAxe {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.axe p + p {
+  margin-top: 4px;
+}
+
+.constat {
+  margin-top: 10px;
+}
+
+.sansAxe {
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* ---------------------------------------------------------------- suite -- */
+
+/* Le bouton principal : celui de l'appli (relief POWER, bordeaux MASS). */
+.principal {
+  width: 100%;
+  margin: 0;
+}
+
+.lien {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.lien svg {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.attente {
+  margin: 24px var(--pad);
+  color: var(--ink-2);
+}
