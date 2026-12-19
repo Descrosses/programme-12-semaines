@@ -275,6 +275,67 @@
   color: var(--ink-2);
 }
 
+/* ------------------------------------------- « Ta progression » (lot 2) -- */
+
+/* Ni barre, ni note, ni classement : deux séries posées côte à côte. */
+.compte {
+  margin: 0 2px 10px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.semaines {
+  flex: none;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.autres {
+  margin-top: 8px;
+}
+
+.autres > .carte {
+  margin-top: 8px;
+}
+
+.voirAutres {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.voirAutres::after {
+  content: '▾';
+  color: var(--ink-2);
+}
+
+.autres[open] .voirAutres::after {
+  content: '▴';
+}
+
+.voirAutres::-webkit-details-marker {
+  display: none;
+}
+
+.voirOuvert,
+.autres[open] .voirFerme {
+  display: none;
+}
+
+.autres[open] .voirOuvert {
+  display: inline;
+}
+
 /* ------------------------------------------------------------------ axe -- */
 
 .axe {

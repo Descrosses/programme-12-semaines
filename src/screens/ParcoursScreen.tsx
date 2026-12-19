@@ -495,7 +495,7 @@ export function ParcoursScreen({
                       {v.faites > 1 ? 's' : ''} sur {v.total} · {pourcent} %
                     </p>
                     {/* « Cycle terminé » (`regles-fin-de-cycle.md` §3) : jamais
-                        sous un cycle arrêté, ni sous LADIES (lot 2). */}
+                        sous un cycle arrêté ; LADIES comprise depuis le lot 2. */}
                     {aUnBilanDeFin(v.cycle) && v.cycle.id !== undefined && onFinDeCycle && (
                       <button
                         type="button"

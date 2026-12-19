@@ -1410,3 +1410,18 @@
 .cartesReglages {
   margin: 0 calc(-1 * var(--pad, 16px));
 }
+
+/* ------------------------------------------------ la fin du cycle (§8.4) -- */
+
+/*
+ * La carte du cycle arrivé au bout (`CloreCycle`, commune à tous les
+ * programmes) : ici elle vit DANS le corps de la page, qui a déjà ses marges,
+ * et la page lève le plancher de hauteur des boutons — on le leur rend.
+ */
+.finCycle > section {
+  margin: 0;
+}
+
+.finCycle button {
+  min-height: var(--tap);
+}

@@ -190,7 +190,7 @@ export function libelleRecord(r: RecordSeance, options: { test1RM?: boolean } = 
 // ----------------------------------------------------- bilan de fin de séance
 
 /** La meilleure série d'un exercice dans une séance. */
-function meilleure(series: readonly SerieProgres[], type: TypeProgres): SerieProgres {
+export function meilleure(series: readonly SerieProgres[], type: TypeProgres): SerieProgres {
   return [...series].sort((a, b) => {
     if (type === 'charge') return kgDe(b) - kgDe(a) || (b.actualReps ?? 0) - (a.actualReps ?? 0);
     const d = (b.measureValue as number) - (a.measureValue as number);
@@ -263,37 +263,41 @@ export function comparaisonsDeLaSeance(
     );
     const autreCycle =
       a.cycleId !== undefined && b.cycleId !== undefined && a.cycleId !== b.cycleId;
-    if (type === 'charge') {
-      const dKg = kgDe(a) - kgDe(b);
-      const dReps = (a.actualReps ?? 0) - (b.actualReps ?? 0);
-      const ecart =
-        dKg !== 0
-          ? `${signe(dKg)} kg`
-          : dReps !== 0
-            ? `${signe(dReps)} rep${Math.abs(dReps) > 1 ? 's' : ''}`
-            : '=';
-      const d = dKg !== 0 ? dKg : dReps;
-      out.push({
-        exerciseId,
-        type,
-        ecart,
-        sens: d > 0 ? 'mieux' : d < 0 ? 'moins' : 'egal',
-        autreCycle,
-      });
-    } else {
-      const d = (a.measureValue as number) - (b.measureValue as number);
-      const unite = type === 'saut' ? 'cm' : 's';
-      const mieux = type === 'saut' ? d > 0 : d < 0;
-      out.push({
-        exerciseId,
-        type,
-        ecart: d === 0 ? '=' : `${signe(d)} ${unite}`,
-        sens: d === 0 ? 'egal' : mieux ? 'mieux' : 'moins',
-        autreCycle,
-      });
-    }
+    out.push({ exerciseId, type, ...ecartEntre(a, b, type), autreCycle });
   }
   return out;
+}
+
+/**
+ * L'écart de la série `a` par rapport à la série `b`, tel qu'il s'écrit : les
+ * kilos s'ils diffèrent, sinon les répétitions, sinon « = » ; un saut en cm,
+ * un sprint en s (plus court = mieux). UNE écriture pour le bilan de séance
+ * et pour « Ta progression » de la fin de cycle.
+ */
+export function ecartEntre(
+  a: SerieProgres,
+  b: SerieProgres,
+  type: TypeProgres,
+): Pick<Comparaison, 'ecart' | 'sens'> {
+  if (type === 'charge') {
+    const dKg = kgDe(a) - kgDe(b);
+    const dReps = (a.actualReps ?? 0) - (b.actualReps ?? 0);
+    const ecart =
+      dKg !== 0
+        ? `${signe(dKg)} kg`
+        : dReps !== 0
+          ? `${signe(dReps)} rep${Math.abs(dReps) > 1 ? 's' : ''}`
+          : '=';
+    const d = dKg !== 0 ? dKg : dReps;
+    return { ecart, sens: d > 0 ? 'mieux' : d < 0 ? 'moins' : 'egal' };
+  }
+  const d = (a.measureValue as number) - (b.measureValue as number);
+  const unite = type === 'saut' ? 'cm' : 's';
+  const mieux = type === 'saut' ? d > 0 : d < 0;
+  return {
+    ecart: d === 0 ? '=' : `${signe(d)} ${unite}`,
+    sens: d === 0 ? 'egal' : mieux ? 'mieux' : 'moins',
+  };
 }
 
 /**

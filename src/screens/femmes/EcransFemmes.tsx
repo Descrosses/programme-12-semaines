@@ -27,6 +27,10 @@ import {
   terminerSeanceFemmes,
 } from '../../db/femmesRepo';
 import { cycleActif } from '../../db/repo';
+import { arreterCycle, cloreCycle } from '../../db/finDeCycle';
+import { programmeParId } from '../../data/catalogue';
+import { WEEKS } from '../../data/femmes/types';
+import { conditionsLadies } from '../../engine/finDeCycle';
 import { avancement, historique } from '../../engine/femmes/avancement';
 import { DEFAULT_SETTINGS, type SessionContext } from '../../engine/femmes/types';
 import { appliquerNote, appliquerTour, type ContexteTour } from '../../engine/femmes/tours';
@@ -41,6 +45,7 @@ import {
   FemmesSemaine,
   type DonneesFemmes,
   type EtatFemmes,
+  type FinDuCycleFemmes,
   type ProfilSaisi,
 } from './FemmesScreens';
 import type { OngletFemmes } from './Pieces';
@@ -68,6 +73,7 @@ export function EcransFemmes({
   onNaviguer,
   onSortir,
   onDataChanged,
+  onFinDeCycle,
   timer,
 }: {
   vue: VueFemmes;
@@ -81,6 +87,8 @@ export function EcransFemmes({
   onSortir: () => void;
   /** Prévient l'App qu'un cycle vient de se terminer. */
   onDataChanged: () => void;
+  /** Ouvre l'écran « Cycle terminé » d'un cycle (`regles-fin-de-cycle.md` §8.3). */
+  onFinDeCycle?: (cycleId: number) => void;
 }) {
   /* `undefined` : pas encore lu. `null` : pas de cycle FEMMES actif. */
   const [cycle, setCycle] = useState<CycleRow | null | undefined>(undefined);
@@ -143,7 +151,32 @@ export function EcransFemmes({
       },
       history: historique(seances),
     };
-    return { ctx, seances, anciennes, avance: avancement(seances), depuis: cycle.createdAt };
+    const avance = avancement(seances);
+    /*
+     * La fin du cycle (§8.4) : terminé, arrêté, ou encore en cours alors que
+     * plus aucune séance n'attend — c'est qu'il manque des séances « faites ».
+     */
+    const fin: FinDuCycleFemmes | undefined =
+      cycle.statut === 'termine'
+        ? { etat: 'termine' }
+        : cycle.statut === 'arrete'
+          ? { etat: 'arrete' }
+          : cycle.statut === 'en-cours' && avance.termine
+            ? {
+                etat: 'au-bout',
+                nom: programmeParId(cycle.programmeId)?.nom ?? cycle.programmeId,
+                semaines: WEEKS.length,
+                conditions: conditionsLadies(avance),
+              }
+            : undefined;
+    return {
+      ctx,
+      seances,
+      anciennes,
+      avance,
+      depuis: cycle.createdAt,
+      ...(fin !== undefined ? { fin } : {}),
+    };
   }, [cycle, seances, anciennes]);
 
   /* Les onglets du bas ne mènent qu'aux écrans qui existent ; les autres
@@ -208,7 +241,9 @@ export function EcransFemmes({
       const p = lu ? avancement(lu.lignes).prochaine : null;
       if (p) setEtat((e) => applique(e, { semaine: p.semaine, jour: p.jour }));
       if (fin) onDataChanged();
-      onNaviguer('aujourdhui');
+      // Le cycle vient de se clore : son écran « Cycle terminé » (§8.3).
+      if (fin && onFinDeCycle) onFinDeCycle(cycleId);
+      else onNaviguer('aujourdhui');
     };
     /*
      * Le bilan avant de revenir à Aujourd'hui. S'il ne peut pas être calculé,
@@ -361,6 +396,19 @@ export function EcransFemmes({
       onAller={aller}
       onCommencer={() => onNaviguer('seance')}
       onNonFaite={() => void nonFaite(etat.semaine, etat.jour, true)}
+      {...(onFinDeCycle ? { onVoirBilan: () => onFinDeCycle(cycleId) } : {})}
+      onClore={async () => {
+        // Refusée en base si les 24 séances n'y sont pas (§8.4).
+        const clos = await cloreCycle(cycleId);
+        await relire();
+        onDataChanged();
+        if (clos) onFinDeCycle?.(cycleId);
+      }}
+      onArreter={async () => {
+        await arreterCycle(cycleId);
+        await relire();
+        onDataChanged();
+      }}
     />
   );
 }

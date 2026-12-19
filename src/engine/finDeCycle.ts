@@ -25,8 +25,11 @@ import { fr } from './format';
 import { tonnage, type SerieProgres, type UniteParDefaut } from './progres';
 import { regularite, tousLesRecords } from './progresCommun';
 
-/** LADIES se clôt seule, quand plus aucune séance n'attend (§1). */
-const PROGRAMME_LADIES = 'femmes8';
+/**
+ * LADIES n'a pas de dates : son cycle se clôt seul, quand plus aucune séance
+ * n'attend ET que ses 80 % y sont (§8.4).
+ */
+export const PROGRAMME_LADIES = 'femmes8';
 
 // ------------------------------------------------------------ §1 la clôture --
 
@@ -63,7 +66,10 @@ export interface CycleAClore {
   pauses?: readonly PauseCalendrier[];
 }
 
-/** Seul un cycle « en cours » se clôt ; jamais LADIES, qui se clôt seule. */
+/**
+ * Les cycles qui se closent PAR UN GESTE (dernière séance, carte « Clore ce
+ * cycle ») : en cours, et jamais LADIES, qui se clôt seule (§8.4).
+ */
 export function seClot(cycle: Pick<CycleAClore, 'programmeId' | 'statut'>): boolean {
   return cycle.statut === 'en-cours' && cycle.programmeId !== PROGRAMME_LADIES;
 }
@@ -159,6 +165,23 @@ export function conditionsDeFin(entree: {
   };
 }
 
+/**
+ * §8.4 — LADIES : 24 séances « faites » sur 30 (« non faite » ne compte pas),
+ * pas de combine. `faites` et `total` sont ceux de son avancement.
+ */
+export function conditionsLadies(av: { faites: number; total: number }): ConditionsDeFin {
+  const minimum = minimumDeSeances(av.total);
+  const seancesOk = av.faites >= minimum;
+  return {
+    faites: av.faites,
+    prevues: av.total,
+    minimum,
+    seancesOk,
+    testsManquants: [],
+    remplies: seancesOk,
+  };
+}
+
 /** « 41 séances faites sur 65 : il en faut 52. » */
 export function phraseSeancesManquantes(c: ConditionsDeFin): string {
   return `${c.faites} ${c.faites > 1 ? T.seancesFaitesSur : T.seanceFaiteSur} ${c.prevues} : ${T.ilEnFaut} ${c.minimum}.`;
@@ -170,8 +193,8 @@ export function phraseTestsManquants(c: ConditionsDeFin): string {
 }
 
 /** §3 — l'écran « Cycle terminé » existe : cycle TERMINÉ, hors LADIES (lot 2). */
-export function aUnBilanDeFin(cycle: Pick<CycleAClore, 'programmeId' | 'statut'>): boolean {
-  return cycle.statut === 'termine' && cycle.programmeId !== PROGRAMME_LADIES;
+export function aUnBilanDeFin(cycle: Pick<CycleAClore, 'statut'>): boolean {
+  return cycle.statut === 'termine';
 }
 
 // ------------------------------------------------------------ §4.1 féliciter --

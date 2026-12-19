@@ -10,6 +10,7 @@ import { POWER12 } from '../programmes/power12';
 import { bilanS12 } from './bilanS12';
 import { schedule } from './calendar';
 import {
+  PROGRAMME_LADIES,
   aUnBilanDeFin,
   arriveAuBout,
   avantApres,
@@ -17,6 +18,7 @@ import {
   calendrierFini,
   chiffresDuCycle,
   conditionsDeFin,
+  conditionsLadies,
   minimumDeSeances,
   phraseSeancesManquantes,
   phraseTestsManquants,
@@ -102,12 +104,35 @@ describe('§1 — quand un cycle se termine', () => {
     ).toBe(false);
   });
 
-  it('l’écran « Cycle terminé » : un cycle TERMINÉ, jamais arrêté, pas LADIES (lot 2)', () => {
-    expect(aUnBilanDeFin({ programmeId: 'power12', statut: 'termine' })).toBe(true);
-    expect(aUnBilanDeFin({ programmeId: 'mass4', statut: 'termine' })).toBe(true);
-    expect(aUnBilanDeFin({ programmeId: 'power12', statut: 'arrete' })).toBe(false);
-    expect(aUnBilanDeFin({ programmeId: 'power12', statut: 'en-cours' })).toBe(false);
-    expect(aUnBilanDeFin({ programmeId: 'femmes8', statut: 'termine' })).toBe(false);
+  it('l’écran « Cycle terminé » : un cycle TERMINÉ, jamais arrêté — LADIES comprise (lot 2)', () => {
+    expect(aUnBilanDeFin({ statut: 'termine' })).toBe(true);
+    expect(aUnBilanDeFin({ statut: 'arrete' })).toBe(false);
+    expect(aUnBilanDeFin({ statut: 'en-cours' })).toBe(false);
+    expect(aUnBilanDeFin({ statut: 'prevu' })).toBe(false);
+  });
+});
+
+describe('§8.4 — LADIES : 24 séances « faites » sur 30, pas de combine', () => {
+  it('80 % de 30, arrondi vers le haut : 24', () => {
+    expect(minimumDeSeances(30)).toBe(24);
+  });
+
+  it('23 faites : il en manque une ; 24 : les conditions sont remplies', () => {
+    const a = conditionsLadies({ faites: 23, total: 30 });
+    expect(a).toMatchObject({ faites: 23, prevues: 30, minimum: 24, seancesOk: false });
+    expect(a.remplies).toBe(false);
+    expect(phraseSeancesManquantes(a)).toBe('23 séances faites sur 30 : il en faut 24.');
+    expect(conditionsLadies({ faites: 24, total: 30 }).remplies).toBe(true);
+    expect(conditionsLadies({ faites: 30, total: 30 }).remplies).toBe(true);
+  });
+
+  it('aucun test à mesurer : LADIES n’a pas de combine', () => {
+    expect(conditionsLadies({ faites: 0, total: 30 }).testsManquants).toEqual([]);
+    expect(testsPrincipaux(PROGRAMME_LADIES)).toEqual([]);
+  });
+
+  it('LADIES ne se clôt pas par un geste : sa clôture est automatique', () => {
+    expect(seClot({ programmeId: PROGRAMME_LADIES, statut: 'en-cours' })).toBe(false);
   });
 });
 

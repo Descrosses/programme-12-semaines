@@ -14,7 +14,7 @@
  */
 
 import { useRef, useState } from 'react';
-import { TEXTES_FIN_DE_CYCLE as T } from '../data/finDeCycle';
+import { TEXTES_FIN_DE_CYCLE as T, TEXTES_PROGRESSION } from '../data/finDeCycle';
 import {
   phraseSeancesManquantes,
   phraseTestsManquants,
@@ -36,6 +36,7 @@ export function CloreCycle({
   onClore,
   onArreter,
   onOuvrir,
+  ladies = false,
 }: {
   nom: string;
   semaines: number;
@@ -45,6 +46,11 @@ export function CloreCycle({
   onArreter: () => Promise<void> | void;
   /** Accueil seulement : ouvrir ce programme pour faire ce qui manque. */
   onOuvrir?: () => void;
+  /**
+   * LADIES (§8.4) : ses séances « non faites » se rouvrent depuis Semaine —
+   * elle n'a pas de calendrier, donc pas de séance « en retard ».
+   */
+  ladies?: boolean;
 }) {
   const [confirme, setConfirme] = useState(false);
   const [occupe, setOccupe] = useState(false);
@@ -86,7 +92,9 @@ export function CloreCycle({
               </li>
             )}
           </ul>
-          <p className={styles.confirmation}>{T.seancesOuvertes}</p>
+          <p className={styles.confirmation} data-seances-ouvertes>
+            {ladies ? TEXTES_PROGRESSION.ladiesNonFaites : T.seancesOuvertes}
+          </p>
         </>
       )}
 

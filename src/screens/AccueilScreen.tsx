@@ -427,15 +427,16 @@ export function AccueilScreen({
           dit ce qui manque (§1 et §2).
         */}
         {pret &&
-          auBout.map(({ cycle: c, conditions }) => {
+          auBout.map(({ cycle: c, conditions, semaines }) => {
             const id = c.id;
             if (id === undefined) return null;
             return (
               <CloreCycle
                 key={id}
                 nom={programmeParId(c.programmeId)?.nom ?? c.programmeId}
-                semaines={moduleDuCycle(c).dureeSemaines}
+                semaines={semaines}
                 conditions={conditions}
+                ladies={c.programmeId === FEMMES_PROGRAMME_ID}
                 onClore={async () => {
                   // Refusée en base si les conditions ne tiennent plus.
                   if (await cloreCycle(id)) onFinDeCycle?.(id);
