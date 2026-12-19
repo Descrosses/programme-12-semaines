@@ -3,6 +3,12 @@
 **Statut : lot 1 VALIDÉ le 19 décembre** (Guillaume, sur maquette : « go fin
 de cycle lot 1 »). Le lot 2 (§8) n'est pas codé.
 
+**Révision du 19 décembre** (Guillaume, après le déploiement, « go seuil
+80 ») : « Pour qu'un programme soit terminé, il doit y avoir au moins 80 % du
+programme de fait et le combiné de la dernière semaine fait, au moins sur les
+mouvements principaux, s'il y a combiné. » Le §1 porte désormais ces deux
+conditions ; le lot 1 clôturait sans aucun seuil.
+
 Le constat de départ (Guillaume, 19 décembre) : « J'ai terminé le programme
 POWER 1, rien ne me l'indique. » Sous POWER, MASS et les programmes importés,
 rien ne faisait jamais passer un cycle à « terminé » : il restait « en cours »
@@ -17,17 +23,55 @@ Ce fichier est la source de vérité. Un test le relit (`data/finDeCycle.test.ts
 POWER, MASS et les programmes importés. LADIES n'est pas concernée : son
 cycle se clôt déjà seul, quand plus aucune séance n'attend.
 
-Un cycle « en cours » passe à « terminé » dans deux cas, et deux seulement :
+### 1.1 Les deux conditions pour terminer
+
+Un cycle ne peut passer à « terminé » que si les DEUX conditions sont
+remplies :
+
+1. **Au moins 80 % des séances du programme sont faites.** Séances « faites »
+   ÷ séances prévues (toutes les séances du programme, semaine 0 comprise ;
+   même compte que le §4.2). Le minimum est arrondi vers le haut : POWER, 52
+   séances sur 65 ; MASS CONGESTION, 13 sur 16 (16 sur 20 à cinq séances).
+   Une séance « non faite » ne compte pas.
+2. **Le combine final est mesuré sur les mouvements principaux, quand le
+   programme a un combine en dernière semaine.** Seul POWER en a un. Ses
+   mouvements principaux sont les cinq 1RM de la semaine 12 : Back Squat 1RM,
+   Bench 1RM, Deadlift 1RM, Tractions lestées 1RM, Push Press 1RM. Chacun
+   doit avoir sa mesure de la semaine 12. Les sauts, les sprints, les
+   tractions strictes et les tests d'abdos ne bloquent pas. MASS et les
+   programmes importés n'ont pas de combine final : la première condition
+   suffit.
+
+### 1.2 Quand la clôture a lieu
+
+Les deux conditions remplies, un cycle « en cours » passe à « terminé » dans
+deux cas, et deux seulement :
 
 1. **À « Séance terminée » de la DERNIÈRE séance du programme** (dernière
    semaine, dernier jour d'entraînement). Le bilan de séance s'affiche comme
    d'habitude ; son bouton « Continuer » ouvre alors l'écran « Cycle terminé »
    au lieu de la Semaine.
 2. **Par le bouton « Clore ce cycle et voir mon bilan »**, proposé quand le
-   calendrier du programme est arrivé au bout (la date de sa dernière séance
-   est passée) et que le cycle est encore « en cours ». Il se confirme.
+   cycle est arrivé au bout (la date de sa dernière séance est passée, ou sa
+   dernière séance est faite) et qu'il est encore « en cours ». Il se
+   confirme.
 
 Rien d'autre ne clôt un cycle : ni une date, ni l'ouverture d'un écran.
+
+### 1.3 Arrivé au bout sans remplir les conditions
+
+Le cycle ne se termine pas : il reste « en cours ». La carte (§2) dit ce qui
+manque, en chiffres, et propose deux sorties :
+
+- **faire ce qui manque** : les séances restent ouvertes, même en retard, et
+  les tests du combine final se saisissent dans l'onglet Combine. Dès que les
+  conditions sont remplies, la carte propose de clore ;
+- **« Arrêter ce cycle »** (confirmé) : le cycle passe à « arrêté », sa date
+  de fin est le jour de l'arrêt. Rien n'est effacé. Un cycle arrêté n'a pas
+  d'écran « Cycle terminé » et n'ouvre pas l'étape suivante du parcours. Le
+  programme affiché ne change pas.
+
+Pas d'effet rétroactif : un cycle déjà « terminé » le reste.
 
 Ce que la clôture fait : le cycle passe à « terminé », sa date de fin est le
 jour de la clôture. Rien n'est effacé. Le programme affiché ne change pas.
@@ -38,19 +82,42 @@ Ce qu'elle ne fait pas :
   rouvre pas) ; ses séances restent lisibles et corrigeables ;
 - un cycle « arrêté » (« Recommencer à zéro ») n'est jamais terminé : il n'a
   pas d'écran « Cycle terminé » ;
-- **aucun seuil** : l'appli ne demande pas un nombre minimum de séances pour
-  clore. Limite écrite : un cycle clos avec peu de séances compte comme
-  terminé (il ouvre l'étape suivante du parcours, comme tout cycle terminé).
-  L'écran dit le nombre de séances faites, il ne juge pas.
+- LADIES n'a pas encore ces conditions : son cycle se clôt seul, même avec
+  des séances « non faites » (à traiter avec son écran, lot 2).
 
-## 2. Où se trouve le bouton « Clore »
+## 2. Où se trouve la carte du cycle arrivé au bout
 
-- **Accueil** : une carte par cycle « en cours » dont le calendrier est
-  arrivé au bout, que ce soit le programme affiché ou non.
+- **Accueil** : une carte par cycle « en cours » arrivé au bout, que ce soit
+  le programme affiché ou non.
 - **Aujourd'hui** : la même carte, pour le programme affiché.
 
-La carte dit le nom du programme et sa durée. Le premier toucher demande
-confirmation ; le second clôt et ouvre l'écran « Cycle terminé ».
+La carte dit le nom du programme et sa durée.
+
+- **Conditions remplies** : le bouton « Clore ce cycle et voir mon bilan ».
+  Le premier toucher demande confirmation ; le second clôt et ouvre l'écran
+  « Cycle terminé ».
+- **Conditions non remplies** : « Pour terminer ce programme : », puis une
+  ligne par condition manquante — les séances (« 41 séances faites sur 65 :
+  il en faut 52. ») et, pour POWER, les tests du combine final sans mesure,
+  nommés. Dessous, la phrase qui dit que les séances restent ouvertes. Sur
+  l'Accueil, « Ouvrir ce programme » y mène (il devient le programme
+  affiché). Puis « Arrêter ce cycle », qui se confirme.
+
+Un cycle arrêté qui reste le programme affiché : l'Accueil dit « Arrêté » sur
+sa carte et propose « Et maintenant ? » ; Aujourd'hui porte une carte « Cycle
+arrêté » qui mène au catalogue.
+
+**Le titre d'Aujourd'hui, une fois le calendrier fini, suit l'état du cycle**
+(avant, il disait « 12 semaines bouclées · Programme terminé » dans tous les
+cas, ce qui contredisait la carte) :
+
+- cycle terminé, ou conditions remplies : « 12 semaines bouclées », sous-titre
+  « Programme terminé » — inchangé ;
+- conditions non remplies : « Calendrier terminé », sans sous-titre ;
+- cycle arrêté : « Cycle arrêté », sans sous-titre.
+
+Le renvoi « Regarde l'écran Progression pour comparer tes trois combines »
+(POWER) ne s'affiche que dans le premier cas.
 
 ## 3. Où se retrouve l'écran « Cycle terminé »
 
@@ -167,13 +234,22 @@ n'en invente pas. Leur bloc « Ta progression » est au lot 2.
 - Autre programme affiché : « Ces écrans sont ceux de ce programme : les ouvrir en refait le programme affiché. Tu reviens à un autre par Programmes. »
 - Carte à clore : « est arrivé au bout de ses », « est arrivé au bout de sa semaine. », « Clore ce cycle et voir mon bilan »
 - Confirmation : « Clore ce cycle ? Il passe dans tes cycles terminés. Rien n’est effacé : tes séances et tes charges restent. », « Oui, clore ce cycle », « Pas maintenant »
+- Conditions non remplies : « Pour terminer ce programme : », « séances faites sur », « séance faite sur », « il en faut », « Combine final à mesurer : », « Les tests se saisissent dans l’onglet Combine. », « Tes séances restent ouvertes : tu peux encore les faire, même en retard. »
+- Sorties : « Ouvrir ce programme », « Arrêter ce cycle »
+- Confirmation de l'arrêt : « Arrêter ce cycle ? Il passe dans tes cycles arrêtés, sans bilan de fin. Rien n’est effacé : tes séances et tes charges restent. », « Oui, arrêter ce cycle »
+- Cycle arrêté : « Arrêté », « Cycle arrêté »
+- Titre d'Aujourd'hui, conditions non remplies : « Calendrier terminé »
 - Accueil : « Terminé », « Voir mon bilan », « Et maintenant ? », « Choisis ton prochain programme »
 - Aujourd'hui : « Cycle terminé », « Ce que tu as fait, et ce que ça a donné. »
 - Cycle introuvable : « Ce cycle n’a pas de bilan de fin. »
 
 ## 7. Limites écrites
 
-- Aucun seuil de séances pour clore (§1).
+- Sous 80 % des séances, ou sans les cinq 1RM du combine final (POWER), un
+  cycle ne se termine jamais : il n'a ni « Bravo », ni bilan de fin. Voulu.
+- Le seuil compte des séances « faites », pas leur contenu : une séance
+  terminée avec une seule série compte.
+- LADIES n'a pas ces conditions (§1).
 - La date de fin est le jour de la clôture, pas celui de la dernière séance :
   un cycle clos trois semaines après sa fin dit cette date-là.
 - Un cycle terminé qui reste le programme affiché garde ses écrans

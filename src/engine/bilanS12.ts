@@ -68,7 +68,8 @@ export interface BilanS12 {
 }
 
 /** Une mesure utilisable : un nombre fini, strictement positif. */
-function valeur(m: Mesures, id: string): number | null {
+/** Une mesure réellement saisie : un nombre positif. Sinon `null`, jamais 0. */
+export function valeur(m: Mesures, id: string): number | null {
   const v = m?.[id];
   return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null;
 }

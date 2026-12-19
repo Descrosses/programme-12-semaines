@@ -652,6 +652,8 @@ function renderScreen(
           onFamille={(famille) => navigate({ name: 'catalogue', famille })}
           onProgramme={commencerProgramme}
           onFinDeCycle={ouvrirFinDeCycle}
+          onOuvrirCycle={(cycleId) => ouvrirDansCycle(cycleId, { name: 'today' })}
+          onDonneesChangees={refresh}
           onParcours={() => navigate({ name: 'parcours' })}
           onBibliotheque={() => navigate({ name: 'bibliotheque' })}
           onQuestionnaire={() => navigate({ name: 'questionnaire' })}

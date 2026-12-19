@@ -43,6 +43,23 @@ export const TEXTES_FIN_DE_CYCLE = {
   ouiClore: 'Oui, clore ce cycle',
   pasMaintenant: 'Pas maintenant',
 
+  // §1.3 et §2 — arrivé au bout sans remplir les conditions.
+  pourTerminer: 'Pour terminer ce programme :',
+  seancesFaitesSur: 'séances faites sur',
+  seanceFaiteSur: 'séance faite sur',
+  ilEnFaut: 'il en faut',
+  combineAMesurer: 'Combine final à mesurer :',
+  ouSaisir: 'Les tests se saisissent dans l’onglet Combine.',
+  seancesOuvertes: 'Tes séances restent ouvertes : tu peux encore les faire, même en retard.',
+  ouvrirProgramme: 'Ouvrir ce programme',
+  arreter: 'Arrêter ce cycle',
+  confirmerArret:
+    'Arrêter ce cycle ? Il passe dans tes cycles arrêtés, sans bilan de fin. Rien n’est effacé : tes séances et tes charges restent.',
+  ouiArreter: 'Oui, arrêter ce cycle',
+  arrete: 'Arrêté',
+  carteArrete: 'Cycle arrêté',
+  calendrierTermine: 'Calendrier terminé',
+
   termine: 'Terminé',
   voirMonBilan: 'Voir mon bilan',
   etMaintenant: 'Et maintenant ?',
@@ -51,6 +68,12 @@ export const TEXTES_FIN_DE_CYCLE = {
   carteAujourdhuiSous: 'Ce que tu as fait, et ce que ça a donné.',
   introuvable: 'Ce cycle n’a pas de bilan de fin.',
 } as const;
+
+/** §1.1 — la part des séances du programme qu'il faut avoir faites, en %. */
+export const PART_MINIMALE_DES_SEANCES = 80;
+
+/** §1.1 — les programmes qui ont un combine en dernière semaine. */
+export const PROGRAMMES_A_COMBINE_FINAL: readonly string[] = ['power12'];
 
 /** §4.3 — la plus grande des deux mesures tient cette part de la barre. */
 export const PART_DE_LA_BARRE = 80;

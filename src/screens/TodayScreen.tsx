@@ -20,8 +20,8 @@ import { bilanS12Pret } from '../engine/bilanS12';
 import { TEXTES_BILAN_S12 } from '../data/bilanS12';
 import { TEXTES_FIN_DE_CYCLE } from '../data/finDeCycle';
 import { programmeParId } from '../data/catalogue';
-import { cloreCycle } from '../db/finDeCycle';
-import { aUnBilanDeFin, boutonClore } from '../engine/finDeCycle';
+import { arreterCycle, cloreCycle, cyclesAuBout } from '../db/finDeCycle';
+import { aUnBilanDeFin, type ConditionsDeFin } from '../engine/finDeCycle';
 import { CloreCycle } from '../components/CloreCycle';
 
 import {
@@ -123,16 +123,16 @@ export function TodayScreen({
    */
   const [bilanPret, setBilanPret] = useState(false);
   /**
-   * La fin du cycle affiché (`regles-fin-de-cycle.md` §2 et §3) : `termine` =
-   * il a son écran « Cycle terminé » ; `aClore` = encore « en cours » alors que
-   * son calendrier est arrivé au bout.
+   * La fin du cycle affiché (`regles-fin-de-cycle.md` §1 à §3) : `termine` =
+   * il a son écran « Cycle terminé » ; `auBout` = encore « en cours » alors
+   * qu'il est arrivé au bout (ses conditions disent s'il peut se clore) ;
+   * `arrete` = arrêté, il renvoie au catalogue.
    */
-  const [finDuCycle, setFinDuCycle] = useState<{
-    id: number;
-    nom: string;
-    semaines: number;
-    etat: 'termine' | 'aClore';
-  } | null>(null);
+  const [finDuCycle, setFinDuCycle] = useState<
+    | { id: number; etat: 'termine' | 'arrete' }
+    | { id: number; etat: 'auBout'; nom: string; semaines: number; conditions: ConditionsDeFin }
+    | null
+  >(null);
   useEffect(() => {
     void (async () => {
       const c = await cycleActif();
@@ -201,19 +201,26 @@ export function TodayScreen({
       const settings = toEngineSettings(settingsRow, cycle);
       const module = moduleDuCycle(cycle);
       const today = locateToday(settings.startDate, todayIso, module, cycle?.pauses);
+      const auBout =
+        cycle?.id === undefined
+          ? undefined
+          : (await cyclesAuBout(todayIso).catch(() => [])).find((c) => c.cycle.id === cycle.id);
       setFinDuCycle(
         cycle?.id === undefined
           ? null
           : aUnBilanDeFin(cycle)
-            ? { id: cycle.id, nom: '', semaines: module.dureeSemaines, etat: 'termine' }
-            : boutonClore(cycle, todayIso, module)
-              ? {
-                  id: cycle.id,
-                  nom: programmeParId(cycle.programmeId)?.nom ?? cycle.programmeId,
-                  semaines: module.dureeSemaines,
-                  etat: 'aClore',
-                }
-              : null,
+            ? { id: cycle.id, etat: 'termine' }
+            : cycle.statut === 'arrete'
+              ? { id: cycle.id, etat: 'arrete' }
+              : auBout !== undefined
+                ? {
+                    id: cycle.id,
+                    etat: 'auBout',
+                    nom: programmeParId(cycle.programmeId)?.nom ?? cycle.programmeId,
+                    semaines: module.dureeSemaines,
+                    conditions: auBout.conditions,
+                  }
+                : null,
       );
 
       const [sets, readinessRows, rows] = await Promise.all([
@@ -337,6 +344,18 @@ export function TodayScreen({
   const bloc = blocInfo(blocSemaine);
 
   const textes = textesCycle(programme);
+  /*
+   * Calendrier fini : le titre suit l'ÉTAT du cycle (`regles-fin-de-cycle.md`
+   * §2). « Programme terminé » ne se dit que d'un cycle terminé, ou prêt à
+   * l'être ; jamais d'un cycle arrêté ni d'un cycle à qui il manque des
+   * séances ou des tests.
+   */
+  const finNonTerminee =
+    finDuCycle?.etat === 'arrete'
+      ? TEXTES_FIN_DE_CYCLE.carteArrete
+      : finDuCycle?.etat === 'auBout' && !finDuCycle.conditions.remplies
+        ? TEXTES_FIN_DE_CYCLE.calendrierTermine
+        : null;
   const entete =
     today.kind === 'session'
       ? { titre: state.title, sous: bloc ? bloc.name : undefined }
@@ -344,7 +363,9 @@ export function TodayScreen({
         ? { titre: 'Repos', sous: 'Récupération' }
         : today.kind === 'before'
           ? { titre: 'Ça commence bientôt', sous: textes.sousAvant }
-          : { titre: textes.fin, sous: 'Programme terminé' };
+          : finNonTerminee !== null
+            ? { titre: finNonTerminee, sous: undefined }
+            : { titre: textes.fin, sous: 'Programme terminé' };
 
   /*
    * MASS : un en-tête PERMANENT (décision de Guillaume). La marque, le nom
@@ -424,6 +445,7 @@ export function TodayScreen({
           <p className={styles.lead}>
             Dernière séance le {humanDate(today.last.date)}.
             {textes.comparerCombines &&
+              finNonTerminee === null &&
               ' Regarde l’écran Progression pour comparer tes trois combines.'}
           </p>
         )}
@@ -461,15 +483,32 @@ export function TodayScreen({
           </span>
         </a>
       )}
-      {finDuCycle?.etat === 'aClore' && (
+      {finDuCycle?.etat === 'arrete' && (
+        <a className={styles.finCycle} href="#/catalogue" data-carte-cycle-arrete>
+          <span className={styles.nutriIcon} aria-hidden="true">
+            <Icon name="book" size="22px" />
+          </span>
+          <span className={styles.nutriText}>
+            <b>{TEXTES_FIN_DE_CYCLE.carteArrete}</b>
+            <span>{TEXTES_FIN_DE_CYCLE.choisisTonProchain}</span>
+          </span>
+        </a>
+      )}
+      {finDuCycle?.etat === 'auBout' && (
         <CloreCycle
           nom={finDuCycle.nom}
           semaines={finDuCycle.semaines}
+          conditions={finDuCycle.conditions}
           onClore={async () => {
             const id = finDuCycle.id;
-            await cloreCycle(id);
+            // Refusée en base si les conditions ne tiennent plus : pas de bilan.
+            const clos = await cloreCycle(id);
             onDataChanged();
-            onFinDeCycle?.(id);
+            if (clos) onFinDeCycle?.(id);
+          }}
+          onArreter={async () => {
+            await arreterCycle(finDuCycle.id);
+            onDataChanged();
           }}
         />
       )}
