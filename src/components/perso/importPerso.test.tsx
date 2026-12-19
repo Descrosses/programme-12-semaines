@@ -150,7 +150,10 @@ describe('au catalogue', () => {
     const html = famille(catalogue('perso'), 'perso');
     expect(html).toContain('Training 1');
     expect(html).toContain('8 semaines');
-    expect(html).toContain('Disponible');
+    // Depuis le 19 décembre (« accès direct »), c'est le bouton de la ligne
+    // qui dit que le programme est ouvert : plus de pastille « Disponible ».
+    expect(html).toContain('data-action-ligne="commencer"');
+    expect(html).not.toContain('Disponible');
     expect(html).not.toContain('Aucun programme importé');
     expect(html).not.toContain('Archivés');
   });

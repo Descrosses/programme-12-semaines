@@ -42,7 +42,13 @@ import { getSession as getSessionFemmes } from '../engine/femmes/getSession';
 import { EMPTY_CONTEXT as EMPTY_FEMMES } from '../engine/femmes/types';
 import { phaseOf } from '../data/femmes/phases';
 import { DAY_OFFSET, WEEKS as WEEKS_FEMMES } from '../data/femmes/types';
-import { allSessions, cycleActif, getSettingsRow, uneSeanceEstTerminee } from '../db/repo';
+import {
+  allSessions,
+  cycleActif,
+  getSettingsRow,
+  tousLesCycles,
+  uneSeanceEstTerminee,
+} from '../db/repo';
 import { BienDemarrer } from '../components/BienDemarrer';
 import type { IdEtape } from '../data/bienDemarrer';
 import { cibleSaisie } from '../data/ciblesNutrition';
@@ -91,6 +97,7 @@ export function AccueilScreen({
   onReprendre,
   onCatalogue,
   onFamille,
+  onProgramme,
   onParcours,
   onBibliotheque,
   onQuestionnaire,
@@ -104,6 +111,11 @@ export function AccueilScreen({
    * venait de voir, et il fallait toucher une seconde fois la même famille.
    */
   onFamille: (famille: FamilleId) => void;
+  /**
+   * Accès direct (19 décembre) : un bouton de la carte retournée ouvre CE
+   * programme — le geste du catalogue (`commencerProgramme`, `App.tsx`).
+   */
+  onProgramme: (programmeId: string) => void;
   onParcours: () => void;
   /** « Bibliothèque des mouvements » (`regles-bibliotheque-mouvements.md`). */
   onBibliotheque: () => void;
@@ -118,16 +130,20 @@ export function AccueilScreen({
   const [messageDemarrer, setMessageDemarrer] = useState<string | undefined>(undefined);
   /* La famille dont la carte est retournée, et la tuile d'où elle part. */
   const [retournee, setRetournee] = useState<{ famille: Famille; depart: Rectangle } | null>(null);
+  /* Tous les cycles : la carte retournée dit lequel se reprend. */
+  const [cycles, setCycles] = useState<CycleRow[]>([]);
 
   useEffect(() => {
     let vivant = true;
     void (async () => {
-      const [cycle, reglages, seances] = await Promise.all([
+      const [cycle, reglages, seances, tous] = await Promise.all([
         cycleActif(),
         getSettingsRow(),
         allSessions(),
+        tousLesCycles(),
       ]);
       if (!vivant) return;
+      setCycles(tous);
 
       // Carte « Bien démarrer » : inutile de lire quoi que ce soit une fois
       // terminée, ou sans programme.
@@ -424,7 +440,9 @@ export function AccueilScreen({
             famille={retournee.famille}
             depart={retournee.depart}
             onFermee={() => setRetournee(null)}
+            cycles={cycles}
             onVoir={() => onFamille(retournee.famille.id)}
+            onProgramme={onProgramme}
           />
         )}
 

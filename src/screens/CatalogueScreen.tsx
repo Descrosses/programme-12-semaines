@@ -8,6 +8,13 @@
  * croire qu'il suffirait d'attendre un instant. Une mention « à venir » dit la
  * vérité sans rien promettre.
  *
+ * ── Où est le bouton (19 décembre, « accès direct ») ───────────────────────
+ *
+ * SUR LA LIGNE du programme, sans la déplier : « Commencer », « Reprendre »
+ * ou « Recommencer ». Avant, il fallait ouvrir la ligne et descendre sous les
+ * objectifs, le matériel et les prérequis. Le chevron déplie toujours le
+ * détail, pour qui veut le lire.
+ *
  * ── Ce que fait le bouton, selon ce qui existe déjà ────────────────────────
  *
  * - un cycle en cours sur ce programme → « Reprendre », qui ouvre la séance ;
@@ -21,18 +28,23 @@
  */
 
 import { accesProgramme } from '../engine/acces';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon } from '../components/Icon';
 import { EnTetePlateforme } from '../components/EnTetePlateforme';
 import { Visuel } from '../components/Visuel';
 import { HABILLAGE } from '../data/famillesVisuel';
 import {
   FAMILLES,
-  programmesImportesProposes,
-  type Famille,
+  programmesDeLaFamille,
   type FamilleId,
   type ProgrammeDefinition,
 } from '../data/catalogue';
+import {
+  LIBELLE_LIGNE,
+  actionPour,
+  cycleOuvert,
+  type ActionProgramme,
+} from '../engine/accesDirect';
 import type { CycleRow } from '../db/db';
 import { hydraterProgrammesImportes } from '../db/programmesImportes';
 import { activerCycle, demarrerCycle, tousLesCycles } from '../db/repo';
@@ -44,34 +56,21 @@ import styles from './Screens.module.css';
 import local from './Catalogue.module.css';
 import plateforme from '../styles/plateforme.module.css';
 
-/** Ce que l'utilisateur peut faire d'un programme, ici et maintenant. */
-type Action = 'reprendre' | 'commencer' | 'recommencer' | 'aucune';
-
-/**
- * Un cycle qu'on peut reprendre : en cours ou prévu. Un cycle terminé, ou
- * ARRÊTÉ (« Recommencer à zéro », 1er décembre), ne se reprend pas.
- */
-const ouvert = (c: CycleRow) => c.statut === 'en-cours' || c.statut === 'prevu';
-
-export function actionPour(programme: ProgrammeDefinition, cycles: CycleRow[]): Action {
-  if (programme.statut !== 'disponible') return 'aucune';
-  const siens = cycles.filter((c) => c.programmeId === programme.id);
-  if (siens.some(ouvert)) return 'reprendre';
-  return siens.length === 0 ? 'commencer' : 'recommencer';
-}
-
-/**
- * Les programmes d'une famille. ME, MYSELF & I n'en a aucun d'écrit : elle
- * montre ceux que la personne a importés, archivés exceptés (lot 5).
- */
-function programmesDe(famille: Famille): readonly ProgrammeDefinition[] {
-  return famille.id === 'perso' ? programmesImportesProposes() : famille.programmes;
-}
+/* `actionPour` vit dans `engine/accesDirect.ts` (partagé avec la carte
+   retournée de l'Accueil) ; il reste exporté d'ici, d'où on l'a toujours lu. */
+export { actionPour };
+type Action = ActionProgramme;
+const ouvert = cycleOuvert;
+const programmesDe = programmesDeLaFamille;
 
 /**
  * La pastille d'une ligne. Un programme qu'on SUIT (cycle en cours ou prévu,
  * celui dont le bouton dit « Reprendre ») dit « En cours » : avant le 19
  * décembre il disait « Disponible », comme celui qu'on n'a jamais commencé.
+ *
+ * « Disponible » (`dispo`) ne s'AFFICHE plus depuis l'accès direct : la
+ * ligne porte le bouton du programme, qui le dit à lui seul. L'écran ne rend
+ * que « En cours » (sous le nom) et « À venir ».
  */
 export function pastillePour(
   programme: ProgrammeDefinition,
@@ -82,13 +81,6 @@ export function pastillePour(
     ? { texte: 'En cours', ton: 'cours' }
     : { texte: 'Disponible', ton: 'dispo' };
 }
-
-const LIBELLE: Record<Action, string> = {
-  reprendre: 'Reprendre',
-  commencer: 'Commencer le programme',
-  recommencer: 'Recommencer ce programme',
-  aucune: '',
-};
 
 export function CatalogueScreen({
   familleOuverte: familleDemandee,
@@ -132,24 +124,33 @@ export function CatalogueScreen({
       ?.scrollIntoView({ block: 'start', behavior: 'auto' });
   }, [familleDemandee]);
   const [aConfirmer, setAConfirmer] = useState<ProgrammeDefinition | null>(null);
+  const occupe = useRef(false);
 
   useEffect(() => {
     void tousLesCycles().then(setCycles);
   }, []);
 
   async function agir(programme: ProgrammeDefinition, action: Action) {
-    if (action === 'aucune') return;
+    if (action === 'aucune' || occupe.current) return;
+
+    /*
+     * « Recommencer » se confirme, et la confirmation est dans le détail de
+     * la ligne : le bouton de la ligne la déplie.
+     */
+    if (action === 'recommencer' && aConfirmer?.id !== programme.id) {
+      setAConfirmer(programme);
+      setDeplie(programme.id);
+      return;
+    }
+
+    /* Un second appui pendant l'écriture ouvrirait deux cycles. */
+    occupe.current = true;
 
     if (action === 'reprendre') {
       const sien = cycles.find((c) => c.programmeId === programme.id && ouvert(c));
       if (sien?.id !== undefined) await activerCycle(sien.id);
       onDataChanged();
       onOuvrirProgramme();
-      return;
-    }
-
-    if (action === 'recommencer' && aConfirmer?.id !== programme.id) {
-      setAConfirmer(programme);
       return;
     }
 
@@ -295,46 +296,82 @@ export function CatalogueScreen({
                      * gardent leur liste simple.
                      */
                     const enParcours = programmes.some((x) => x.deblocage);
+                    const numerote = enParcours || famille.ordreConseille === true;
                     const acces = enParcours ? accesProgramme(p, cycles) : null;
                     return (
                       <li key={p.id} className={local.ligne}>
-                        <button
-                          type="button"
-                          className={local.titreLigne}
-                          onClick={() => setDeplie(ouvert ? null : p.id)}
-                          aria-expanded={ouvert}
-                        >
-                          {(enParcours || famille.ordreConseille) && (
-                            <span className={local.etape}>{rang + 1}</span>
-                          )}
-                          {/* Dans la famille, son nom est déjà dit : « CYCLE 1 » plutôt
-                            que « POWER CYCLE 1 », qui passait sur deux lignes. */}
-                          {/* Nom et durée ensemble : si la ligne manque de place,
-                            la durée passe dessous au lieu de couper le nom
-                            (« TRANSITION / 2 » à 375 px). */}
-                          <span className={local.nomDuree}>
-                            <span className={local.nom}>
-                              {p.nom.startsWith(`${famille.nom} `)
-                                ? p.nom.slice(famille.nom.length + 1)
-                                : p.nom}
-                            </span>
-                            <span className={local.duree}>{p.dureeSemaines} semaines</span>
-                          </span>
-                          <span
-                            className={`${local.etat} ${
-                              pastille.ton === 'cours'
-                                ? local.enCours
-                                : pastille.ton === 'dispo'
-                                  ? local.dispo
-                                  : ''
-                            }`}
-                            data-pastille={pastille.ton}
+                        {/*
+                          Trois voisins, jamais un bouton dans un bouton : le
+                          nom (qui déplie), le bouton du programme, le chevron
+                          (qui déplie aussi, pour le doigt seulement).
+                        */}
+                        <div className={local.teteLigne}>
+                          <button
+                            type="button"
+                            className={local.titreLigne}
+                            onClick={() => setDeplie(ouvert ? null : p.id)}
+                            aria-expanded={ouvert}
                           >
-                            {pastille.texte}
-                          </span>
-                          <Icon name={ouvert ? 'chevron-up' : 'chevron-down'} size="16px" />
-                        </button>
-                        {acces && (
+                            {numerote && <span className={local.etape}>{rang + 1}</span>}
+                            {/* Dans la famille, son nom est déjà dit : « CYCLE 1 » plutôt
+                              que « POWER CYCLE 1 », qui passait sur deux lignes. */}
+                            {/* Nom et durée ensemble : si la ligne manque de place,
+                              la durée passe dessous au lieu de couper le nom
+                              (« TRANSITION / 2 » à 375 px). */}
+                            <span className={local.nomDuree}>
+                              <span className={local.nom}>
+                                {p.nom.startsWith(`${famille.nom} `)
+                                  ? p.nom.slice(famille.nom.length + 1)
+                                  : p.nom}
+                              </span>
+                              <span className={local.duree}>{p.dureeSemaines} semaines</span>
+                            </span>
+                            {/* « À venir » reste une pastille : il n'y a pas de bouton. */}
+                            {action === 'aucune' && (
+                              <span className={local.etat} data-pastille={pastille.ton}>
+                                {pastille.texte}
+                              </span>
+                            )}
+                          </button>
+                          {/* Le bouton dit à lui seul que le programme est ouvert :
+                            la pastille « Disponible » n'a plus lieu d'être. */}
+                          {action !== 'aucune' && (
+                            <button
+                              type="button"
+                              className={local.actionLigne}
+                              data-action-ligne={action}
+                              onClick={() => void agir(p, action)}
+                            >
+                              {LIBELLE_LIGNE[action]}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className={local.chevronLigne}
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            onClick={() => setDeplie(ouvert ? null : p.id)}
+                          >
+                            <Icon name={ouvert ? 'chevron-up' : 'chevron-down'} size="16px" />
+                          </button>
+                        </div>
+                        {/* Le programme qu'on SUIT le dit, sous son nom. */}
+                        {action !== 'aucune' && pastille.ton === 'cours' && (
+                          <p
+                            className={`${local.sousLigne} ${numerote ? local.sousLigneEtape : ''}`}
+                          >
+                            <span
+                              className={`${local.etat} ${local.enCours}`}
+                              data-pastille={pastille.ton}
+                            >
+                              {pastille.texte}
+                            </span>
+                          </p>
+                        )}
+                        {/* « ✓ Disponible » sous un bouton « Commencer » se répétait :
+                          le badge ne reste que s'il dit autre chose (ce qui a
+                          débloqué l'étape, ou ce qui la débloquera). */}
+                        {acces && !(action !== 'aucune' && p.deblocage === undefined) && (
                           <p className={`${local.badge} ${acces.ouvert ? local.badgeOuvert : ''}`}>
                             <span aria-hidden="true">{acces.ouvert ? '✓' : '🔒'}</span>
                             {acces.badge}
@@ -403,16 +440,6 @@ export function CatalogueScreen({
                                   ))}
                                 </ul>
                               </>
-                            )}
-
-                            {action !== 'aucune' && aConfirmer?.id !== p.id && (
-                              <button
-                                type="button"
-                                className={local.action}
-                                onClick={() => void agir(p, action)}
-                              >
-                                {LIBELLE[action]}
-                              </button>
                             )}
 
                             {aConfirmer?.id === p.id && (

@@ -605,6 +605,7 @@ function renderScreen(
           onReprendre={ouvrirProgramme}
           onCatalogue={() => navigate({ name: 'catalogue' })}
           onFamille={(famille) => navigate({ name: 'catalogue', famille })}
+          onProgramme={commencerProgramme}
           onParcours={() => navigate({ name: 'parcours' })}
           onBibliotheque={() => navigate({ name: 'bibliotheque' })}
           onQuestionnaire={() => navigate({ name: 'questionnaire' })}

@@ -18,13 +18,22 @@
  * La carte part EXACTEMENT de la tuile touchée (son rectangle à l'écran),
  * pivote d'un demi-tour en grandissant, et revient s'y poser à la fermeture.
  * Mouvement réduit demandé par le téléphone : elle s'ouvre et se ferme sans
- * animation. « Voir les programmes » mène au catalogue sur cette famille,
- * ce que faisait la tuile avant.
+ * animation.
+ *
+ * ── Le bas de la carte : l'accès direct (19 décembre) ──────────────────────
+ *
+ * Un bouton par programme qu'on peut ouvrir tout de suite (« Reprendre MASS
+ * CONGESTION », « Commencer POWER CYCLE 1 » ; `engine/accesDirect.ts`), puis
+ * un lien vers le catalogue sur cette famille. Avant, la carte n'avait que
+ * « Voir les programmes » et il fallait encore deux touchers au catalogue.
+ * Sans bouton possible, « Voir les programmes » reste.
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import type { Famille } from '../data/catalogue';
+import { programmesDeLaFamille, type Famille, type ProgrammeDefinition } from '../data/catalogue';
+import type { CycleRow } from '../db/db';
+import { actionPour, boutonsDirects, lienDuCatalogue } from '../engine/accesDirect';
 import { HABILLAGE } from '../data/famillesVisuel';
 import { Icon } from './Icon';
 import { Visuel } from './Visuel';
@@ -51,11 +60,14 @@ export function rectangleOuvert(largeur: number, hauteur: number, hautSur = 0): 
   return { top, left: marge, width: largeur - 2 * marge, height: hauteur - top - marge };
 }
 
+/** Les programmes que le verso DÉCRIT : ceux dont les objectifs sont écrits. */
+export function programmesDecrits(famille: Famille): readonly ProgrammeDefinition[] {
+  return famille.programmes.filter((p) => p.objectifs.length > 0);
+}
+
 /** Ce que le verso affiche : les objectifs ÉCRITS, programme par programme. */
 export function qualitesDe(famille: Famille): { nom: string; objectifs: readonly string[] }[] {
-  return famille.programmes
-    .filter((p) => p.objectifs.length > 0)
-    .map((p) => ({ nom: p.nom, objectifs: p.objectifs }));
+  return programmesDecrits(famille).map((p) => ({ nom: p.nom, objectifs: p.objectifs }));
 }
 
 /** La hauteur de l'encoche de l'iPhone (0 ailleurs) : la carte ouverte passe dessous. */
@@ -79,19 +91,41 @@ const mouvementReduit = () =>
 export function FamilleRetournee({
   famille,
   depart,
+  cycles,
   onFermee,
   onVoir,
+  onProgramme,
 }: {
   famille: Famille;
   /** Le rectangle de la tuile touchée, d'où la carte part et où elle revient. */
   depart: Rectangle;
+  /** Tous les cycles du téléphone : ils disent quel programme se reprend. */
+  cycles: CycleRow[];
   onFermee: () => void;
+  /** Le catalogue, sur cette famille. */
   onVoir: () => void;
+  /** Ouvrir CE programme tout de suite : le geste du catalogue. */
+  onProgramme: (programmeId: string) => void;
 }) {
   const [phase, setPhase] = useState<Phase>('depart');
   const fermer = useRef<HTMLButtonElement>(null);
   const habillage = HABILLAGE[famille.id];
-  const qualites = qualitesDe(famille);
+  const decrits = programmesDecrits(famille);
+  /*
+   * Accès direct (19 décembre) : un bouton par programme qu'on peut ouvrir
+   * tout de suite, celui qu'on suit en premier. Aucun (famille « à venir »,
+   * rien d'importé, programme terminé à recommencer) : le bouton d'avant,
+   * « Voir les programmes ».
+   */
+  const programmes = programmesDeLaFamille(famille);
+  const boutons = boutonsDirects(programmes, cycles);
+  /* Un second appui pendant l'écriture ouvrirait deux cycles. */
+  const parti = useRef(false);
+  const ouvrir = (programmeId: string) => {
+    if (parti.current) return;
+    parti.current = true;
+    onProgramme(programmeId);
+  };
   const titreId = `famille-retournee-${famille.id}`;
 
   // Le demi-tour part au cadre suivant : le navigateur a d'abord posé la
@@ -222,17 +256,25 @@ export function FamilleRetournee({
             <div className={local.contenu}>
               <p className={local.resume}>{famille.resume}</p>
 
-              {qualites.length > 0 && (
+              {decrits.length > 0 && (
                 <>
                   <h3 className={local.rubrique}>Ce que tu développes</h3>
-                  {qualites.map((q) => (
-                    <section key={q.nom} className={local.programme}>
+                  {decrits.map((p) => (
+                    <section key={p.id} className={local.programme}>
                       {/* Toujours le NOM du programme : un objectif est celui d'un
                         cycle, pas de toute la famille (« sans recherche de force
                         maximale » est vrai de MASS CONGESTION, pas de MASS). */}
-                      <h4 className={local.nomProgramme}>{q.nom}</h4>
+                      <h4 className={local.nomProgramme}>
+                        <span>{p.nom}</span>
+                        <span className={local.dureeProgramme}>{p.dureeSemaines} semaines</span>
+                        {actionPour(p, cycles) === 'reprendre' && (
+                          <span className={local.enCours} data-en-cours>
+                            En cours
+                          </span>
+                        )}
+                      </h4>
                       <ul className={local.liste}>
-                        {q.objectifs.map((o) => (
+                        {p.objectifs.map((o) => (
                           <li key={o}>{o}</li>
                         ))}
                       </ul>
@@ -242,11 +284,30 @@ export function FamilleRetournee({
               )}
             </div>
 
-            <div className={local.actions}>
-              <button type="button" className={local.voir} onClick={onVoir}>
-                Voir les programmes
-                <Icon name="arrow-right" size="18px" />
-              </button>
+            <div className={local.actions} data-actions>
+              {boutons.map((b, rang) => (
+                <button
+                  key={b.programme.id}
+                  type="button"
+                  className={`${local.voir} ${rang > 0 ? local.voirSecond : ''}`}
+                  data-acces-direct={b.action}
+                  onClick={() => ouvrir(b.programme.id)}
+                >
+                  {b.texte}
+                  <Icon name="arrow-right" size="18px" />
+                </button>
+              ))}
+              {boutons.length > 0 ? (
+                <button type="button" className={local.lien} data-lien-catalogue onClick={onVoir}>
+                  {lienDuCatalogue(famille, programmes)}
+                  <Icon name="arrow-right" size="16px" />
+                </button>
+              ) : (
+                <button type="button" className={local.voir} onClick={onVoir}>
+                  Voir les programmes
+                  <Icon name="arrow-right" size="18px" />
+                </button>
+              )}
             </div>
           </div>
         </div>

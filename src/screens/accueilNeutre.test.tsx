@@ -15,6 +15,7 @@ const html = renderToStaticMarkup(
     onReprendre={() => {}}
     onCatalogue={() => {}}
     onFamille={() => {}}
+    onProgramme={() => {}}
     onParcours={() => {}}
     onBibliotheque={() => {}}
     onQuestionnaire={() => {}}

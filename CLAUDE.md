@@ -885,6 +885,38 @@ réinterprète pas.**
   pas). `screens/OnboardingScreen.test.tsx`,
   `components/choixSeancesMass4.test.tsx`, `screens/pastilleCatalogue.test.ts`.
 
+- **Accès direct à un programme** (Guillaume, 19 décembre : « ceux qui
+  connaissent déjà n'ont pas 4-5 clics à faire » ; deux maquettes avant /
+  après, « go »). La règle : **le bouton du programme est au premier niveau,
+  l'explication reste un toucher derrière.** Moteur pur
+  `engine/accesDirect.ts` (`actionPour` y vit désormais, toujours exporté de
+  `CatalogueScreen`). **Accueil, carte retournée** (`FamilleRetournee`) : le
+  bas porte un bouton par programme qu'on peut ouvrir (`boutonsDirects` :
+  ceux qu'on SUIT d'abord — « Reprendre MASS CONGESTION » —, puis ceux à
+  commencer, ordre du catalogue ; DEUX au plus, le premier plein, le second
+  en contour), puis un lien vers le catalogue (`lienDuCatalogue` : « Tout le
+  parcours POWER · 6 étapes », « Tout le détail de MASS · 3 programmes »,
+  « Importer ou gérer mes programmes » ; nombre compté). Aucun bouton
+  possible (famille à venir, rien d'importé, programme terminé) : « Voir les
+  programmes », comme avant. **Jamais « Recommencer » depuis la carte** : un
+  cycle neuf sur un programme déjà fait se confirme au catalogue. Le geste
+  est celui du catalogue (`onProgramme={commencerProgramme}`, `App.tsx`) : la
+  carte n'écrit rien en base. À côté du nom de chaque programme décrit : sa
+  durée, et « En cours » s'il se reprend. Depuis l'Accueil : 4 touchers → 2.
+  **Catalogue** : le bouton (« Commencer » / « Reprendre » /
+  « Recommencer », `LIBELLE_LIGNE`) est SUR LA LIGNE, voisin du nom (jamais
+  un bouton dans un bouton) ; le chevron (24 px, étroit exprès : il double le
+  nom) déplie toujours le détail, qui n'a PLUS de bouton en bas ;
+  « Recommencer » déplie la ligne sur sa confirmation. La pastille
+  « Disponible » et le badge « ✓ Disponible » ne s'affichent plus (le bouton
+  le dit) ; « En cours » passe sous le nom ; « À venir » et « Se débloque
+  après… » ne changent pas. Un second appui pendant l'écriture n'ouvre pas
+  deux cycles (carte et catalogue). Coûts acceptés : on peut démarrer sans
+  avoir lu les prérequis ; un toucher par erreur crée un cycle (il se
+  supprime dans Parcours). Vu au navigateur (402 × 874 et 375 × 667, POWER,
+  MASS, LADIES, programme terminé) ; pas sur iPhone, ME, MYSELF & I avec un
+  programme importé par les tests seulement. `screens/accesDirect.test.tsx`.
+
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
 `program.test.ts`). Si le code et le `.md` divergent, le déploiement échoue.
 Quand tu changes une prescription, change les deux.

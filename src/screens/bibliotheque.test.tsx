@@ -54,6 +54,7 @@ describe('entrée sur l’Accueil et route', () => {
         onReprendre={() => {}}
         onCatalogue={() => {}}
         onFamille={() => {}}
+        onProgramme={() => {}}
         onParcours={() => {}}
         onBibliotheque={() => {}}
         onQuestionnaire={() => {}}
