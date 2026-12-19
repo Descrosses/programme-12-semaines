@@ -937,7 +937,7 @@ réinterprète pas.**
   Aujourd'hui pour le programme affiché. Les deux exigent le seuil de 80 %
   (voir plus bas) ; date de fin = le jour de la clôture ; un cycle clos ne se rouvre
   pas ; un cycle arrêté n'est JAMAIS terminé ; LADIES se clôt seule
-  (`seClot`). `db/finDeCycle.ts` (`cloreCycle` relit la base dans une
+  (`seClot`, et sa règle au lot 2). `db/finDeCycle.ts` (`cloreCycle` relit la base dans une
   transaction), moteur pur `engine/finDeCycle.ts`, textes mot pour mot
   `data/finDeCycle.ts` (relus dans le §6 du .md). **Écran « Cycle terminé »**
   (`#/fin-de-cycle/<numéro du cycle>`, `screens/FinDeCycleScreen.tsx`, écran
@@ -986,19 +986,65 @@ réinterprète pas.**
   terminé ou prêt à l'être ; « Calendrier terminé » s'il manque quelque
   chose ; « Cycle arrêté » (avant : « Programme terminé » dans tous les cas).
   Refaire un cycle reste illimité (catalogue, « Recommencer »). Pas
-  rétroactif (un cycle déjà clos le reste) ; LADIES non concernée (lot 2).
+  rétroactif (un cycle déjà clos le reste) ; LADIES : voir le lot 2.
   Limites écrites : une séance « faite » compte quel que soit son contenu ;
   sous MASS le titre et la carte disent tous deux « Cycle arrêté ». Vu au
   navigateur (402 × 874 et 375 × 667, POWER et MASS CONGESTION), pas sur
-  iPhone. **Lot 2 : BROUILLON de Claude (19 décembre, §8 du .md), RIEN à
-  coder avant validation** (« go fin de cycle lot 2 », quatre visuels) :
-  bloc « Ta progression » (MASS, importés, LADIES : meilleure série de la
-  première séance du cycle contre celle de la dernière, exercice par
-  exercice, écart écrit comme au bilan de séance ; visibles = l'exercice qui
-  ouvre chaque séance, six au plus, le reste replié), écran « Cycle
-  terminé » de LADIES, et LADIES aux 80 % (24 / 30 ; aujourd'hui elle se
-  termine seule dès que plus rien n'attend, « non faites » comprises).
-  Quatre choix à trancher (§8.7). `data/finDeCycle.test.ts`, `engine/finDeCycle.test.ts`,
+  iPhone. **Lot 2 — FAIT** (Guillaume, 19 décembre : « on reste sur ton
+  premier choix, pas les barres comme Power. Déploie » ; §8 du .md, les
+  quatre choix du §8.7 retenus). **« Ta progression »** (MASS, importés,
+  LADIES ; JAMAIS POWER, qui a son avant · après) entre « Ton cycle en
+  chiffres » et « Et maintenant » : la meilleure série de la PREMIÈRE séance
+  d'un exercice contre la meilleure de sa DERNIÈRE, séries du cycle
+  seulement, il faut une série comparable dans DEUX séances (jamais une
+  tenue, un porté, une série ratée) ; écart écrit comme au bilan de séance
+  (`ecartEntre`, `meilleure`, exportés de `engine/progres.ts` : UNE
+  écriture) ; chaque ligne montre les DEUX séries et leurs semaines
+  (« 60 kg × 10 → 65 kg × 6 », « sem. 1 → sem. 4 »). Le compte (« 29
+  exercices comparés : 19 en hausse, 8 stables, 2 en baisse. », un groupe à
+  zéro n'est pas écrit) ; visibles = l'exercice qui OUVRE chaque séance du
+  programme (`programmes/ordreExercices.ts`, six au plus,
+  `LIGNES_VISIBLES` ; aucune ouverture comparée : les premières lignes du
+  programme) ; le reste dans un `<details>` REPLIÉ (« Voir les N autres
+  exercices » / « Replier »), ordre du programme, exercices hors programme
+  en dernier ; tout stable = une phrase ; rien à comparer = une phrase.
+  Hausse en vert, baisse en encre discrète, **ni barre, ni note, ni
+  classement : la version à barres a été montrée et REFUSÉE, ne pas y
+  revenir** (un test refuse toute barre dans le bloc). Moteur pur
+  `engine/progressionCycle.ts`, textes `TEXTES_PROGRESSION`
+  (`data/finDeCycle.ts`, relus au §8.5). **LADIES** : même écran
+  (`vueLadies`, lu dans `femmesSeances` : `engine/femmes/finDeCycle.ts` —
+  un tour = une série, maison et salle = deux exercices, gainage hors du
+  compte ; ouvertures = le premier exercice de chaque phase), son repère à
+  elle, « Voir tout mon progrès » ouvre SON onglet (`progres-ladies` →
+  `#/femmes/progres`). **LADIES aux 80 % (§8.4)** : 24 séances « faites »
+  sur 30 (`conditionsLadies`), « non faite » ne compte pas ; la clôture
+  reste AUTOMATIQUE (`clotSiFini` appelle `cloreCycle`, qui juge en base :
+  24 faites ET plus aucune séance en attente ; un cycle arrêté ne redevient
+  jamais terminé) — avant, trente « non faites » donnaient un cycle
+  « terminé ». Plus rien n'attend sous 24 : le cycle reste en cours, carte
+  `CloreCycle` (`ladies` : « Tes séances « non faites » restent ouvertes :
+  tu peux encore les faire depuis Semaine. ») sur Aujourd'hui LADIES et
+  l'Accueil, avec « Arrêter ce cycle » (`arreterCycle` accepte désormais
+  tout cycle en cours). `aUnBilanDeFin` = tout cycle terminé, LADIES
+  comprise ; `seClot` ne dit plus que « se clôt par un geste ».
+  Aujourd'hui LADIES lit le STATUT du cycle (`DonneesFemmes.fin`) : « Cycle
+  terminé » + « Voir mon bilan », la carte de ce qui manque, ou « Cycle
+  arrêté » ; la carte « Programme terminé — Les 30 séances sont faites. La
+  transition 1 et le cycle 2 s'ouvrent au catalogue. » est RETIRÉE (un test
+  la refuse). Après la dernière séance : bilan de séance, « Continuer »,
+  puis « Cycle terminé ». `cyclesAuBout` rend la durée de chaque programme
+  (`semaines` : 8 pour LADIES, pas celle d'un module). Dans Femmes.module.css,
+  `.finCycle` rend aux boutons de la carte leurs 48 px (la page LADIES lève
+  ce plancher). Pas rétroactif. Vu au navigateur (402 × 874 et 375 × 667) :
+  MASS CONGESTION (30 exercices comparés, 4 visibles, 26 repliés), LADIES
+  terminé à 26 / 30, LADIES à 20 / 30 (carte, arrêt confirmé) ; un programme
+  importé et MASS FORCE par les tests seulement ; pas sur iPhone. Limites
+  écrites (§8.6) : deux jours, pas une tendance ; « +5 kg » avec moins de
+  répétitions compte en hausse ; LADIES à la maison donne surtout « = » ; à
+  23 séances on ne voit jamais « Bravo » sans en refaire une.
+  `engine/progressionCycle.test.ts`, `engine/femmes/finDeCycle.test.ts`,
+  `screens/femmes/finDeCycleFemmes.test.tsx`, `data/finDeCycle.test.ts`, `engine/finDeCycle.test.ts`,
   `db/finDeCycle.test.ts`, `screens/finDeCycle.test.tsx`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,

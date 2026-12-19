@@ -8,11 +8,17 @@ import { conditionsDeFin, minimumDeSeances, testsPrincipaux } from '../engine/fi
 import { MASS4, moduleMass4 } from '../programmes/mass4/module';
 import { MASS_FORCE } from '../programmes/massforce/module';
 import { POWER12 } from '../programmes/power12';
+import { conditionsLadies } from '../engine/finDeCycle';
+import { ORDRE } from '../engine/femmes/avancement';
+import { ordreFemmes } from '../engine/femmes/finDeCycle';
+import { ordreDuProgramme } from '../programmes/ordreExercices';
 import {
+  LIGNES_VISIBLES,
   PART_DE_LA_BARRE,
   PART_MINIMALE_DES_SEANCES,
   PROGRAMMES_A_COMBINE_FINAL,
   TEXTES_FIN_DE_CYCLE,
+  TEXTES_PROGRESSION,
 } from './finDeCycle';
 
 const md = readFileSync(new URL('../../regles-fin-de-cycle.md', import.meta.url), 'utf8');
@@ -93,5 +99,87 @@ describe('§1.1 — les deux conditions pour terminer, relues dans le .md', () =
     expect(c.prevues).toBe(n);
     expect(c.minimum).toBe(Math.ceil(n * 0.8));
     expect(c.testsManquants).toEqual([]);
+  });
+});
+
+describe('§8 — le lot 2, relu dans le .md', () => {
+  const debut = md.indexOf('## 8. Lot 2');
+  const section = md.slice(debut).replace(/\s+/g, ' ');
+  const sous = (titre: string, fin: string) =>
+    md.slice(md.indexOf(titre), md.indexOf(fin)).replace(/\s+/g, ' ');
+
+  it('le lot 2 est validé, sans les barres', () => {
+    expect(md).toContain('## 8. Lot 2 — VALIDÉ le 19 décembre');
+    expect(section).toContain('« on reste sur ton premier choix, pas les barres comme Power »');
+    expect(section).toContain('ni barre, ni note, ni classement');
+    // La version à barres a été écartée : sa règle n'est plus dans le .md.
+    expect(section).not.toContain('Une barre par exercice');
+    expect(section).not.toContain('barre de synthèse');
+  });
+
+  for (const [cle, texte] of Object.entries(TEXTES_PROGRESSION)) {
+    it(`« ${cle} » est écrit au §8.5`, () => {
+      expect(sous('### 8.5', '### 8.6')).toContain(`« ${texte} »`);
+    });
+  }
+
+  it('le ton : ni note, ni étoile, ni classement', () => {
+    const tout = Object.values(TEXTES_PROGRESSION).join(' ');
+    expect(tout).not.toMatch(/🎉|⭐|🏆|score|classement|note \d|\/ ?20|\/ ?10/i);
+  });
+
+  it('six lignes visibles au plus', () => {
+    expect(LIGNES_VISIBLES).toBe(6);
+    expect(sous('### 8.2', '### 8.3')).toContain('Six lignes au plus, visibles');
+  });
+
+  it('§8.2 — les ouvertures de MASS CONGESTION sont celles que nomme le .md', () => {
+    const { ouvertures, ordre } = ordreDuProgramme(MASS4);
+    expect(ouvertures).toEqual([
+      'oiseau-machine',
+      'tirage-vertical-supination',
+      'ecarte-poulie-basse',
+      'squat-smith',
+    ]);
+    expect(sous('### 8.2', '### 8.3')).toContain(
+      'oiseau à la machine, tirage vertical prise supination, écarté poulie basse, squat Smith',
+    );
+    // L'ordre du programme : chaque exercice une fois.
+    expect(new Set(ordre).size).toBe(ordre.length);
+    expect(ordre).toHaveLength(30);
+  });
+
+  it('§8.2 — MASS FORCE : ses quatre mouvements évalués ouvrent ses séances', () => {
+    const { ouvertures } = ordreDuProgramme(MASS_FORCE);
+    expect(ouvertures).toHaveLength(4);
+    expect(sous('### 8.2', '### 8.3')).toContain('ses quatre mouvements évalués');
+  });
+
+  it('§8.2 — une séance déplacée (5 séances) ne change pas les ouvertures', () => {
+    const cinq = moduleMass4([{ depuisSemaine: 1, accent: 'jambes' }]);
+    expect(cinq).not.toBe(MASS4);
+    expect(ordreDuProgramme(cinq).ouvertures.sort()).toEqual(
+      ordreDuProgramme(MASS4).ouvertures.sort(),
+    );
+  });
+
+  it('§8.2 — LADIES : le premier exercice de chacune de ses trois phases', () => {
+    expect(ordreFemmes().ouvertures).toHaveLength(6);
+    expect(sous('### 8.2', '### 8.3')).toContain(
+      'le premier exercice de chacune de ses trois phases',
+    );
+  });
+
+  it('§8.4 — LADIES : 24 séances « faites » sur 30', () => {
+    const regle = sous('### 8.4', '### 8.5');
+    expect(ORDRE).toHaveLength(30);
+    expect(conditionsLadies({ faites: 24, total: ORDRE.length })).toMatchObject({
+      minimum: 24,
+      remplies: true,
+    });
+    expect(conditionsLadies({ faites: 23, total: ORDRE.length }).remplies).toBe(false);
+    expect(regle).toContain('24 séances « faites » sur 30');
+    expect(regle).toContain('« non faite » ne compte pas');
+    expect(regle).toContain('La clôture reste automatique');
   });
 });

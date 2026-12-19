@@ -639,6 +639,7 @@ function renderScreen(
           onNaviguer={(v) => navigate({ name: 'femmes', vue: v })}
           onSortir={() => navigate({ name: 'accueil' })}
           onDataChanged={refresh}
+          onFinDeCycle={ouvrirFinDeCycle}
           timer={timer}
         />
       );
@@ -673,7 +674,13 @@ function renderScreen(
             navigate(famille === null ? { name: 'catalogue' } : { name: 'catalogue', famille })
           }
           onMesExercices={() => navigate({ name: 'remplacements', finDeCycle: true })}
-          onEcranDuProgramme={(cycleId, ecran) => ouvrirDansCycle(cycleId, { name: ecran })}
+          onEcranDuProgramme={(cycleId, ecran) =>
+            ouvrirDansCycle(
+              cycleId,
+              // LADIES a ses propres écrans : son Progrès est un onglet à elle.
+              ecran === 'progres-ladies' ? { name: 'femmes', vue: 'progres' } : { name: ecran },
+            )
+          }
           onAccueil={() => navigate({ name: 'accueil' })}
         />
       );

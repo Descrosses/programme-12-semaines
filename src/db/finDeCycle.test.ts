@@ -16,6 +16,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { programmeParId } from '../data/catalogue';
 import { accesProgramme } from '../engine/acces';
 import { UN_RM_S12 } from '../data/bilanS12';
+import { ORDRE } from '../engine/femmes/avancement';
 import { derniereSeance } from '../engine/finDeCycle';
 import type { StructureProgramme } from '../programmes/types';
 import { MASS4 } from '../programmes/mass4/module';
@@ -99,6 +100,25 @@ async function combineFinal(cycleId: number, ids: readonly string[] = UN_RM_S12)
   } as never);
 }
 
+/**
+ * LADIES : les `faites` premières séances terminées, les `nonFaites` suivantes
+ * marquées « non faite » ; le reste attend.
+ */
+async function seancesLadies(cycleId: number, faites: number, nonFaites: number) {
+  await db.femmesSeances.bulkAdd(
+    ORDRE.slice(0, faites + nonFaites).map((c, i) => ({
+      cycleId,
+      semaine: c.semaine,
+      jour: c.jour,
+      version: 'maison' as const,
+      date: '2026-10-05',
+      terminee: i < faites,
+      sautee: i >= faites,
+      exercices: [],
+    })),
+  );
+}
+
 /** Un cycle POWER qui tient les deux conditions : 52 séances sur 65, cinq 1RM. */
 async function powerPret(startDate = '2026-09-28') {
   const id = await cycle('power12', 'en-cours', startDate);
@@ -147,7 +167,7 @@ describe('clore un cycle', () => {
     expect((await cycleParId(id))!.endedAt).toBe('2026-11-01');
   });
 
-  it('un cycle arrêté, prévu, LADIES ou introuvable ne se clôt pas', async () => {
+  it('un cycle arrêté, prévu, LADIES sans séance ou introuvable ne se clôt pas', async () => {
     const arrete = await cycle('power12', 'arrete');
     const prevu = await cycle('mass4', 'prevu');
     const ladies = await cycle('femmes8', 'en-cours');
@@ -345,19 +365,32 @@ describe('§1.3 — « Arrêter ce cycle »', () => {
     expect(await lireFinDeCycle(id)).toBeNull();
   });
 
-  it('un cycle terminé, arrêté, prévu, LADIES ou introuvable ne s’arrête pas d’ici', async () => {
+  it('un cycle terminé, arrêté, prévu ou introuvable ne s’arrête pas d’ici', async () => {
     const termine = await cycle('power12', 'termine');
     const arrete = await cycle('power12', 'arrete');
     const prevu = await cycle('mass4', 'prevu');
-    const ladies = await cycle('femmes8', 'en-cours');
-    for (const id of [termine, arrete, prevu, ladies, 9999]) {
+    const ladiesTermine = await cycle('femmes8', 'termine');
+    for (const id of [termine, arrete, prevu, ladiesTermine, 9999]) {
       expect(await arreterCycle(id)).toBe(false);
     }
     expect((await cycleParId(termine))!.statut).toBe('termine');
     expect((await cycleParId(termine))!.endedAt).toBe('2026-11-01');
     expect((await cycleParId(arrete))!.endedAt).toBe('2026-11-01');
     expect((await cycleParId(prevu))!.statut).toBe('prevu');
-    expect((await cycleParId(ladies))!.statut).toBe('en-cours');
+    expect((await cycleParId(ladiesTermine))!.statut).toBe('termine');
+  });
+
+  it('§8.4 — un cycle LADIES en cours s’arrête comme les autres : « arrêté », rien d’effacé', async () => {
+    const id = await cycle('femmes8', 'en-cours');
+    await seancesLadies(id, 10, 20);
+    const avant = await lignes(id);
+    expect(await arreterCycle(id)).toBe(true);
+    const c = (await cycleParId(id))!;
+    expect(c.statut).toBe('arrete');
+    expect(c.endedAt).toBe(AUJ);
+    expect(await lignes(id)).toBe(avant);
+    // Jamais « terminé » : ni bilan de fin, ni étape suivante ouverte.
+    expect(await lireFinDeCycle(id)).toBeNull();
   });
 
   it('le programme affiché ne change pas', async () => {
@@ -454,11 +487,27 @@ describe('ce que lit l’écran « Cycle terminé »', () => {
   });
   afterAll(() => db.close());
 
-  it('rien pour un cycle en cours, arrêté, LADIES ou introuvable', async () => {
+  it('rien pour un cycle en cours, arrêté ou introuvable — LADIES comprise', async () => {
     expect(await lireFinDeCycle(await cycle('power12', 'en-cours'))).toBeNull();
     expect(await lireFinDeCycle(await cycle('power12', 'arrete'))).toBeNull();
-    expect(await lireFinDeCycle(await cycle('femmes8', 'termine'))).toBeNull();
+    expect(await lireFinDeCycle(await cycle('femmes8', 'en-cours'))).toBeNull();
+    expect(await lireFinDeCycle(await cycle('femmes8', 'arrete'))).toBeNull();
     expect(await lireFinDeCycle(4242)).toBeNull();
+  });
+
+  it('§8.3 — un cycle LADIES terminé a son écran : SES séances, et celles de tout le téléphone', async () => {
+    const ancien = await cycle('femmes8', 'arrete');
+    await seancesLadies(ancien, 3, 0);
+    const id = await cycle('femmes8', 'termine');
+    await seancesLadies(id, 26, 4);
+    const d = (await lireFinDeCycle(id))!;
+    expect(d.cycle.id).toBe(id);
+    expect(d.femmes!.duCycle).toHaveLength(30);
+    expect(d.femmes!.duCycle.every((s) => s.cycleId === id)).toBe(true);
+    // Les records se jugent sur tout l'historique LADIES du téléphone.
+    expect(d.femmes!.toutes).toHaveLength(33);
+    // Un cycle POWER ou MASS n'a pas cette clé.
+    expect((await lireFinDeCycle(await cycle('mass4', 'termine')))!.femmes).toBeUndefined();
   });
 
   it('il lit SON cycle — séances, séries, combines —, pas le programme affiché', async () => {
@@ -491,5 +540,90 @@ describe('ce que lit l’écran « Cycle terminé »', () => {
     await lireFinDeCycle(power);
     await cyclesAuBout('2027-06-01');
     expect(JSON.stringify([await db.cycles.toArray(), await db.sets.toArray()])).toBe(avant);
+  });
+});
+
+describe('§8.4 — LADIES : la base ne termine un cycle qu’à 24 séances faites, plus aucune en attente', () => {
+  beforeEach(async () => {
+    await db.open();
+    for (const t of [...TABLES_PAR_CYCLE, 'femmesSeances']) await db.table(t).clear();
+    await db.cycles.clear();
+    await db.settings.clear();
+  });
+  afterAll(() => db.close());
+
+  it('trente séances « non faites » : le cycle reste en cours — il ne se « termine » plus sans être fait', async () => {
+    const id = await cycle('femmes8', 'en-cours');
+    await seancesLadies(id, 0, 30);
+    expect(await cloreCycle(id)).toBe(false);
+    expect((await cycleParId(id))!.statut).toBe('en-cours');
+  });
+
+  it('23 faites et 7 « non faites » : refusé ; 24 et 6 : terminé, daté du jour', async () => {
+    const court = await cycle('femmes8', 'en-cours');
+    await seancesLadies(court, 23, 7);
+    expect(await cloreCycle(court)).toBe(false);
+    expect((await cycleParId(court))!.statut).toBe('en-cours');
+
+    const pret = await cycle('femmes8', 'en-cours');
+    await seancesLadies(pret, 24, 6);
+    expect(await cloreCycle(pret)).toBe(true);
+    const c = (await cycleParId(pret))!;
+    expect(c.statut).toBe('termine');
+    expect(c.endedAt).toBe(AUJ);
+  });
+
+  it('24 faites mais des séances attendent encore : pas de clôture — LADIES n’a pas de dates', async () => {
+    const id = await cycle('femmes8', 'en-cours');
+    await seancesLadies(id, 24, 0);
+    expect(await cloreCycle(id)).toBe(false);
+    expect((await cycleParId(id))!.statut).toBe('en-cours');
+  });
+
+  it('un cycle LADIES arrêté ou déjà terminé n’est jamais réécrit', async () => {
+    const arrete = await cycle('femmes8', 'arrete');
+    await seancesLadies(arrete, 30, 0);
+    const termine = await cycle('femmes8', 'termine');
+    await seancesLadies(termine, 30, 0);
+    expect(await cloreCycle(arrete)).toBe(false);
+    expect(await cloreCycle(termine)).toBe(false);
+    expect((await cycleParId(arrete))!.statut).toBe('arrete');
+    expect((await cycleParId(termine))!.endedAt).toBe('2026-11-01');
+  });
+
+  it('terminer un cycle LADIES ouvre la suite du parcours, pas un cycle arrêté', async () => {
+    const id = await cycle('femmes8', 'en-cours');
+    await seancesLadies(id, 24, 6);
+    const suivante = programmeParId('femmes-transition1') ?? programmeParId('femmes-cycle2');
+    if (suivante) expect(accesProgramme(suivante, await tousLesCycles()).ouvert).toBe(false);
+    await cloreCycle(id);
+    if (suivante) expect(accesProgramme(suivante, await tousLesCycles()).ouvert).toBe(true);
+  });
+
+  it('`cyclesAuBout` : un cycle LADIES où plus rien n’attend, avec SES chiffres et SES 8 semaines', async () => {
+    const court = await cycle('femmes8', 'en-cours');
+    await seancesLadies(court, 20, 10);
+    // Des séances attendent encore : pas « au bout ».
+    const enRoute = await cycle('femmes8', 'en-cours');
+    await seancesLadies(enRoute, 20, 3);
+    const tous = await cyclesAuBout('2026-12-28');
+    expect(tous.map((c) => c.cycle.id)).toEqual([court]);
+    expect(tous[0]!.semaines).toBe(8);
+    expect(tous[0]!.conditions).toMatchObject({
+      faites: 20,
+      prevues: 30,
+      minimum: 24,
+      remplies: false,
+      testsManquants: [],
+    });
+  });
+
+  it('`cyclesAuBout` dit la durée de chaque programme', async () => {
+    const power = await powerPret('2026-01-05');
+    const mass = await massPret('2026-03-02');
+    const tous = await cyclesAuBout('2026-12-28');
+    const de = (id: number) => tous.find((c) => c.cycle.id === id)!.semaines;
+    expect(de(power)).toBe(POWER12.dureeSemaines);
+    expect(de(mass)).toBe(4);
   });
 });

@@ -7,12 +7,17 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { TEXTES_BILAN_S12 } from '../data/bilanS12';
-import { TEXTES_FIN_DE_CYCLE as T } from '../data/finDeCycle';
+import { TEXTES_FIN_DE_CYCLE as T, TEXTES_PROGRESSION as TP } from '../data/finDeCycle';
 import { bilanS12 } from '../engine/bilanS12';
 import type { ConditionsDeFin } from '../engine/finDeCycle';
 import { CloreCycle, phraseArriveAuBout } from '../components/CloreCycle';
 import { parseRoute, routeToHash } from '../state/useRoute';
-import { VueFinDeCycle, type VueFinDeCycleProps } from './FinDeCycleScreen';
+import { progressionDuCycle, type SerieDuCycle } from '../engine/progressionCycle';
+import {
+  VueFinDeCycle,
+  type ProgressionAffichee,
+  type VueFinDeCycleProps,
+} from './FinDeCycleScreen';
 
 const lire = (f: string) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 
@@ -527,5 +532,246 @@ describe('où la clôture se déclenche', () => {
     const ecran = lire('src/screens/FinDeCycleScreen.tsx');
     expect(ecran.match(/from '\.\.\/db\/[^']+'/g)).toEqual(["from '../db/finDeCycle'"]);
     expect(ecran).not.toMatch(/cloreCycle|\.put\(|\.add\(|\.update\(|localStorage/);
+  });
+});
+
+/* ══════════════════════════════════ lot 2 — « Ta progression » (§8) ══════ */
+
+let tic = 0;
+const serieDe = (
+  exerciseId: string,
+  sessionId: number,
+  week: number,
+  kg: number | null,
+  reps: number,
+): SerieDuCycle => ({
+  sessionId,
+  exerciseId,
+  week,
+  doneAt: sessionId * 1_000_000 + ++tic,
+  actualKg: kg,
+  actualReps: reps,
+  measureValue: null,
+  failed: false,
+});
+const deux = (id: string, a: [number | null, number], b: [number | null, number]) => [
+  serieDe(id, 1, 1, a[0], a[1]),
+  serieDe(id, 2, 4, b[0], b[1]),
+];
+const NOMS: Record<string, string> = {
+  oiseau: 'Oiseau à la machine',
+  tirage: 'Tirage vertical prise supination',
+  curl: 'Curl barre EZ',
+  dips: 'Dips',
+  leg: 'Leg curl allongé',
+};
+const progression = (series: SerieDuCycle[], repere: string = TP.repere): ProgressionAffichee => ({
+  bloc: progressionDuCycle({
+    series,
+    ordre: ['oiseau', 'curl', 'tirage', 'dips', 'leg'],
+    ouvertures: ['oiseau', 'tirage'],
+  }),
+  nom: (id) => NOMS[id] ?? id,
+  repere,
+});
+const MASS = progression([
+  ...deux('oiseau', [40, 12], [47.5, 12]),
+  ...deux('tirage', [60, 10], [60, 12]),
+  ...deux('curl', [25, 10], [25, 10]),
+  ...deux('dips', [null, 12], [null, 10]),
+  ...deux('leg', [30, 12], [35, 10]),
+]);
+
+describe('« Ta progression » — MASS et importés (§8.1, §8.2)', () => {
+  const html = sansCombine({ progression: MASS });
+  const t = texte(html);
+
+  it('le bloc se place entre « Ton cycle en chiffres » et « Et maintenant »', () => {
+    const rangs = [T.rubriqueChiffres, TP.rubrique, T.rubriqueSuite].map((x) => t.indexOf(x));
+    expect(rangs.every((r) => r >= 0)).toBe(true);
+    expect([...rangs].sort((a, b) => a - b)).toEqual(rangs);
+  });
+
+  it('le compte, en une phrase', () => {
+    expect(t).toContain('5 exercices comparés : 3 en hausse, 1 stable, 1 en baisse.');
+  });
+
+  it('visibles : l’exercice qui ouvre chaque séance ; le reste replié sous un bouton', () => {
+    const visibles = html.slice(
+      html.indexOf('data-lignes="visibles"'),
+      html.indexOf('data-autres'),
+    );
+    expect(visibles).toContain('Oiseau à la machine');
+    expect(visibles).toContain('Tirage vertical prise supination');
+    expect(visibles).not.toContain('Curl barre EZ');
+    const replies = html.slice(html.indexOf('data-autres'));
+    expect(html).toMatch(/<details[^>]*data-autres/);
+    expect(texte(replies)).toContain('Voir les 3 autres exercices');
+    expect(texte(replies)).toContain(TP.replier);
+    expect(replies).toContain('Curl barre EZ');
+    // Replié au départ : jamais ouvert d'office.
+    expect(html).not.toMatch(/<details[^>]*\sopen/);
+  });
+
+  it('chaque ligne montre les DEUX séries, leurs semaines et l’écart', () => {
+    expect(t).toContain('40 kg × 12 → 47,5 kg × 12');
+    expect(t).toContain('sem. 1 → sem. 4');
+    expect(t).toContain('+7,5 kg');
+    // Au poids du corps : des répétitions.
+    expect(t).toContain('12 reps → 10 reps');
+    expect(t).toContain('−2 reps');
+    // « +5 kg » ne cache pas les répétitions en moins.
+    expect(t).toContain('30 kg × 12 → 35 kg × 10');
+  });
+
+  it('hausse en vert ; une baisse dans la même encre que le reste — jamais en rouge', () => {
+    expect(html).toMatch(/data-sens="progres"[^>]*>\+7,5 kg/);
+    expect(html).toMatch(/data-sens="recul"[^>]*>−2 reps/);
+    expect(html).toMatch(/data-sens="egal"[^>]*>=/);
+    const css = lire('src/screens/FinDeCycle.module.css');
+    // Seul le progrès a une couleur à lui.
+    expect(css).toMatch(/\.ecart\[data-sens='progres'\]\s*\{\s*color: var\(--vert\)/);
+    expect(css).not.toMatch(/\.ecart\[data-sens='(recul|egal)'\]/);
+    const bloc = css.slice(css.indexOf('« Ta progression »'), css.indexOf('------ axe'));
+    expect(bloc).not.toMatch(/--rouge|--accent|red\b/);
+  });
+
+  it('ni barre, ni note, ni classement (« pas les barres comme Power »)', () => {
+    const bloc = html.slice(html.indexOf('data-progression'), html.indexOf(T.rubriqueSuite));
+    expect(bloc).not.toMatch(/class="[^"]*barre/i);
+    expect(bloc).not.toContain('style="width');
+    expect(texte(bloc)).not.toMatch(/\d ?%|\/ ?20|\/ ?10|score|classement|🏆|⭐/i);
+    // L'ordre est celui du programme : une baisse n'est ni remontée ni reléguée.
+    const noms = ['Curl barre EZ', 'Dips', 'Leg curl allongé'].map((n) => bloc.indexOf(n));
+    expect([...noms].sort((a, b) => a - b)).toEqual(noms);
+  });
+
+  it('le repère dit ce qui est comparé, sous la liste', () => {
+    expect(t).toContain(TP.repere);
+    expect(t.indexOf(TP.repere)).toBeGreaterThan(t.indexOf('Voir les 3 autres exercices'));
+  });
+
+  it('un seul exercice replié : « Voir l’autre exercice »', () => {
+    const h = sansCombine({
+      progression: progression([
+        ...deux('oiseau', [40, 12], [45, 12]),
+        ...deux('curl', [25, 10], [27.5, 10]),
+      ]),
+    });
+    expect(texte(h)).toContain(TP.voirLAutre);
+  });
+
+  it('tout est stable : une phrase à la place de la liste', () => {
+    const h = sansCombine({
+      progression: progression([
+        ...deux('oiseau', [40, 12], [40, 12]),
+        ...deux('curl', [25, 10], [25, 10]),
+      ]),
+    });
+    expect(h).toContain('data-progression="stable"');
+    expect(texte(h)).toContain('2 exercices comparés : 2 stables.');
+    expect(texte(h)).toContain(TP.toutStable);
+    expect(h).not.toContain('data-lignes');
+  });
+
+  it('rien à comparer : une phrase, ni compte ni liste', () => {
+    const h = sansCombine({ progression: progression([serieDe('oiseau', 1, 1, 40, 12)]) });
+    expect(h).toContain('data-progression="rien"');
+    expect(texte(h)).toContain(TP.rienAComparer);
+    expect(h).not.toContain('data-compte');
+    expect(h).not.toContain('data-lignes');
+  });
+
+  it('POWER n’a pas ce bloc : il a son avant · après contre la semaine 12', () => {
+    const h = rendre({ progression: MASS });
+    expect(h).not.toContain('data-progression');
+    expect(texte(h)).not.toContain(TP.rubrique);
+    expect(h).toContain('data-avant-apres');
+    const source = lire('src/screens/FinDeCycleScreen.tsx');
+    expect(source).toContain('{!power && p.progression !== undefined && <TaProgression');
+  });
+
+  it('sans le bloc (rien de lu), l’écran reste celui du lot 1', () => {
+    expect(sansCombine()).not.toContain('data-progression');
+  });
+});
+
+describe('« Cycle terminé » — LADIES (§8.3)', () => {
+  const { bilan: _retire, ...reste } = base;
+  const html = renderToStaticMarkup(
+    <VueFinDeCycle
+      {...reste}
+      nom="LADIES CYCLE 1"
+      semaines={8}
+      chiffres={{ faites: 26, prevues: 30, records: 9, tonnageKg: 0 }}
+      progression={progression(
+        [...deux('oiseau', [null, 12], [null, 15]), ...deux('tirage', [10, 12], [12, 12])],
+        TP.repereLadies,
+      )}
+      ladies
+    />,
+  );
+  const t = texte(html);
+
+  it('le même écran : bravo, 8 semaines, ses trois chiffres', () => {
+    for (const x of [T.pastille, T.bravo, '8 semaines bouclées.', 'LADIES CYCLE 1']) {
+      expect(t).toContain(x);
+    }
+    expect(t).toMatch(/26\s*\/ 30/);
+    // Tout au poids du corps : « aucune série chargée », jamais « 0 kg ».
+    expect(t).toContain(T.aucuneCharge);
+  });
+
+  it('« Ta progression » avec SON repère : le tour, et le gainage non comparé', () => {
+    expect(t).toContain(TP.rubrique);
+    expect(t).toContain(TP.repereLadies);
+    expect(t).not.toContain(TP.repere);
+    expect(t).toContain('12 reps → 15 reps');
+  });
+
+  it('la suite : son prochain programme et son Progrès — ni combine, ni « Mes exercices »', () => {
+    expect(html).toContain('data-suite="programme"');
+    expect(html).toContain('data-suite="progres"');
+    expect(html).not.toContain('data-suite="partager"');
+    expect(html).not.toContain('data-suite="exercices"');
+    expect(html).not.toContain('data-avant-apres');
+  });
+});
+
+describe('la carte du cycle arrivé au bout — LADIES (§8.4)', () => {
+  const MANQUE: ConditionsDeFin = {
+    faites: 20,
+    prevues: 30,
+    minimum: 24,
+    seancesOk: false,
+    testsManquants: [],
+    remplies: false,
+  };
+  const ladies = renderToStaticMarkup(
+    <CloreCycle
+      nom="LADIES CYCLE 1"
+      semaines={8}
+      conditions={MANQUE}
+      onClore={() => {}}
+      onArreter={() => {}}
+      ladies
+    />,
+  );
+
+  it('ses séances « non faites » se rouvrent depuis Semaine : SA phrase, pas « même en retard »', () => {
+    expect(texte(ladies)).toContain(TP.ladiesNonFaites);
+    expect(texte(ladies)).not.toContain(T.seancesOuvertes);
+  });
+
+  it('les autres programmes gardent leur phrase', () => {
+    const power = carte({ ...MANQUE, prevues: 65, minimum: 52 });
+    expect(texte(power)).toContain(T.seancesOuvertes);
+    expect(texte(power)).not.toContain(TP.ladiesNonFaites);
+  });
+
+  it('les chiffres, et « Arrêter ce cycle » — jamais « Clore »', () => {
+    expect(texte(ladies)).toContain('20 séances faites sur 30 : il en faut 24.');
+    expect(texte(ladies)).toContain(T.arreter);
+    expect(ladies).not.toContain('data-clore="demander"');
   });
 });

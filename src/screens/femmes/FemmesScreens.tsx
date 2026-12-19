@@ -40,6 +40,9 @@ import { getSession } from '../../engine/femmes/getSession';
 import { restLabel } from '../../engine/femmes/format';
 import { estFaite, estSautee, type Avancement } from '../../engine/femmes/avancement';
 import type { SafetyAnswers, SessionContext } from '../../engine/femmes/types';
+import { CloreCycle } from '../../components/CloreCycle';
+import { TEXTES_FIN_DE_CYCLE, TEXTES_PROGRESSION } from '../../data/finDeCycle';
+import type { ConditionsDeFin } from '../../engine/finDeCycle';
 import { Bandeau, Ico, NavFemmes, type OngletFemmes } from './Pieces';
 import s from './Femmes.module.css';
 
@@ -69,7 +72,19 @@ export interface DonneesFemmes {
   avance: Avancement;
   /** `YYYY-MM-DD` du démarrage du cycle. */
   depuis: string;
+  /**
+   * La fin du cycle (`regles-fin-de-cycle.md` §8.4). Absent : cycle en cours
+   * où des séances attendent encore — rien à dire.
+   */
+  fin?: FinDuCycleFemmes;
 }
+
+/** Ce qu'Aujourd'hui dit d'un cycle LADIES arrivé au bout, terminé ou arrêté. */
+export type FinDuCycleFemmes =
+  | { etat: 'termine' }
+  | { etat: 'arrete' }
+  /** Plus aucune séance n'attend, mais le cycle est encore en cours. */
+  | { etat: 'au-bout'; nom: string; semaines: number; conditions: ConditionsDeFin };
 
 /** Le nombre de jours depuis le démarrage, ou `null` sans date lisible. */
 function joursDepuis(iso: string): number | null {
@@ -94,6 +109,9 @@ export function FemmesAujourdhui({
   onAller,
   onCommencer,
   onNonFaite,
+  onVoirBilan,
+  onClore,
+  onArreter,
 }: {
   etat: EtatFemmes;
   donnees: DonneesFemmes;
@@ -101,6 +119,11 @@ export function FemmesAujourdhui({
   onCommencer: () => void;
   /** « Séance non faite » : passe à la suivante sans la faire. */
   onNonFaite: () => void;
+  /** Cycle terminé : ouvre son écran « Cycle terminé ». */
+  onVoirBilan?: () => void;
+  /** Cycle arrivé au bout : les gestes de la carte (ils écrivent en base). */
+  onClore?: () => Promise<void> | void;
+  onArreter?: () => Promise<void> | void;
 }) {
   const phase = phaseOf(etat.semaine);
   const seance = useMemo(
@@ -108,6 +131,7 @@ export function FemmesAujourdhui({
     [etat, donnees.ctx],
   );
   const { faites, total, termine } = donnees.avance;
+  const fin = donnees.fin;
   const jours = joursDepuis(donnees.depuis);
   const dejaFaite = estFaite(donnees.seances, etat.semaine, etat.jour);
 
@@ -146,13 +170,39 @@ export function FemmesAujourdhui({
           </span>
         </section>
 
-        {termine && (
-          <section className={`${s.carte} ${s.carteRose}`}>
-            <h2 className={s.carteTitre}>Programme terminé</h2>
-            <p className={s.carteTexte}>
-              Les {total} séances sont faites. La transition 1 et le cycle 2 s’ouvrent au catalogue.
-            </p>
+        {/*
+          La fin du cycle (§8.4). « Programme terminé — Les 30 séances sont
+          faites… » n'existe plus : elle disait « faites » pour des séances
+          passées, et annonçait deux étapes « à venir ».
+        */}
+        {fin?.etat === 'termine' && (
+          <section className={`${s.carte} ${s.carteRose}`} data-fin-ladies="termine">
+            <h2 className={s.carteTitre}>{TEXTES_FIN_DE_CYCLE.carteAujourdhui}</h2>
+            <p className={s.carteTexte}>{TEXTES_FIN_DE_CYCLE.carteAujourdhuiSous}</p>
+            {onVoirBilan && (
+              <button type="button" className={`${s.cta} ${s.ctaDansCarte}`} onClick={onVoirBilan}>
+                {TEXTES_FIN_DE_CYCLE.voirMonBilan}
+              </button>
+            )}
           </section>
+        )}
+        {fin?.etat === 'arrete' && (
+          <section className={`${s.carte} ${s.carteRose}`} data-fin-ladies="arrete">
+            <h2 className={s.carteTitre}>{TEXTES_FIN_DE_CYCLE.carteArrete}</h2>
+            <p className={s.carteTexte}>{TEXTES_PROGRESSION.ladiesArrete}</p>
+          </section>
+        )}
+        {fin?.etat === 'au-bout' && onClore && onArreter && (
+          <div className={s.finCycle}>
+            <CloreCycle
+              nom={fin.nom}
+              semaines={fin.semaines}
+              conditions={fin.conditions}
+              onClore={onClore}
+              onArreter={onArreter}
+              ladies
+            />
+          </div>
         )}
 
         {/* La carte d'action : jour et durée en tête, lieu en pastille à

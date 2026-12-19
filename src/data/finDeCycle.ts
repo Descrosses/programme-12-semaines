@@ -77,3 +77,33 @@ export const PROGRAMMES_A_COMBINE_FINAL: readonly string[] = ['power12'];
 
 /** §4.3 — la plus grande des deux mesures tient cette part de la barre. */
 export const PART_DE_LA_BARRE = 80;
+
+/**
+ * « Ta progression » et LADIES (`regles-fin-de-cycle.md` §8.5, lot 2 VALIDÉ le
+ * 19 décembre), mot pour mot.
+ */
+export const TEXTES_PROGRESSION = {
+  rubrique: 'Ta progression',
+  semaine: 'sem.',
+  exercicesCompares: 'exercices comparés :',
+  exerciceCompare: 'exercice comparé :',
+  enHausse: 'en hausse',
+  stables: 'stables',
+  stable: 'stable',
+  enBaisse: 'en baisse',
+  voirLesAutres: 'Voir les N autres exercices',
+  voirLAutre: 'Voir l’autre exercice',
+  replier: 'Replier',
+  repere:
+    'La meilleure série de ta première séance contre celle de ta dernière, exercice par exercice. Les tenues ne sont pas comparées.',
+  repereLadies:
+    'Le meilleur tour de ta première séance contre celui de ta dernière, exercice par exercice. Le gainage n’est pas comparé.',
+  toutStable: 'Tes charges et tes répétitions sont les mêmes au début et à la fin du cycle.',
+  rienAComparer: 'Aucun exercice fait dans deux séances de ce cycle : rien à comparer.',
+  ladiesNonFaites:
+    'Tes séances « non faites » restent ouvertes : tu peux encore les faire depuis Semaine.',
+  ladiesArrete: 'Ce cycle est arrêté. Tes séances et tes charges restent dans Progrès.',
+} as const;
+
+/** §8.2 — les lignes montrées d'office : six au plus. */
+export const LIGNES_VISIBLES = 6;

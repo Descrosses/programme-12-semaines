@@ -6,7 +6,7 @@
  */
 
 import { db, type FemmesSeanceRow, type ProfilFemmes } from './db';
-import { terminerCycle } from './repo';
+import { cloreCycle } from './finDeCycle';
 import { avancement } from '../engine/femmes/avancement';
 import type { DayIndex, Version } from '../data/femmes/types';
 import type { ExerciseRecord } from '../engine/femmes/types';
@@ -120,13 +120,16 @@ export async function marquerSeanceFemmesNonFaite(input: {
   return clotSiFini(input.cycleId);
 }
 
-/** Clôt le cycle quand plus aucune séance n'attend. `true` s'il vient de se clore. */
+/**
+ * La clôture automatique de LADIES (`regles-fin-de-cycle.md` §8.4) : le cycle
+ * se clôt quand plus aucune séance n'attend ET que 24 des 30 sont « faites »
+ * (« non faite » ne compte pas). `true` s'il vient de se clore.
+ *
+ * C'est `cloreCycle` qui juge, en base : un cycle arrêté ou déjà terminé n'est
+ * jamais réécrit, et sous les 24 séances il reste en cours.
+ */
 async function clotSiFini(cycleId: number): Promise<boolean> {
-  if (!avancement(await seancesFemmes(cycleId)).termine) return false;
-  const cycle = await db.cycles.get(cycleId);
-  if (cycle?.statut === 'termine') return false;
-  await terminerCycle(cycleId);
-  return true;
+  return cloreCycle(cycleId);
 }
 
 /**

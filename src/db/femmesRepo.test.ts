@@ -169,6 +169,70 @@ describe('séances FEMMES en base', () => {
     expect((await db.cycles.get(id))?.statut).toBe('termine');
   });
 
+  /* ── §8.4 de `regles-fin-de-cycle.md` : 24 séances « faites » sur 30 ── */
+
+  /** Les `faites` premières séances terminées, toutes les autres « non faites ». */
+  async function parcourir(id: number, faites: number): Promise<boolean[]> {
+    const fins: boolean[] = [];
+    for (const [i, c] of ORDRE.entries()) {
+      const base = { cycleId: id, semaine: c.semaine, jour: c.jour, version: 'maison' as const };
+      fins.push(
+        i < faites
+          ? await terminerSeanceFemmes(base)
+          : await marquerSeanceFemmesNonFaite({ ...base, nonFaite: true }),
+      );
+    }
+    return fins;
+  }
+
+  it('trente séances « non faites » ne terminent plus le cycle', async () => {
+    const id = await cycleFemmes();
+    expect((await parcourir(id, 0)).some(Boolean)).toBe(false);
+    expect((await db.cycles.get(id))?.statut).toBe('en-cours');
+  });
+
+  it('23 faites, 7 « non faites » : le cycle reste en cours', async () => {
+    const id = await cycleFemmes();
+    expect((await parcourir(id, 23)).some(Boolean)).toBe(false);
+    expect((await db.cycles.get(id))?.statut).toBe('en-cours');
+    expect((await db.cycles.get(id))?.endedAt).toBe('');
+  });
+
+  it('24 faites, 6 « non faites » : il se clôt à la dernière séance passée, une seule fois', async () => {
+    const id = await cycleFemmes();
+    const fins = await parcourir(id, 24);
+    expect(fins.filter(Boolean)).toHaveLength(1);
+    expect(fins[fins.length - 1]).toBe(true);
+    expect((await db.cycles.get(id))?.statut).toBe('termine');
+  });
+
+  it('à 23 séances, rouvrir une « non faite » et la faire clôt le cycle', async () => {
+    const id = await cycleFemmes();
+    await parcourir(id, 23);
+    const c = ORDRE[25]!;
+    const base = { cycleId: id, semaine: c.semaine, jour: c.jour, version: 'maison' as const };
+    // « Marquée non faite — annuler » : elle attend de nouveau, rien ne se clôt.
+    expect(await marquerSeanceFemmesNonFaite({ ...base, nonFaite: false })).toBe(false);
+    expect(await terminerSeanceFemmes(base)).toBe(true);
+    expect((await db.cycles.get(id))?.statut).toBe('termine');
+  });
+
+  it('un cycle ARRÊTÉ ne redevient jamais « terminé » en finissant ses séances', async () => {
+    const id = await cycleFemmes();
+    await parcourir(id, 23);
+    await db.cycles.update(id, { statut: 'arrete', endedAt: '2026-12-01' });
+    const c = ORDRE[25]!;
+    expect(
+      await terminerSeanceFemmes({
+        cycleId: id,
+        semaine: c.semaine,
+        jour: c.jour,
+        version: 'maison',
+      }),
+    ).toBe(false);
+    expect(await db.cycles.get(id)).toMatchObject({ statut: 'arrete', endedAt: '2026-12-01' });
+  });
+
   it('deux tours validés coup sur coup : aucun n’efface l’autre', async () => {
     const id = await cycleFemmes();
     const base = { cycleId: id, semaine: 1, jour: 0 as const, version: 'maison' as const };

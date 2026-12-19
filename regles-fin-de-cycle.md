@@ -1,7 +1,8 @@
 # Règles — la fin d'un cycle
 
 **Statut : lot 1 VALIDÉ le 19 décembre** (Guillaume, sur maquette : « go fin
-de cycle lot 1 »). Le lot 2 (§8) n'est pas codé.
+de cycle lot 1 »). **Lot 2 VALIDÉ le 19 décembre** (§8 : « Ta progression »
+et LADIES ; « on reste sur ton premier choix, pas les barres comme Power »).
 
 **Révision du 19 décembre** (Guillaume, après le déploiement, « go seuil
 80 ») : « Pour qu'un programme soit terminé, il doit y avoir au moins 80 % du
@@ -20,8 +21,9 @@ Ce fichier est la source de vérité. Un test le relit (`data/finDeCycle.test.ts
 
 ## 1. Quand un cycle se termine
 
-POWER, MASS et les programmes importés. LADIES n'est pas concernée : son
-cycle se clôt déjà seul, quand plus aucune séance n'attend.
+POWER, MASS et les programmes importés. LADIES a sa règle au §8.4 (lot 2) :
+elle n'a pas de dates, son cycle se clôt seul quand plus aucune séance
+n'attend ET que ses 80 % y sont.
 
 ### 1.1 Les deux conditions pour terminer
 
@@ -211,7 +213,7 @@ programme affiché, il le redevient, et l'écran le dit avant le toucher.
 
 Le même écran, avec ce qui ne demande aucune règle nouvelle : 4.1, 4.2 et 4.5
 (points 1 et 4). Ni cible, ni axe : aucune règle n'existe pour eux, l'appli
-n'en invente pas. Leur bloc « Ta progression » est au lot 2.
+n'en invente pas. Leur bloc « Ta progression » est celui du lot 2 (§8.1, §8.2).
 
 ## 6. Les textes, mot pour mot
 
@@ -249,18 +251,21 @@ n'en invente pas. Leur bloc « Ta progression » est au lot 2.
   cycle ne se termine jamais : il n'a ni « Bravo », ni bilan de fin. Voulu.
 - Le seuil compte des séances « faites », pas leur contenu : une séance
   terminée avec une seule série compte.
-- LADIES n'a pas ces conditions (§1).
+- LADIES : son seuil et sa clôture sont au §8.4.
 - La date de fin est le jour de la clôture, pas celui de la dernière séance :
   un cycle clos trois semaines après sa fin dit cette date-là.
 - Un cycle terminé qui reste le programme affiché garde ses écrans
   (Aujourd'hui, Semaine) : seules les cartes de tête changent.
 
-## 8. Lot 2 — BROUILLON de Claude (19 décembre), rien à coder avant validation
+## 8. Lot 2 — VALIDÉ le 19 décembre
 
 Guillaume, 19 décembre : « go fin de cycle lot 2 ». Deux choses : le bloc
 « Ta progression » (MASS, programmes importés, LADIES) et l'écran « Cycle
 terminé » de LADIES, avec sa règle des 80 %. Maquette : quatre visuels du
-19 décembre, puis trois avec les barres (chiffres d'exemple).
+19 décembre. Une version avec des barres, comme l'avant · après de POWER, a
+été montrée et ÉCARTÉE (Guillaume : « on reste sur ton premier choix, pas les
+barres comme Power ») : ne pas y revenir. Les quatre choix du §8.7 sont
+retenus.
 
 ### 8.1 « Ta progression » — la règle
 
@@ -282,7 +287,8 @@ côte.
   sinon « = ». En hausse, stable, en baisse : rien d'autre.
 - **Chaque ligne montre les deux séries** : « 80 kg × 8 → 90 kg × 8 », au
   poids du corps « 8 reps → 10 reps », et les semaines des deux séances
-  (« sem. 1 → sem. 4 »). L'écart ne cache donc rien : « 60 kg × 10 → 65 kg ×
+  (« sem. 1 → sem. 4 » ; une seule quand c'est la même semaine). L'écart ne
+  cache donc rien : « 60 kg × 10 → 65 kg ×
   6 » dit « +5 kg », et la ligne montre les quatre répétitions en moins.
 
 ### 8.2 Ce que l'écran montre
@@ -297,24 +303,14 @@ Le bloc se place entre « Ton cycle en chiffres » et « Et maintenant ».
    vertical prise supination, écarté poulie basse, squat Smith. MASS FORCE :
    ses quatre mouvements évalués. LADIES : le premier exercice de chacune de
    ses trois phases.
+   Si aucune de ces ouvertures n'est comparée (une séance qui s'ouvre sur
+   une tenue), les six premières lignes du programme tiennent leur place.
 3. **Le reste replié** : « Voir les 25 autres exercices », dans l'ordre du
    programme ; les exercices hors programme (remplacés à la main) en dernier.
 4. **Le repère**, sous la liste.
 
-Hausse en vert ; baisse en encre discrète, jamais en rouge ; ni note, ni
-classement.
-
-**Le graphique, comme l'avant · après de POWER** (Guillaume, 19 décembre :
-« Et un visuel graphique comme Power ? ») :
-
-- **Une barre par exercice**, sous sa ligne, dessinée avec la règle de POWER
-  (§4.3, `PART_DE_LA_BARRE`) : la plus petite des deux valeurs sur la plus
-  grande, ramenée à 80 % de la piste ; le reste jusqu'à 80 % est l'écart —
-  vert en hausse, hachuré en baisse, rien quand c'est stable. La barre suit
-  le chiffre de l'écart : les kilos s'ils diffèrent, sinon les répétitions.
-  Aucune cible n'est tracée : il n'en existe pas.
-- **Une barre de synthèse**, sous le compte : trois segments à la largeur des
-  trois groupes (en hausse en vert, stables en gris, en baisse hachuré).
+Hausse en vert ; baisse en encre discrète, jamais en rouge ; ni barre, ni
+note, ni classement.
 
 - **Tout est stable** : la liste est remplacée par une phrase (§8.5).
 - **Rien à comparer** (aucun exercice fait dans deux séances) : une phrase.
@@ -362,6 +358,7 @@ seule donnent un cycle « terminé », qui ouvre la suite du parcours.
 ### 8.5 Les textes, mot pour mot
 
 - Rubrique : « Ta progression »
+- Semaines : « sem. »
 - Compte : « exercices comparés : », « exercice comparé : », « en hausse »,
   « stables », « stable », « en baisse »
 - Bouton : « Voir les N autres exercices », « Voir l’autre exercice »,
@@ -371,6 +368,7 @@ seule donnent un cycle « terminé », qui ouvre la suite du parcours.
 - Tout est stable : « Tes charges et tes répétitions sont les mêmes au début et à la fin du cycle. »
 - Rien à comparer : « Aucun exercice fait dans deux séances de ce cycle : rien à comparer. »
 - LADIES, séances manquantes : « Tes séances « non faites » restent ouvertes : tu peux encore les faire depuis Semaine. »
+- LADIES, cycle terminé : « Voir mon bilan » ; cycle arrêté : « Ce cycle est arrêté. Tes séances et tes charges restent dans Progrès. »
 
 Les autres textes sont ceux du §6 (« Pour terminer ce programme : »,
 « séances faites sur », « il en faut », « Arrêter ce cycle », « Cycle
@@ -391,10 +389,8 @@ terminé », « Cycle arrêté »…).
   d'exercices faits deux fois : le bloc peut être court, ou réduit à sa
   phrase.
 - MASS FORCE : le bloc ne lit pas les 1RM du combiné, seulement les séries.
-- La barre montre une PROPORTION : « +10 kg » sur 80 kg et « +5 kg » sur
-  40 kg dessinent le même trait. Les kilos se lisent dans le chiffre.
 
-### 8.7 À trancher
+### 8.7 Les quatre choix retenus
 
 1. **Les lignes visibles = l'exercice qui ouvre chaque séance**, six au plus,
    le reste replié. Recommandé : c'est la seule sélection qui ne demande
