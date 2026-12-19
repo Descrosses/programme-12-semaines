@@ -492,6 +492,19 @@ réinterprète pas.**
   `engine/progresCommun.test.ts`, `engine/femmes/progres.test.ts`,
   `components/progresCommun.test.tsx`.
 
+- `programme-mass-hypertrophie.md` — **BROUILLON de Claude (19 décembre),
+  RIEN à coder avant validation.** Le programme manquant de MASS (`mass8`) :
+  8 semaines, 4 séances (haut / bas deux fois : A Pecs-dos-triceps, B Jambes
+  quadriceps, C Épaules-dos-biceps, D Jambes ischios-fessiers), 5e séance
+  « Bras, épaules » PROPOSÉE à partir de la S5 sous trois conditions (8
+  séances des S3-S4 faites, séances de S4 ≤ 75 min, récupération déclarée).
+  Aucune semaine identique (§5) : réserve 3 → 1, séries +1 en S3/S4/S6,
+  zone 10-12 → 8-10 en S5, techniques sur l'isolation en S4/S6/S7 (jamais
+  d'échec sur un polyarticulaire), S8 allégée ; charge par la règle
+  « plage » de MASS FORCE (augmente / garde / baisse, aucun kilo). Sources
+  tierces (programme en captures, livre de prise de masse) : idées
+  générales seulement, ni reproduites ni nommées. Sept choix (§11).
+
 - `programme-perte-de-poids.md` — **BROUILLON v2 de Claude (4 décembre),
   RIEN à coder : seule la synthèse du §14.4 est validée.** **EN PAUSE
   depuis le 5 décembre** (Guillaume : « on reprendra ici quand j'aurai décidé
