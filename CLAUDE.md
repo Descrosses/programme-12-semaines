@@ -932,10 +932,10 @@ réinterprète pas.**
   `SessionScreen`, AVANT la sauvegarde en ligne ; une clôture en panne ne
   retient personne) ; ou le bouton « Clore ce cycle et voir mon bilan »
   (`components/CloreCycle.tsx`, confirmé, n'écrit rien lui-même) quand le
-  CALENDRIER est arrivé au bout (`boutonClore`, pauses lues) — sur l'Accueil
-  pour CHAQUE cycle en cours concerné (`cyclesAClore`, affiché ou non), sur
-  Aujourd'hui pour le programme affiché. AUCUN seuil de séances (limite
-  écrite) ; date de fin = le jour de la clôture ; un cycle clos ne se rouvre
+  cycle est ARRIVÉ AU BOUT (`arriveAuBout`, pauses lues) — sur l'Accueil
+  pour CHAQUE cycle en cours concerné (`cyclesAuBout`, affiché ou non), sur
+  Aujourd'hui pour le programme affiché. Les deux exigent le seuil de 80 %
+  (voir plus bas) ; date de fin = le jour de la clôture ; un cycle clos ne se rouvre
   pas ; un cycle arrêté n'est JAMAIS terminé ; LADIES se clôt seule
   (`seClot`). `db/finDeCycle.ts` (`cloreCycle` relit la base dans une
   transaction), moteur pur `engine/finDeCycle.ts`, textes mot pour mot
@@ -959,7 +959,38 @@ réinterprète pas.**
   maintenant ? »), Aujourd'hui (carte « Cycle terminé »), Parcours (« Voir
   mon bilan » sous un cycle terminé). Vu au navigateur (402 × 874 et
   375 × 667) sous POWER (avec et sans S12) et MASS CONGESTION ; un importé
-  par les tests seulement ; pas sur iPhone. **Lot 2, pas fait** : l'écran de
+  par les tests seulement ; pas sur iPhone.
+  **Seuil de 80 % — FAIT** (Guillaume, 19 décembre, « go seuil 80 » ; §1.1 à
+  §1.3 du .md). Un cycle ne passe à « terminé » que si DEUX conditions
+  tiennent : au moins 80 % des séances « faites » (arrondi VERS LE HAUT :
+  POWER 52 / 65, MASS CONGESTION 13 / 16, 16 / 20 à cinq séances ; « non
+  faite » ne compte pas — `PART_MINIMALE_DES_SEANCES`, `minimumDeSeances`) et,
+  sous POWER seul (`PROGRAMMES_A_COMBINE_FINAL`), les CINQ 1RM de la semaine
+  12 mesurés (`UN_RM_S12` ; sauts, sprints, tractions strictes et abdos ne
+  bloquent pas). `conditionsDeFin` (moteur pur) ; **c'est `cloreCycle` qui
+  refuse en base** (séances et combine final relus dans la transaction) :
+  aucun écran ne peut passer outre, et la dernière séance d'un cycle
+  incomplet ne clôt rien. « Arrivé au bout » = date de la dernière séance
+  passée OU dernière séance faite ; `cyclesAuBout` rend chaque cycle avec
+  SES conditions. La carte `CloreCycle` a deux états (`data-clore-cycle`) :
+  `pret` = « Clore ce cycle… » comme avant ; `manque` = ce qui manque EN
+  CHIFFRES (« 41 séances faites sur 65 : il en faut 52. », les 1RM absents
+  nommés), « Tes séances restent ouvertes… », « Ouvrir ce programme »
+  (Accueil seulement : `ouvrirDansCycle`) et **« Arrêter ce cycle »**,
+  confirmé (`arreterCycle` : statut `arrete`, date du jour, rien d'effacé,
+  programme affiché INCHANGÉ ; jamais `termine`, donc ni « Bravo » ni étape
+  suivante ouverte). Un cycle arrêté resté affiché : pastille « Arrêté » +
+  « Et maintenant ? » sur l'Accueil, carte « Cycle arrêté » sur Aujourd'hui.
+  **Le titre d'Aujourd'hui, calendrier fini, suit l'état du cycle** :
+  « 12 semaines bouclées · Programme terminé » seulement pour un cycle
+  terminé ou prêt à l'être ; « Calendrier terminé » s'il manque quelque
+  chose ; « Cycle arrêté » (avant : « Programme terminé » dans tous les cas).
+  Refaire un cycle reste illimité (catalogue, « Recommencer »). Pas
+  rétroactif (un cycle déjà clos le reste) ; LADIES non concernée (lot 2).
+  Limites écrites : une séance « faite » compte quel que soit son contenu ;
+  sous MASS le titre et la carte disent tous deux « Cycle arrêté ». Vu au
+  navigateur (402 × 874 et 375 × 667, POWER et MASS CONGESTION), pas sur
+  iPhone. **Lot 2, pas fait** : l'écran de
   LADIES, le bloc « Ta progression » de MASS et des importés (à écrire et
   valider d'abord). `data/finDeCycle.test.ts`, `engine/finDeCycle.test.ts`,
   `db/finDeCycle.test.ts`, `screens/finDeCycle.test.tsx`.

@@ -10,11 +10,16 @@
  *   semaine 12 (`engine/bilanS12.ts`), jamais recalculés ici.
  */
 
-import { PART_DE_LA_BARRE, TEXTES_FIN_DE_CYCLE as T } from '../data/finDeCycle';
-import { TEXTES_BILAN_S12 } from '../data/bilanS12';
+import {
+  PART_DE_LA_BARRE,
+  PART_MINIMALE_DES_SEANCES,
+  PROGRAMMES_A_COMBINE_FINAL,
+  TEXTES_FIN_DE_CYCLE as T,
+} from '../data/finDeCycle';
+import { CIBLES_S12, TEXTES_BILAN_S12, UN_RM_S12 } from '../data/bilanS12';
 import type { DayIndex } from '../data/types';
 import type { StructureProgramme } from '../programmes/types';
-import type { BilanS12, LigneBilanS12, VerdictS12 } from './bilanS12';
+import { valeur, type BilanS12, type LigneBilanS12, type VerdictS12 } from './bilanS12';
 import { humanDateShort, locateToday, type PauseCalendrier } from './calendar';
 import { fr } from './format';
 import { tonnage, type SerieProgres, type UniteParDefaut } from './progres';
@@ -63,13 +68,105 @@ export function seClot(cycle: Pick<CycleAClore, 'programmeId' | 'statut'>): bool
   return cycle.statut === 'en-cours' && cycle.programmeId !== PROGRAMME_LADIES;
 }
 
-/** §1, cas 2 — le bouton « Clore » : cycle en cours, calendrier arrivé au bout. */
-export function boutonClore(
+/**
+ * §1.2, cas 2 — le cycle est ARRIVÉ AU BOUT : encore en cours, et soit la date
+ * de sa dernière séance est passée, soit cette dernière séance est faite.
+ * C'est ce qui fait paraître la carte (§2) ; ce qu'elle propose dépend des
+ * conditions (`conditionsDeFin`).
+ */
+export function arriveAuBout(
   cycle: CycleAClore,
   todayIso: string,
   prog: StructureProgramme,
+  seances: readonly SeanceDuCycle[],
 ): boolean {
-  return seClot(cycle) && calendrierFini(cycle.startDate, todayIso, prog, cycle.pauses);
+  if (!seClot(cycle)) return false;
+  if (calendrierFini(cycle.startDate, todayIso, prog, cycle.pauses)) return true;
+  const d = derniereSeance(prog);
+  return (
+    d !== null && seances.some((s) => s.status === 'done' && s.week === d.week && s.day === d.day)
+  );
+}
+
+// ------------------------------------------- §1.1 les conditions pour terminer --
+
+/** Ce que les conditions lisent d'une séance du cycle. */
+export interface SeanceDuCycle {
+  week: number;
+  day?: number;
+  status: string;
+}
+
+/** Faites / prévues, comme le Progrès : jamais plus de faites que de prévues. */
+function seancesDuProgramme(
+  prog: StructureProgramme,
+  seances: readonly SeanceDuCycle[],
+): { faites: number; prevues: number } {
+  const r = regularite(
+    prog.semaines.map((week) => ({ week, prevues: prog.joursDeLaSemaine(week).length })),
+    seances.filter((s) => s.status === 'done'),
+  );
+  return { faites: r.faites, prevues: r.prevues };
+}
+
+/** Le minimum de séances : 80 % des prévues, arrondi VERS LE HAUT. */
+export function minimumDeSeances(prevues: number): number {
+  return Math.ceil((prevues * PART_MINIMALE_DES_SEANCES) / 100);
+}
+
+/** Les mouvements principaux du combine final : les cinq 1RM de la semaine 12. */
+export function testsPrincipaux(programmeId: string): { id: string; libelle: string }[] {
+  if (!PROGRAMMES_A_COMBINE_FINAL.includes(programmeId)) return [];
+  return UN_RM_S12.map((id) => ({
+    id,
+    libelle: CIBLES_S12.find((c) => c.id === id)?.libelle ?? id,
+  }));
+}
+
+export interface ConditionsDeFin {
+  faites: number;
+  prevues: number;
+  /** Le nombre de séances faites qu'il faut au moins. */
+  minimum: number;
+  seancesOk: boolean;
+  /** Les 1RM du combine final sans mesure, par leur nom ; vide sans combine final. */
+  testsManquants: string[];
+  /** Les DEUX conditions sont remplies : le cycle peut se terminer. */
+  remplies: boolean;
+}
+
+/** §1.1 — les deux conditions, lues sur les séances et le combine final du cycle. */
+export function conditionsDeFin(entree: {
+  prog: StructureProgramme;
+  programmeId: string;
+  seances: readonly SeanceDuCycle[];
+  /** Les mesures de la semaine 12 ; `null` si rien n'est saisi. */
+  combineFinal: Record<string, number | null> | null;
+}): ConditionsDeFin {
+  const { faites, prevues } = seancesDuProgramme(entree.prog, entree.seances);
+  const minimum = minimumDeSeances(prevues);
+  const seancesOk = faites >= minimum;
+  const testsManquants = testsPrincipaux(entree.programmeId)
+    .filter((t) => valeur(entree.combineFinal, t.id) === null)
+    .map((t) => t.libelle);
+  return {
+    faites,
+    prevues,
+    minimum,
+    seancesOk,
+    testsManquants,
+    remplies: seancesOk && testsManquants.length === 0,
+  };
+}
+
+/** « 41 séances faites sur 65 : il en faut 52. » */
+export function phraseSeancesManquantes(c: ConditionsDeFin): string {
+  return `${c.faites} ${c.faites > 1 ? T.seancesFaitesSur : T.seanceFaiteSur} ${c.prevues} : ${T.ilEnFaut} ${c.minimum}.`;
+}
+
+/** « Combine final à mesurer : Deadlift 1RM, Push Press 1RM. » */
+export function phraseTestsManquants(c: ConditionsDeFin): string {
+  return `${T.combineAMesurer} ${c.testsManquants.join(', ')}.`;
 }
 
 /** §3 — l'écran « Cycle terminé » existe : cycle TERMINÉ, hors LADIES (lot 2). */
@@ -111,13 +208,7 @@ export function chiffresDuCycle(entree: {
   toutes: readonly SerieProgres[];
   uniteParDefaut?: UniteParDefaut;
 }): ChiffresDuCycle {
-  const r = regularite(
-    entree.prog.semaines.map((week) => ({
-      week,
-      prevues: entree.prog.joursDeLaSemaine(week).length,
-    })),
-    entree.seances.filter((s) => s.status === 'done'),
-  );
+  const r = seancesDuProgramme(entree.prog, entree.seances);
   return {
     faites: r.faites,
     prevues: r.prevues,

@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { TEXTES_BILAN_S12 } from '../data/bilanS12';
 import { TEXTES_FIN_DE_CYCLE as T } from '../data/finDeCycle';
 import { bilanS12 } from '../engine/bilanS12';
+import type { ConditionsDeFin } from '../engine/finDeCycle';
 import { CloreCycle, phraseArriveAuBout } from '../components/CloreCycle';
 import { parseRoute, routeToHash } from '../state/useRoute';
 import { VueFinDeCycle, type VueFinDeCycleProps } from './FinDeCycleScreen';
@@ -215,15 +216,43 @@ describe('« Et maintenant » quand ce cycle n’est pas le programme affiché',
   });
 });
 
-describe('la carte « Clore ce cycle »', () => {
+/** Les deux conditions du §1.1 remplies : 52 séances sur 65, cinq 1RM mesurés. */
+const PRET: ConditionsDeFin = {
+  faites: 52,
+  prevues: 65,
+  minimum: 52,
+  seancesOk: true,
+  testsManquants: [],
+  remplies: true,
+};
+const carte = (conditions: ConditionsDeFin, avecOuvrir = false) =>
+  renderToStaticMarkup(
+    <CloreCycle
+      nom="POWER CYCLE 1"
+      semaines={12}
+      conditions={conditions}
+      onClore={() => {}}
+      onArreter={() => {}}
+      {...(avecOuvrir ? { onOuvrir: () => {} } : {})}
+    />,
+  );
+
+describe('la carte du cycle arrivé au bout — conditions remplies', () => {
   it('le programme, sa durée, et UN bouton : la confirmation vient au premier toucher', () => {
-    const html = renderToStaticMarkup(
-      <CloreCycle nom="POWER CYCLE 1" semaines={12} onClore={() => {}} />,
-    );
+    const html = carte(PRET);
+    expect(html).toContain('data-clore-cycle="pret"');
     expect(texte(html)).toContain('POWER CYCLE 1 est arrivé au bout de ses 12 semaines.');
     expect(html).toContain('data-clore="demander"');
     expect(html).not.toContain('data-clore="confirmer"');
     expect(texte(html)).not.toContain(T.ouiClore);
+  });
+
+  it('rien ne manque : ni liste, ni « Arrêter ce cycle »', () => {
+    const html = carte(PRET, true);
+    expect(html).not.toContain('data-manque');
+    expect(html).not.toContain('data-arreter');
+    expect(html).not.toContain('data-clore="ouvrir"');
+    expect(texte(html)).not.toContain(T.pourTerminer);
   });
 
   it('une seule semaine : au singulier', () => {
@@ -235,6 +264,81 @@ describe('la carte « Clore ce cycle »', () => {
     expect(src).not.toMatch(/from '\.\.\/db\//);
     expect(src).toContain('if (parti.current) return;');
     expect(src).toContain('data-clore="confirmer"');
+    // Clore et arrêter passent TOUS LES DEUX par le même garde.
+    expect(src).toContain('onClick={() => void faire(onClore)}');
+    expect(src).toContain('onClick={() => void faire(onArreter)}');
+  });
+});
+
+describe('la carte du cycle arrivé au bout — conditions NON remplies (§1.3)', () => {
+  const SEANCES: ConditionsDeFin = { ...PRET, faites: 41, seancesOk: false, remplies: false };
+  const COMBINE: ConditionsDeFin = {
+    ...PRET,
+    testsManquants: ['Deadlift 1RM', 'Push Press 1RM'],
+    remplies: false,
+  };
+  const LES_DEUX: ConditionsDeFin = { ...SEANCES, testsManquants: COMBINE.testsManquants };
+
+  it('JAMAIS le bouton « Clore » : la carte dit ce qui manque', () => {
+    for (const c of [SEANCES, COMBINE, LES_DEUX]) {
+      const html = carte(c);
+      expect(html).toContain('data-clore-cycle="manque"');
+      expect(html).not.toContain('data-clore="demander"');
+      expect(html).not.toContain('data-clore="confirmer"');
+      expect(texte(html)).not.toContain(T.clore);
+      expect(texte(html)).toContain(T.pourTerminer);
+      expect(texte(html)).toContain(T.seancesOuvertes);
+    }
+  });
+
+  it('les séances : les chiffres réels, et le minimum', () => {
+    const html = carte(SEANCES);
+    expect(texte(html)).toContain('41 séances faites sur 65 : il en faut 52.');
+    expect(html).toContain('data-manque="seances"');
+    expect(html).not.toContain('data-manque="combine"');
+  });
+
+  it('le combine : les tests qui manquent, par leur nom, et où les saisir', () => {
+    const html = carte(COMBINE);
+    expect(texte(html)).toContain('Combine final à mesurer : Deadlift 1RM, Push Press 1RM.');
+    expect(texte(html)).toContain(T.ouSaisir);
+    expect(html).toContain('data-manque="combine"');
+    expect(html).not.toContain('data-manque="seances"');
+  });
+
+  it('les deux manquent : les deux lignes, séances d’abord', () => {
+    const html = carte(LES_DEUX);
+    expect(html.indexOf('data-manque="seances"')).toBeGreaterThan(-1);
+    expect(html.indexOf('data-manque="combine"')).toBeGreaterThan(
+      html.indexOf('data-manque="seances"'),
+    );
+  });
+
+  it('« Arrêter ce cycle » : toujours là, et il se CONFIRME avant d’écrire', () => {
+    const html = carte(SEANCES);
+    expect(html).toContain('data-arreter="demander"');
+    expect(texte(html)).toContain(T.arreter);
+    expect(html).not.toContain('data-arreter="confirmer"');
+    expect(texte(html)).not.toContain(T.ouiArreter);
+    const src = lire('src/components/CloreCycle.tsx');
+    // Le premier toucher n'appelle rien : il ouvre la confirmation.
+    const demander = src.slice(src.indexOf('data-arreter="demander"'));
+    expect(demander.slice(0, demander.indexOf('</button>'))).toContain(
+      'onClick={() => setConfirme(true)}',
+    );
+    expect(src).toContain('{pret ? T.confirmer : T.confirmerArret}');
+  });
+
+  it('« Ouvrir ce programme » : seulement quand l’écran le propose (Accueil)', () => {
+    expect(carte(SEANCES)).not.toContain('data-clore="ouvrir"');
+    const html = carte(SEANCES, true);
+    expect(html).toContain('data-clore="ouvrir"');
+    expect(texte(html)).toContain(T.ouvrirProgramme);
+  });
+
+  it('la confirmation dit que rien n’est effacé, et qu’il n’y aura pas de bilan', () => {
+    expect(T.confirmerArret).toContain('Rien n’est effacé');
+    expect(T.confirmerArret).toContain('sans bilan de fin');
   });
 });
 
@@ -307,7 +411,8 @@ describe('où la clôture se déclenche', () => {
     expect(accueil).toContain(
       'idTermine !== undefined && onFinDeCycle ? onFinDeCycle(idTermine) : onReprendre()',
     );
-    expect(accueil).toContain('const finis = await cyclesAClore()');
+    expect(accueil).toContain('const finis = await cyclesAuBout().catch(() => [])');
+    expect(accueil).toContain('conditions={conditions}');
     // L'ancienne phrase renvoyait à une clôture qui n'existait pas.
     expect(accueil).not.toContain('Clôture ce cycle dans Mon parcours');
   });
@@ -322,9 +427,78 @@ describe('où la clôture se déclenche', () => {
     expect(liste).toContain("route.name === 'fin-de-cycle'");
   });
 
-  it('Aujourd’hui : la carte « Cycle terminé », ou la carte à clore', () => {
+  it('Aujourd’hui : la carte « Cycle terminé », ou la carte du cycle arrivé au bout', () => {
     expect(today).toContain('href={`#/fin-de-cycle/${finDuCycle.id}`}');
-    expect(today).toContain("finDuCycle?.etat === 'aClore'");
+    expect(today).toContain("finDuCycle?.etat === 'auBout'");
+    expect(today).toContain('conditions={finDuCycle.conditions}');
+  });
+
+  it('une clôture REFUSÉE en base n’ouvre pas l’écran « Cycle terminé »', () => {
+    expect(today).toContain('if (clos) onFinDeCycle?.(id);');
+    expect(accueil).toContain('if (await cloreCycle(id)) onFinDeCycle?.(id);');
+  });
+
+  it('« Arrêter ce cycle » : le geste en base, depuis la carte confirmée seulement', () => {
+    for (const [nom, src] of [
+      ['Accueil', accueil],
+      ['Aujourd’hui', today],
+    ] as const) {
+      expect(src.split('await arreterCycle(').length - 1, nom).toBe(1);
+      const ici = src.indexOf('await arreterCycle(');
+      const debut = src.lastIndexOf('onArreter={async () => {', ici);
+      expect(debut, nom).toBeGreaterThan(-1);
+      expect(src.slice(debut, ici), nom).not.toContain('/>');
+    }
+    expect(parcours).not.toContain('arreterCycle(');
+    expect(app).not.toContain('arreterCycle(');
+    expect(seance).not.toContain('arreterCycle(');
+  });
+
+  it('un cycle ARRÊTÉ resté affiché : « Arrêté » sur l’Accueil, sans jauge ni prochaine séance', () => {
+    expect(accueil).toContain("const arrete = etat.cycle?.statut === 'arrete';");
+    expect(accueil).toContain('const fini = termine || arrete;');
+    expect(accueil).toContain('data-badge-arrete');
+    expect(accueil).toContain('{TEXTES_FIN_DE_CYCLE.arrete}');
+    expect(accueil).toContain('{pret && fini && (');
+    expect(accueil).toContain(
+      '{pret && !fini && etat.cycle !== null && etat.prochaine !== null && (',
+    );
+    // Jamais « Terminé », jamais « Voir mon bilan » : la règle du moteur le refuse.
+    expect(accueil).toContain('const idTermine = termine ? etat.cycle?.id : undefined;');
+  });
+
+  it('un cycle ARRÊTÉ resté affiché : « Cycle arrêté » sur Aujourd’hui, vers le catalogue', () => {
+    expect(today).toContain("? { id: cycle.id, etat: 'arrete' }");
+    expect(today).toContain(
+      '<a className={styles.finCycle} href="#/catalogue" data-carte-cycle-arrete>',
+    );
+    expect(today).toContain('{TEXTES_FIN_DE_CYCLE.carteArrete}');
+  });
+
+  it('Aujourd’hui, calendrier fini : « Programme terminé » jamais pour un cycle arrêté ou incomplet', () => {
+    expect(today).toContain(
+      "finDuCycle?.etat === 'arrete'\n      ? TEXTES_FIN_DE_CYCLE.carteArrete",
+    );
+    expect(today).toContain(
+      "finDuCycle?.etat === 'auBout' && !finDuCycle.conditions.remplies\n        ? TEXTES_FIN_DE_CYCLE.calendrierTermine",
+    );
+    expect(today).toMatch(
+      /: finNonTerminee !== null\s+\? \{ titre: finNonTerminee, sous: undefined \}\s+: \{ titre: textes\.fin, sous: 'Programme terminé' \};/,
+    );
+    // Les deux titres ne disent ni « terminé » du programme, ni « bouclé ».
+    for (const titre of [T.calendrierTermine, T.carteArrete])
+      expect(titre).not.toMatch(/programme terminé|bouclé/i);
+    expect(T.calendrierTermine).toBe('Calendrier terminé');
+    // Le renvoi vers « tes trois combines » ne vaut que pour un cycle terminé.
+    expect(today).toMatch(/textes\.comparerCombines &&\s+finNonTerminee === null &&/);
+  });
+
+  it('l’Accueil : « Ouvrir ce programme » refait de ce cycle le programme affiché', () => {
+    expect(app).toContain(
+      "onOuvrirCycle={(cycleId) => ouvrirDansCycle(cycleId, { name: 'today' })}",
+    );
+    expect(app).toContain('onDonneesChangees={refresh}');
+    expect(accueil).toContain('{...(onOuvrirCycle ? { onOuvrir: () => onOuvrirCycle(id) } : {})}');
   });
 
   it('Parcours : « Voir mon bilan » sous un cycle terminé seulement', () => {

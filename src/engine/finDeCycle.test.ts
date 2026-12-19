@@ -11,11 +11,16 @@ import { bilanS12 } from './bilanS12';
 import { schedule } from './calendar';
 import {
   aUnBilanDeFin,
+  arriveAuBout,
   avantApres,
   axesAmelioration,
-  boutonClore,
   calendrierFini,
   chiffresDuCycle,
+  conditionsDeFin,
+  minimumDeSeances,
+  phraseSeancesManquantes,
+  phraseTestsManquants,
+  testsPrincipaux,
   derniereSeance,
   dureeBouclee,
   estLaDerniereSeance,
@@ -73,13 +78,28 @@ describe('§1 — quand un cycle se termine', () => {
     expect(calendrierFini('2026-09-28', iso, POWER12, pauses)).toBe(false);
   });
 
-  it('le bouton « Clore » : en cours ET calendrier au bout', () => {
+  it('arrivé au bout : en cours ET date de la dernière séance passée', () => {
     const cycle = { programmeId: 'power12', statut: 'en-cours', startDate: '2026-09-28' };
-    expect(boutonClore(cycle, '2026-11-01', POWER12)).toBe(false);
-    expect(boutonClore(cycle, '2027-01-15', POWER12)).toBe(true);
-    expect(boutonClore({ ...cycle, statut: 'termine' }, '2027-01-15', POWER12)).toBe(false);
-    expect(boutonClore({ ...cycle, statut: 'arrete' }, '2027-01-15', POWER12)).toBe(false);
-    expect(boutonClore({ ...cycle, startDate: '' }, '2027-01-15', POWER12)).toBe(false);
+    expect(arriveAuBout(cycle, '2026-11-01', POWER12, [])).toBe(false);
+    expect(arriveAuBout(cycle, '2027-01-15', POWER12, [])).toBe(true);
+    expect(arriveAuBout({ ...cycle, statut: 'termine' }, '2027-01-15', POWER12, [])).toBe(false);
+    expect(arriveAuBout({ ...cycle, statut: 'arrete' }, '2027-01-15', POWER12, [])).toBe(false);
+    expect(arriveAuBout({ ...cycle, startDate: '' }, '2027-01-15', POWER12, [])).toBe(false);
+  });
+
+  it('arrivé au bout aussi dès que la DERNIÈRE séance est faite, sans attendre le lendemain', () => {
+    const cycle = { programmeId: 'power12', statut: 'en-cours', startDate: '2026-09-28' };
+    const faite = (week: number, day: number) => ({ week, day, status: 'done' });
+    expect(arriveAuBout(cycle, '2026-11-01', POWER12, [faite(12, 6)])).toBe(true);
+    // Une autre séance faite, ou la dernière seulement ouverte : non.
+    expect(arriveAuBout(cycle, '2026-11-01', POWER12, [faite(12, 5)])).toBe(false);
+    expect(
+      arriveAuBout(cycle, '2026-11-01', POWER12, [{ week: 12, day: 6, status: 'planned' }]),
+    ).toBe(false);
+    // Un cycle terminé n'est plus « arrivé au bout » : il a son bilan.
+    expect(
+      arriveAuBout({ ...cycle, statut: 'termine' }, '2026-11-01', POWER12, [faite(12, 6)]),
+    ).toBe(false);
   });
 
   it('l’écran « Cycle terminé » : un cycle TERMINÉ, jamais arrêté, pas LADIES (lot 2)', () => {
@@ -88,6 +108,132 @@ describe('§1 — quand un cycle se termine', () => {
     expect(aUnBilanDeFin({ programmeId: 'power12', statut: 'arrete' })).toBe(false);
     expect(aUnBilanDeFin({ programmeId: 'power12', statut: 'en-cours' })).toBe(false);
     expect(aUnBilanDeFin({ programmeId: 'femmes8', statut: 'termine' })).toBe(false);
+  });
+});
+
+describe('§1.1 — les deux conditions pour terminer', () => {
+  /** N séances faites, réparties dans l'ordre du calendrier. */
+  const faites = (prog: typeof POWER12, n: number) =>
+    schedule('2026-09-28', prog)
+      .slice(0, n)
+      .map((s) => ({ week: s.week, day: s.day, status: 'done' }));
+  const CINQ = {
+    'test-squat-1rm': 110,
+    'test-bench-1rm': 84,
+    'test-deadlift-1rm': 137.5,
+    'test-weighted-pullup-1rm': 22.5,
+    'test-push-press-1rm': 63,
+  };
+
+  it('le minimum est 80 % des séances prévues, arrondi VERS LE HAUT', () => {
+    expect(minimumDeSeances(65)).toBe(52);
+    expect(minimumDeSeances(16)).toBe(13); // 12,8
+    expect(minimumDeSeances(20)).toBe(16);
+    expect(minimumDeSeances(1)).toBe(1);
+    expect(minimumDeSeances(0)).toBe(0);
+  });
+
+  it('POWER : 52 séances sur 65 ET les cinq 1RM de la semaine 12', () => {
+    const c = conditionsDeFin({
+      prog: POWER12,
+      programmeId: 'power12',
+      seances: faites(POWER12, 52),
+      combineFinal: CINQ,
+    });
+    expect(c).toMatchObject({ faites: 52, prevues: 65, minimum: 52, seancesOk: true });
+    expect(c.testsManquants).toEqual([]);
+    expect(c.remplies).toBe(true);
+  });
+
+  it('une séance de moins : pas terminé, même avec le combine complet', () => {
+    const c = conditionsDeFin({
+      prog: POWER12,
+      programmeId: 'power12',
+      seances: faites(POWER12, 51),
+      combineFinal: CINQ,
+    });
+    expect(c.seancesOk).toBe(false);
+    expect(c.remplies).toBe(false);
+    expect(phraseSeancesManquantes(c)).toBe('51 séances faites sur 65 : il en faut 52.');
+  });
+
+  it('une séance « non faite » ou seulement ouverte ne compte pas', () => {
+    const seances = [
+      ...faites(POWER12, 51),
+      { week: 12, day: 5, status: 'skipped' },
+      { week: 12, day: 6, status: 'planned' },
+    ];
+    const c = conditionsDeFin({
+      prog: POWER12,
+      programmeId: 'power12',
+      seances,
+      combineFinal: CINQ,
+    });
+    expect(c.faites).toBe(51);
+    expect(c.remplies).toBe(false);
+  });
+
+  it('un 1RM du combine final manquant : pas terminé, et il est NOMMÉ', () => {
+    const c = conditionsDeFin({
+      prog: POWER12,
+      programmeId: 'power12',
+      seances: faites(POWER12, 65),
+      combineFinal: { ...CINQ, 'test-deadlift-1rm': null, 'test-push-press-1rm': 0 },
+    });
+    expect(c.seancesOk).toBe(true);
+    expect(c.testsManquants).toEqual(['Deadlift 1RM', 'Push Press 1RM']);
+    expect(c.remplies).toBe(false);
+    expect(phraseTestsManquants(c)).toBe('Combine final à mesurer : Deadlift 1RM, Push Press 1RM.');
+  });
+
+  it('aucune mesure de la semaine 12 : les cinq manquent', () => {
+    const c = conditionsDeFin({
+      prog: POWER12,
+      programmeId: 'power12',
+      seances: faites(POWER12, 65),
+      combineFinal: null,
+    });
+    expect(c.testsManquants).toHaveLength(5);
+  });
+
+  it('les sauts, les sprints et les tests d’abdos ne bloquent pas', () => {
+    expect(testsPrincipaux('power12').map((t) => t.id)).toEqual([
+      'test-squat-1rm',
+      'test-bench-1rm',
+      'test-deadlift-1rm',
+      'test-weighted-pullup-1rm',
+      'test-push-press-1rm',
+    ]);
+  });
+
+  it('MASS et les importés n’ont pas de combine final : les séances suffisent', () => {
+    expect(testsPrincipaux('mass4')).toEqual([]);
+    expect(testsPrincipaux('perso-abc-1')).toEqual([]);
+    const prevues = schedule('2026-09-28', MASS4).length;
+    const juste = conditionsDeFin({
+      prog: MASS4,
+      programmeId: 'mass4',
+      seances: faites(MASS4 as typeof POWER12, minimumDeSeances(prevues)),
+      combineFinal: null,
+    });
+    expect(juste).toMatchObject({ prevues: 16, minimum: 13, faites: 13, remplies: true });
+    const court = conditionsDeFin({
+      prog: MASS4,
+      programmeId: 'mass4',
+      seances: faites(MASS4 as typeof POWER12, 12),
+      combineFinal: null,
+    });
+    expect(court.remplies).toBe(false);
+  });
+
+  it('une seule séance faite : au singulier', () => {
+    const c = conditionsDeFin({
+      prog: POWER12,
+      programmeId: 'power12',
+      seances: faites(POWER12, 1),
+      combineFinal: null,
+    });
+    expect(phraseSeancesManquantes(c)).toBe('1 séance faite sur 65 : il en faut 52.');
   });
 });
 

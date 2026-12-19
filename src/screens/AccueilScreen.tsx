@@ -52,7 +52,7 @@ import {
 import { BienDemarrer } from '../components/BienDemarrer';
 import { CloreCycle } from '../components/CloreCycle';
 import { TEXTES_FIN_DE_CYCLE } from '../data/finDeCycle';
-import { cloreCycle, cyclesAClore } from '../db/finDeCycle';
+import { arreterCycle, cloreCycle, cyclesAuBout, type CycleAuBout } from '../db/finDeCycle';
 import { aUnBilanDeFin, dureeBouclee } from '../engine/finDeCycle';
 import type { IdEtape } from '../data/bienDemarrer';
 import { cibleSaisie } from '../data/ciblesNutrition';
@@ -103,6 +103,8 @@ export function AccueilScreen({
   onFamille,
   onProgramme,
   onFinDeCycle,
+  onOuvrirCycle,
+  onDonneesChangees,
   onParcours,
   onBibliotheque,
   onQuestionnaire,
@@ -123,6 +125,10 @@ export function AccueilScreen({
   onProgramme: (programmeId: string) => void;
   /** Ouvre l'écran « Cycle terminé » d'un cycle (`regles-fin-de-cycle.md` §3). */
   onFinDeCycle?: (cycleId: number) => void;
+  /** Ouvre le programme d'UN cycle (il devient le programme affiché). */
+  onOuvrirCycle?: (cycleId: number) => void;
+  /** Un cycle vient d'être arrêté : l'écran se relit. */
+  onDonneesChangees?: () => void;
   onParcours: () => void;
   /** « Bibliothèque des mouvements » (`regles-bibliotheque-mouvements.md`). */
   onBibliotheque: () => void;
@@ -140,11 +146,11 @@ export function AccueilScreen({
   /* Tous les cycles : la carte retournée dit lequel se reprend. */
   const [cycles, setCycles] = useState<CycleRow[]>([]);
   /*
-   * Les cycles encore « en cours » dont le calendrier est arrivé au bout
-   * (`regles-fin-de-cycle.md` §2), programme affiché ou non : chacun propose
-   * de se clore.
+   * Les cycles encore « en cours » arrivés au bout (`regles-fin-de-cycle.md`
+   * §2), programme affiché ou non : chacun propose de se clore, ou dit ce
+   * qui lui manque pour terminer.
    */
-  const [aClore, setAClore] = useState<CycleRow[]>([]);
+  const [auBout, setAuBout] = useState<CycleAuBout[]>([]);
 
   useEffect(() => {
     let vivant = true;
@@ -157,9 +163,9 @@ export function AccueilScreen({
       ]);
       if (!vivant) return;
       setCycles(tous);
-      const finis = await cyclesAClore().catch(() => []);
+      const finis = await cyclesAuBout().catch(() => []);
       if (!vivant) return;
-      setAClore(finis);
+      setAuBout(finis);
 
       // Carte « Bien démarrer » : inutile de lire quoi que ce soit une fois
       // terminée, ou sans programme.
@@ -306,6 +312,9 @@ export function AccueilScreen({
   /* Le programme affiché est TERMINÉ : sa carte mène à son bilan (§3). */
   const termine = etat.cycle !== null && aUnBilanDeFin(etat.cycle);
   const idTermine = termine ? etat.cycle?.id : undefined;
+  /* Le programme affiché est ARRÊTÉ : ni jauge, ni prochaine séance (§2). */
+  const arrete = etat.cycle?.statut === 'arrete';
+  const fini = termine || arrete;
 
   return (
     <div className={styles.ecran}>
@@ -361,6 +370,10 @@ export function AccueilScreen({
                   <Icon name="check" size="12px" />
                   {TEXTES_FIN_DE_CYCLE.termine}
                 </span>
+              ) : arrete ? (
+                <span className={styles.badge} data-badge-arrete>
+                  {TEXTES_FIN_DE_CYCLE.arrete}
+                </span>
               ) : (
                 <span className={styles.badge}>En cours</span>
               )}
@@ -382,12 +395,12 @@ export function AccueilScreen({
                   <span className={styles.voirBilan}>{TEXTES_FIN_DE_CYCLE.voirMonBilan}</span>
                 </>
               )}
-              {!termine && etat.semaine !== null && (
+              {!fini && etat.semaine !== null && (
                 <span className={styles.enCoursSemaine}>
                   Semaine <b>{etat.semaine}</b> / {etat.semaines}
                 </span>
               )}
-              {!termine && etat.total > 0 && (
+              {!fini && etat.total > 0 && (
                 <>
                   <span className={styles.jauge} aria-hidden="true">
                     <i style={{ width: `${pourcent}%` }} />
@@ -409,25 +422,36 @@ export function AccueilScreen({
         )}
 
         {/*
-          Un cycle encore « en cours » au bout de son calendrier : il propose
-          de se clore, et la clôture ouvre son bilan (§1, cas 2).
+          Un cycle encore « en cours » arrivé au bout : conditions remplies,
+          il propose de se clore et la clôture ouvre son bilan ; sinon la carte
+          dit ce qui manque (§1 et §2).
         */}
         {pret &&
-          aClore.map((c) => (
-            <CloreCycle
-              key={c.id}
-              nom={programmeParId(c.programmeId)?.nom ?? c.programmeId}
-              semaines={moduleDuCycle(c).dureeSemaines}
-              onClore={async () => {
-                if (c.id === undefined) return;
-                await cloreCycle(c.id);
-                onFinDeCycle?.(c.id);
-              }}
-            />
-          ))}
+          auBout.map(({ cycle: c, conditions }) => {
+            const id = c.id;
+            if (id === undefined) return null;
+            return (
+              <CloreCycle
+                key={id}
+                nom={programmeParId(c.programmeId)?.nom ?? c.programmeId}
+                semaines={moduleDuCycle(c).dureeSemaines}
+                conditions={conditions}
+                onClore={async () => {
+                  // Refusée en base si les conditions ne tiennent plus.
+                  if (await cloreCycle(id)) onFinDeCycle?.(id);
+                  else onDonneesChangees?.();
+                }}
+                onArreter={async () => {
+                  await arreterCycle(id);
+                  onDonneesChangees?.();
+                }}
+                {...(onOuvrirCycle ? { onOuvrir: () => onOuvrirCycle(id) } : {})}
+              />
+            );
+          })}
 
-        {/* Le programme affiché est terminé : la suite, c'est le catalogue. */}
-        {pret && termine && (
+        {/* Le programme affiché est terminé ou arrêté : la suite, c'est le catalogue. */}
+        {pret && fini && (
           <button
             type="button"
             className={styles.prochaine}
@@ -448,7 +472,7 @@ export function AccueilScreen({
         )}
 
         {/* ------------------------------------------ prochaine séance ----- */}
-        {pret && !termine && etat.cycle !== null && etat.prochaine !== null && (
+        {pret && !fini && etat.cycle !== null && etat.prochaine !== null && (
           <button type="button" className={styles.prochaine} onClick={onReprendre}>
             <span className={styles.prochaineIcone} aria-hidden="true">
               <Icon name="calendar" size="20px" />
@@ -478,7 +502,7 @@ export function AccueilScreen({
           douze semaines serait absurde, et le renverrait chercher un réglage
           qui n'a aucun rapport.
         */}
-        {pret && !termine && etat.cycle !== null && etat.prochaine === null && (
+        {pret && !fini && etat.cycle !== null && etat.prochaine === null && (
           <button type="button" className={styles.prochaine} onClick={onReprendre}>
             <span className={styles.prochaineIcone} aria-hidden="true">
               <Icon name="calendar" size="20px" />
