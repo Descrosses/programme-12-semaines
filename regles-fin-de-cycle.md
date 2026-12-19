@@ -255,8 +255,139 @@ n'en invente pas. Leur bloc « Ta progression » est au lot 2.
 - Un cycle terminé qui reste le programme affiché garde ses écrans
   (Aujourd'hui, Semaine) : seules les cartes de tête changent.
 
-## 8. Lot 2 — pas codé
+## 8. Lot 2 — BROUILLON de Claude (19 décembre), rien à coder avant validation
 
-L'écran pour LADIES, et le bloc « Ta progression » de MASS et des importés
-(première séance du cycle contre la dernière). À écrire et à valider avant
-tout code.
+Guillaume, 19 décembre : « go fin de cycle lot 2 ». Deux choses : le bloc
+« Ta progression » (MASS, programmes importés, LADIES) et l'écran « Cycle
+terminé » de LADIES, avec sa règle des 80 %. Maquette : quatre visuels du
+19 décembre (chiffres d'exemple).
+
+### 8.1 « Ta progression » — la règle
+
+Aucune formule, aucune note : deux séries réellement faites, posées côte à
+côte.
+
+- **Les séries du cycle seulement.** Un identifiant = un exercice (rien ne
+  fusionne ; un exercice remplacé à la main a sa propre ligne).
+- **Un exercice est comparé** quand il a une série comparable dans au moins
+  DEUX séances du cycle. Comparable = ce qui peut porter un record
+  (`regles-progres.md` §2) : série chargée, série au poids du corps, saut,
+  sprint ; jamais une tenue, un porté ni une série ratée.
+- **Ce qu'on compare** : la meilleure série de sa PREMIÈRE séance contre la
+  meilleure de sa DERNIÈRE. « Meilleure » = celle du bilan de séance (le plus
+  de kilos, puis le plus de répétitions ; le saut le plus long ; le sprint le
+  plus court).
+- **L'écart** s'écrit comme au bilan de séance : les kilos s'ils diffèrent
+  (« +5 kg », « −2,5 kg »), sinon les répétitions (« +2 reps », « −1 rep »),
+  sinon « = ». En hausse, stable, en baisse : rien d'autre.
+- **Chaque ligne montre les deux séries** : « 80 kg × 8 → 90 kg × 8 », au
+  poids du corps « 8 reps → 10 reps », et les semaines des deux séances
+  (« sem. 1 → sem. 4 »). L'écart ne cache donc rien : « 60 kg × 10 → 65 kg ×
+  6 » dit « +5 kg », et la ligne montre les quatre répétitions en moins.
+
+### 8.2 Ce que l'écran montre
+
+Le bloc se place entre « Ton cycle en chiffres » et « Et maintenant ».
+
+1. **Le compte** : « 29 exercices comparés : 19 en hausse, 8 stables, 2 en
+   baisse. » Un groupe à zéro n'est pas écrit.
+2. **Six lignes au plus, visibles** : l'exercice qui OUVRE chaque séance du
+   programme (lu dans le programme, dans son ordre, chaque exercice une
+   fois), s'il est comparé. MASS CONGESTION : oiseau à la machine, tirage
+   vertical prise supination, écarté poulie basse, squat Smith. MASS FORCE :
+   ses quatre mouvements évalués. LADIES : le premier exercice de chacune de
+   ses trois phases.
+3. **Le reste replié** : « Voir les 25 autres exercices », dans l'ordre du
+   programme ; les exercices hors programme (remplacés à la main) en dernier.
+4. **Le repère**, sous la liste.
+
+Hausse en vert ; baisse en encre discrète, jamais en rouge ; ni barre, ni
+note, ni classement.
+
+- **Tout est stable** : la liste est remplacée par une phrase (§8.5).
+- **Rien à comparer** (aucun exercice fait dans deux séances) : une phrase.
+- **POWER n'a pas ce bloc** : il a son avant · après contre la semaine 12.
+
+### 8.3 LADIES : le même écran
+
+`#/fin-de-cycle/<numéro>`, au thème LADIES, lecture seule :
+
+- bandeau (photo de la famille), « Cycle terminé », « Bravo. », « 8 semaines
+  bouclées. », le nom du cycle, les dates ;
+- trois chiffres : séances faites / 30, records du cycle (un tour validé =
+  une série, comme dans son Progrès), tonnage des exercices en répétitions
+  (« aucune série chargée » si tout s'est fait au poids du corps) ;
+- « Ta progression » (§8.1, §8.2) : maison et salle restent deux exercices ;
+  gainage et cardio n'y sont pas ;
+- « Et maintenant » : « Choisir mon prochain programme » (le catalogue
+  LADIES) et « Voir tout mon progrès » (son onglet Progrès).
+
+On le retrouve comme les autres : après la dernière séance (bilan de séance,
+« Continuer », puis cet écran), carte « Cycle terminé » d'Aujourd'hui LADIES,
+Accueil (« Voir mon bilan »), Parcours.
+
+### 8.4 LADIES : la règle des 80 %
+
+Aujourd'hui un cycle LADIES se termine seul dès que plus aucune séance
+n'attend, « non faites » comprises : trente séances passées sans en faire une
+seule donnent un cycle « terminé », qui ouvre la suite du parcours.
+
+- **24 séances « faites » sur 30** (80 % arrondi vers le haut) ; « non
+  faite » ne compte pas. Pas de combine.
+- **La clôture reste automatique** (LADIES n'a pas de dates) : elle a lieu
+  quand plus aucune séance n'attend ET que les 24 y sont.
+- **Plus aucune séance n'attend, moins de 24 faites** : le cycle reste en
+  cours. Carte sur Aujourd'hui LADIES et sur l'Accueil : ce qui manque en
+  chiffres, la phrase sur les séances « non faites » (elles se rouvrent
+  depuis Semaine : « Marquée non faite — annuler »), et « Arrêter ce cycle »
+  (confirmé, §1.3 : statut « arrêté », rien d'effacé, jamais « terminé »).
+- **Pas rétroactif** : un cycle LADIES déjà terminé le reste, et reçoit
+  l'écran.
+- La carte « Programme terminé — Les 30 séances sont faites. La transition 1
+  et le cycle 2 s'ouvrent au catalogue. » disparaît : elle disait « faites »
+  pour des séances passées, et annonçait deux étapes « à venir ».
+
+### 8.5 Les textes, mot pour mot
+
+- Rubrique : « Ta progression »
+- Compte : « exercices comparés : », « exercice comparé : », « en hausse »,
+  « stables », « stable », « en baisse »
+- Bouton : « Voir les N autres exercices », « Voir l’autre exercice »,
+  « Replier »
+- Repère : « La meilleure série de ta première séance contre celle de ta dernière, exercice par exercice. Les tenues ne sont pas comparées. »
+- Repère LADIES : « Le meilleur tour de ta première séance contre celui de ta dernière, exercice par exercice. Le gainage n’est pas comparé. »
+- Tout est stable : « Tes charges et tes répétitions sont les mêmes au début et à la fin du cycle. »
+- Rien à comparer : « Aucun exercice fait dans deux séances de ce cycle : rien à comparer. »
+- LADIES, séances manquantes : « Tes séances « non faites » restent ouvertes : tu peux encore les faire depuis Semaine. »
+
+Les autres textes sont ceux du §6 (« Pour terminer ce programme : »,
+« séances faites sur », « il en faut », « Arrêter ce cycle », « Cycle
+terminé », « Cycle arrêté »…).
+
+### 8.6 Limites
+
+- Première contre dernière séance : deux jours, pas une tendance. Une
+  dernière séance ratée donne « en baisse » à un exercice qui a monté tout le
+  cycle. Le détail séance par séance reste dans Progrès.
+- « +5 kg » avec moins de répétitions compte « en hausse » (règle du bilan de
+  séance) ; la ligne montre les deux séries.
+- LADIES à la maison : charges fixes ou poids du corps, donc beaucoup de
+  « = ». Les tours gagnés d'une semaine à l'autre ne se lisent pas ici.
+- LADIES : passer de la maison à la salle en cours de phase coupe la
+  comparaison (deux exercices).
+- Un programme importé dont les séances changent chaque semaine a peu
+  d'exercices faits deux fois : le bloc peut être court, ou réduit à sa
+  phrase.
+- MASS FORCE : le bloc ne lit pas les 1RM du combiné, seulement les séries.
+
+### 8.7 À trancher
+
+1. **Les lignes visibles = l'exercice qui ouvre chaque séance**, six au plus,
+   le reste replié. Recommandé : c'est la seule sélection qui ne demande
+   aucun classement, et sous MASS FORCE ce sont les mouvements évalués.
+2. **LADIES passe aux 80 % (24 / 30).** Recommandé : sinon LADIES reste le
+   seul programme qu'on « termine » sans le faire. Coût : une personne à 23
+   séances ne verra jamais « Bravo » sans en refaire une.
+3. **Tout stable = une phrase à la place de la liste.** Recommandé.
+4. **La carte LADIES « La transition 1 et le cycle 2 s'ouvrent au
+   catalogue » est retirée.** Recommandé : ces deux étapes sont « à venir ».

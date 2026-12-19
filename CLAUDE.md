@@ -990,9 +990,15 @@ réinterprète pas.**
   Limites écrites : une séance « faite » compte quel que soit son contenu ;
   sous MASS le titre et la carte disent tous deux « Cycle arrêté ». Vu au
   navigateur (402 × 874 et 375 × 667, POWER et MASS CONGESTION), pas sur
-  iPhone. **Lot 2, pas fait** : l'écran de
-  LADIES, le bloc « Ta progression » de MASS et des importés (à écrire et
-  valider d'abord). `data/finDeCycle.test.ts`, `engine/finDeCycle.test.ts`,
+  iPhone. **Lot 2 : BROUILLON de Claude (19 décembre, §8 du .md), RIEN à
+  coder avant validation** (« go fin de cycle lot 2 », quatre visuels) :
+  bloc « Ta progression » (MASS, importés, LADIES : meilleure série de la
+  première séance du cycle contre celle de la dernière, exercice par
+  exercice, écart écrit comme au bilan de séance ; visibles = l'exercice qui
+  ouvre chaque séance, six au plus, le reste replié), écran « Cycle
+  terminé » de LADIES, et LADIES aux 80 % (24 / 30 ; aujourd'hui elle se
+  termine seule dès que plus rien n'attend, « non faites » comprises).
+  Quatre choix à trancher (§8.7). `data/finDeCycle.test.ts`, `engine/finDeCycle.test.ts`,
   `db/finDeCycle.test.ts`, `screens/finDeCycle.test.tsx`.
 
 Des tests **relisent ces `.md`** et comparent case par case (`mainLiftTable.test.ts`,
